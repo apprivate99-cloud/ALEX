@@ -197,7 +197,7 @@ def exploded(lt, dur, T):
     return img
 
 
-STEPS = [("MILLIONS", 0.0), ("TENS OF MILLIONS", 0.33), ("HUNDREDS OF MILLIONS", 0.62)]
+STEPS = [("MILLIONS", 0.0), ("TENS OF MILLIONS", 0.3), ("£770,000,000", 0.55)]
 def value_climb(lt, dur, T):
     img = deco_bg(); d = ImageDraw.Draw(img, "RGBA")
     rng = np.random.default_rng(4)
@@ -206,9 +206,11 @@ def value_climb(lt, dur, T):
         d.rounded_rectangle((x - 60, -60 + 1500 * u - 26, x + 60, -60 + 1500 * u + 26), 6, fill=(140, 190, 140, 200), outline=(40, 100, 50), width=3)
     step = max([i for i, (_, s) in enumerate(STEPS) if max(lt, 0) >= s * dur] or [0])
     lab = STEPS[step][0]; e = back((lt - STEPS[step][1] * dur) / 0.3)
-    d.rounded_rectangle((60, 560, 1020, 900), 30, fill=(10, 10, 14, 230), outline=BTC, width=6)
-    tc(d, 610, "WORTH", F("sans_black", 60), CREAM)
-    tc(d, 700 + 15 * (1 - e), lab, fit(d, lab, "sans_black", 110, 900), BTC)
+    peak = step == 2
+    d.rounded_rectangle((60, 560, 1020, 960 if peak else 900), 30, fill=(10, 10, 14, 230), outline=RED if peak else BTC, width=8 if peak else 6)
+    tc(d, 610, "AT BITCOIN'S PEAK" if peak else "WORTH", F("sans_black", 60), RED if peak else CREAM)
+    tc(d, 700 + 15 * (1 - e), lab, fit(d, lab, "sans_black", 150 if peak else 110, 900), BTC)
+    if peak: tc(d, 880, "for 8,000 coins", F("serif_bold", 44), (200, 190, 170))
     return img
 
 
@@ -307,7 +309,7 @@ spec = dict(theme=theme, voice=25, speed=1.18, one_take=True, breath=0.0, bpm=11
         S("And the bin bag went to the local tip.", to_tip, tr="zoom", sfx=[(0.2, "whoosh")]),
         S("At the time, it didn't seem like a big deal.", no_big_deal, tr="whip", sfx=[(0.4, "stamp")]),
         S("Then bitcoin exploded.", exploded, tr="flash", sfx=[(0.1, "riser"), ("END-0.3", "boom")], shake=[(1.2, 0.3, 14)]),
-        S("Those eight thousand coins became worth millions. Then tens of millions. Then hundreds of millions of pounds.", value_climb, tr="whip", sfx=[("END-" + str(round(5.0 - i * 1.8, 1)), "ding") for i in range(3)]),
+        S("Those eight thousand coins became worth millions. Then tens of millions. At bitcoin's peak, over seven hundred million pounds.", value_climb, tr="whip", sfx=[("END-5.0", "ding"), ("END-3.4", "ding"), ("END-1.8", "boom")], shake=[(3.6, 0.35, 16)]),
         S("And they were sitting under a mountain of rubbish.", mountain, tr="zoom", sfx=[(0.3 + 0.25 * i, "thud") for i in range(5)]),
         S("James begged the council to let him dig. He even offered them a share of the fortune.", lambda l, d_, T: council(l, d_, T, 0), tr="whip", sfx=[("END-2.4", "pop")]),
         S("They said no.", lambda l, d_, T: council(l, d_, T, 1), tr=None, sfx=[(0.05, "stamp")], shake=[(0.07, 0.3, 18)], drop=[(0.0, 1.2)]),
