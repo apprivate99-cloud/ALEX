@@ -124,3 +124,21 @@ And number one.
 Ronald Wayne co founded Apple, then sold his ten percent stake for eight hundred dollars.
 Which one hurts the most? Follow for more finance history.
 ```
+
+## Most Expensive Mistakes (v3, calmer)
+
+```
+One of these mistakes cost over seven hundred million pounds. And it's only number three.
+
+Number five. Decca Records. In nineteen sixty two, they turned down a young band from Liverpool. That band was the Beatles.
+
+Number four. The bitcoin pizzas. In twenty ten, a programmer paid ten thousand bitcoins for two pizzas. At bitcoin's peak, that's over a billion dollars.
+
+Number three. The landfill hard drive. A Welshman threw away a hard drive with eight thousand bitcoins on it. At their peak, they were worth over seven hundred million pounds. And it's still buried in a landfill.
+
+Number two. Blockbuster. In two thousand, it could have bought Netflix for fifty million dollars. It said no.
+
+And number one. Ronald Wayne. He co founded Apple, and owned ten percent of it. Twelve days later, he sold his share for eight hundred dollars.
+
+Which one hurts the most? Follow for more finance history.
+```

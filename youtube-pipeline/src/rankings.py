@@ -127,6 +127,16 @@ def cold_open(v):
     return draw
 
 
+def merged_scene(v, idx):
+    card, det = rank_card(v, idx), detail_scene(v, idx); hold = v["entries"][idx].get("hold", 1.8)
+    def draw(lt, dur, T):
+        if lt < hold: return card(lt, dur, T)
+        b = det(lt - hold, max(dur - hold, 0.5), T)
+        a = clamp((lt - hold) / 0.35)
+        return b if a >= 1 else Image.blend(card(lt, dur, T).convert("RGB"), b.convert("RGB"), eio(a))
+    return draw
+
+
 def build(v):
     S = lambda say, draw, **kw: dict(say=say, draw=draw, **kw)
     if v.get("cold"):
@@ -135,6 +145,10 @@ def build(v):
         scenes = [S(v["hook"], hook_scene(v), sfx=[(0.3 + 0.12 * i, "pop") for i in range(5)])]
     for i, ent in enumerate(v["entries"]):
         rank = 5 - i
+        if v.get("calm"):     # one scene per entry: rank card holds, then eases into the detail picture
+            scenes.append(S(ent["intro"] + " " + ent["detail"], merged_scene(v, i), tr="flash" if rank == 1 else "zoom",
+                            sfx=[(0.05, "boom" if rank == 1 else "thud")], shake=[(0.07, 0.25, 14 if rank == 1 else 4)], drop=[(0.0, 1.0)] if rank == 1 else []))
+            continue
         scenes.append(S(ent["intro"], rank_card(v, i), tr="flash" if rank == 1 else "whip",
                         sfx=[(0.05, "boom" if rank == 1 else "thud")], shake=[(0.07, 0.3, 20 if rank == 1 else 10)], drop=[(0.0, 1.0)] if rank == 1 else []))
         scenes.append(S(ent["detail"], detail_scene(v, i), tr="whip", sfx=ent.get("sfx", [])))
@@ -463,6 +477,16 @@ for e, (i, dt) in zip(VIDEOS["mistakes_v2"]["entries"], [
     ("Number two.", "Blockbuster could have bought Netflix for fifty million dollars. It said no."),
     ("And number one.", "Ronald Wayne co founded Apple, then sold his ten percent stake for eight hundred dollars.")]):
     e["intro"], e["detail"] = i, dt
+
+VIDEOS["mistakes_v3"] = dict(VIDEOS["mistakes_v2"], calm=True, entries=[dict(e) for e in VIDEOS["mistakes"]["entries"]])
+for e, (i, dt) in zip(VIDEOS["mistakes_v3"]["entries"], [
+    ("Number five. Decca Records.", "In nineteen sixty two, they turned down a young band from Liverpool. That band was the Beatles."),
+    ("Number four. The bitcoin pizzas.", "In twenty ten, a programmer paid ten thousand bitcoins for two pizzas. At bitcoin's peak, that's over a billion dollars."),
+    ("Number three. The landfill hard drive.", "A Welshman threw away a hard drive with eight thousand bitcoins on it. At their peak, they were worth over seven hundred million pounds. And it's still buried in a landfill."),
+    ("Number two. Blockbuster.", "In two thousand, it could have bought Netflix for fifty million dollars. It said no."),
+    ("And number one. Ronald Wayne.", "He co founded Apple, and owned ten percent of it. Twelve days later, he sold his share for eight hundred dollars.")]):
+    e["intro"], e["detail"] = i, dt
+VIDEOS["mistakes_v3"]["entries"][3]["stat_at"] = 0.45
 
 if __name__ == "__main__":
     spec = build(VIDEOS[sys.argv[1]])
