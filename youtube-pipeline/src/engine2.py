@@ -59,7 +59,21 @@ def music(dur, bpm, chords, amp, drops=()):
     return (out * env * fade * amp).astype(np.float32)
 
 # ---------- captions show digits, the voice says words ----------
-CAP_MAP = [("over seven hundred million pounds", "over £700 million"), ("around thirty billion dollars", "around $30 billion"), ("over five hundred billion dollars", "over $500 billion"), ("one hundred and eight dollars", "$108"), ("A thousand dollars", "$1,000"), ("almost thirteen percent", "almost 13%"),
+CAP_MAP = [
+    ("nineteen forty four", "1944"), ("nineteen twenty three", "1923"), ("nineteen ninety four", "1994"), ("two thousand and eight", "2008"),
+    ("nineteen forty six", "1946"), ("nineteen sixty two", "1962"), ("nineteen seventy six", "1976"), ("nineteen eighty seven", "1987"),
+    ("two thousand and one", "2001"), ("twenty twenty", "2020"), ("twenty ten", "2010"), ("Blockbuster, two thousand", "Blockbuster, 2000"),
+    ("crash, two thousand", "crash, 2000"), ("every four days", "every 4 days"), ("every thirty four hours", "every 34 hours"),
+    ("five hundred billion dinar", "500 billion dinar"), ("one hundred trillion dollar", "100 trillion dollar"), ("every fifteen hours", "every 15 hours"),
+    ("one hundred quintillion", "100 quintillion"), ("twenty zeros", "20 zeros"), ("nearly two billion euros", "nearly €2 billion"),
+    ("four and a half billion dollars", "$4.5 billion"), ("eight billion dollars", "$8 billion"), ("twenty five years in prison", "25 years in prison"),
+    ("seventy four billion dollars", "$74 billion"), ("sixty five billion dollars", "$65 billion"), ("one hundred and fifty years", "150 years"),
+    ("ten thousand bitcoins", "10,000 bitcoins"), ("over a billion dollars", "over $1 billion"), ("eight thousand bitcoins", "8,000 bitcoins"),
+    ("fifty million dollars", "$50 million"), ("ten percent", "10%"), ("Twelve days", "12 days"), ("eight hundred dollars", "$800"),
+    ("more than twenty two percent", "more than 22%"), ("almost eighty percent", "almost 80%"), ("fifteen years", "15 years"),
+    ("a turkey cost a hundred", "a turkey cost 100"), ("cost one bean", "cost 1 bean"), ("two cans", "2 cans"),
+    ("Number five", "Number 5"), ("Number four", "Number 4"), ("Number three", "Number 3"), ("Number two", "Number 2"), ("number one", "number 1"),
+("over seven hundred million pounds", "over £700 million"), ("around thirty billion dollars", "around $30 billion"), ("over five hundred billion dollars", "over $500 billion"), ("one hundred and eight dollars", "$108"), ("A thousand dollars", "$1,000"), ("almost thirteen percent", "almost 13%"),
     ("another twelve", "another 12%"), ("October twenty fourth", "October 24"), ("two thousand six hundred years", "2,600 years"), ("Around two hundred", "Around 200"), ("three hundred and eighty one", "381"), ("seventeen twenty nine", "1729"),
     ("sixteen ninety four", "1694"), ("nineteen twenty nine", "1929"), ("nineteen thirty two", "1932"), ("nineteen fifty four", "1954"),
     ("October twenty ninth", "October 29"), ("October fifteenth", "October 15"), ("September third", "September 3"),
