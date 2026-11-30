@@ -101,9 +101,37 @@ def final_board(spec_v):
     return draw
 
 
+def cold_open(v):
+    """Bright first frame: the most shocking fact, readable from frame 0, then '...AND IT'S ONLY #N'."""
+    c = v["cold"]
+    def draw(lt, dur, T):
+        img = radial((255, 214, 90), (226, 120, 24)); d = ImageDraw.Draw(img, "RGBA")
+        rays(d, T * 0.6, (255, 255, 255, 26), 24, 540, 760)
+        k = 1 + 0.08 * max(0, 1 - lt / 0.25)                     # tiny punch-in, but fully readable at frame 0
+        tc(d, 250, c["head"], fit(d, c["head"], "sans_black", int(150 * k), W - 80), (255, 255, 255), 12, (40, 16, 4))
+        if c.get("sub"): tc(d, 430, c["sub"], fit(d, c["sub"], "sans_black", 70, W - 100), (40, 16, 4))
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); c["icon"](lay, ImageDraw.Draw(lay, "RGBA"), 540, 900, 0, 1, T)
+        bb = lay.getbbox()
+        if bb:
+            ic = lay.crop(bb); sc = min(c.get("scale", 1.5), 920 / ic.width, 470 / ic.height)
+            ic = ic.resize((int(ic.width * sc), int(ic.height * sc)), Image.LANCZOS); img.paste(ic, (540 - ic.width // 2, 800 - ic.height // 2), ic)
+        d = ImageDraw.Draw(img, "RGBA")
+        if c.get("tag"): pill(d, 1090, c["tag"], (255, 255, 255), (30, 14, 4), 64)
+        at = dur * c.get("banner_at", 0.5)
+        if lt > at:
+            e = back((lt - at) / 0.3); y = 1280 + 30 * (1 - e)
+            d.rounded_rectangle((90, y - 70, 990, y + 70), 30, fill=(200, 24, 40), outline=(255, 255, 255), width=6)
+            tc(d, y - 52, c["banner"], fit(d, c["banner"], "sans_black", 84, 840), (255, 255, 255))
+        return img
+    return draw
+
+
 def build(v):
     S = lambda say, draw, **kw: dict(say=say, draw=draw, **kw)
-    scenes = [S(v["hook"], hook_scene(v), sfx=[(0.3 + 0.12 * i, "pop") for i in range(5)])]
+    if v.get("cold"):
+        scenes = [S(v["hook"], cold_open(v), sfx=[(0.0, "boom"), (v["cold"].get("banner_sfx", 1.8), "thud")])]
+    else:
+        scenes = [S(v["hook"], hook_scene(v), sfx=[(0.3 + 0.12 * i, "pop") for i in range(5)])]
     for i, ent in enumerate(v["entries"]):
         rank = 5 - i
         scenes.append(S(ent["intro"], rank_card(v, i), tr="flash" if rank == 1 else "whip",
@@ -402,6 +430,38 @@ VIDEOS = {
            icon=stone_icon),
     ]),
 }
+
+def drive_cold(img, d, x, y, lt, dur, T):
+    g = 0.7 + 0.3 * math.sin(T * 5)
+    for k in range(5, 0, -1): r = 260 + k * 30; d.ellipse((x - r, y - r * 0.75, x + r, y + r * 0.75), fill=(255, 255, 220, int(28 * g)))
+    hard_drive(d, x, y, 2.2)
+
+def can_cold(img, d, x, y, lt, dur, T):
+    mackerel_icon(img, d, x, y - 40, lt, dur, T)
+
+VIDEOS["strange_money_v2"] = dict(VIDEOS["strange_money"],
+    cold=dict(head="THIS IS MONEY", sub="IN AMERICAN PRISONS", icon=can_cold, tag="1 HAIRCUT = 2 CANS", banner="…AND IT'S ONLY #3", banner_at=0.55),
+    hook="In American prisons, a haircut can cost two cans of fish. And that's only number three.",
+    entries=[dict(e) for e in VIDEOS["strange_money"]["entries"]])
+for e, (i, dt) in zip(VIDEOS["strange_money_v2"]["entries"], [
+    ("Number five. Cocoa beans.", "In old Mexico, a turkey cost a hundred beans."),
+    ("Number four. Cigarettes.", "In Second World War prison camps, prices were set in smokes."),
+    ("Number three. Cans of mackerel.", "When American federal prisons banned smoking, inmates switched to fish."),
+    ("Number two. Parmesan.", "An Italian bank accepts giant wheels of cheese as security for loans."),
+    ("And number one. Giant stone wheels.", "On the island of Yap, money was carved stone, some heavier than a car. One reportedly sank to the bottom of the sea, and people kept spending it anyway.")]):
+    e["intro"], e["detail"] = i, dt
+
+VIDEOS["mistakes_v2"] = dict(VIDEOS["mistakes"],
+    cold=dict(head="£770,000,000", sub="THROWN IN THE BIN", icon=drive_cold, tag="8,000 BITCOINS", banner="…AND IT'S ONLY #3", banner_at=0.55),
+    hook="One of these mistakes cost over seven hundred million pounds. And it's only number three.",
+    entries=[dict(e) for e in VIDEOS["mistakes"]["entries"]])
+for e, (i, dt) in zip(VIDEOS["mistakes_v2"]["entries"], [
+    ("Number five.", "Decca Records turned down a young band called the Beatles."),
+    ("Number four.", "A programmer paid ten thousand bitcoins for two pizzas. At bitcoin's peak, that's over a billion dollars."),
+    ("Number three.", "A Welshman threw away a hard drive with eight thousand bitcoins on it. Over seven hundred million pounds, now buried in a landfill."),
+    ("Number two.", "Blockbuster could have bought Netflix for fifty million dollars. It said no."),
+    ("And number one.", "Ronald Wayne co founded Apple, then sold his ten percent stake for eight hundred dollars.")]):
+    e["intro"], e["detail"] = i, dt
 
 if __name__ == "__main__":
     spec = build(VIDEOS[sys.argv[1]])

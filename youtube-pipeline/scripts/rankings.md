@@ -86,3 +86,41 @@ And number one. Giant stone wheels.
 On the Pacific island of Yap, money was carved stone, some heavier than a car. One sank to the bottom of the sea, and people kept spending it anyway.
 Which one would you accept? Follow for more finance history.
 ```
+
+---
+
+# Short "cold open" versions (v2): about 35 seconds, the shocking fact is the first line
+
+## Weirdest Things Used as Money (v2)
+
+```
+In American prisons, a haircut can cost two cans of fish. And that's only number three.
+Number five. Cocoa beans.
+In old Mexico, a turkey cost a hundred beans.
+Number four. Cigarettes.
+In Second World War prison camps, prices were set in smokes.
+Number three. Cans of mackerel.
+When American federal prisons banned smoking, inmates switched to fish.
+Number two. Parmesan.
+An Italian bank accepts giant wheels of cheese as security for loans.
+And number one. Giant stone wheels.
+On the island of Yap, money was carved stone, some heavier than a car. One reportedly sank to the bottom of the sea, and people kept spending it anyway.
+Which one would you accept? Follow for more finance history.
+```
+
+## Most Expensive Mistakes (v2)
+
+```
+One of these mistakes cost over seven hundred million pounds. And it's only number three.
+Number five.
+Decca Records turned down a young band called the Beatles.
+Number four.
+A programmer paid ten thousand bitcoins for two pizzas. At bitcoin's peak, that's over a billion dollars.
+Number three.
+A Welshman threw away a hard drive with eight thousand bitcoins on it. Over seven hundred million pounds, now buried in a landfill.
+Number two.
+Blockbuster could have bought Netflix for fifty million dollars. It said no.
+And number one.
+Ronald Wayne co founded Apple, then sold his ten percent stake for eight hundred dollars.
+Which one hurts the most? Follow for more finance history.
+```
