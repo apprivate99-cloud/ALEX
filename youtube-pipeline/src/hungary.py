@@ -9,7 +9,7 @@ HU_RED, HU_GREEN = (206, 41, 57), (71, 112, 80)
 BIG = "100,000,000,000,000,000,000"
 
 
-def pengo(img, cx, cy, s, amount=BIG, rot=0.0, label="PENGŐ", col=NOTE_BG, ink=NOTE_INK):
+def pengo(img, cx, cy, s, amount=BIG, rot=0.0, label="PENGŐ", col=NOTE_BG, ink=NOTE_INK, bank="MAGYAR NEMZETI BANK"):
     """A colourful 1946-style pengő banknote."""
     w, h = int(900 * s), int(480 * s)
     nt = Image.new("RGBA", (w, h), (0, 0, 0, 0)); nd = ImageDraw.Draw(nt, "RGBA")
@@ -18,7 +18,7 @@ def pengo(img, cx, cy, s, amount=BIG, rot=0.0, label="PENGŐ", col=NOTE_BG, ink=
     for k in range(9):   # guilloche-ish waves
         pts = [(x, h * 0.78 + 18 * s * math.sin(x / (40 * s) + k)) for x in np.linspace(40 * s, w - 40 * s, 80)]
         nd.line(pts, fill=ink + (60,), width=max(int(2 * s), 1))
-    nd.text((w / 2, 82 * s), "MAGYAR NEMZETI BANK", font=F("serif_bold", int(42 * s)), fill=ink, anchor="mm")
+    nd.text((w / 2, 82 * s), bank, font=F("serif_bold", int(42 * s)), fill=ink, anchor="mm")
     nd.text((w / 2, 215 * s), amount, font=fit(nd, amount, "sans_black", int(96 * s), w - 140 * s), fill=NOTE_ACC, anchor="mm")
     nd.text((w / 2, 320 * s), label, font=F("serif_bold", int(64 * s)), fill=ink, anchor="mm")
     for x in (110 * s, w - 110 * s): nd.ellipse((x - 36 * s, 300 * s, x + 36 * s, 372 * s), outline=ink, width=max(int(4 * s), 1))
