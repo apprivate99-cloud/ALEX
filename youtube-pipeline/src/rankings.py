@@ -117,6 +117,7 @@ def cold_open(v):
             ic = ic.resize((int(ic.width * sc), int(ic.height * sc)), Image.LANCZOS); img.paste(ic, (540 - ic.width // 2, 800 - ic.height // 2), ic)
         d = ImageDraw.Draw(img, "RGBA")
         if c.get("tag"): pill(d, 1090, c["tag"], (255, 255, 255), (30, 14, 4), 64)
+        d.rounded_rectangle((40, 1400, 1040, 1590), 30, fill=(20, 10, 4, 215))     # caption backing on the bright frame
         at = dur * c.get("banner_at", 0.5)
         if lt > at:
             e = back((lt - at) / 0.3); y = 1280 + 30 * (1 - e)
