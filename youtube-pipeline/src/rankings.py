@@ -406,4 +406,5 @@ VIDEOS = {
 if __name__ == "__main__":
     spec = build(VIDEOS[sys.argv[1]])
     if len(sys.argv) > 3 and sys.argv[3] == "novoice": spec["no_voice"] = True
+    elif len(sys.argv) > 3: spec["narration"] = sys.argv[3]
     render(spec, sys.argv[2])
