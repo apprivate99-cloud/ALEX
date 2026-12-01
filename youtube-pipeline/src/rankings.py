@@ -271,12 +271,19 @@ def hun_icon(img, d, x, y, lt, dur, T):
 
 # ---- frauds ----
 def vault_icon(img, d, x, y, lt, dur, T):
-    d.rounded_rectangle((x - 260, y - 300, x + 260, y + 220), 30, fill=(90, 94, 104), outline=(40, 40, 46), width=14)
-    k = eio(lt / 1.0); ox = 260 * k
-    d.rounded_rectangle((x - 230, y - 270, x + 230, y + 190), 20, fill=(20, 20, 24))
-    d.ellipse((x - 180 + ox * 1.3, y - 220, x + 180 + ox * 1.3, y + 140), fill=(120, 124, 134), outline=(50, 50, 56), width=10)
-    if k > 0.6: tc(d, y - 80, "EMPTY", F("sans_black", 90), RED, 6, (10, 10, 10), x=x - 40)
-
+    """Bank vault whose door swings open on its hinge to reveal it is EMPTY."""
+    vx = x - 20; R = 230
+    d.rounded_rectangle((vx - 290, y - 300, vx + 290, y + 220), 34, fill=(96, 100, 112), outline=(40, 42, 48), width=12)
+    d.ellipse((vx - R, y - 40 - R, vx + R, y - 40 + R), fill=(18, 18, 22), outline=(40, 42, 48), width=10)
+    k = eio(lt / 1.0)
+    if k > 0.55: ink(d, vx, y - 40, "EMPTY", fit(d, "EMPTY", "sans_black", 96, 2 * R - 70), RED)
+    hx = vx + R                                                            # hinge on the right of the doorway
+    w = 2 * R * (1 - 0.82 * k)                                              # door narrows as it swings towards us
+    d.ellipse((hx - w if k < 0.5 else hx - 10, y - 40 - R, hx if k < 0.5 else hx - 10 + w * 0.55, y - 40 + R), fill=(150, 156, 168), outline=(60, 62, 70), width=10)
+    if k < 0.5:
+        cx = hx - w / 2
+        for a in range(0, 360, 60): d.line([(cx, y - 40), (cx + 0.35 * w * math.cos(math.radians(a + 200 * k)), y - 40 + 0.35 * R * 2 * math.sin(math.radians(a + 200 * k)) / 2)], fill=(80, 82, 90), width=10)
+    d.rectangle((hx - 14, y - 40 - 70, hx + 14, y - 40 + 70), fill=(60, 62, 70))
 
 def clapper_icon(img, d, x, y, lt, dur, T):
     """Film clapperboard: striped hinged stick that claps shut."""
