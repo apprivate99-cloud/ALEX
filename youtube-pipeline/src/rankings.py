@@ -2,6 +2,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit2 import *
 import kit
+from PIL import ImageChops
 from hungary import pengo
 from landfill import hard_drive, btc_coin, bin_bag, shovel, ITEMS, draw_item
 kit.ERA = "1920s"; kit.COIN_SYM = ""
@@ -9,6 +10,48 @@ kit.ERA = "1920s"; kit.COIN_SYM = ""
 RANK_BG = {5: ((24, 30, 48), (8, 10, 18)), 4: ((36, 30, 52), (10, 8, 18)), 3: ((56, 30, 44), (14, 8, 12)),
            2: ((84, 26, 34), (20, 6, 8)), 1: ((140, 24, 34), (30, 4, 6))}
 GREEN_C, CHEESE, CHEESE_D = (40, 150, 80), (240, 200, 110), (190, 140, 60)
+
+
+# ======================= precise text helpers =======================
+def ink(d, cx, cy, text, font, fill, stroke=0, sf=None):
+    """Draw text so its visible ink is centred exactly on (cx, cy)."""
+    l, t, r, b = d.textbbox((0, 0), text, font=font, stroke_width=stroke)
+    d.text((cx - (l + r) / 2, cy - (t + b) / 2), text, font=font, fill=fill, stroke_width=stroke, stroke_fill=sf)
+    return r - l, b - t
+
+
+def ink_size(d, text, font, stroke=0):
+    l, t, r, b = d.textbbox((0, 0), text, font=font, stroke_width=stroke); return r - l, b - t
+
+
+def pill(d, y, text, fg, bgc, size=40, x=None, maxw=W - 100):
+    """Rounded tag whose box is sized to the text and whose text is optically centred."""
+    cx = W / 2 if x is None else x; f = fit(d, text, "sans_black", size, maxw - 2 * size * 0.7)
+    w, h = ink_size(d, text, f); px, py = size * 0.65, size * 0.42; hh = h + 2 * py
+    d.rounded_rectangle((cx - w / 2 - px, y, cx + w / 2 + px, y + hh), hh / 2, fill=bgc)
+    ink(d, cx, y + hh / 2, text, f, fg)
+
+
+def badge(text, col=RED, size=96, rot=-8, paper=(252, 248, 238)):
+    """Rubber stamp on a solid paper backing, so it reads on any picture."""
+    f = F("sans_black", size); tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1))); w, h = ink_size(tmp, text, f)
+    pw, ph = int(w + 2 * size * 0.55), int(h + 2 * size * 0.45)
+    st = Image.new("RGBA", (pw + 20, ph + 20), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    sd.rounded_rectangle((10, 10, pw + 10, ph + 10), int(size * 0.25), fill=paper, outline=col, width=max(8, size // 9))
+    sd.rounded_rectangle((10 + size * 0.14, 10 + size * 0.14, pw + 10 - size * 0.14, ph + 10 - size * 0.14), int(size * 0.18), outline=col, width=3)
+    ink(sd, (pw + 20) / 2, (ph + 20) / 2, text, f, col)
+    return st.rotate(rot, expand=True, resample=Image.BICUBIC)
+
+
+def stat_box(d, rank, stat, sub, e):
+    """Stat panel sized to its two lines of text."""
+    sf = fit(d, stat, "sans_black", 110, 860); sw, sh = ink_size(d, stat, sf)
+    subf = fit(d, sub, "sans_bold", 46, 860) if sub else None; bw, bh = ink_size(d, sub, subf) if sub else (0, 0)
+    top = 1040 + 10 * (1 - e); pad = 30; gap = 22 if sub else 0
+    bottom = top + pad + sh + gap + bh + pad
+    d.rounded_rectangle((60, top, 1020, bottom), 28, fill=(10, 10, 14, 235), outline=RED if rank == 1 else GOLD, width=6)
+    ink(d, 540, top + pad + sh / 2, stat, sf, RED if rank <= 2 else GOLD)
+    if sub: ink(d, 540, top + pad + sh + gap + bh / 2, sub, subf, CREAM)
 
 
 # ======================= shared template =======================
@@ -20,9 +63,9 @@ def board(d, entries, upto, current=None):
         on = rank == current
         d.rounded_rectangle((x, y0, x + w, y0 + h), 16, fill=(255, 255, 255, 235) if on else (12, 12, 18, 210), outline=GOLD if (on or shown) else (90, 90, 96), width=4)
         col = INK if on else (CREAM if shown else (130, 130, 136))
-        d.text((x + w / 2, y0 + 36), f"#{rank}", font=F("sans_black", 46), fill=(GOLD if not on else RED) if shown else col, anchor="mm")
+        ink(d, x + w / 2, y0 + 36, f"#{rank}", F("sans_black", 44), (GOLD if not on else RED) if shown else col)
         lab = e["short"] if shown else "?"
-        d.text((x + w / 2, y0 + 82), lab, font=fit(d, lab, "sans_black", 32, w - 18), fill=col, anchor="mm")
+        ink(d, x + w / 2, y0 + 80, lab, fit(d, lab, "sans_black", 30, w - 26), col)
 
 
 def hook_scene(spec_v):
@@ -77,9 +120,7 @@ def detail_scene(spec_v, idx):
             stat = ent["stat"]
             if ent.get("count"):
                 v = ent["count"] * eio((lt - reveal) / 0.9); stat = ent["fmt"].format(v)
-            d.rounded_rectangle((60, 1040, 1020, 1250), 28, fill=(10, 10, 14, 230), outline=RED if rank == 1 else GOLD, width=6)
-            tc(d, 1060 + 10 * (1 - e), stat, fit(d, stat, "sans_black", 110, 900), RED if rank <= 2 else GOLD)
-            if ent.get("sub"): tc(d, 1185, ent["sub"], fit(d, ent["sub"], "serif_bold", 44, 900), CREAM)
+            stat_box(d, rank, stat, ent.get("sub"), clamp(e))
         board(d, spec_v["entries"], rank, rank)
         return img
     return draw
@@ -93,8 +134,9 @@ def final_board(spec_v):
         for i, ent in enumerate(reversed(spec_v["entries"])):      # #1 at the top
             rank = i + 1; y = 500 + i * 140; e = back((lt - 0.1 * i) / 0.3)
             d.rounded_rectangle((90, y, 990, y + 116), 22, fill=(150, 20, 34) if rank == 1 else (20, 20, 28), outline=GOLD, width=4)
-            d.text((170, y + 58), f"#{rank}", font=F("sans_black", 70), fill=GOLD, anchor="mm")
-            d.text((260, y + 58), ent["name"], font=fit(d, ent["name"], "sans_black", 60, 700), fill=CREAM, anchor="lm")
+            ink(d, 170, y + 58, f"#{rank}", F("sans_black", 64), GOLD)
+            nf = fit(d, ent["name"], "sans_black", 58, 680); nw, _ = ink_size(d, ent["name"], nf)
+            ink(d, 260 + nw / 2, y + 58, ent["name"], nf, CREAM)
         if lt > dur * 0.35:
             e2 = back((lt - dur * 0.35) / 0.4); pill(d, 1230 + 10 * (1 - e2), "FOLLOW FOR MORE FINANCE HISTORY", INK, GOLD, 46)
         return img
@@ -108,7 +150,7 @@ def cold_open(v):
         img = radial((255, 214, 90), (226, 120, 24)); d = ImageDraw.Draw(img, "RGBA")
         rays(d, T * 0.6, (255, 255, 255, 26), 24, 540, 760)
         k = 1 + 0.08 * max(0, 1 - lt / 0.25)                     # tiny punch-in, but fully readable at frame 0
-        tc(d, 250, c["head"], fit(d, c["head"], "sans_black", int(150 * k), W - 80), (255, 255, 255), 12, (40, 16, 4))
+        tc(d, 250, c["head"], fit(d, c["head"], "sans_black", int(150 * k), W - 130), (255, 255, 255), 12, (40, 16, 4))
         if c.get("sub"): tc(d, 430, c["sub"], fit(d, c["sub"], "sans_black", 70, W - 100), (40, 16, 4))
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); c["icon"](lay, ImageDraw.Draw(lay, "RGBA"), 540, 900, 0, 1, T)
         bb = lay.getbbox()
@@ -122,7 +164,7 @@ def cold_open(v):
         if lt > at:
             e = back((lt - at) / 0.3); y = 1280 + 30 * (1 - e)
             d.rounded_rectangle((90, y - 70, 990, y + 70), 30, fill=(200, 24, 40), outline=(255, 255, 255), width=6)
-            tc(d, y - 52, c["banner"], fit(d, c["banner"], "sans_black", 84, 840), (255, 255, 255))
+            ink(d, 540, y, c["banner"], fit(d, c["banner"], "sans_black", 80, 800), (255, 255, 255))
         return img
     return draw
 
@@ -145,14 +187,23 @@ def build(v):
         scenes = [S(v["hook"], hook_scene(v), sfx=[(0.3 + 0.12 * i, "pop") for i in range(5)])]
     for i, ent in enumerate(v["entries"]):
         rank = 5 - i
-        if v.get("calm"):     # one scene per entry: rank card holds, then eases into the detail picture
+        if v.get("calm") and not ent.get("split"):     # one scene per entry: rank card holds, then eases into the detail picture
             scenes.append(S(ent["intro"] + " " + ent["detail"], merged_scene(v, i), tr="flash" if rank == 1 else "zoom",
                             sfx=[(0.05, "boom" if rank == 1 else "thud")], shake=[(0.07, 0.25, 14 if rank == 1 else 4)], drop=[(0.0, 1.0)] if rank == 1 else []))
             continue
         scenes.append(S(ent["intro"], rank_card(v, i), tr="flash" if rank == 1 else "whip",
                         sfx=[(0.05, "boom" if rank == 1 else "thud")], shake=[(0.07, 0.3, 20 if rank == 1 else 10)], drop=[(0.0, 1.0)] if rank == 1 else []))
-        scenes.append(S(ent["detail"], detail_scene(v, i), tr="whip", sfx=ent.get("sfx", [])))
-    scenes.append(S(v["outro"], final_board(v), tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)]))
+        scenes.append(S(ent["detail"], detail_scene(v, i), tr="zoom" if v.get("calm") else "whip", sfx=ent.get("sfx", [])))
+    if v.get("loop"):
+        fb, first = final_board(v), cold_open(v)
+        def outro(lt, dur, T, fb=fb, first=first):
+            tail = v.get("loop_tail", 0.9); a = clamp((lt - (dur - tail)) / (tail * 0.8))
+            if a <= 0: return fb(lt, dur, T)
+            f0 = first(0.0, 4.0, 0.0)
+            return f0 if a >= 1 else Image.blend(fb(lt, dur, T).convert("RGB"), f0.convert("RGB"), eio(a))
+        scenes.append(S(v["outro"], outro, tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)]))
+    else:
+        scenes.append(S(v["outro"], final_board(v), tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)]))
     theme = dict(chrome=chrome, cap=(255, 255, 255), cap_hi=(255, 206, 72), cap_stroke=(0, 0, 0), cap_y=1450)
     return dict(theme=theme, voice=25, speed=1.18, one_take=True, breath=0.0, bpm=116, music_amp=0.06, gap=0.06,
                 chords=[[110, 138.6, 164.8], [98, 123.5, 146.8], [87.3, 110, 130.8], [82.4, 103.8, 123.5]], scenes=scenes)
@@ -255,7 +306,7 @@ def record_icon(img, d, x, y, lt, dur, T):
     for r in range(80, 250, 22): d.ellipse((x - r, y - r, x + r, y + r), outline=(50, 50, 54), width=3)
     d.ellipse((x - 80, y - 80, x + 80, y + 80), fill=(200, 40, 50)); d.ellipse((x - 10, y - 10, x + 10, y + 10), fill=(20, 20, 22))
     d.line([(x + 60 * math.cos(a), y + 60 * math.sin(a)), (x + 75 * math.cos(a), y + 75 * math.sin(a))], fill=CREAM, width=6)
-    if lt > dur * 0.4: slam(img, stamp_img("REJECTED", RED, 110, -8), lt, dur * 0.4, x, y)
+    if lt > dur * 0.4: slam(img, badge("REJECTED", RED, 92, -8), lt, dur * 0.4, x, y + 175)
 
 
 def pizza_icon(img, d, x, y, lt, dur, T):
@@ -268,20 +319,28 @@ def pizza_icon(img, d, x, y, lt, dur, T):
 
 
 def dump_icon(img, d, x, y, lt, dur, T):
-    d.rectangle((x - 400, y - 330, x + 400, y + 230), fill=(110, 86, 62))
+    box = (x - 400, y - 330, x + 400, y + 230)
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay, "RGBA")
+    ld.rectangle(box, fill=(110, 86, 62))
     for kind, ix, iy, s, rot in ITEMS[:40]:
         px = x - 400 + (ix / W) * 800; py = y - 330 + ((iy - 700) % 560)
-        draw_item(d, kind, px, py, s * 0.8, rot)
-    hard_drive(d, x, y - 40, 1.2, glow=0.6 + 0.4 * math.sin(T * 5))
+        draw_item(ld, kind, px, py, s * 0.8, rot)
+    m = Image.new("L", img.size, 0); ImageDraw.Draw(m).rounded_rectangle(box, 30, fill=255)
+    img.paste(lay, (0, 0), ImageChops.multiply(lay.getchannel("A"), m))
+    d = ImageDraw.Draw(img, "RGBA"); g = 0.6 + 0.4 * math.sin(T * 5)
+    for k in range(5, 0, -1): r = 150 + k * 26; d.ellipse((x - r, y - 40 - r * 0.7, x + r, y - 40 + r * 0.7), fill=(255, 190, 60, int(26 * g)))
+    hard_drive(d, x, y - 40, 1.35)
+    d.rounded_rectangle(box, 30, outline=(60, 44, 30), width=8)
 
 
 def vhs_icon(img, d, x, y, lt, dur, T):
     d.rounded_rectangle((x - 360, y - 200, x - 40, y + 200), 14, fill=(20, 40, 110), outline=(240, 200, 40), width=8)
-    d.text((x - 200, y), "VIDEO\nRENTAL", font=F("sans_black", 58), fill=(240, 200, 40), anchor="mm", align="center")
+    vf = fit(d, "RENTAL", "sans_black", 60, 250)
+    ink(d, x - 200, y - 38, "VIDEO", vf, (240, 200, 40)); ink(d, x - 200, y + 38, "RENTAL", vf, (240, 200, 40))
     k = eio(lt / (dur * 0.8)); r = 120 + 50 * k
     d.ellipse((x + 200 - r, y - r, x + 200 + r, y + r), fill=(200, 30, 40))
     d.polygon([(x + 200 - r * 0.35, y - r * 0.5), (x + 200 - r * 0.35, y + r * 0.5), (x + 200 + r * 0.55, y)], fill=(255, 255, 255))
-    tc(d, y + 240, "STREAMING", F("sans_black", 46), CREAM, x=x + 200)
+    ink(d, x + 200, y + 220, "STREAMING", F("sans_black", 44), CREAM)
 
 
 def apple_icon(img, d, x, y, lt, dur, T):
@@ -289,8 +348,10 @@ def apple_icon(img, d, x, y, lt, dur, T):
     d.line([(x, y - 200), (x + 20, y - 290)], fill=(110, 70, 30), width=20); d.ellipse((x + 20, y - 300, x + 120, y - 240), fill=(70, 150, 70))
     if lt > dur * 0.3:
         e = back((lt - dur * 0.3) / 0.35)
-        d.rounded_rectangle((x + 120, y + 60, x + 440, y + 220), 12, fill=CREAM, outline=INK, width=5)
-        d.text((x + 280, y + 105), "10% STAKE", font=F("sans_black", 40), fill=INK, anchor="mm"); d.text((x + 280, y + 170), "SOLD: $800", font=F("sans_black", 48), fill=RED, anchor="mm")
+        f1, f2 = F("sans_black", 48), F("sans_black", 62); w1, h1 = ink_size(d, "10% STAKE", f1); w2, h2 = ink_size(d, "SOLD: $800", f2)
+        bw = max(w1, w2) + 60; bh = h1 + h2 + 70; cx, cy = x + 270, y + 150 + 10 * (1 - clamp(e))
+        d.rounded_rectangle((cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), 16, fill=CREAM, outline=INK, width=5)
+        ink(d, cx, cy - bh / 2 + 25 + h1 / 2, "10% STAKE", f1, INK); ink(d, cx, cy + bh / 2 - 25 - h2 / 2, "SOLD: $800", f2, RED)
 
 
 # ---- crashes ----
@@ -487,6 +548,20 @@ for e, (i, dt) in zip(VIDEOS["mistakes_v3"]["entries"], [
     ("And number one. Ronald Wayne.", "He co founded Apple, and owned ten percent of it. Twelve days later, he sold his share for eight hundred dollars.")]):
     e["intro"], e["detail"] = i, dt
 VIDEOS["mistakes_v3"]["entries"][3]["stat_at"] = 0.45
+
+VIDEOS["mistakes_v4"] = dict(VIDEOS["mistakes_v3"], loop=True, question1="WHICH HURTS", question2="MORE?",
+    cold=dict(VIDEOS["mistakes_v2"]["cold"], sub="THROWN AWAY BY ONE MAN", banner="…AND HE'S ONLY #3"),
+    hook="This man threw away bitcoins later worth over seven hundred million pounds. And he's only number three.",
+    outro="Which hurts more? That, or...", entries=[dict(e) for e in VIDEOS["mistakes"]["entries"]])
+for e, (i, dt) in zip(VIDEOS["mistakes_v4"]["entries"], [
+    ("Number five. Decca Records.", "In nineteen sixty two, they turned down a young band from Liverpool. The Beatles."),
+    ("Number four.", "A programmer paid ten thousand bitcoins for two pizzas. At bitcoin's peak, that's over a billion dollars."),
+    ("Number three.", "A Welshman threw a hard drive with eight thousand bitcoins on it into the bin. At their peak, they were worth over seven hundred million pounds."),
+    ("Number two.", "Blockbuster could have bought Netflix for fifty million dollars. It said no."),
+    ("Follow for more finance history, because number one is the worst.", "Ronald Wayne co founded Apple, and owned ten percent of it. Twelve days later, he sold it for eight hundred dollars.")]):
+    e["intro"], e["detail"] = i, dt
+VIDEOS["mistakes_v4"]["entries"][4]["split"] = True
+VIDEOS["mistakes_v4"]["entries"][3]["stat_at"] = 0.5
 
 if __name__ == "__main__":
     spec = build(VIDEOS[sys.argv[1]])

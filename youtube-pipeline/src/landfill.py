@@ -28,7 +28,9 @@ def hard_drive(d, x, y, s, glow=0.0, label=True):
     d.rounded_rectangle((x - 120 * s, y - 80 * s, x + 120 * s, y + 80 * s), int(18 * s), fill=(70, 74, 84), outline=(30, 32, 38), width=max(int(6 * s), 2))
     d.rounded_rectangle((x - 100 * s, y - 60 * s, x + 100 * s, y + 20 * s), int(10 * s), fill=(160, 166, 178))
     d.ellipse((x + 70 * s, y + 40 * s, x + 92 * s, y + 62 * s), fill=(80, 220, 120))
-    if label: d.text((x, y - 20 * s), "8,000 BTC", font=F("sans_black", max(int(40 * s), 6)), fill=(30, 32, 38), anchor="mm")
+    if label:
+        f = fit(d, "8,000 BTC", "sans_black", max(int(40 * s), 6), 168 * s); l, t_, r, b = d.textbbox((0, 0), "8,000 BTC", font=f)
+        d.text((x - (l + r) / 2, y - 20 * s - (t_ + b) / 2), "8,000 BTC", font=f, fill=(30, 32, 38))
 
 
 def bin_bag(d, x, y, s, a=255):
