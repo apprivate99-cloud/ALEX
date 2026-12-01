@@ -567,7 +567,7 @@ VIDEOS["mistakes_v4"]["entries"][3]["stat_at"] = 0.5
 
 VIDEOS["mistakes_v5"] = dict(VIDEOS["mistakes_v4"],
     hook="This man threw away bitcoins later worth over seven hundred million pounds. And on our list of history's most expensive mistakes, he's only number three.",
-    cold=dict(VIDEOS["mistakes_v4"]["cold"], banner_at=0.62))
+    cold=dict(VIDEOS["mistakes_v4"]["cold"], banner_at=0.79, banner_sfx=7.1))
 
 if __name__ == "__main__":
     spec = build(VIDEOS[sys.argv[1]])
