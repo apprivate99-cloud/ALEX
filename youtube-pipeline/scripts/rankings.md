@@ -142,3 +142,21 @@ And number one. Ronald Wayne. He co founded Apple, and owned ten percent of it. 
 
 Which one hurts the most? Follow for more finance history.
 ```
+
+## Most Outrageous Frauds (v2, looping)
+
+```
+Stolen money allegedly helped pay for a Hollywood blockbuster. And on our list of history's most outrageous frauds, it's only number four.
+
+Number five. Wirecard. A German tech giant said it had nearly two billion euros in the bank. The money didn't exist.
+
+Number four. Malaysia's state investment fund. American prosecutors say more than four and a half billion dollars was stolen. Some of it allegedly helped fund The Wolf of Wall Street.
+
+Number three. A crypto exchange that collapsed in days. Customers lost around eight billion dollars. Its founder, Sam Bankman Fried, got twenty five years in prison.
+
+Number two. Enron. It faked its profits and hid its debts. Shareholders lost around seventy four billion dollars.
+
+Follow for more finance history, because number one fooled some of the richest investors in the world.
+
+Bernie Madoff ran the biggest Ponzi scheme in history. On paper, around sixty five billion dollars. He got one hundred and fifty years in prison. But was that worse than the fraud where...
+```

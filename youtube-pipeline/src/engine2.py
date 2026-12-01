@@ -72,7 +72,7 @@ CAP_MAP = [
     ("fifty million dollars", "$50 million"), ("ten percent", "10%"), ("Twelve days", "12 days"), ("eight hundred dollars", "$800"),
     ("more than twenty two percent", "more than 22%"), ("almost eighty percent", "almost 80%"), ("fifteen years", "15 years"),
     ("a turkey cost a hundred", "a turkey cost 100"), ("cost one bean", "cost 1 bean"), ("two cans", "2 cans"),
-    ("a turkey cost a hundred beans", "a turkey cost 100 beans"), ("two cans of fish", "2 cans of fish"), ("only number three", "only number 3"), ("bitcoins later worth over seven hundred million pounds", "bitcoins later worth over £700 million"), ("In two thousand, it", "In 2000, it"), ("Number five", "Number 5"), ("Number four", "Number 4"), ("Number three", "Number 3"), ("Number two", "Number 2"), ("number one", "number 1"),
+    ("a turkey cost a hundred beans", "a turkey cost 100 beans"), ("two cans of fish", "2 cans of fish"), ("only number three", "only number 3"), ("only number four", "only number 4"), ("bitcoins later worth over seven hundred million pounds", "bitcoins later worth over £700 million"), ("In two thousand, it", "In 2000, it"), ("nearly two billion euros in the bank", "nearly €2 billion in the bank"), ("got twenty five years", "got 25 years"), ("Number five", "Number 5"), ("Number four", "Number 4"), ("Number three", "Number 3"), ("Number two", "Number 2"), ("number one", "number 1"),
 ("over seven hundred million pounds", "over £700 million"), ("around thirty billion dollars", "around $30 billion"), ("over five hundred billion dollars", "over $500 billion"), ("one hundred and eight dollars", "$108"), ("A thousand dollars", "$1,000"), ("almost thirteen percent", "almost 13%"),
     ("another twelve", "another 12%"), ("October twenty fourth", "October 24"), ("two thousand six hundred years", "2,600 years"), ("Around two hundred", "Around 200"), ("three hundred and eighty one", "381"), ("seventeen twenty nine", "1729"),
     ("sixteen ninety four", "1694"), ("nineteen twenty nine", "1929"), ("nineteen thirty two", "1932"), ("nineteen fifty four", "1954"),
@@ -140,6 +140,16 @@ def music_track(path, n, voice, amp, drops=()):
     return (m * gain * amp).astype(np.float32)
 
 # ---------- render ----------
+def word_at(sc, word, default):
+    """Scene-relative time the given word is first spoken, from the measured word timings (or default)."""
+    import re
+    if "_wt" not in sc: return default
+    norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
+    for w, t in zip(*sc["_wt"]):
+        if norm(w) == norm(word): return t
+    return default
+
+
 def safe_frame(img, safe):
     """Shrink the finished frame into the area that YouTube Shorts / TikTok buttons don't cover.
     safe = (scale, x, y). The border is filled with a soft, darkened blur of the frame itself."""
@@ -167,13 +177,16 @@ SAFE_DEFAULT = (0.83, 30, 150)   # leaves room for the top icons, the right-hand
 def render(spec, out_path):
     if not spec.get("narration"): check_words([sc["say"] for sc in spec["scenes"]])  # a recorded voice says the words itself
     gapd = spec.get("gap", 0.22)
-    timeline, t0 = [], 0.25
+    timeline, t0 = [], spec.get("lead", 0.25)
     if spec.get("narration"):
         # A supplied recording (e.g. ElevenLabs): cut it at the start of each scene's first word.
         import soundfile as _sf
         rec, rsr = _sf.read(spec["narration"], dtype="float32")
         if rec.ndim > 1: rec = rec.mean(1)
         if rsr != SR: rec = np.interp(np.linspace(0, len(rec) - 1, int(len(rec) * SR / rsr)), np.arange(len(rec)), rec).astype(np.float32)
+        if spec.get("trim_silence"):   # loops: no dead air before the first word or after the last one
+            env = np.convolve(np.abs(rec), np.ones(240) / 240, mode="same"); on = np.where(env > 10 ** (-38 / 20) * np.abs(rec).max())[0]
+            if len(on): rec = rec[max(on[0] - int(0.02 * SR), 0): on[-1] + int(0.06 * SR)]
         words, first = [], []
         for sc in spec["scenes"]:
             first.append(len(words)); words += sc["say"].split()
@@ -202,7 +215,9 @@ def render(spec, out_path):
         evs = list(x["sc"].get("sfx", []))
         if i > 0 and x["sc"].get("tr", "whip") not in (None, "none"): evs.append((-0.12, "whoosh"))
         for off, name in evs:
-            if isinstance(off, str): off = x["dur"] - float(off[4:])  # "END-1.0" = 1s before scene end
+            if isinstance(off, str) and off.startswith("WORD:"):   # "WORD:only" = when that word is spoken (recorded voice)
+                off = word_at(x["sc"], off[5:], x["dur"] * 0.7)
+            elif isinstance(off, str): off = x["dur"] - float(off[4:])  # "END-1.0" = 1s before scene end
             s = max(int((x["st"] + off) * SR), 0); clip = sfx(name).astype(np.float32); fx[s: s + len(clip)] += clip[: n - s]
         for a, b in x["sc"].get("drop", []): drops.append((x["st"] + a, x["st"] + b))
     if spec.get("music_file"):

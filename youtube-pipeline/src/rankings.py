@@ -145,10 +145,11 @@ def final_board(spec_v):
     return draw
 
 
-def cold_open(v):
+def cold_open(v, scene=None):
     """Bright first frame: the most shocking fact, readable from frame 0, then '...AND IT'S ONLY #N'."""
     c = v["cold"]
     def draw(lt, dur, T):
+        from engine2 import word_at
         img = radial((255, 214, 90), (226, 120, 24)); d = ImageDraw.Draw(img, "RGBA")
         rays(d, T * 0.6, (255, 255, 255, 26), 24, 540, 760)
         k = 1 + 0.08 * max(0, 1 - lt / 0.25)                     # tiny punch-in, but fully readable at frame 0
@@ -158,12 +159,15 @@ def cold_open(v):
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); c["icon"](lay, ImageDraw.Draw(lay, "RGBA"), 540, 900, 0, 1, T)
         bb = lay.getbbox()
         if bb:
-            ic = lay.crop(bb); sc = min(c.get("scale", 1.5), 920 / ic.width, 400 / ic.height)
-            ic = ic.resize((int(ic.width * sc), int(ic.height * sc)), Image.LANCZOS); img.paste(ic, (540 - ic.width // 2, 840 - ic.height // 2), ic)
+            ic = lay.crop(bb)
+            if "_sc" not in c:   # fixed size and anchor from the first frame: no wobble as the picture animates
+                c["_sc"] = min(c.get("scale", 1.5), 920 / ic.width, 360 / ic.height); c["_cx"], c["_cy"] = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+            sc = c["_sc"]
+            ic = ic.resize((int(ic.width * sc), int(ic.height * sc)), Image.LANCZOS); img.paste(ic, (int(540 + (bb[0] - c["_cx"]) * sc), int(870 + (bb[1] - c["_cy"]) * sc)), ic)
         d = ImageDraw.Draw(img, "RGBA")
         if c.get("tag"): pill(d, 1080, c["tag"], (255, 255, 255), (30, 14, 4), 64)
         d.rounded_rectangle((40, 1400, 1040, 1590), 30, fill=(20, 10, 4, 215))     # caption backing on the bright frame
-        at = dur * c.get("banner_at", 0.5)
+        at = word_at(scene, c["banner_word"], dur * c.get("banner_at", 0.5)) if (scene is not None and c.get("banner_word")) else dur * c.get("banner_at", 0.5)
         if lt > at:
             e = back((lt - at) / 0.3); y = 1290 + 30 * (1 - e)
             d.rounded_rectangle((90, y - 70, 990, y + 70), 30, fill=(200, 24, 40), outline=(255, 255, 255), width=6)
@@ -185,7 +189,8 @@ def merged_scene(v, idx):
 def build(v):
     S = lambda say, draw, **kw: dict(say=say, draw=draw, **kw)
     if v.get("cold"):
-        scenes = [S(v["hook"], cold_open(v), sfx=[(0.0, "boom"), (v["cold"].get("banner_sfx", 1.8), "thud")])]
+        first = S(v["hook"], None, sfx=[(0.0, "boom"), ("WORD:" + v["cold"]["banner_word"] if v["cold"].get("banner_word") else v["cold"].get("banner_sfx", 1.8), "thud")])
+        first["draw"] = cold_open(v, first); scenes = [first]
     else:
         scenes = [S(v["hook"], hook_scene(v), sfx=[(0.3 + 0.12 * i, "pop") for i in range(5)])]
     for i, ent in enumerate(v["entries"]):
@@ -200,7 +205,7 @@ def build(v):
     if v.get("loop"):
         fb, first = final_board(v), cold_open(v)
         def outro(lt, dur, T, fb=fb, first=first):
-            tail = v.get("loop_tail", 0.9); a = clamp((lt - (dur - tail)) / (tail * 0.8))
+            tail = v.get("loop_tail", 0.55); a = clamp((lt - (dur - tail)) / (tail * 0.8))
             if a <= 0: return fb(lt, dur, T)
             f0 = first(0.0, 4.0, 0.0)
             return f0 if a >= 1 else Image.blend(fb(lt, dur, T).convert("RGB"), f0.convert("RGB"), eio(a))
@@ -208,7 +213,8 @@ def build(v):
     else:
         scenes.append(S(v["outro"], final_board(v), tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)]))
     theme = dict(chrome=chrome, cap=(255, 255, 255), cap_hi=(255, 206, 72), cap_stroke=(0, 0, 0), cap_y=1425)
-    return dict(theme=theme, safe=v.get("safe", SAFE_DEFAULT), voice=25, speed=1.18, one_take=True, breath=0.0, bpm=116, music_amp=0.06, gap=0.06,
+    loopk = dict(lead=0.0, tail=0.12, trim_silence=True) if v.get("loop") else {}
+    return dict(**loopk, theme=theme, safe=v.get("safe", SAFE_DEFAULT), voice=25, speed=1.18, one_take=True, breath=0.0, bpm=116, music_amp=0.06, gap=0.06,
                 chords=[[110, 138.6, 164.8], [98, 123.5, 146.8], [87.3, 110, 130.8], [82.4, 103.8, 123.5]], scenes=scenes)
 
 
@@ -273,14 +279,25 @@ def vault_icon(img, d, x, y, lt, dur, T):
 
 
 def clapper_icon(img, d, x, y, lt, dur, T):
-    a = -0.5 + 0.5 * abs(math.sin(T * 3))
-    d.rectangle((x - 260, y - 120, x + 260, y + 220), fill=(30, 30, 34))
-    for k in range(6): d.polygon([(x - 260 + k * 90, y - 120), (x - 215 + k * 90, y - 120), (x - 260 + k * 90 + 45, y - 60)], fill=(240, 240, 240))
-    px, py = x - 260, y - 130
-    pts = [(px, py), (px + 520 * math.cos(a), py + 520 * math.sin(a)), (px + 520 * math.cos(a) - 60 * math.sin(a), py + 520 * math.sin(a) - 60 * math.cos(a) * -1)]
-    d.line([(px, py), (px + 520 * math.cos(a), py + 520 * math.sin(a))], fill=(240, 240, 240), width=50)
-    d.text((x, y + 60), "THE FILM", font=F("sans_black", 70), fill=CREAM, anchor="mm")
-
+    """Film clapperboard: striped hinged stick that claps shut."""
+    BK, WH = (28, 28, 32), (245, 245, 240)
+    bx0, by0, bx1, by1 = x - 260, y - 90, x + 260, y + 230
+    d.rounded_rectangle((bx0, by0, bx1, by1), 18, fill=BK)
+    d.rectangle((bx0, by0, bx1, by0 + 64), fill=WH)                       # striped top band
+    for k in range(6):
+        sx = bx0 + 20 + k * 92; d.polygon([(sx, by0), (sx + 46, by0), (sx + 10, by0 + 64), (sx - 36, by0 + 64)], fill=BK)
+    d.rectangle((bx0, by0, bx1, by0 + 64), outline=BK, width=4)
+    for k in range(2): d.line([(bx0 + 30, by0 + 140 + k * 70), (bx1 - 30, by0 + 140 + k * 70)], fill=(90, 90, 96), width=4)
+    ink(d, x, by0 + 175, "HOLLYWOOD", fit(d, "HOLLYWOOD", "sans_black", 64, 440), WH)
+    a = -0.26 * abs(math.sin(T * 2.2))                                    # stick opens and snaps shut
+    px, py = bx0, by0 - 4; L, h = 520, 60
+    u = (math.cos(a), math.sin(a)); n = (math.sin(a), -math.cos(a))
+    P = lambda s_, t_: (px + u[0] * s_ + n[0] * t_, py + u[1] * s_ + n[1] * t_)
+    d.polygon([P(0, 0), P(L, 0), P(L, h), P(0, h)], fill=WH)
+    for k in range(6):
+        s0 = 20 + k * 92; d.polygon([P(s0, h), P(s0 + 46, h), P(s0 + 10, 0), P(s0 - 36, 0)], fill=BK)
+    d.polygon([P(0, 0), P(L, 0), P(L, h), P(0, h)], outline=BK, width=4)
+    d.ellipse((px - 14, py - 14, px + 14, py + 14), fill=(150, 150, 156))
 
 def app_icon(img, d, x, y, lt, dur, T):
     v = 8_000_000_000 * (1 - eio(lt / (dur * 0.6)))
@@ -569,6 +586,21 @@ VIDEOS["mistakes_v4"]["entries"][3]["stat_at"] = 0.5
 VIDEOS["mistakes_v5"] = dict(VIDEOS["mistakes_v4"],
     hook="This man threw away bitcoins later worth over seven hundred million pounds. And on our list of history's most expensive mistakes, he's only number three.",
     cold=dict(VIDEOS["mistakes_v4"]["cold"], banner_at=0.79, banner_sfx=7.1))
+
+VIDEOS["frauds_v2"] = dict(VIDEOS["frauds"], calm=True, loop=True, question1="WHICH WAS", question2="THE WORST?",
+    cold=dict(head="STOLEN MONEY", sub="FUNDED A HOLLYWOOD HIT?", icon=clapper_icon, tag="ALLEGEDLY · $4.5 BILLION",
+              banner="…AND IT'S ONLY #4", banner_word="only", banner_at=0.8),
+    hook="Stolen money allegedly helped pay for a Hollywood blockbuster. And on our list of history's most outrageous frauds, it's only number four.",
+    outro="But was that worse than the fraud where...", entries=[dict(e) for e in VIDEOS["frauds"]["entries"]])
+for e, (i, dt, at) in zip(VIDEOS["frauds_v2"]["entries"], [
+    ("Number five. Wirecard.", "A German tech giant said it had nearly two billion euros in the bank. The money didn't exist.", 0.45),
+    ("Number four. Malaysia's state investment fund.", "American prosecutors say more than four and a half billion dollars was stolen. Some of it allegedly helped fund The Wolf of Wall Street.", 0.3),
+    ("Number three. A crypto exchange that collapsed in days.", "Customers lost around eight billion dollars. Its founder, Sam Bankman Fried, got twenty five years in prison.", 0.6),
+    ("Number two. Enron.", "It faked its profits and hid its debts. Shareholders lost around seventy four billion dollars.", 0.6),
+    ("Follow for more finance history, because number one fooled some of the richest investors in the world.",
+     "Bernie Madoff ran the biggest Ponzi scheme in history. On paper, around sixty five billion dollars. He got one hundred and fifty years in prison.", 0.72)]):
+    e["intro"], e["detail"], e["stat_at"] = i, dt, at
+VIDEOS["frauds_v2"]["entries"][4]["split"] = True
 
 if __name__ == "__main__":
     spec = build(VIDEOS[sys.argv[1]])
