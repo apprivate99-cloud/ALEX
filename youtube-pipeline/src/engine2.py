@@ -140,6 +140,30 @@ def music_track(path, n, voice, amp, drops=()):
     return (m * gain * amp).astype(np.float32)
 
 # ---------- render ----------
+def safe_frame(img, safe):
+    """Shrink the finished frame into the area that YouTube Shorts / TikTok buttons don't cover.
+    safe = (scale, x, y). The border is filled with a soft, darkened blur of the frame itself."""
+    s, x, y = safe; fw, fh = int(W * s), int(H * s)
+    back = img.resize((W // 60, H // 60), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2)).resize((W, H), Image.BICUBIC)
+    back = Image.blend(back, Image.new("RGB", (W, H), (0, 0, 0)), 0.18)
+    fg = img.resize((fw, fh), Image.LANCZOS)
+    m = _safe_mask(fw, fh)
+    back.paste(fg, (x, y), m)
+    return back
+
+
+_MASKS = {}
+def _safe_mask(fw, fh):
+    """Feathered edge so the shrunken frame melts into the blurred border (no visible frame line)."""
+    if (fw, fh) not in _MASKS:
+        f = 28; m = Image.new("L", (fw, fh), 0); ImageDraw.Draw(m).rectangle((f, f, fw - f, fh - f), fill=255)
+        _MASKS[(fw, fh)] = m.filter(ImageFilter.GaussianBlur(f / 2))
+    return _MASKS[(fw, fh)]
+
+
+SAFE_DEFAULT = (0.83, 30, 150)   # leaves room for the top icons, the right-hand buttons and the bottom title/handle
+
+
 def render(spec, out_path):
     if not spec.get("narration"): check_words([sc["say"] for sc in spec["scenes"]])  # a recorded voice says the words itself
     gapd = spec.get("gap", 0.22)
@@ -271,6 +295,7 @@ def render(spec, out_path):
                     d.text((xx, y), p_, font=f, fill=th["cap_hi"] if on else th["cap"], stroke_width=9, stroke_fill=th["cap_stroke"])
                     xx += w + sp
                 break
+        if spec.get("safe", SAFE_DEFAULT): img = safe_frame(img, spec.get("safe", SAFE_DEFAULT))
         ff.stdin.write(img.tobytes())
         if fi % 300 == 0: print(f"  frame {fi}/{nframes}", flush=True)
     ff.stdin.close(); ff.wait(); os.remove(wav)

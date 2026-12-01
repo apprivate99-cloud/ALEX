@@ -2,6 +2,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit2 import *
 import kit
+from engine2 import SAFE_DEFAULT
 from PIL import ImageChops
 from hungary import pengo
 from landfill import hard_drive, btc_coin, bin_bag, shovel, ITEMS, draw_item
@@ -206,8 +207,8 @@ def build(v):
         scenes.append(S(v["outro"], outro, tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)]))
     else:
         scenes.append(S(v["outro"], final_board(v), tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)]))
-    theme = dict(chrome=chrome, cap=(255, 255, 255), cap_hi=(255, 206, 72), cap_stroke=(0, 0, 0), cap_y=1450)
-    return dict(theme=theme, voice=25, speed=1.18, one_take=True, breath=0.0, bpm=116, music_amp=0.06, gap=0.06,
+    theme = dict(chrome=chrome, cap=(255, 255, 255), cap_hi=(255, 206, 72), cap_stroke=(0, 0, 0), cap_y=1425)
+    return dict(theme=theme, safe=v.get("safe", SAFE_DEFAULT), voice=25, speed=1.18, one_take=True, breath=0.0, bpm=116, music_amp=0.06, gap=0.06,
                 chords=[[110, 138.6, 164.8], [98, 123.5, 146.8], [87.3, 110, 130.8], [82.4, 103.8, 123.5]], scenes=scenes)
 
 
