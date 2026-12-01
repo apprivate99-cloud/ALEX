@@ -47,8 +47,9 @@ def stat_box(d, rank, stat, sub, e):
     """Stat panel sized to its two lines of text."""
     sf = fit(d, stat, "sans_black", 110, 860); sw, sh = ink_size(d, stat, sf)
     subf = fit(d, sub, "sans_bold", 46, 860) if sub else None; bw, bh = ink_size(d, sub, subf) if sub else (0, 0)
-    top = 1040 + 10 * (1 - e); pad = 30; gap = 22 if sub else 0
-    bottom = top + pad + sh + gap + bh + pad
+    pad = 30; gap = 22 if sub else 0
+    bottom = 1270 - 32 - 12 * (1 - e)                       # leaderboard starts at y=1270: keep a clear gap
+    top = bottom - (pad + sh + gap + bh + pad)
     d.rounded_rectangle((60, top, 1020, bottom), 28, fill=(10, 10, 14, 235), outline=RED if rank == 1 else GOLD, width=6)
     ink(d, 540, top + pad + sh / 2, stat, sf, RED if rank <= 2 else GOLD)
     if sub: ink(d, 540, top + pad + sh + gap + bh / 2, sub, subf, CREAM)
@@ -150,19 +151,20 @@ def cold_open(v):
         img = radial((255, 214, 90), (226, 120, 24)); d = ImageDraw.Draw(img, "RGBA")
         rays(d, T * 0.6, (255, 255, 255, 26), 24, 540, 760)
         k = 1 + 0.08 * max(0, 1 - lt / 0.25)                     # tiny punch-in, but fully readable at frame 0
-        tc(d, 250, c["head"], fit(d, c["head"], "sans_black", int(150 * k), W - 130), (255, 255, 255), 12, (40, 16, 4))
-        if c.get("sub"): tc(d, 430, c["sub"], fit(d, c["sub"], "sans_black", 70, W - 100), (40, 16, 4))
+        pill(d, 185, "TOP 5 · " + v["topic"], GOLD, (30, 14, 4), 38)
+        tc(d, 310, c["head"], fit(d, c["head"], "sans_black", int(150 * k), W - 130), (255, 255, 255), 12, (40, 16, 4))
+        if c.get("sub"): tc(d, 485, c["sub"], fit(d, c["sub"], "sans_black", 70, W - 100), (40, 16, 4))
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); c["icon"](lay, ImageDraw.Draw(lay, "RGBA"), 540, 900, 0, 1, T)
         bb = lay.getbbox()
         if bb:
-            ic = lay.crop(bb); sc = min(c.get("scale", 1.5), 920 / ic.width, 470 / ic.height)
-            ic = ic.resize((int(ic.width * sc), int(ic.height * sc)), Image.LANCZOS); img.paste(ic, (540 - ic.width // 2, 800 - ic.height // 2), ic)
+            ic = lay.crop(bb); sc = min(c.get("scale", 1.5), 920 / ic.width, 400 / ic.height)
+            ic = ic.resize((int(ic.width * sc), int(ic.height * sc)), Image.LANCZOS); img.paste(ic, (540 - ic.width // 2, 840 - ic.height // 2), ic)
         d = ImageDraw.Draw(img, "RGBA")
-        if c.get("tag"): pill(d, 1090, c["tag"], (255, 255, 255), (30, 14, 4), 64)
+        if c.get("tag"): pill(d, 1080, c["tag"], (255, 255, 255), (30, 14, 4), 64)
         d.rounded_rectangle((40, 1400, 1040, 1590), 30, fill=(20, 10, 4, 215))     # caption backing on the bright frame
         at = dur * c.get("banner_at", 0.5)
         if lt > at:
-            e = back((lt - at) / 0.3); y = 1280 + 30 * (1 - e)
+            e = back((lt - at) / 0.3); y = 1290 + 30 * (1 - e)
             d.rounded_rectangle((90, y - 70, 990, y + 70), 30, fill=(200, 24, 40), outline=(255, 255, 255), width=6)
             ink(d, 540, y, c["banner"], fit(d, c["banner"], "sans_black", 80, 800), (255, 255, 255))
         return img
@@ -344,12 +346,14 @@ def vhs_icon(img, d, x, y, lt, dur, T):
 
 
 def apple_icon(img, d, x, y, lt, dur, T):
-    d.ellipse((x - 220, y - 200, x + 20, y + 200), fill=(210, 40, 50)); d.ellipse((x - 20, y - 200, x + 220, y + 200), fill=(210, 40, 50))
-    d.line([(x, y - 200), (x + 20, y - 290)], fill=(110, 70, 30), width=20); d.ellipse((x + 20, y - 300, x + 120, y - 240), fill=(70, 150, 70))
+    ay = y - 115; R = 150
+    d.line([(x, ay - R + 10), (x + 18, ay - R - 70)], fill=(110, 70, 30), width=18); d.ellipse((x + 18, ay - R - 80, x + 108, ay - R - 28), fill=(70, 150, 70))
+    d.ellipse((x - R - 40, ay - R, x + 40, ay + R), fill=(210, 40, 50)); d.ellipse((x - 40, ay - R, x + R + 40, ay + R), fill=(210, 40, 50))
+    d.ellipse((x - R + 10, ay - R + 40, x - R + 70, ay - R + 120), fill=(255, 255, 255, 70))
     if lt > dur * 0.3:
         e = back((lt - dur * 0.3) / 0.35)
         f1, f2 = F("sans_black", 48), F("sans_black", 62); w1, h1 = ink_size(d, "10% STAKE", f1); w2, h2 = ink_size(d, "SOLD: $800", f2)
-        bw = max(w1, w2) + 60; bh = h1 + h2 + 70; cx, cy = x + 270, y + 150 + 10 * (1 - clamp(e))
+        bw = max(w1, w2) + 60; bh = h1 + h2 + 70; cx, cy = x, y + 160 + 10 * (1 - clamp(e))
         d.rounded_rectangle((cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), 16, fill=CREAM, outline=INK, width=5)
         ink(d, cx, cy - bh / 2 + 25 + h1 / 2, "10% STAKE", f1, INK); ink(d, cx, cy + bh / 2 - 25 - h2 / 2, "SOLD: $800", f2, RED)
 
@@ -508,8 +512,6 @@ VIDEOS = {
 }
 
 def drive_cold(img, d, x, y, lt, dur, T):
-    g = 0.7 + 0.3 * math.sin(T * 5)
-    for k in range(5, 0, -1): r = 260 + k * 30; d.ellipse((x - r, y - r * 0.75, x + r, y + r * 0.75), fill=(255, 255, 220, int(28 * g)))
     hard_drive(d, x, y, 2.2)
 
 def can_cold(img, d, x, y, lt, dur, T):
@@ -562,6 +564,10 @@ for e, (i, dt) in zip(VIDEOS["mistakes_v4"]["entries"], [
     e["intro"], e["detail"] = i, dt
 VIDEOS["mistakes_v4"]["entries"][4]["split"] = True
 VIDEOS["mistakes_v4"]["entries"][3]["stat_at"] = 0.5
+
+VIDEOS["mistakes_v5"] = dict(VIDEOS["mistakes_v4"],
+    hook="This man threw away bitcoins later worth over seven hundred million pounds. And on our list of history's most expensive mistakes, he's only number three.",
+    cold=dict(VIDEOS["mistakes_v4"]["cold"], banner_at=0.62))
 
 if __name__ == "__main__":
     spec = build(VIDEOS[sys.argv[1]])
