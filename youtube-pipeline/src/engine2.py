@@ -150,6 +150,29 @@ def word_at(sc, word, default):
     return default
 
 
+def safe_compose(img, bimg, safe):
+    """Full-bleed version of the safe area: the scene's own background fills the whole screen at full size,
+    and only the content (text, pictures, captions) is shrunk and centred. Content = whatever differs from the background."""
+    from PIL import ImageChops
+    s, x, y = safe; fw, fh = int(W * s), int(H * s)
+    mask = ImageChops.difference(img, bimg).convert("L").point(lambda v: min(255, v * 64))
+    out = bimg.copy(); out.paste(img.resize((fw, fh), Image.LANCZOS), (x, y), mask.resize((fw, fh), Image.LANCZOS))
+    return out
+
+
+def _transition(img, prev, tr, e):
+    if tr == "whip":
+        c = Image.new("RGB", (W, H)); c.paste(prev, (int(-W * e), 0)); c.paste(img, (int(W * (1 - e)), 0)); return c
+    if tr == "zoom":
+        s = 1 + 0.25 * (1 - e); z = img.resize((int(W * s), int(H * s)), Image.BILINEAR)
+        z = z.crop(((z.width - W) // 2, (z.height - H) // 2, (z.width - W) // 2 + W, (z.height - H) // 2 + H))
+        return Image.blend(prev, z, e)
+    if tr == "flash": return Image.blend(Image.new("RGB", (W, H), (255, 250, 240)), img, e)
+    if tr == "drop":
+        c = prev.copy(); c.paste(img, (0, int(-H * (1 - e)))); return c
+    return img
+
+
 def safe_frame(img, safe):
     """Shrink the finished frame into the area that YouTube Shorts / TikTok buttons don't cover.
     safe = (scale, x, y). The border is filled with a soft, darkened blur of the frame itself."""
@@ -270,32 +293,29 @@ def render(spec, out_path):
         "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
     prev_last, cur_idx = None, -1; nframes = int(total * FPS); TR = 0.32
+    safe = spec.get("safe", SAFE_DEFAULT)
+    full_bleed = bool(safe) and spec.get("full_bleed", True) and all(x["sc"].get("bg") for x in timeline)
+    prev_bg = last_bg = None
     for fi in range(nframes):
         t = fi / FPS
         idx = max([i for i, x in enumerate(timeline) if x["st"] - 0.12 <= t] or [0])
         if idx != cur_idx:
-            if cur_idx >= 0: prev_last = last_frame
+            if cur_idx >= 0: prev_last = last_frame; prev_bg = last_bg
             cur_idx = idx
         x = timeline[idx]; sc = x["sc"]; lt = t - x["st"]
         img = sc["draw"](lt, x["dur"], t).convert("RGB")
+        bimg = sc["bg"](lt, x["dur"], t).convert("RGB") if full_bleed else None
         for (a, dd, amp) in sc.get("shake", []):
             if a <= lt < a + dd:
                 k = amp * (1 - (lt - a) / dd); rng = np.random.default_rng(fi)
-                img = Image.fromarray(np.roll(np.asarray(img), (int(rng.integers(-k, k + 1)), int(rng.integers(-k, k + 1))), (0, 1)))
-        last_frame = img.copy()
+                sh = (int(rng.integers(-k, k + 1)), int(rng.integers(-k, k + 1)))
+                img = Image.fromarray(np.roll(np.asarray(img), sh, (0, 1)))
+                if bimg is not None: bimg = Image.fromarray(np.roll(np.asarray(bimg), sh, (0, 1)))
+        last_frame = img.copy(); last_bg = bimg.copy() if bimg is not None else None
         tr = sc.get("tr", "whip"); p = (lt + 0.12) / TR
         if idx > 0 and prev_last is not None and tr not in (None, "none") and p < 1:
-            e = eio(p)
-            if tr == "whip":
-                c = Image.new("RGB", (W, H)); c.paste(prev_last, (int(-W * e), 0)); c.paste(img, (int(W * (1 - e)), 0)); img = c
-            elif tr == "zoom":
-                s = 1 + 0.25 * (1 - e); z = img.resize((int(W * s), int(H * s)), Image.BILINEAR)
-                z = z.crop(((z.width - W) // 2, (z.height - H) // 2, (z.width - W) // 2 + W, (z.height - H) // 2 + H))
-                img = Image.blend(prev_last, z, e)
-            elif tr == "flash":
-                img = Image.blend(Image.new("RGB", (W, H), (255, 250, 240)), img, e)
-            elif tr == "drop":
-                c = prev_last.copy(); c.paste(img, (0, int(-H * (1 - e)))); img = c
+            e = eio(p); img = _transition(img, prev_last, tr, e)
+            if bimg is not None and prev_bg is not None: bimg = _transition(bimg, prev_bg, tr, e)
         d = ImageDraw.Draw(img, "RGBA")
         th["chrome"](d, t, total)
         for cs, ce, ch in ([] if spec.get("no_captions") else caps):
@@ -310,7 +330,8 @@ def render(spec, out_path):
                     d.text((xx, y), p_, font=f, fill=th["cap_hi"] if on else th["cap"], stroke_width=9, stroke_fill=th["cap_stroke"])
                     xx += w + sp
                 break
-        if spec.get("safe", SAFE_DEFAULT): img = safe_frame(img, spec.get("safe", SAFE_DEFAULT))
+        if full_bleed: img = safe_compose(img, bimg, safe)
+        elif safe: img = safe_frame(img, safe)
         ff.stdin.write(img.tobytes())
         if fi % 300 == 0: print(f"  frame {fi}/{nframes}", flush=True)
     ff.stdin.close(); ff.wait(); os.remove(wav)

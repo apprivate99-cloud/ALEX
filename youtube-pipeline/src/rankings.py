@@ -13,6 +13,25 @@ RANK_BG = {5: ((24, 30, 48), (8, 10, 18)), 4: ((36, 30, 52), (10, 8, 18)), 3: ((
 GREEN_C, CHEESE, CHEESE_D = (40, 150, 80), (240, 200, 110), (190, 140, 60)
 
 
+# ======================= shared backgrounds =======================
+from functools import lru_cache as _lru
+_radial_raw = radial
+@_lru(None)
+def _rad(*a): return _radial_raw(*a)
+def radial(*a): return _rad(*a).copy()          # same pixels as before, computed once
+
+
+def bg_hook(T):
+    img = radial((40, 30, 40), (8, 6, 10)); rays(ImageDraw.Draw(img, "RGBA"), T * 0.5, (255, 200, 120, 10), 24, 540, 900); return img
+def bg_rank(rank, T, card):
+    img = radial(*RANK_BG[rank])
+    if card and rank == 1: rays(ImageDraw.Draw(img, "RGBA"), T, (255, 220, 120, 22), 24, 540, 760)
+    return img
+def bg_final(): return radial((40, 30, 40), (8, 6, 10))
+def bg_cold(T):
+    img = radial((255, 214, 90), (226, 120, 24)); rays(ImageDraw.Draw(img, "RGBA"), T * 0.6, (255, 255, 255, 26), 24, 540, 760); return img
+
+
 # ======================= precise text helpers =======================
 def ink(d, cx, cy, text, font, fill, stroke=0, sf=None):
     """Draw text so its visible ink is centred exactly on (cx, cy)."""
@@ -72,8 +91,7 @@ def board(d, entries, upto, current=None):
 
 def hook_scene(spec_v):
     def draw(lt, dur, T):
-        img = radial((40, 30, 40), (8, 6, 10)); d = ImageDraw.Draw(img, "RGBA")
-        rays(d, T * 0.5, (255, 200, 120, 10), 24, 540, 900)
+        img = bg_hook(T); d = ImageDraw.Draw(img, "RGBA")
         e = back(lt / 0.35)
         tc(d, 230 + 20 * (1 - e), "TOP 5", F("sans_black", 190), GOLD + (int(255 * clamp(e)),), 10, (10, 10, 10))
         tc(d, 450, spec_v["topic"], fit(d, spec_v["topic"], "sans_black", 84, W - 100), CREAM, 8, (10, 10, 10))
@@ -89,14 +107,14 @@ def hook_scene(spec_v):
         if lt > dur * 0.5:
             e2 = back((lt - dur * 0.5) / 0.35); pill(d, 1120 + 10 * (1 - e2), "WAIT FOR NUMBER ONE", INK, GOLD, 50)
         return img
+    draw._bg = lambda lt, dur, T: bg_hook(T)
     return draw
 
 
 def rank_card(spec_v, idx):
     ent = spec_v["entries"][idx]; rank = 5 - idx
     def draw(lt, dur, T):
-        img = radial(*RANK_BG[rank]); d = ImageDraw.Draw(img, "RGBA")
-        if rank == 1: rays(d, T, (255, 220, 120, 22), 24, 540, 760)
+        img = bg_rank(rank, T, True); d = ImageDraw.Draw(img, "RGBA")
         e = back(lt / 0.3); s = 1 + 0.5 * (1 - clamp(e))
         f = F("sans_black", int(380 * s)); d.text((540, 640), f"#{rank}", font=f, fill=GOLD + (int(255 * clamp(e)),), anchor="mm", stroke_width=14, stroke_fill=(10, 10, 10))
         if rank == 1 and lt > 0.2:
@@ -107,13 +125,14 @@ def rank_card(spec_v, idx):
             if ent.get("year"): pill(d, 1060, ent["year"], INK, GOLD, 56)
         board(d, spec_v["entries"], rank, rank)
         return img
+    draw._bg = lambda lt, dur, T: bg_rank(5 - idx, T, True)
     return draw
 
 
 def detail_scene(spec_v, idx):
     ent = spec_v["entries"][idx]; rank = 5 - idx
     def draw(lt, dur, T):
-        img = radial(*RANK_BG[rank]); d = ImageDraw.Draw(img, "RGBA")
+        img = bg_rank(rank, T, False); d = ImageDraw.Draw(img, "RGBA")
         pill(d, 230, f"#{rank} · {ent['short']}", INK, GOLD, 46)
         ent["icon"](img, d, 540, 720, lt, dur, T); d = ImageDraw.Draw(img, "RGBA")
         reveal = dur * ent.get("stat_at", 0.35)
@@ -125,12 +144,13 @@ def detail_scene(spec_v, idx):
             stat_box(d, rank, stat, ent.get("sub"), clamp(e))
         board(d, spec_v["entries"], rank, rank)
         return img
+    draw._bg = lambda lt, dur, T: bg_rank(5 - idx, T, False)
     return draw
 
 
 def final_board(spec_v):
     def draw(lt, dur, T):
-        img = radial((40, 30, 40), (8, 6, 10)); d = ImageDraw.Draw(img, "RGBA")
+        img = bg_final(); d = ImageDraw.Draw(img, "RGBA")
         tc(d, 220, spec_v["question1"], fit(d, spec_v["question1"], "sans_black", 100, W - 100), CREAM, 8, (10, 10, 10))
         tc(d, 340, spec_v["question2"], fit(d, spec_v["question2"], "sans_black", 100, W - 100), RED, 8, (10, 10, 10))
         for i, ent in enumerate(reversed(spec_v["entries"])):      # #1 at the top
@@ -142,6 +162,7 @@ def final_board(spec_v):
         if lt > dur * 0.35:
             e2 = back((lt - dur * 0.35) / 0.4); pill(d, 1230 + 10 * (1 - e2), "FOLLOW FOR MORE FINANCE HISTORY", INK, GOLD, 46)
         return img
+    draw._bg = lambda lt, dur, T: bg_final()
     return draw
 
 
@@ -150,8 +171,7 @@ def cold_open(v, scene=None):
     c = v["cold"]
     def draw(lt, dur, T):
         from engine2 import word_at
-        img = radial((255, 214, 90), (226, 120, 24)); d = ImageDraw.Draw(img, "RGBA")
-        rays(d, T * 0.6, (255, 255, 255, 26), 24, 540, 760)
+        img = bg_cold(T); d = ImageDraw.Draw(img, "RGBA")
         k = 1 + 0.08 * max(0, 1 - lt / 0.25)                     # tiny punch-in, but fully readable at frame 0
         pill(d, 185, "TOP 5 · " + v["topic"], GOLD, (30, 14, 4), 38)
         tc(d, 310, c["head"], fit(d, c["head"], "sans_black", int(150 * k), W - 130), (255, 255, 255), 12, (40, 16, 4))
@@ -173,6 +193,7 @@ def cold_open(v, scene=None):
             d.rounded_rectangle((90, y - 70, 990, y + 70), 30, fill=(200, 24, 40), outline=(255, 255, 255), width=6)
             ink(d, 540, y, c["banner"], fit(d, c["banner"], "sans_black", 80, 800), (255, 255, 255))
         return img
+    draw._bg = lambda lt, dur, T: bg_cold(T)
     return draw
 
 
@@ -183,6 +204,11 @@ def merged_scene(v, idx):
         b = det(lt - hold, max(dur - hold, 0.5), T)
         a = clamp((lt - hold) / 0.35)
         return b if a >= 1 else Image.blend(card(lt, dur, T).convert("RGB"), b.convert("RGB"), eio(a))
+    def _bg(lt, dur, T, rank=5 - idx):
+        if lt < hold: return bg_rank(rank, T, True)
+        a = clamp((lt - hold) / 0.35); b = bg_rank(rank, T, False)
+        return b if a >= 1 else Image.blend(bg_rank(rank, T, True), b, eio(a))
+    draw._bg = _bg
     return draw
 
 
@@ -209,9 +235,16 @@ def build(v):
             if a <= 0: return fb(lt, dur, T)
             f0 = first(0.0, 4.0, 0.0)
             return f0 if a >= 1 else Image.blend(fb(lt, dur, T).convert("RGB"), f0.convert("RGB"), eio(a))
-        scenes.append(S(v["outro"], outro, tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)]))
+        def outro_bg(lt, dur, T):
+            tail = v.get("loop_tail", 0.55); a = clamp((lt - (dur - tail)) / (tail * 0.8))
+            if a <= 0: return bg_final()
+            return bg_cold(0.0) if a >= 1 else Image.blend(bg_final(), bg_cold(0.0), eio(a))
+        scenes.append(S(v["outro"], outro, tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)], bg=outro_bg))
     else:
         scenes.append(S(v["outro"], final_board(v), tr="zoom", sfx=[(0.1 * i, "pop") for i in range(5)]))
+    # background-only twin of every scene, so the video can fill the screen edge to edge
+    for sc in scenes:
+        if "bg" not in sc: sc["bg"] = sc["draw"]._bg if hasattr(sc["draw"], "_bg") else None
     theme = dict(chrome=chrome, cap=(255, 255, 255), cap_hi=(255, 206, 72), cap_stroke=(0, 0, 0), cap_y=1425)
     loopk = dict(lead=0.0, tail=0.12, trim_silence=True) if v.get("loop") else {}
     return dict(**loopk, theme=theme, safe=v.get("safe", SAFE_DEFAULT), voice=25, speed=1.18, one_take=True, breath=0.0, bpm=116, music_amp=0.06, gap=0.06,
