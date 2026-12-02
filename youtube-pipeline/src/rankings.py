@@ -12,6 +12,36 @@ RANK_BG = {5: ((24, 30, 48), (8, 10, 18)), 4: ((36, 30, 52), (10, 8, 18)), 3: ((
            2: ((84, 26, 34), (20, 6, 8)), 1: ((140, 24, 34), (30, 4, 6))}
 GREEN_C, CHEESE, CHEESE_D = (40, 150, 80), (240, 200, 110), (190, 140, 60)
 
+# ======================= colour palettes =======================
+# Each video picks one, so the feed doesn't look the same colour every day.
+# ACC: pills, borders, rank numbers. COLD: cold-open gradient. COLD_INK: dark text on it.
+# RANK: backgrounds for #5..#1. CAP_HI: highlighted caption word. The Doolian Dollars badge stays gold.
+PALETTES = {
+    "gold":   dict(acc=(232, 178, 72), cold=((255, 214, 90), (226, 120, 24)), ink=(30, 14, 4), cap=(255, 206, 72),
+                 rank={5: ((24, 30, 48), (8, 10, 18)), 4: ((36, 30, 52), (10, 8, 18)), 3: ((56, 30, 44), (14, 8, 12)),
+                       2: ((84, 26, 34), (20, 6, 8)), 1: ((140, 24, 34), (30, 4, 6))}),
+    "teal":   dict(acc=(70, 220, 200), cold=((110, 236, 214), (14, 128, 136)), ink=(2, 30, 34), cap=(96, 236, 214),
+                 rank={5: ((18, 36, 48), (6, 12, 18)), 4: ((16, 44, 54), (4, 14, 18)), 3: ((14, 54, 60), (4, 16, 18)),
+                       2: ((12, 66, 70), (4, 18, 20)), 1: ((10, 96, 98), (2, 24, 26))}),
+    "violet": dict(acc=(196, 150, 255), cold=((206, 150, 255), (96, 40, 196)), ink=(26, 6, 46), cap=(210, 170, 255),
+                 rank={5: ((30, 26, 52), (8, 8, 18)), 4: ((40, 26, 62), (10, 6, 20)), 3: ((52, 26, 74), (12, 6, 22)),
+                       2: ((66, 24, 88), (14, 4, 24)), 1: ((96, 26, 130), (20, 4, 34))}),
+    "green":  dict(acc=(130, 230, 110), cold=((160, 240, 120), (28, 140, 64)), ink=(6, 34, 10), cap=(150, 240, 120),
+                 rank={5: ((20, 36, 36), (6, 12, 12)), 4: ((20, 44, 34), (6, 14, 10)), 3: ((22, 54, 34), (6, 16, 10)),
+                       2: ((24, 66, 34), (6, 18, 10)), 1: ((26, 96, 44), (6, 26, 12))}),
+    "blue":   dict(acc=(100, 180, 255), cold=((130, 204, 255), (26, 84, 206)), ink=(4, 18, 46), cap=(130, 200, 255),
+                 rank={5: ((22, 30, 52), (6, 8, 18)), 4: ((20, 34, 64), (6, 10, 22)), 3: ((18, 40, 78), (4, 10, 24)),
+                       2: ((16, 46, 96), (4, 12, 28)), 1: ((16, 60, 140), (4, 14, 40))}),
+    "coral":  dict(acc=(255, 130, 140), cold=((255, 160, 150), (214, 50, 90)), ink=(48, 6, 16), cap=(255, 150, 160),
+                 rank={5: ((36, 26, 44), (10, 8, 14)), 4: ((48, 26, 46), (14, 8, 14)), 3: ((62, 26, 46), (16, 6, 12)),
+                       2: ((80, 24, 44), (20, 6, 10)), 1: ((130, 26, 56), (30, 4, 12))}),
+}
+ACC = COLD = COLD_INK = CAP_HI = None
+def use_palette(name):
+    global ACC, COLD, COLD_INK, CAP_HI, RANK_BG
+    p = PALETTES[name]; ACC, COLD, COLD_INK, CAP_HI, RANK_BG = p["acc"], p["cold"], p["ink"], p["cap"], p["rank"]
+use_palette("gold")
+
 
 # ======================= shared backgrounds =======================
 from functools import lru_cache as _lru
@@ -22,14 +52,14 @@ def radial(*a): return _rad(*a).copy()          # same pixels as before, compute
 
 
 def bg_hook(T):
-    img = radial((40, 30, 40), (8, 6, 10)); rays(ImageDraw.Draw(img, "RGBA"), T * 0.5, (255, 200, 120, 10), 24, 540, 900); return img
+    img = radial((40, 30, 40), (8, 6, 10)); rays(ImageDraw.Draw(img, "RGBA"), T * 0.5, ACC + (10,), 24, 540, 900); return img
 def bg_rank(rank, T, card):
     img = radial(*RANK_BG[rank])
-    if card and rank == 1: rays(ImageDraw.Draw(img, "RGBA"), T, (255, 220, 120, 22), 24, 540, 760)
+    if card and rank == 1: rays(ImageDraw.Draw(img, "RGBA"), T, ACC + (22,), 24, 540, 760)
     return img
 def bg_final(): return radial((40, 30, 40), (8, 6, 10))
 def bg_cold(T):
-    img = radial((255, 214, 90), (226, 120, 24)); rays(ImageDraw.Draw(img, "RGBA"), T * 0.6, (255, 255, 255, 26), 24, 540, 760); return img
+    img = radial(*COLD); rays(ImageDraw.Draw(img, "RGBA"), T * 0.6, (255, 255, 255, 26), 24, 540, 760); return img
 
 
 # ======================= precise text helpers =======================
@@ -70,8 +100,8 @@ def stat_box(d, rank, stat, sub, e):
     pad = 30; gap = 22 if sub else 0
     bottom = 1270 - 32 - 12 * (1 - e)                       # leaderboard starts at y=1270: keep a clear gap
     top = bottom - (pad + sh + gap + bh + pad)
-    d.rounded_rectangle((60, top, 1020, bottom), 28, fill=(10, 10, 14, 235), outline=RED if rank == 1 else GOLD, width=6)
-    ink(d, 540, top + pad + sh / 2, stat, sf, RED if rank <= 2 else GOLD)
+    d.rounded_rectangle((60, top, 1020, bottom), 28, fill=(10, 10, 14, 235), outline=RED if rank == 1 else ACC, width=6)
+    ink(d, 540, top + pad + sh / 2, stat, sf, RED if rank <= 2 else ACC)
     if sub: ink(d, 540, top + pad + sh + gap + bh / 2, sub, subf, CREAM)
 
 
@@ -82,9 +112,9 @@ def board(d, entries, upto, current=None):
     for i, e in enumerate(entries):           # entries are listed #5 -> #1
         rank = 5 - i; x = x0 + i * (w + 8); shown = rank >= upto
         on = rank == current
-        d.rounded_rectangle((x, y0, x + w, y0 + h), 16, fill=(255, 255, 255, 235) if on else (12, 12, 18, 210), outline=GOLD if (on or shown) else (90, 90, 96), width=4)
+        d.rounded_rectangle((x, y0, x + w, y0 + h), 16, fill=(255, 255, 255, 235) if on else (12, 12, 18, 210), outline=ACC if (on or shown) else (90, 90, 96), width=4)
         col = INK if on else (CREAM if shown else (130, 130, 136))
-        ink(d, x + w / 2, y0 + 36, f"#{rank}", F("sans_black", 44), (GOLD if not on else RED) if shown else col)
+        ink(d, x + w / 2, y0 + 36, f"#{rank}", F("sans_black", 44), (ACC if not on else RED) if shown else col)
         lab = e["short"] if shown else "?"
         ink(d, x + w / 2, y0 + 80, lab, fit(d, lab, "sans_black", 30, w - 26), col)
 
@@ -93,7 +123,7 @@ def hook_scene(spec_v):
     def draw(lt, dur, T):
         img = bg_hook(T); d = ImageDraw.Draw(img, "RGBA")
         e = back(lt / 0.35)
-        tc(d, 230 + 20 * (1 - e), "TOP 5", F("sans_black", 190), GOLD + (int(255 * clamp(e)),), 10, (10, 10, 10))
+        tc(d, 230 + 20 * (1 - e), "TOP 5", F("sans_black", 190), ACC + (int(255 * clamp(e)),), 10, (10, 10, 10))
         tc(d, 450, spec_v["topic"], fit(d, spec_v["topic"], "sans_black", 84, W - 100), CREAM, 8, (10, 10, 10))
         for i in range(5):     # five face-down cards; #1 glows and shakes
             rank = 5 - i; x = 140 + i * 200; y = 860
@@ -102,10 +132,10 @@ def hook_scene(spec_v):
             jitter = (6 * math.sin(T * 30) if rank == 1 and lt > dur * 0.5 else 0)
             if rank == 1:
                 g = 0.5 + 0.5 * math.sin(T * 6); d.rounded_rectangle((x - 100, y - 160, x + 100, y + 160), 26, fill=(255, 200, 80, int(60 * g)))
-            d.rounded_rectangle((x - 80 + jitter, y - 130 + 30 * (1 - k), x + 80 + jitter, y + 130 + 30 * (1 - k)), 18, fill=(150, 20, 34) if rank == 1 else (40, 40, 52), outline=GOLD, width=5)
-            d.text((x + jitter, y + 30 * (1 - k)), f"#{rank}", font=F("sans_black", 70), fill=GOLD if rank == 1 else CREAM, anchor="mm")
+            d.rounded_rectangle((x - 80 + jitter, y - 130 + 30 * (1 - k), x + 80 + jitter, y + 130 + 30 * (1 - k)), 18, fill=(150, 20, 34) if rank == 1 else (40, 40, 52), outline=ACC, width=5)
+            d.text((x + jitter, y + 30 * (1 - k)), f"#{rank}", font=F("sans_black", 70), fill=ACC if rank == 1 else CREAM, anchor="mm")
         if lt > dur * 0.5:
-            e2 = back((lt - dur * 0.5) / 0.35); pill(d, 1120 + 10 * (1 - e2), "WAIT FOR NUMBER ONE", INK, GOLD, 50)
+            e2 = back((lt - dur * 0.5) / 0.35); pill(d, 1120 + 10 * (1 - e2), "WAIT FOR NUMBER ONE", INK, ACC, 50)
         return img
     draw._bg = lambda lt, dur, T: bg_hook(T)
     return draw
@@ -116,13 +146,13 @@ def rank_card(spec_v, idx):
     def draw(lt, dur, T):
         img = bg_rank(rank, T, True); d = ImageDraw.Draw(img, "RGBA")
         e = back(lt / 0.3); s = 1 + 0.5 * (1 - clamp(e))
-        f = F("sans_black", int(380 * s)); d.text((540, 640), f"#{rank}", font=f, fill=GOLD + (int(255 * clamp(e)),), anchor="mm", stroke_width=14, stroke_fill=(10, 10, 10))
+        f = F("sans_black", int(380 * s)); d.text((540, 640), f"#{rank}", font=f, fill=ACC + (int(255 * clamp(e)),), anchor="mm", stroke_width=14, stroke_fill=(10, 10, 10))
         if rank == 1 and lt > 0.2:
-            cx, cy = 540, 360; d.polygon([(cx - 150, cy + 60), (cx - 150, cy - 30), (cx - 75, cy + 20), (cx, cy - 70), (cx + 75, cy + 20), (cx + 150, cy - 30), (cx + 150, cy + 60)], fill=GOLD)
+            cx, cy = 540, 360; d.polygon([(cx - 150, cy + 60), (cx - 150, cy - 30), (cx - 75, cy + 20), (cx, cy - 70), (cx + 75, cy + 20), (cx + 150, cy - 30), (cx + 150, cy + 60)], fill=ACC)
         e2 = back((lt - 0.25) / 0.35)
         if lt > 0.25:
             tc(d, 900 + 20 * (1 - e2), ent["name"], fit(d, ent["name"], "sans_black", 120, W - 100), CREAM, 8, (10, 10, 10))
-            if ent.get("year"): pill(d, 1060, ent["year"], INK, GOLD, 56)
+            if ent.get("year"): pill(d, 1060, ent["year"], INK, ACC, 56)
         board(d, spec_v["entries"], rank, rank)
         return img
     draw._bg = lambda lt, dur, T: bg_rank(5 - idx, T, True)
@@ -133,7 +163,7 @@ def detail_scene(spec_v, idx):
     ent = spec_v["entries"][idx]; rank = 5 - idx
     def draw(lt, dur, T):
         img = bg_rank(rank, T, False); d = ImageDraw.Draw(img, "RGBA")
-        pill(d, 230, f"#{rank} · {ent['short']}", INK, GOLD, 46)
+        pill(d, 230, f"#{rank} · {ent['short']}", INK, ACC, 46)
         ent["icon"](img, d, 540, 720, lt, dur, T); d = ImageDraw.Draw(img, "RGBA")
         reveal = dur * ent.get("stat_at", 0.35)
         if lt > reveal and ent.get("stat"):
@@ -155,12 +185,12 @@ def final_board(spec_v):
         tc(d, 340, spec_v["question2"], fit(d, spec_v["question2"], "sans_black", 100, W - 100), RED, 8, (10, 10, 10))
         for i, ent in enumerate(reversed(spec_v["entries"])):      # #1 at the top
             rank = i + 1; y = 500 + i * 140; e = back((lt - 0.1 * i) / 0.3)
-            d.rounded_rectangle((90, y, 990, y + 116), 22, fill=(150, 20, 34) if rank == 1 else (20, 20, 28), outline=GOLD, width=4)
-            ink(d, 170, y + 58, f"#{rank}", F("sans_black", 64), GOLD)
+            d.rounded_rectangle((90, y, 990, y + 116), 22, fill=(150, 20, 34) if rank == 1 else (20, 20, 28), outline=ACC, width=4)
+            ink(d, 170, y + 58, f"#{rank}", F("sans_black", 64), ACC)
             nf = fit(d, ent["name"], "sans_black", 58, 680); nw, _ = ink_size(d, ent["name"], nf)
             ink(d, 260 + nw / 2, y + 58, ent["name"], nf, CREAM)
         if lt > dur * 0.35:
-            e2 = back((lt - dur * 0.35) / 0.4); pill(d, 1230 + 10 * (1 - e2), "FOLLOW FOR MORE FINANCE HISTORY", INK, GOLD, 46)
+            e2 = back((lt - dur * 0.35) / 0.4); pill(d, 1230 + 10 * (1 - e2), "FOLLOW FOR MORE FINANCE HISTORY", INK, ACC, 46)
         return img
     draw._bg = lambda lt, dur, T: bg_final()
     return draw
@@ -173,9 +203,9 @@ def cold_open(v, scene=None):
         from engine2 import word_at
         img = bg_cold(T); d = ImageDraw.Draw(img, "RGBA")
         k = 1 + 0.08 * max(0, 1 - lt / 0.25)                     # tiny punch-in, but fully readable at frame 0
-        pill(d, 185, "TOP 5 · " + v["topic"], GOLD, (30, 14, 4), 38)
-        tc(d, 310, c["head"], fit(d, c["head"], "sans_black", int(150 * k), W - 130), (255, 255, 255), 12, (40, 16, 4))
-        if c.get("sub"): tc(d, 485, c["sub"], fit(d, c["sub"], "sans_black", 70, W - 100), (40, 16, 4))
+        pill(d, 185, "TOP 5 · " + v["topic"], ACC, COLD_INK, 38)
+        tc(d, 310, c["head"], fit(d, c["head"], "sans_black", int(150 * k), W - 130), (255, 255, 255), 12, COLD_INK)
+        if c.get("sub"): tc(d, 485, c["sub"], fit(d, c["sub"], "sans_black", 70, W - 100), COLD_INK)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); c["icon"](lay, ImageDraw.Draw(lay, "RGBA"), 540, 900, 0, 1, T)
         bb = lay.getbbox()
         if bb:
@@ -185,7 +215,7 @@ def cold_open(v, scene=None):
             sc = c["_sc"]
             ic = ic.resize((int(ic.width * sc), int(ic.height * sc)), Image.LANCZOS); img.paste(ic, (int(540 + (bb[0] - c["_cx"]) * sc), int(870 + (bb[1] - c["_cy"]) * sc)), ic)
         d = ImageDraw.Draw(img, "RGBA")
-        if c.get("tag"): pill(d, 1080, c["tag"], (255, 255, 255), (30, 14, 4), 64)
+        if c.get("tag"): pill(d, 1080, c["tag"], (255, 255, 255), COLD_INK, 64)
         d.rounded_rectangle((40, 1400, 1040, 1590), 30, fill=(20, 10, 4, 215))     # caption backing on the bright frame
         at = word_at(scene, c["banner_word"], dur * c.get("banner_at", 0.5)) if (scene is not None and c.get("banner_word")) else dur * c.get("banner_at", 0.5)
         if lt > at:
@@ -213,6 +243,7 @@ def merged_scene(v, idx):
 
 
 def build(v):
+    use_palette(v.get("palette", "gold"))
     S = lambda say, draw, **kw: dict(say=say, draw=draw, **kw)
     if v.get("cold"):
         first = S(v["hook"], None, sfx=[(0.0, "boom"), ("WORD:" + v["cold"]["banner_word"] if v["cold"].get("banner_word") else v["cold"].get("banner_sfx", 1.8), "thud")])
@@ -245,7 +276,7 @@ def build(v):
     # background-only twin of every scene, so the video can fill the screen edge to edge
     for sc in scenes:
         if "bg" not in sc: sc["bg"] = sc["draw"]._bg if hasattr(sc["draw"], "_bg") else None
-    theme = dict(chrome=chrome, cap=(255, 255, 255), cap_hi=(255, 206, 72), cap_stroke=(0, 0, 0), cap_y=1425)
+    theme = dict(chrome=chrome, cap=(255, 255, 255), cap_hi=CAP_HI, cap_stroke=(0, 0, 0), cap_y=1425)
     loopk = dict(lead=0.0, tail=0.12, trim_silence=True) if v.get("loop") else {}
     return dict(**loopk, theme=theme, safe=v.get("safe", SAFE_DEFAULT), voice=25, speed=1.18, one_take=True, breath=0.0, bpm=116, music_amp=0.06, gap=0.06,
                 chords=[[110, 138.6, 164.8], [98, 123.5, 146.8], [87.3, 110, 130.8], [82.4, 103.8, 123.5]], scenes=scenes)
@@ -450,7 +481,7 @@ def mackerel_icon(img, d, x, y, lt, dur, T):
         cx = x - 240 + (k % 2) * 300 + (k // 2) * 90; cy = y - 120 + (k // 2) * 220
         d.rounded_rectangle((cx - 150, cy - 70, cx + 150, cy + 70), 30, fill=(170, 176, 186), outline=(90, 94, 104), width=6)
         d.ellipse((cx - 110, cy - 36, cx + 70, cy + 36), fill=(70, 110, 150)); d.polygon([(cx + 60, cy), (cx + 120, cy - 40), (cx + 120, cy + 40)], fill=(70, 110, 150))
-    if lt > dur * 0.4: pill(d, y + 260, "1 HAIRCUT = 2 CANS", INK, GOLD, 50, x=x)
+    if lt > dur * 0.4: pill(d, y + 260, "1 HAIRCUT = 2 CANS", INK, ACC, 50, x=x)
 
 
 def cheese_icon(img, d, x, y, lt, dur, T):
@@ -652,7 +683,7 @@ for e, (i, dt, at) in zip(VIDEOS["frauds_v2"]["entries"], [
     e["intro"], e["detail"], e["stat_at"] = i, dt, at
 VIDEOS["frauds_v2"]["entries"][4]["split"] = True
 
-VIDEOS["strange_money_v3"] = dict(VIDEOS["strange_money"], calm=True, loop=True, question1="WHICH IS", question2="THE STRANGEST?",
+VIDEOS["strange_money_v3"] = dict(VIDEOS["strange_money"], palette="teal", calm=True, loop=True, question1="WHICH IS", question2="THE STRANGEST?",
     cold=dict(VIDEOS["strange_money_v2"]["cold"], banner_word="only", banner_at=0.8),
     hook="In American prisons, a haircut can cost two cans of fish. And on our list of the weirdest things ever used as money, that's only number three.",
     outro="Which is stranger? That, or the fact that...", entries=[dict(e) for e in VIDEOS["strange_money"]["entries"]])
