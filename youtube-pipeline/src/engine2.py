@@ -171,7 +171,7 @@ def _safe_mask(fw, fh):
     return _MASKS[(fw, fh)]
 
 
-SAFE_DEFAULT = (0.83, 30, 150)   # leaves room for the top icons, the right-hand buttons and the bottom title/handle
+SAFE_DEFAULT = (0.83, (1080 - int(1080 * 0.83)) // 2, (1920 - int(1920 * 0.83)) // 2)   # leaves room for the top icons, the right-hand buttons and the bottom title/handle
 
 
 def render(spec, out_path):
