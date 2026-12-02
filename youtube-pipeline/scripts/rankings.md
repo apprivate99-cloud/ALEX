@@ -160,3 +160,21 @@ Follow for more finance history, because number one fooled some of the richest i
 
 Bernie Madoff ran the biggest Ponzi scheme in history. On paper, around sixty five billion dollars. He got one hundred and fifty years in prison. But was that worse than the fraud where...
 ```
+
+## Weirdest Things Used as Money (v3, looping)
+
+```
+In American prisons, a haircut can cost two cans of fish. And on our list of the weirdest things ever used as money, that's only number three.
+
+Number five. Cocoa beans. In old Mexico, cocoa beans were money. A turkey could cost about a hundred beans.
+
+Number four. Cigarettes. In Second World War prison camps, cigarettes became the currency. Prices of everything were set in smokes.
+
+Number three. Cans of mackerel. When American federal prisons banned smoking, inmates switched to cans of fish.
+
+Number two. Parmesan cheese. An Italian bank accepts giant wheels of Parmesan as security for loans, and keeps them in its own cheese vault.
+
+Follow for more finance history, because number one is the strangest of all.
+
+On the Pacific island of Yap, money was giant carved stone, some heavier than a car. One reportedly sank to the bottom of the sea, and people kept spending it anyway. Which is stranger? That, or the fact that...
+```

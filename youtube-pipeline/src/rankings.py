@@ -432,10 +432,20 @@ def cheese_icon(img, d, x, y, lt, dur, T):
 
 
 def stone_icon(img, d, x, y, lt, dur, T):
-    d.rectangle((0, y - 50, W, y + 300), fill=(40, 90, 140))
-    R = 260; d.ellipse((x - R, y - R - 40, x + R, y + R - 40), fill=(200, 196, 180), outline=(130, 126, 110), width=10)
-    d.ellipse((x - 60, y - 100, x + 60, y + 20), fill=(40, 90, 140))
-    merchant(d, x + 340, y + 220, 0.5, T, "shock", coat=(150, 110, 70), era="ancient")
+    """A giant Yap stone that slides off the beach and sinks, while a villager looks on."""
+    wl = y + 40; bot = y + 360; SEA = (34, 92, 150)
+    d.rectangle((60, wl, W - 60, bot), fill=SEA)
+    d.polygon([(W - 60, wl - 40), (x + 200, wl - 40), (x + 140, wl + 30), (W - 60, wl + 30)], fill=(222, 196, 140))   # beach
+    k = clamp((lt - dur * 0.45) / 1.8); sink = 250 * eio(k); slide = -120 * eio(clamp(k * 2))
+    R = 190; cx, cy = x - 60 + slide, wl - R + 10 + sink
+    d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(204, 198, 182), outline=(130, 126, 110), width=10)
+    d.ellipse((cx - 48, cy - 48, cx + 48, cy + 48), fill=SEA if sink > R else (80, 26, 30))
+    for b in range(6 if k > 0.05 else 0):                                   # bubbles
+        u = (lt * 0.9 + b / 6) % 1; bx = cx - 120 + b * 48 + 10 * math.sin(T * 4 + b)
+        d.ellipse((bx - 10, cy - R * 0.2 - 200 * u, bx + 10, cy - R * 0.2 - 200 * u + 20), outline=(200, 230, 255, int(220 * (1 - u))), width=3)
+    d.rectangle((60, wl, W - 60, bot), fill=SEA + (205,))                  # water in front: the stone goes under
+    d.line([(px, wl + 6 * math.sin(px / 40 + T * 3)) for px in range(60, W - 60, 12)], fill=(150, 200, 240), width=6)
+    merchant(d, x + 330, wl - 10, 0.45, T, "shock", coat=(150, 110, 70), era="ancient")
 
 
 # ======================= the five videos =======================
@@ -608,6 +618,20 @@ for e, (i, dt, at) in zip(VIDEOS["frauds_v2"]["entries"], [
      "Bernie Madoff ran the biggest Ponzi scheme in history. On paper, around sixty five billion dollars. He got one hundred and fifty years in prison.", 0.72)]):
     e["intro"], e["detail"], e["stat_at"] = i, dt, at
 VIDEOS["frauds_v2"]["entries"][4]["split"] = True
+
+VIDEOS["strange_money_v3"] = dict(VIDEOS["strange_money"], calm=True, loop=True, question1="WHICH IS", question2="THE STRANGEST?",
+    cold=dict(VIDEOS["strange_money_v2"]["cold"], banner_word="only", banner_at=0.8),
+    hook="In American prisons, a haircut can cost two cans of fish. And on our list of the weirdest things ever used as money, that's only number three.",
+    outro="Which is stranger? That, or the fact that...", entries=[dict(e) for e in VIDEOS["strange_money"]["entries"]])
+for e, (i, dt) in zip(VIDEOS["strange_money_v3"]["entries"], [
+    ("Number five. Cocoa beans.", "In old Mexico, cocoa beans were money. A turkey could cost about a hundred beans."),
+    ("Number four. Cigarettes.", "In Second World War prison camps, cigarettes became the currency. Prices of everything were set in smokes."),
+    ("Number three. Cans of mackerel.", "When American federal prisons banned smoking, inmates switched to cans of fish."),
+    ("Number two. Parmesan cheese.", "An Italian bank accepts giant wheels of Parmesan as security for loans, and keeps them in its own cheese vault."),
+    ("Follow for more finance history, because number one is the strangest of all.",
+     "On the Pacific island of Yap, money was giant carved stone, some heavier than a car. One reportedly sank to the bottom of the sea, and people kept spending it anyway.")]):
+    e["intro"], e["detail"] = i, dt
+VIDEOS["strange_money_v3"]["entries"][4]["split"] = True
 
 if __name__ == "__main__":
     spec = build(VIDEOS[sys.argv[1]])
