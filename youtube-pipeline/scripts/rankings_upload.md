@@ -29,3 +29,14 @@
 **Shorts description:** Cocoa beans, fish cans, Parmesan… and money at the bottom of the sea. Follow Doolian Dollars for more finance history.
 **TikTok:** 5 of the weirdest things people have used as money 🧀 Cocoa beans in old Mexico, cigarettes in WWII prison camps, cans of mackerel in American prisons, Parmesan in an Italian bank vault… and number one sank to the bottom of the sea, and people kept spending it. Which would you accept? 👇
 #money #financehistory #history #weirdhistory #funfacts
+
+## Top 5 Weirdest Things Used as Money (v3, teal): top5_weird_money_archer.mp4
+
+YouTube title: In prison, a haircut costs 2 cans of fish 🐟 Top 5 weirdest money #shorts
+
+YouTube description:
+In American prisons, a haircut can cost two cans of mackerel, and that's only #3 on this list of the weirdest things ever used as money. Cocoa beans, cigarettes, Parmesan cheese and giant stone wheels: which is the strangest? Tell me in the comments. Follow Doolian Dollars for more finance history.
+#shorts #money #history #finance #funfacts
+
+TikTok description:
+A haircut for 2 cans of fish? 🐟 That's only #3. Which is the strangest? 👇 Follow for more finance history #money #history #finance #funfacts #learnontiktok
