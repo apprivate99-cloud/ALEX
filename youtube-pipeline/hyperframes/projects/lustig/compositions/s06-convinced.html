@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe0; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #16263f 0%, #060b14 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(91,140,255,.35) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff5468; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe0; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff5468; }
+    .card { position: absolute; background: #f3ead7; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    </style>
+  <div id="root" data-composition-id="s06-convinced" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s06-convinced-glow"></div>
+    <div class="cam" id="s06-convinced-cam">
+
+      <div id="s06-convinced-pm" style="position:absolute;left:370px;top:290px"><svg id="s06-convinced-pms" width="340" height="391" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#3c4a5e"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s06-convinced-pms-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s06-convinced-pms-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <circle cx="176" cy="232" r="19" fill="none" stroke="#1b1b1b" stroke-width="6"/><circle cx="224" cy="232" r="19" fill="none" stroke="#1b1b1b" stroke-width="6"/><path d="M195 232 L205 232" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="200" cy="172" rx="100" ry="16" fill="#2a2f38"/><path d="M128 172 Q128 92 200 92 Q272 92 272 172 Z" fill="#2a2f38"/>
+    </svg></div>
+      <div class="stamp" id="s06-convinced-ok" style="left:230px;top:700px;font-size:92px;border-color:#36c47a;color:#36c47a">IT'S REAL ✓</div>
+      <div class="card" id="s06-convinced-qt" style="left:110px;top:900px;width:860px;padding:34px 40px;text-align:center;font:900 italic 62px 'Playfair Display';line-height:1.12">“Who would fake asking for a <span style="color:#e3263f">bribe?</span>”</div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s06-convinced-glow", {x: -60, y: 0}, {x: 60, y: -40, duration: 4.720, ease: "none"}, 0);
+tl.fromTo("#s06-convinced-pm", {opacity: 0, y: 60, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0);tl.set(["#s06-convinced-ok", "#s06-convinced-qt"], {opacity: 0}, 0);tl.fromTo("#s06-convinced-ok", {opacity: 0, scale: 2.4, rotation: -14}, {opacity: 1, scale: 1, rotation: -6, duration: 0.24, ease: "power4.in"}, 1.26);tl.fromTo("#s06-convinced-qt", {opacity: 0, y: 60, filter: "blur(12px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: .6, ease: "expo.out"}, 2.160);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s06-convinced"] = tl;
+    })();
+  </script>
+</template>

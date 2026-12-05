@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe0; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #16263f 0%, #060b14 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(91,140,255,.35) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff5468; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe0; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff5468; }
+    .card { position: absolute; background: #f3ead7; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    </style>
+  <div id="root" data-composition-id="s09-again" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s09-again-glow"></div>
+    <div class="cam" id="s09-again-cam">
+
+      <div class="lbl" id="s09-again-tag" style="top:300px"><span class="chip">A MONTH LATER</span></div>
+      <div id="s09-again-tw" style="position:absolute;left:330px;top:450px"><svg id="s09-again-tws" width="420" height="945" viewBox="0 0 400 900">
+      <defs>
+        <linearGradient id="s09-again-tws-g" x1="0" x2="1"><stop offset="0" stop-color="#7a4527"/><stop offset=".5" stop-color="#d99a62"/><stop offset="1" stop-color="#7a4527"/></linearGradient>
+        <pattern id="s09-again-tws-p" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0L22 22M22 0L0 22" stroke="rgba(20,10,4,.55)" stroke-width="2.2"/></pattern>
+      </defs>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="url(#s09-again-tws-g)"/>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="url(#s09-again-tws-p)"/>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="none" stroke="rgba(255,230,200,.35)" stroke-width="3"/>
+      <rect x="74" y="556" width="252" height="12" fill="#3b2213"/><rect x="132" y="336" width="136" height="10" fill="#3b2213"/>
+      <rect x="184" y="86" width="32" height="8" fill="#3b2213"/>
+    </svg></div>
+      <div id="s09-again-man" style="position:absolute;left:130px;top:800px"><svg id="s09-again-mans" width="320" height="368" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#22262e"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s09-again-mans-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s09-again-mans-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 268 Q200 254 232 268 Q200 276 168 268 Z" fill="#2a1d14"/><ellipse cx="200" cy="168" rx="118" ry="20" fill="#15171c"/><path d="M122 168 Q126 92 200 92 Q274 92 278 168 Z" fill="#15171c"/><rect x="124" y="146" width="152" height="18" fill="#b8323f"/>
+    </svg></div>
+      <div id="s09-again-sign" style="position:absolute;left:520px;top:700px;padding:26px 36px;background:#f3ead7;color:#1d1a16;border-radius:16px;font:900 64px 'Archivo Black';line-height:1;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.45)">FOR SALE<br/><span style="color:#e3263f;font-size:84px">AGAIN</span></div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s09-again-glow", {x: -60, y: 0}, {x: 60, y: -40, duration: 4.600, ease: "none"}, 0);
+tl.fromTo("#s09-again-tag", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0);tl.fromTo("#s09-again-tw", {opacity: 0, y: 60, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0);tl.fromTo("#s09-again-man", {opacity: 0, x: -300}, {opacity: 1, x: 0, duration: .7, ease: "expo.out"}, 1.600);tl.set("#s09-again-sign", {opacity: 0}, 0);tl.fromTo("#s09-again-sign", {opacity: 0, y: -400, rotation: -20}, {opacity: 1, y: 0, rotation: 6, duration: .6, ease: "back.out(1.4)"}, 3.200);tl.fromTo("#s09-again-cam", {scale: 1}, {scale: 1.07, duration: 0.22, ease: "power3.out"}, 3.7);tl.to("#s09-again-cam", {scale: 1, duration: 0.7, ease: "power2.inOut"}, 4.05);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s09-again"] = tl;
+    })();
+  </script>
+</template>

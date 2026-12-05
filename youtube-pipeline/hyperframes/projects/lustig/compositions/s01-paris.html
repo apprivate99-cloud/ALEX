@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe0; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #16263f 0%, #060b14 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(91,140,255,.35) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff5468; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe0; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff5468; }
+    .card { position: absolute; background: #f3ead7; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    </style>
+  <div id="root" data-composition-id="s01-paris" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s01-paris-glow"></div>
+    <div class="cam" id="s01-paris-cam">
+
+      <div class="head" id="s01-paris-yr" style="top:300px;font-size:150px"><span class="big" style="font-size:190px;letter-spacing:.04em">PARIS 1925</span></div>
+      <div id="s01-paris-tw" style="position:absolute;left:390px;top:560px;opacity:.35"><svg id="s01-paris-tws" width="300" height="675" viewBox="0 0 400 900">
+      <defs>
+        <linearGradient id="s01-paris-tws-g" x1="0" x2="1"><stop offset="0" stop-color="#7a4527"/><stop offset=".5" stop-color="#d99a62"/><stop offset="1" stop-color="#7a4527"/></linearGradient>
+        <pattern id="s01-paris-tws-p" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0L22 22M22 0L0 22" stroke="rgba(20,10,4,.55)" stroke-width="2.2"/></pattern>
+      </defs>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="url(#s01-paris-tws-g)"/>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="url(#s01-paris-tws-p)"/>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="none" stroke="rgba(255,230,200,.35)" stroke-width="3"/>
+      <rect x="74" y="556" width="252" height="12" fill="#3b2213"/><rect x="132" y="336" width="136" height="10" fill="#3b2213"/>
+      <rect x="184" y="86" width="32" height="8" fill="#3b2213"/>
+    </svg></div>
+      <div class="card" id="s01-paris-paper" style="left:150px;top:600px;width:780px;height:500px;padding:34px 40px">
+        <div style="font:900 64px 'Playfair Display';text-align:center;border-bottom:5px double #1d1a16;padding-bottom:10px">LE QUOTIDIEN</div>
+        <div style="font:700 22px 'Montserrat';letter-spacing:.3em;text-align:center;margin:10px 0 18px">PARIS · MAI 1925</div>
+        <div id="s01-paris-hd" style="font:900 64px 'Playfair Display';line-height:1.02;text-align:center">EIFFEL TOWER RUSTING,<br/><span style="color:#e3263f">TOO COSTLY TO FIX?</span></div>
+        <div style="display:flex;gap:18px;margin-top:22px"><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div></div>
+        <div style="display:flex;gap:18px;margin-top:14px"><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div></div>
+      </div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s01-paris-glow", {x: -60, y: 0}, {x: 60, y: -40, duration: 7.640, ease: "none"}, 0);
+tl.fromTo("#s01-paris-yr", {opacity: 0, y: 30, scale: 1.08, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0);tl.fromTo("#s01-paris-paper", {opacity: 0, y: 260, rotation: 8}, {opacity: 1, y: 0, rotation: -3, duration: .8, ease: "expo.out"}, 3.350);tl.fromTo("#s01-paris-hd", {scale: 1}, {scale: 1.06, duration: .25, ease: "power3.out", yoyo: true, repeat: 1}, 6.020);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01-paris"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,4 @@
+node_modules/
+projects/*/.hyperframes/
+projects/*/assets/*.wav
+__pycache__/

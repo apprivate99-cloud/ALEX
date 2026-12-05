@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe0; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #16263f 0%, #060b14 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(91,140,255,.35) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff5468; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe0; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff5468; }
+    .card { position: absolute; background: #f3ead7; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .note { position: absolute; width: 210px; height: 112px; border-radius: 10px; background: linear-gradient(135deg, #cfe3c4, #9fc39a);
+            border: 5px solid #5f8a5c; box-shadow: 0 10px 24px rgba(0,0,0,.35); color: #2f4f2d; text-align: center; }
+    .note span { display: block; font: 900 46px 'Archivo Black'; margin-top: 8px; }
+    .note b { display: block; font: 900 20px 'Montserrat'; letter-spacing: .2em; }
+</style>
+  <div id="root" data-composition-id="s05-bribe" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s05-bribe-glow"></div>
+    <div class="cam" id="s05-bribe-cam">
+
+      <div class="lbl" id="s05-bribe-tag" style="top:300px"><span class="chip">THE BUYER · ANDRÉ POISSON</span></div>
+      <div id="s05-bribe-pm" style="position:absolute;left:120px;top:560px"><svg id="s05-bribe-pms" width="360" height="414" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#3c4a5e"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s05-bribe-pms-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s05-bribe-pms-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <circle cx="176" cy="232" r="19" fill="none" stroke="#1b1b1b" stroke-width="6"/><circle cx="224" cy="232" r="19" fill="none" stroke="#1b1b1b" stroke-width="6"/><path d="M195 232 L205 232" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="200" cy="172" rx="100" ry="16" fill="#2a2f38"/><path d="M128 172 Q128 92 200 92 Q272 92 272 172 Z" fill="#2a2f38"/>
+    </svg></div>
+      <div id="s05-bribe-q" style="position:absolute;left:150px;top:400px;width:120px;height:120px;border-radius:50%;background:#f3ead7;color:#1d1a16;font:900 90px 'Archivo Black';display:flex;align-items:center;justify-content:center">?</div>
+      <div id="s05-bribe-lm" style="position:absolute;left:600px;top:560px"><svg id="s05-bribe-lms" width="360" height="414" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#22262e"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s05-bribe-lms-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s05-bribe-lms-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 268 Q200 254 232 268 Q200 276 168 268 Z" fill="#2a1d14"/><ellipse cx="200" cy="168" rx="118" ry="20" fill="#15171c"/><path d="M122 168 Q126 92 200 92 Q274 92 278 168 Z" fill="#15171c"/><rect x="124" y="146" width="152" height="18" fill="#b8323f"/>
+    </svg></div>
+      <div id="s05-bribe-env" style="position:absolute;left:330px;top:930px;width:420px;height:230px">
+        <div style="position:absolute;inset:0;background:#efe3c8;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.45)"></div>
+        <div id="s05-bribe-n1" class="note " style="left:40px;top:-60px"><span>1000</span><b>FRANCS</b></div><div id="s05-bribe-n2" class="note " style="left:170px;top:-80px"><span>1000</span><b>FRANCS</b></div>
+        <div style="position:absolute;left:0;right:0;top:0;height:120px;background:#e2d3b2;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:16px 16px 0 0"></div>
+      </div>
+      <div class="lbl" id="s05-bribe-br" style="top:470px;font:900 64px 'Montserrat';color:#ff5468">A BRIBE?</div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s05-bribe-glow", {x: -60, y: 0}, {x: 60, y: -40, duration: 6.000, ease: "none"}, 0);
+tl.fromTo("#s05-bribe-tag", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0);tl.fromTo("#s05-bribe-pm", {opacity: 0, y: 60, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0);tl.fromTo("#s05-bribe-q", {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .45, ease: "back.out(2)"}, 2.040);tl.fromTo("#s05-bribe-lm", {opacity: 0, x: 300}, {opacity: 1, x: 0, duration: .6, ease: "expo.out"}, 3.480);tl.fromTo("#s05-bribe-env", {opacity: 0, x: 420, rotation: 14}, {opacity: 1, x: 0, rotation: -4, duration: .6, ease: "expo.out"}, 4.630);tl.fromTo("#s05-bribe-br", {opacity: 0, scale: 1.5}, {opacity: 1, scale: 1, duration: .3, ease: "expo.out"}, 4.980);tl.set(["#s05-bribe-q", "#s05-bribe-lm", "#s05-bribe-env", "#s05-bribe-br"], {opacity: 0}, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05-bribe"] = tl;
+    })();
+  </script>
+</template>

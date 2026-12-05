@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe0; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #16263f 0%, #060b14 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(91,140,255,.35) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff5468; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe0; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff5468; }
+    .card { position: absolute; background: #f3ead7; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    </style>
+  <div id="root" data-composition-id="s10-outro" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s10-outro-glow"></div>
+    <div class="cam" id="s10-outro-cam">
+
+      <div id="s10-outro-main" style="position:absolute;inset:0">
+        <div class="head" id="s10-outro-q1" style="top:380px;font-size:96px">Would you have</div>
+        <div class="head hl" id="s10-outro-q2" style="top:490px;font-size:116px">FALLEN FOR IT?</div>
+        <div style="position:absolute;left:0;right:0;top:720px;display:flex;justify-content:center;gap:40px">
+          <div id="s10-outro-yes" style="width:300px;padding:30px 0;border-radius:24px;background:#36c47a;color:#08130c;font:900 72px 'Archivo Black';text-align:center">YES</div>
+          <div id="s10-outro-no" style="width:300px;padding:30px 0;border-radius:24px;background:#e3263f;color:#fff;font:900 72px 'Archivo Black';text-align:center">NO</div>
+        </div>
+        <div class="lbl" id="s10-outro-cm" style="top:900px;font-size:40px;color:#f6efe0">TELL ME IN THE COMMENTS</div>
+        <div class="lbl" id="s10-outro-fol" style="top:990px"><span class="chip" style="font-size:38px">FOLLOW FOR MORE FINANCE HISTORY</span></div>
+      </div>
+      <div id="s10-outro-loop" style="position:absolute;inset:0">
+        <div class="bg"></div>
+      <div class="lbl" id="s10-outro-htop" style="top:300px"><span class="chip">PARIS · 1925</span></div>
+      <div class="head" id="s10-outro-hh1" style="top:390px;font-size:74px">This man sold the</div>
+      <div class="head hl" id="s10-outro-hh2" style="top:474px;font-size:108px">EIFFEL TOWER</div>
+      <div id="s10-outro-htw" style="position:absolute;left:330px;top:640px"><svg id="s10-outro-htws" width="420" height="945" viewBox="0 0 400 900">
+      <defs>
+        <linearGradient id="s10-outro-htws-g" x1="0" x2="1"><stop offset="0" stop-color="#7a4527"/><stop offset=".5" stop-color="#d99a62"/><stop offset="1" stop-color="#7a4527"/></linearGradient>
+        <pattern id="s10-outro-htws-p" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0L22 22M22 0L0 22" stroke="rgba(20,10,4,.55)" stroke-width="2.2"/></pattern>
+      </defs>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="url(#s10-outro-htws-g)"/>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="url(#s10-outro-htws-p)"/>
+      <path d="M4 900 Q70 760 88 600 L80 600 L80 560 L108 560 Q128 450 144 360 L138 360 L138 340 L150 340 Q176 200 186 90 L192 90 L192 60 L197 60 L198 0 L202 0 L203 60 L208 60 L208 90 L214 90 Q224 200 250 340 L262 340 L262 360 L256 360 Q272 450 292 560 L320 560 L320 600 L312 600 Q330 760 396 900 L300 900 Q200 650 100 900 Z" fill="none" stroke="rgba(255,230,200,.35)" stroke-width="3"/>
+      <rect x="74" y="556" width="252" height="12" fill="#3b2213"/><rect x="132" y="336" width="136" height="10" fill="#3b2213"/>
+      <rect x="184" y="86" width="32" height="8" fill="#3b2213"/>
+    </svg></div>
+      <div id="s10-outro-hman" style="position:absolute;left:140px;top:820px"><svg id="s10-outro-hmans" width="300" height="345" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#22262e"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s10-outro-hmans-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s10-outro-hmans-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 268 Q200 254 232 268 Q200 276 168 268 Z" fill="#2a1d14"/><ellipse cx="200" cy="168" rx="118" ry="20" fill="#15171c"/><path d="M122 168 Q126 92 200 92 Q274 92 278 168 Z" fill="#15171c"/><rect x="124" y="146" width="152" height="18" fill="#b8323f"/>
+    </svg></div>
+    
+      </div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s10-outro-glow", {x: -60, y: 0}, {x: 60, y: -40, duration: 4.647, ease: "none"}, 0);
+tl.fromTo("#s10-outro-q1", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.000);tl.fromTo("#s10-outro-q2", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.140);tl.fromTo("#s10-outro-yes", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.760);tl.fromTo("#s10-outro-no", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.860);tl.fromTo("#s10-outro-cm", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 1.01);tl.set("#s10-outro-fol", {opacity: 0}, 0);tl.fromTo("#s10-outro-fol", {opacity: 0, scale: .7}, {opacity: 1, scale: 1, duration: .45, ease: "back.out(1.8)"}, 2.010);tl.set("#s10-outro-loop", {opacity: 0}, 0);tl.to("#s10-outro-main", {opacity: 0, filter: "blur(8px)", duration: .22, ease: "power2.in"}, 4.197);tl.to("#s10-outro-loop", {opacity: 1, duration: 0.330, ease: "power2.out"}, 4.277);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s10-outro"] = tl;
+    })();
+  </script>
+</template>

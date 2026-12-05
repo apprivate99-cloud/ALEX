@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe0; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #16263f 0%, #060b14 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(91,140,255,.35) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff5468; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe0; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff5468; }
+    .card { position: absolute; background: #f3ead7; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    </style>
+  <div id="root" data-composition-id="s02-lustig" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s02-lustig-glow"></div>
+    <div class="cam" id="s02-lustig-cam">
+
+      <div class="lbl" id="s02-lustig-tag" style="top:300px"><span class="chip">THE CON MAN</span></div>
+      <div class="head" id="s02-lustig-nm" style="top:380px;font-size:120px">Victor Lustig</div>
+      <div id="s02-lustig-man" style="position:absolute;left:340px;top:560px"><svg id="s02-lustig-mans" width="400" height="460" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#22262e"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s02-lustig-mans-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s02-lustig-mans-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 268 Q200 254 232 268 Q200 276 168 268 Z" fill="#2a1d14"/><ellipse cx="200" cy="168" rx="118" ry="20" fill="#15171c"/><path d="M122 168 Q126 92 200 92 Q274 92 278 168 Z" fill="#15171c"/><rect x="124" y="146" width="152" height="18" fill="#b8323f"/>
+    </svg></div>
+      <div class="card" id="s02-lustig-letter" style="left:190px;top:580px;width:700px;height:560px;padding:40px">
+        <div style="font:900 30px 'Playfair Display';text-align:center;letter-spacing:.06em">MINISTÈRE DES POSTES<br/>ET TÉLÉGRAPHES</div>
+        <div style="height:4px;background:#1d1a16;margin:18px 0 26px"></div>
+        <div style="font:900 40px 'Montserrat';color:#e3263f;text-align:center;letter-spacing:.2em">CONFIDENTIEL</div>
+        <div style="height:12px;background:#c9bfae;border-radius:6px;margin:22px 0px 0 0"></div><div style="height:12px;background:#c9bfae;border-radius:6px;margin:22px 30px 0 0"></div><div style="height:12px;background:#c9bfae;border-radius:6px;margin:22px 60px 0 0"></div><div style="height:12px;background:#c9bfae;border-radius:6px;margin:22px 90px 0 0"></div><div style="height:12px;background:#c9bfae;border-radius:6px;margin:22px 120px 0 0"></div>
+        <svg width="260" height="80" viewBox="0 0 260 80" style="position:absolute;left:60px;bottom:40px"><path id="s02-lustig-sig" d="M5 60 C40 0 60 80 90 40 S140 10 150 50 S210 70 255 20" fill="none" stroke="#1f3a8a" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
+        <div id="s02-lustig-seal" style="position:absolute;right:50px;bottom:30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e04b55,#8f1622);box-shadow:0 8px 18px rgba(0,0,0,.4);color:#ffd9dc;font:900 26px 'Playfair Display';display:flex;align-items:center;justify-content:center;text-align:center">RF</div>
+      </div>
+      <div id="s02-lustig-meet" style="position:absolute;inset:0">
+        <div class="lbl" style="top:470px;font-size:40px;color:#f6efe0">SECRET MEETING · 6 SCRAP DEALERS</div>
+        <div style="position:absolute;left:140px;top:1000px;width:800px;height:120px;border-radius:50%;background:#3a2417;box-shadow:inset 0 -14px 0 #24150c"></div>
+        <div id="s02-lustig-d0" style="position:absolute;left:50px;top:780px"><svg id="s02-lustig-ds0" width="200" height="230" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#3c4a5e"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s02-lustig-ds0-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s02-lustig-ds0-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 268 Q200 254 232 268 Q200 276 168 268 Z" fill="#2a1d14"/><ellipse cx="200" cy="172" rx="100" ry="16" fill="#6a7f9c"/><path d="M128 172 Q128 92 200 92 Q272 92 272 172 Z" fill="#6a7f9c"/>
+    </svg></div><div id="s02-lustig-d1" style="position:absolute;left:220px;top:700px"><svg id="s02-lustig-ds1" width="200" height="230" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#5a3d33"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s02-lustig-ds1-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s02-lustig-ds1-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="172" rx="100" ry="16" fill="#9c6a55"/><path d="M128 172 Q128 92 200 92 Q272 92 272 172 Z" fill="#9c6a55"/>
+    </svg></div><div id="s02-lustig-d2" style="position:absolute;left:440px;top:660px"><svg id="s02-lustig-ds2" width="200" height="230" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#2f4d3f"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s02-lustig-ds2-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s02-lustig-ds2-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 268 Q200 254 232 268 Q200 276 168 268 Z" fill="#2a1d14"/><ellipse cx="200" cy="172" rx="100" ry="16" fill="#5f8f74"/><path d="M128 172 Q128 92 200 92 Q272 92 272 172 Z" fill="#5f8f74"/>
+    </svg></div><div id="s02-lustig-d3" style="position:absolute;left:660px;top:700px"><svg id="s02-lustig-ds3" width="200" height="230" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#4b3a5c"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s02-lustig-ds3-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s02-lustig-ds3-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="172" rx="100" ry="16" fill="#856aa0"/><path d="M128 172 Q128 92 200 92 Q272 92 272 172 Z" fill="#856aa0"/>
+    </svg></div><div id="s02-lustig-d4" style="position:absolute;left:830px;top:780px"><svg id="s02-lustig-ds4" width="200" height="230" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#5c4a2c"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <ellipse id="s02-lustig-ds4-blush1" cx="160" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <ellipse id="s02-lustig-ds4-blush2" cx="240" cy="262" rx="20" ry="11" fill="#ff5a6a" opacity="0"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 268 Q200 254 232 268 Q200 276 168 268 Z" fill="#2a1d14"/><ellipse cx="200" cy="172" rx="100" ry="16" fill="#a58a55"/><path d="M128 172 Q128 92 200 92 Q272 92 272 172 Z" fill="#a58a55"/>
+    </svg></div>
+        <div class="stamp" id="s02-lustig-ts" style="left:250px;top:560px;font-size:84px">TOP SECRET</div>
+      </div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s02-lustig-glow", {x: -60, y: 0}, {x: 60, y: -40, duration: 8.560, ease: "none"}, 0);
+tl.fromTo("#s02-lustig-man", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0);tl.fromTo("#s02-lustig-tag", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.050);tl.fromTo("#s02-lustig-nm", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.170);tl.set("#s02-lustig-letter", {opacity: 0}, 0);tl.to("#s02-lustig-man", {opacity: 0, scale: .9, filter: "blur(10px)", duration: .3, ease: "power3.in"}, 2.480);tl.fromTo("#s02-lustig-letter", {opacity: 0, y: 200, rotation: -6}, {opacity: 1, y: 0, rotation: 2, duration: .7, ease: "expo.out"}, 2.580);tl.to("#s02-lustig-sig", {strokeDashoffset: 0, duration: .8, ease: "power2.inOut"}, 3.080);tl.fromTo("#s02-lustig-seal", {opacity: 0, scale: 2}, {opacity: 1, scale: 1, duration: .22, ease: "power4.in"}, 3.780);tl.set("#s02-lustig-meet", {opacity: 0}, 0);tl.to(["#s02-lustig-letter", "#s02-lustig-tag", "#s02-lustig-nm"], {opacity: 0, y: -40, filter: "blur(10px)", duration: .3, ease: "power3.in"}, 4.240);tl.to("#s02-lustig-meet", {opacity: 1, duration: .2}, 4.440);tl.fromTo("#s02-lustig-d0", {opacity: 0, y: 80}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.5)"}, 4.490);tl.fromTo("#s02-lustig-d1", {opacity: 0, y: 80}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.5)"}, 4.610);tl.fromTo("#s02-lustig-d2", {opacity: 0, y: 80}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.5)"}, 4.730);tl.fromTo("#s02-lustig-d3", {opacity: 0, y: 80}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.5)"}, 4.850);tl.fromTo("#s02-lustig-d4", {opacity: 0, y: 80}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.5)"}, 4.970);tl.set("#s02-lustig-ts", {opacity: 0}, 0);tl.fromTo("#s02-lustig-ts", {opacity: 0, scale: 2.4, rotation: -16}, {opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in"}, 7.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02-lustig"] = tl;
+    })();
+  </script>
+</template>

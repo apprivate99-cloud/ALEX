@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe0; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #16263f 0%, #060b14 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(91,140,255,.35) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff5468; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe0; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff5468; }
+    .card { position: absolute; background: #f3ead7; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .note { position: absolute; width: 210px; height: 112px; border-radius: 10px; background: linear-gradient(135deg, #cfe3c4, #9fc39a);
+            border: 5px solid #5f8a5c; box-shadow: 0 10px 24px rgba(0,0,0,.35); color: #2f4f2d; text-align: center; }
+    .note span { display: block; font: 900 46px 'Archivo Black'; margin-top: 8px; }
+    .note b { display: block; font: 900 20px 'Montserrat'; letter-spacing: .2em; }
+</style>
+  <div id="root" data-composition-id="s07-flee" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s07-flee-glow"></div>
+    <div class="cam" id="s07-flee-cam">
+
+      <div class="lbl" id="s07-flee-tag" style="top:300px"><span class="chip">HE PAYS</span></div>
+      <div class="card" id="s07-flee-map" style="left:110px;top:440px;width:860px;height:680px;background:#14243a;border:4px solid #ff546855;overflow:hidden">
+        <div style="position:absolute;inset:0;background-image:radial-gradient(#ffffff22 2px, transparent 2px);background-size:34px 34px"></div>
+      </div>
+      <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><path id="s07-flee-route" d="M250 900 Q540 560 830 700" fill="none" stroke="#ff5468" stroke-width="8" stroke-dasharray="20 16" pathLength="1000" stroke-dashoffset="1000"/></svg>
+      <div id="s07-flee-p1" style="position:absolute;left:220px;top:870px;width:60px;height:60px;border-radius:50%;background:#f6efe0;border:10px solid #e3263f"></div>
+      <div class="lbl" id="s07-flee-l1" style="top:950px;left:-560px;font-size:44px">PARIS</div>
+      <div id="s07-flee-p2" style="position:absolute;left:800px;top:670px;width:60px;height:60px;border-radius:50%;background:#f6efe0;border:10px solid #36c47a"></div>
+      <div class="lbl" id="s07-flee-l2" style="top:560px;left:560px;font-size:44px">VIENNA</div>
+      <div id="s07-flee-case" style="position:absolute;left:170px;top:760px"><svg id="s07-flee-cs" width="160" height="128" viewBox="0 0 200 160">
+      <path d="M70 30 Q70 8 100 8 Q130 8 130 30" fill="none" stroke="#3a2416" stroke-width="12"/>
+      <rect x="6" y="28" width="188" height="128" rx="18" fill="#8a4f2a"/><rect x="6" y="28" width="188" height="128" rx="18" fill="none" stroke="#5a2f17" stroke-width="6"/>
+      <rect x="46" y="28" width="16" height="128" fill="#5a2f17"/><rect x="138" y="28" width="16" height="128" fill="#5a2f17"/>
+      <rect x="88" y="80" width="24" height="18" rx="4" fill="#e3c27a"/>
+    </svg></div>
+      <div id="s07-flee-n1" class="note fly" style="left:640px;top:600px"><span>1000</span><b>FRANCS</b></div><div id="s07-flee-n2" class="note fly" style="left:700px;top:560px"><span>1000</span><b>FRANCS</b></div><div id="s07-flee-n3" class="note fly" style="left:760px;top:620px"><span>1000</span><b>FRANCS</b></div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s07-flee-glow", {x: -60, y: 0}, {x: 60, y: -40, duration: 4.600, ease: "none"}, 0);
+tl.fromTo("#s07-flee-tag", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0);tl.fromTo("#s07-flee-map", {opacity: 0, y: 40, scale: 0.97, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 0);tl.fromTo("#s07-flee-p1", {opacity: 0, y: 0, scale: 0.5, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.2);tl.fromTo("#s07-flee-l1", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.3);tl.to("#s07-flee-route", {strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut"}, 1.620);tl.fromTo("#s07-flee-case", {x: 0, y: 0, rotation: -8}, {keyframes: [{x: 290, y: -260, rotation: 6, duration: .6, ease: "power1.in"}, {x: 580, y: -150, rotation: -4, duration: .6, ease: "power1.out"}]}, 1.620);tl.set(["#s07-flee-p2", "#s07-flee-l2"], {opacity: 0}, 0);tl.fromTo("#s07-flee-p2", {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .4, ease: "back.out(2)"}, 2.620);tl.fromTo("#s07-flee-l2", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: .4, ease: "expo.out"}, 2.670);tl.set(".fly", {opacity: 0}, 0);tl.fromTo("#s07-flee-n1", {opacity: 0, y: 60, rotation: 0, scale: .5}, {opacity: 1, y: -200, rotation: -25, scale: .8, duration: .8, ease: "power2.out"}, 3.720);tl.fromTo("#s07-flee-n2", {opacity: 0, y: 60, rotation: 0, scale: .5}, {opacity: 1, y: -240, rotation: 25, scale: .8, duration: .8, ease: "power2.out"}, 3.820);tl.fromTo("#s07-flee-n3", {opacity: 0, y: 60, rotation: 0, scale: .5}, {opacity: 1, y: -280, rotation: -25, scale: .8, duration: .8, ease: "power2.out"}, 3.920);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07-flee"] = tl;
+    })();
+  </script>
+</template>
