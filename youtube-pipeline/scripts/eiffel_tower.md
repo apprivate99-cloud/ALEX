@@ -38,3 +38,13 @@ Would you have fallen for it? Follow for more finance history.
     cd youtube-pipeline/hyperframes
     ffmpeg -i ../narration/eiffel_tower.mp3 -af atempo=1.15 -ar 24000 -ac 1 /tmp/eiffel_1.15x.wav
     python3 build_story.py lustig /tmp/eiffel_1.15x.wav --render ../videos/eiffel_tower_archer.mp4
+
+## Upload copy (eiffel_tower_archer.mp4)
+YouTube title: He sold the Eiffel Tower… and the buyer never told police 🗼 #shorts
+
+YouTube description:
+In 1925, con man Victor Lustig posed as a government official and "sold" the Eiffel Tower for scrap. The buyer was too embarrassed to go to the police, so Lustig came back and tried to sell it again. Would you have fallen for it? Tell me in the comments. Follow Doolian Dollars for more finance history.
+#shorts #history #scam #finance #paris
+
+TikTok description:
+He sold the Eiffel Tower 🗼 and the buyer never told the police. Would you have fallen for it? 👇 Follow for more finance history #history #scam #finance #paris #learnontiktok

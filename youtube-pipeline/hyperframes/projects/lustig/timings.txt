@@ -1,11 +1,11 @@
-  0.00-  5.34  hook       This man sold the Eiffel Tower for scrap. And the buyer never went to the police.
-  5.34- 12.98  paris      Paris, nineteen twenty five. Con man Victor Lustig reads that the tower is rusting, and costly to repair.
- 12.98- 21.54  lustig     So he poses as a government official, forges official letters, and invites six scrap dealers to a secret meeting at a luxury hotel.
- 21.54- 28.30  pitch      His pitch? The city will tear the tower down, and the best bid wins seven thousand tonnes of iron.
- 28.30- 30.62  genius     But here's the genius part.
- 30.62- 36.62  bribe      One dealer, Andre Poisson, seems unsure. So Lustig hints that he wants a bribe.
- 36.62- 41.34  convinced  Now Poisson is convinced. Who would fake asking for a bribe?
- 41.34- 45.94  flee       He pays. Lustig flees to Vienna with a suitcase of cash.
- 45.94- 50.06  embarrassed And Poisson? He's too embarrassed to tell the police.
- 50.06- 54.66  again      A month later, Lustig came back, and tried to sell it again.
- 54.66- 59.31  outro      Would you have fallen for it? Follow for more finance history.
+  0.00-  5.06  hook       This man sold the Eiffel Tower for scrap. And the buyer never went to the police.
+  5.06- 11.90  paris      Paris, nineteen twenty five. Con man Victor Lustig reads that the tower is rusting, and costly to repair.
+ 11.90- 19.62  lustig     So he poses as a government official, forges official letters, and invites six scrap dealers to a secret meeting at a luxury hotel.
+ 19.62- 25.58  pitch      His pitch? The city will tear the tower down, and the best bid wins seven thousand tonnes of iron.
+ 25.58- 27.46  genius     But here's the genius part.
+ 27.46- 33.14  bribe      One dealer, Andre Poisson, seems unsure. So Lustig hints that he wants a bribe.
+ 33.14- 37.02  convinced  Now Poisson is convinced. Who would fake asking for a bribe?
+ 37.02- 40.82  flee       He pays. Lustig flees to Vienna with a suitcase of cash.
+ 40.82- 43.94  embarrassed And Poisson? He's too embarrassed to tell the police.
+ 43.94- 47.50  again      A month later, Lustig came back, and tried to sell it again.
+ 47.50- 50.87  outro      Would you have fallen for it? Follow for more finance history.
