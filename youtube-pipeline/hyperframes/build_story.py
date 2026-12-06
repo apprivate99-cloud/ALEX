@@ -17,7 +17,7 @@ SRC = os.path.join(HERE, "..", "src")
 sys.path.insert(0, SRC); sys.path.insert(0, HERE)
 from engine import tts, word_times, SR          # noqa: E402  (existing pipeline: voice + word timings)
 from engine2 import sfx as synth_sfx, music     # noqa: E402
-import scenes                                    # noqa: E402
+import scenes, scenes2                           # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 
@@ -91,7 +91,7 @@ def build(key, narr, out_dir):
         bw = words[first[k]: first[k] + len(b["say"].split())]
         bt = [t - starts[k] for t in wt[first[k]: first[k] + len(bw)]]
         cx = scenes.Ctx(sid, bw, bt, ends[k] - starts[k], pal, story, k == len(beats) - 1)
-        html, cues = getattr(scenes, b["scene"])(b, cx)
+        html, cues = getattr(scenes2, b["scene"], None)(b, cx) if hasattr(scenes2, b["scene"]) else getattr(scenes, b["scene"])(b, cx)
         with open(os.path.join(out_dir, "compositions", f"{sid}.html"), "w") as f: f.write(html)
         hosts.append(f'      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" '
                      f'data-start="{starts[k]:.3f}" data-duration="{ends[k] - starts[k]:.3f}" data-track-index="1" '

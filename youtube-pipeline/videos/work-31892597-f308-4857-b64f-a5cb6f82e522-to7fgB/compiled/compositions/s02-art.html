@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f1e6; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #0f3326 0%, #03110c 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(80,220,150,.25) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #5ee39a; color: #062012; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f4f1e6; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #5ee39a; }
+    .card { position: absolute; background: #f1e6cc; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s02-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s02-art-glow"></div>
+    <div class="cam" id="s02-art-cam">
+<div class="lbl" id="s02-art-chip" style="top:330px"><span class="chip">HIS 'SECRET'</span></div><div id="s02-art-art" style="position:absolute;inset:0">
+      <div class="lbl" id="s02-art-a-l1" style="top:610px;left:-280px;font-size:44px">ABROAD</div>
+      <div class="lbl" id="s02-art-a-l2" style="top:610px;left:280px;font-size:44px">AMERICA</div>
+      <div id="s02-art-a-cp" style="position:absolute;left:120px;top:720px"><div id="s02-art-a-cps" style="position:absolute;width:360px;height:223px;background:#f3ead7;border-radius:10px;
+      box-shadow:0 22px 44px rgba(0,0,0,.45);outline:6px dashed #f3ead7;outline-offset:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2f6fb0;text-align:center">
+      <div style="font:900 31px 'Montserrat';letter-spacing:.06em">INTERNATIONAL</div>
+      <div style="font:900 40px 'Playfair Display'">REPLY COUPON</div>
+      <div style="margin-top:10px;width:70%;height:6px;background:#2f6fb0;opacity:.5"></div></div></div>
+      <div id="s02-art-a-arrow" style="position:absolute;left:470px;top:820px;font:900 120px 'Archivo Black';color:#7fe0a8">➜</div>
+      <div id="s02-art-a-cash" style="position:absolute;left:640px;top:760px"><svg id="s02-art-a-cs" width="320" height="208" viewBox="0 0 290 195"><rect x="10" y="150" width="270" height="40" rx="6" fill="#7fb07a" stroke="#3f6b3c" stroke-width="5"/><rect x="120" y="150" width="50" height="40" fill="#c94a52"/><rect x="16" y="116" width="270" height="40" rx="6" fill="#7fb07a" stroke="#3f6b3c" stroke-width="5"/><rect x="120" y="116" width="50" height="40" fill="#c94a52"/><rect x="10" y="82" width="270" height="40" rx="6" fill="#7fb07a" stroke="#3f6b3c" stroke-width="5"/><rect x="120" y="82" width="50" height="40" fill="#c94a52"/><rect x="16" y="48" width="270" height="40" rx="6" fill="#7fb07a" stroke="#3f6b3c" stroke-width="5"/><rect x="120" y="48" width="50" height="40" fill="#c94a52"/></svg></div>
+      <div class="lbl" id="s02-art-a-cheap" style="top:1010px;left:-280px;font-size:40px;color:#7fe0a8">BUY CHEAP</div>
+      <div class="lbl" id="s02-art-a-more" style="top:1010px;left:280px;font-size:40px;color:#7fe0a8">CASH IN</div>
+    </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s02-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s02-art-a-cp", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s02-art-a-l1", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.1);tl.set(["#s02-art-a-arrow", "#s02-art-a-cash", "#s02-art-a-l2", "#s02-art-a-more", "#s02-art-a-cheap"], {opacity: 0}, 0);tl.fromTo("#s02-art-a-cheap", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 3.9);tl.fromTo("#s02-art-a-arrow", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: .4, ease: "expo.out"}, 4.260);tl.fromTo("#s02-art-a-cash", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 4.46);tl.fromTo("#s02-art-a-l2", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 4.46);tl.fromTo("#s02-art-a-more", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 4.56);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02-art"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #eef4fb; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #1d3247 0%, #050b12 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(120,180,255,.22) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff8a4c; color: #2a0f02; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #eef4fb; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff8a4c; }
+    .card { position: absolute; background: #eef2f6; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s05-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s05-art-glow"></div>
+    <div class="cam" id="s05-art-cam">
+<div id="s05-art-art" style="position:absolute;inset:0">
+      <div class="lbl" style="top:620px;font-size:44px">AMERICAN EXPRESS SHARES</div>
+      <div id="s05-art-a-ch" style="position:absolute;left:160px;top:700px"><svg id="s05-art-a-chs" width="760" height="480" viewBox="0 0 760 480"><line x1="0" x2="760" y1="0" y2="0" stroke="rgba(255,255,255,.12)" stroke-width="2"/><line x1="0" x2="760" y1="120" y2="120" stroke="rgba(255,255,255,.12)" stroke-width="2"/><line x1="0" x2="760" y1="240" y2="240" stroke="rgba(255,255,255,.12)" stroke-width="2"/><line x1="0" x2="760" y1="360" y2="360" stroke="rgba(255,255,255,.12)" stroke-width="2"/><line x1="0" x2="760" y1="480" y2="480" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+      <path id="s05-art-a-chs-ln" d="M0 96 L228 58 L380 86 L471 96 L608 408 L760 432" fill="none" stroke="#e3263f" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg></div>
+    </div><div id="s05-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:1210px"><span class="stamp" style="position:static;display:inline-block;font-size:84px;border-color:#e3263f;color:#e3263f">SHARES CRASH</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s05-art-a-ch", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 0.05);tl.to("#s05-art-a-chs-ln", {strokeDashoffset: 0, duration: 3.34, ease: "power2.in"}, 0.2);tl.set("#s05-art-co0", {opacity: 0}, 0);tl.fromTo("#s05-art-co0", {opacity: 0, scale: 2.4, rotation: -16}, {opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in"}, 3.54);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05-art"] = tl;
+    })();
+  </script>
+</template>

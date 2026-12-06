@@ -1,0 +1,381 @@
+"""Illustration library for story shorts. Every art function is art_<name>(cx, b, P) -> (html, js, cues).
+
+P(name) gives a unique element id. Coordinates are the full 1080x1920 frame.
+Picture zone: about y 600-1250, centred on x 540. Full-bleed arts may cover the whole frame.
+Times come from the narration: cx.t("word") is when the narrator says that word (scene-local seconds).
+"""
+from scenes import blur_in, slam, NOTE_CSS, note_html
+
+
+def T(cx, b, key, default):
+    """Scene-local time of the word named by b[key], else `default` seconds."""
+    return cx.t(b[key]) if b.get(key) else default
+
+
+# ------------------------------------------------------------------ primitives
+def person(id_, w=340, coat="#22262e", skin="#e7c39c", hat="fedora", hatc="#15171c", band="#b8323f",
+           glasses=False, tache=True, tie="#c8323f", hair="#2a1d14"):
+    h = w * 460 / 400
+    hats = {
+        "fedora": f'<ellipse cx="200" cy="168" rx="118" ry="20" fill="{hatc}"/><path d="M122 168 Q126 92 200 92 Q274 92 278 168 Z" fill="{hatc}"/><rect x="124" y="146" width="152" height="18" fill="{band}"/>',
+        "bowler": f'<ellipse cx="200" cy="172" rx="100" ry="16" fill="{hatc}"/><path d="M128 172 Q128 92 200 92 Q272 92 272 172 Z" fill="{hatc}"/>',
+        "boater": f'<ellipse cx="200" cy="170" rx="128" ry="18" fill="{hatc}"/><rect x="132" y="112" width="136" height="58" rx="8" fill="{hatc}"/><rect x="132" y="140" width="136" height="16" fill="{band}"/>',
+        "beret": f'<ellipse cx="188" cy="166" rx="96" ry="36" fill="{hatc}"/><circle cx="186" cy="130" r="9" fill="{hatc}"/>',
+        "none": f'<path d="M136 214 Q138 150 200 148 Q262 150 264 214 Q240 180 200 180 Q160 180 136 214 Z" fill="{hair}"/>',
+    }
+    gl = ('<circle cx="176" cy="232" r="19" fill="none" stroke="#1b1b1b" stroke-width="6"/><circle cx="224" cy="232" r="19" fill="none" stroke="#1b1b1b" stroke-width="6"/>'
+          '<path d="M195 232 L205 232" stroke="#1b1b1b" stroke-width="6"/>') if glasses else \
+         ('<path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/>'
+          '<path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/>')
+    ts = '<path d="M164 266 Q200 250 236 266 Q200 278 164 266 Z" fill="#2a1d14"/>' if tache else '<path d="M178 274 Q200 284 222 274" stroke="#8a4a3a" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    return f"""<svg id="{id_}" width="{w}" height="{h:.0f}" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="{coat}"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="{tie}"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="{skin}"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="{skin}"/>
+      {gl}{ts}{hats[hat]}
+    </svg>"""
+
+
+def mini(id_, w=110, col="#5f7a9a", skin="#e7c39c"):
+    """Small figure for crowds."""
+    return f"""<svg id="{id_}" width="{w}" height="{w * 1.3:.0f}" viewBox="0 0 100 130"><circle cx="50" cy="34" r="24" fill="{skin}"/>
+      <path d="M8 130 Q12 70 50 66 Q88 70 92 130 Z" fill="{col}"/></svg>"""
+
+
+def cash_stack(id_, w=300, n=4):
+    rows = "".join(f'<rect x="{10 + (k % 2) * 6}" y="{150 - k * 34}" width="270" height="40" rx="6" fill="#7fb07a" stroke="#3f6b3c" stroke-width="5"/>'
+                   f'<rect x="120" y="{150 - k * 34}" width="50" height="40" fill="#c94a52"/>' for k in range(n))
+    return f'<svg id="{id_}" width="{w}" height="{w * 0.65:.0f}" viewBox="0 0 290 195">{rows}</svg>'
+
+
+def coupon(id_, w=420, top="INTERNATIONAL", sub="REPLY COUPON", col="#2f6fb0"):
+    return f"""<div id="{id_}" style="position:absolute;width:{w}px;height:{w * .62:.0f}px;background:#f3ead7;border-radius:10px;
+      box-shadow:0 22px 44px rgba(0,0,0,.45);outline:6px dashed #f3ead7;outline-offset:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:{col};text-align:center">
+      <div style="font:900 {w * .085:.0f}px 'Montserrat';letter-spacing:.06em">{top}</div>
+      <div style="font:900 {w * .11:.0f}px 'Playfair Display'">{sub}</div>
+      <div style="margin-top:10px;width:70%;height:6px;background:{col};opacity:.5"></div></div>"""
+
+
+def newspaper(id_, w, title, headline, red_line="", date=""):
+    return f"""<div class="card" id="{id_}" style="width:{w}px;padding:34px 40px">
+        <div style="font:900 60px 'Playfair Display';text-align:center;border-bottom:5px double #1d1a16;padding-bottom:8px">{title}</div>
+        <div style="font:700 22px 'Montserrat';letter-spacing:.3em;text-align:center;margin:10px 0 16px">{date}</div>
+        <div style="font:900 70px 'Playfair Display';line-height:1.02;text-align:center">{headline}{'<br/><span style="color:#d4243c">' + red_line + '</span>' if red_line else ''}</div>
+        {''.join('<div style="display:flex;gap:18px;margin-top:16px">' + ''.join('<div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div>' for _ in range(3)) + '</div>' for _ in range(2))}
+      </div>"""
+
+
+def frame_painting(id_, w=520):
+    h = w * 1.25
+    return f"""<svg id="{id_}" width="{w}" height="{h:.0f}" viewBox="0 0 400 500">
+      <defs><linearGradient id="{id_}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b866"/><stop offset=".5" stop-color="#8f6424"/><stop offset="1" stop-color="#d9a955"/></linearGradient>
+      <radialGradient id="{id_}-b" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#4a4a3a"/><stop offset="1" stop-color="#151510"/></radialGradient></defs>
+      <rect x="0" y="0" width="400" height="500" rx="10" fill="url(#{id_}-f)"/><rect x="26" y="26" width="348" height="448" fill="#5a3d16"/>
+      <rect x="40" y="40" width="320" height="420" fill="url(#{id_}-b)"/>
+      <path d="M90 460 Q110 330 200 318 Q290 330 310 460 Z" fill="#c9a24a"/>
+      <ellipse cx="205" cy="250" rx="58" ry="72" fill="#e6c9a5"/>
+      <path d="M140 250 Q138 160 210 158 Q272 162 268 236 Q250 196 205 196 Q160 200 150 270 Z" fill="#2f5fa8"/>
+      <path d="M262 190 Q300 150 282 120 Q252 150 246 186 Z" fill="#e8c35a"/>
+      <circle cx="160" cy="292" r="7" fill="#f6f2e6"/>
+      <path d="M186 246 Q194 242 202 246" stroke="#3a2a1f" stroke-width="4" fill="none"/><path d="M216 246 Q224 242 232 246" stroke="#3a2a1f" stroke-width="4" fill="none"/>
+      <path d="M200 290 Q210 296 222 290" stroke="#a5523f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>"""
+
+
+def easel(id_, w=420):
+    return f"""<svg id="{id_}" width="{w}" height="{w * 1.3:.0f}" viewBox="0 0 400 520">
+      <path d="M200 20 L60 520 M200 20 L340 520 M200 20 L200 520" stroke="#7a4b2a" stroke-width="16" stroke-linecap="round"/>
+      <rect x="70" y="80" width="260" height="300" fill="#f1e8d6" stroke="#5a3a20" stroke-width="8"/>
+      <rect x="60" y="376" width="280" height="18" fill="#5a3a20"/></svg>"""
+
+
+def tank(id_, w=420, water=0.82, oil_col="#e09a3c", water_col="#3f86c9", cut=True):
+    """Oil storage tank. With cut=True a cutaway shows the oil layer on top and water underneath."""
+    H, top = 520, 70
+    body = H - top - 20
+    wy = top + body * (1 - water)
+    inner = (f'<rect id="{id_}-oil" x="70" y="{top + 30}" width="260" height="{body - 30}" fill="{oil_col}"/>'
+             f'<rect id="{id_}-water" x="70" y="{wy:.0f}" width="260" height="{top + body - wy:.0f}" fill="{water_col}"/>'
+             f'<path d="M70 {wy:.0f} Q135 {wy - 10:.0f} 200 {wy:.0f} T330 {wy:.0f}" stroke="#bfe3ff" stroke-width="5" fill="none" id="{id_}-line"/>') if cut else ""
+    return f"""<svg id="{id_}" width="{w}" height="{w * H / 400:.0f}" viewBox="0 0 400 {H}">
+      <defs><linearGradient id="{id_}-s" x1="0" x2="1"><stop offset="0" stop-color="#6d7a88"/><stop offset=".45" stop-color="#c9d3dc"/><stop offset="1" stop-color="#5b6672"/></linearGradient>
+      <clipPath id="{id_}-c"><rect x="70" y="{top + 30}" width="260" height="{body - 30}"/></clipPath></defs>
+      <rect x="40" y="{top}" width="320" height="{body}" fill="url(#{id_}-s)"/>
+      <ellipse cx="200" cy="{top}" rx="160" ry="34" fill="#dfe6ec"/><ellipse cx="200" cy="{top + body}" rx="160" ry="34" fill="#5b6672"/>
+      {''.join(f'<path d="M40 {top + 80 * k} Q200 {top + 80 * k + 34} 360 {top + 80 * k}" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/>' for k in range(1, 6))}
+      <g clip-path="url(#{id_}-c)" id="{id_}-cut">{inner}</g>
+      {'<rect x="70" y="' + str(top + 30) + '" width="260" height="' + str(body - 30) + '" fill="none" stroke="#2b333b" stroke-width="8" stroke-dasharray="18 12"/>' if cut else ''}
+    </svg>"""
+
+
+def chart(id_, w=760, h=440, pts=((0, .2), (.3, .3), (.55, .25), (.7, .85), (1, .9)), col="#e3263f"):
+    path = " ".join(f"{'M' if k == 0 else 'L'}{x * w:.0f} {y * h:.0f}" for k, (x, y) in enumerate(pts))
+    grid = "".join(f'<line x1="0" x2="{w}" y1="{h * k / 4:.0f}" y2="{h * k / 4:.0f}" stroke="rgba(255,255,255,.12)" stroke-width="2"/>' for k in range(5))
+    return f"""<svg id="{id_}" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{grid}
+      <path id="{id_}-ln" d="{path}" fill="none" stroke="{col}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>"""
+
+
+def bars(id_, w=520, h=640):
+    rods = "".join(f'<rect x="{30 + k * (w - 60) / 6:.0f}" y="0" width="22" height="{h}" rx="10" fill="#7d8792"/>' for k in range(7))
+    return f'<svg id="{id_}" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect x="0" y="40" width="{w}" height="26" fill="#5b6672"/><rect x="0" y="{h - 66}" width="{w}" height="26" fill="#5b6672"/>{rods}</svg>'
+
+
+def gavel(id_, w=360):
+    return f"""<svg id="{id_}" width="{w}" height="{w * .8:.0f}" viewBox="0 0 360 290">
+      <g id="{id_}-head"><rect x="40" y="30" width="200" height="90" rx="20" fill="#7a4b2a" transform="rotate(-25 140 75)"/>
+      <rect x="160" y="90" width="170" height="26" rx="12" fill="#5a3a20" transform="rotate(-25 140 75)"/></g>
+      <rect x="40" y="240" width="280" height="40" rx="12" fill="#5a3a20"/></svg>"""
+
+
+def officer_cap(id_, w=360):
+    return f"""<svg id="{id_}" width="{w}" height="{w * .6:.0f}" viewBox="0 0 360 216">
+      <path d="M30 120 Q40 20 180 14 Q320 20 330 120 Z" fill="#9aa39a"/><rect x="40" y="110" width="280" height="40" fill="#3b403b"/>
+      <path d="M60 150 Q180 220 300 150 Z" fill="#1d201d"/><path d="M90 128 L270 128" stroke="#c9a24a" stroke-width="8"/></svg>"""
+
+
+# ------------------------------------------------------------------ arts: Charles Ponzi
+def art_ponzi_hero(cx, b, P):
+    html = f"""
+      <div id="{P('sky')}" style="position:absolute;inset:0;background:linear-gradient(180deg,#0e3a2c 0%,#072019 55%,#03100b 100%)"></div>
+      <div id="{P('rays')}" style="position:absolute;left:-460px;top:180px;width:2000px;height:2000px;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(120,230,170,.10) 0deg 8deg,rgba(0,0,0,0) 8deg 18deg)"></div>
+      <div id="{P('cash')}" style="position:absolute;left:0;right:0;top:1130px;display:flex;justify-content:center;gap:10px">{cash_stack(P('c1'), 320, 5)}{cash_stack(P('c2'), 320, 6)}{cash_stack(P('c3'), 320, 4)}</div>
+      <div id="{P('man')}" style="position:absolute;left:190px;top:600px">{person(P('ms'), 700, coat="#2b2f38", hat="boater", hatc="#d8c08f", band="#20252c")}</div>
+    """
+    js = (f'tl.fromTo({cx.q(P("rays")[len(cx.sid) + 1:])}, {{rotation: 0}}, {{rotation: 12, duration: {cx.dur:.2f}, ease: "none"}}, 0);'
+          f'tl.fromTo({cx.q(P("man")[len(cx.sid) + 1:])}, {{scale: 1.08, y: 20}}, {{scale: 1, y: 0, duration: 1.4, ease: "power3.out"}}, 0);')
+    return html, js, []
+
+
+def art_boston_ad(cx, b, P):
+    t50, t45 = T(cx, b, "w50", 1.2), T(cx, b, "w45", 2.0)
+    html = f"""
+      <div id="{P('ad')}" class="card" style="left:120px;top:560px;width:840px;height:700px;padding:40px;text-align:center;background:#f1e6cc">
+        <div style="font:900 34px 'Montserrat';letter-spacing:.3em;color:#7a2a2a">BOSTON · 1920</div>
+        <div style="font:900 64px 'Playfair Display';margin-top:14px">INVEST NOW</div>
+        <div id="{P('n50')}" style="font:400 260px 'League Gothic';line-height:.9;color:#c8233b;margin-top:10px">50%</div>
+        <div style="font:900 48px 'Montserrat'">PROFIT IN</div>
+        <div id="{P('n45')}" style="font:400 150px 'League Gothic';line-height:.95;color:#1d1a16">45 DAYS</div>
+      </div>
+    """
+    js = (f'tl.fromTo({cx.q(P("ad")[len(cx.sid) + 1:])}, {{opacity: 0, y: 220, rotation: 6}}, {{opacity: 1, y: 0, rotation: -2, duration: .8, ease: "expo.out"}}, 0.05);'
+          f'tl.fromTo({cx.q(P("n50")[len(cx.sid) + 1:])}, {{scale: .4, opacity: 0}}, {{scale: 1, opacity: 1, duration: .45, ease: "back.out(1.8)"}}, {t50:.3f});'
+          f'tl.fromTo({cx.q(P("n45")[len(cx.sid) + 1:])}, {{scale: .4, opacity: 0}}, {{scale: 1, opacity: 1, duration: .45, ease: "back.out(1.8)"}}, {t45:.3f});')
+    return html, js, [(t50, "pop"), (t45, "pop")]
+
+
+def art_coupons(cx, b, P):
+    ta, ts = T(cx, b, "w_abroad", 1.4), T(cx, b, "w_swap", 2.4)
+    html = f"""
+      <div class="lbl" id="{P('l1')}" style="top:610px;left:-280px;font-size:44px">ABROAD</div>
+      <div class="lbl" id="{P('l2')}" style="top:610px;left:280px;font-size:44px">AMERICA</div>
+      <div id="{P('cp')}" style="position:absolute;left:120px;top:720px">{coupon(P('cps'), 360)}</div>
+      <div id="{P('arrow')}" style="position:absolute;left:470px;top:820px;font:900 120px 'Archivo Black';color:#7fe0a8">➜</div>
+      <div id="{P('cash')}" style="position:absolute;left:640px;top:760px">{cash_stack(P('cs'), 320, 4)}</div>
+      <div class="lbl" id="{P('cheap')}" style="top:1010px;left:-280px;font-size:40px;color:#7fe0a8">BUY CHEAP</div>
+      <div class="lbl" id="{P('more')}" style="top:1010px;left:280px;font-size:40px;color:#7fe0a8">CASH IN</div>
+    """
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    js = (blur_in(q("cp"), 0.05, .6) + blur_in(q("l1"), 0.1, .4, 10)
+          + f'tl.set([{q("arrow")}, {q("cash")}, {q("l2")}, {q("more")}, {q("cheap")}], {{opacity: 0}}, 0);'
+          + blur_in(q("cheap"), ta, .4, 10)
+          + f'tl.fromTo({q("arrow")}, {{opacity: 0, x: -60}}, {{opacity: 1, x: 0, duration: .4, ease: "expo.out"}}, {ts - 0.2:.3f});'
+          + blur_in(q("cash"), ts, .5) + blur_in(q("l2"), ts, .4, 10) + blur_in(q("more"), ts + .1, .4, 10))
+    return html, js, [(ts, "coin")]
+
+
+def art_money_flow(cx, b, P):
+    tn = T(cx, b, "w_new", 1.2)
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    old = "".join(f'<div id="{P(f"o{k}")}" style="position:absolute;left:{330 + k * 160}px;top:600px">{mini(P(f"os{k}"), 120, "#4a6b8a")}</div>' for k in range(3))
+    new = "".join(f'<div id="{P(f"n{k}")}" style="position:absolute;left:{150 + k * 160}px;top:1030px">{mini(P(f"ns{k}"), 110, "#3f8a62")}</div>' for k in range(5))
+    coins = "".join(f'<div id="{P(f"c{k}")}" class="coin" style="position:absolute;left:{210 + k * 160}px;top:1000px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfeacb,#3f8a62);border:5px solid #2a5e43;font:900 30px Montserrat;color:#103a24;display:flex;align-items:center;justify-content:center">$</div>' for k in range(5))
+    html = f"""
+      <div class="lbl" id="{P('lo')}" style="top:780px;font-size:40px">OLD INVESTORS</div>
+      {old}
+      <div id="{P('ar')}" style="position:absolute;left:470px;top:840px;font:900 150px 'Archivo Black';color:#7fe0a8;line-height:1">⬆</div>
+      {new}{coins}
+      <div class="lbl" id="{P('ln')}" style="top:1200px;font-size:40px">NEW INVESTORS</div>
+    """
+    js = ("".join(blur_in(q(f"o{k}"), 0.05 + k * .08, .5) for k in range(3)) + blur_in(q("lo"), .2, .4, 10)
+          + f'tl.set([{",".join(q(f"n{k}") for k in range(5))}, {q("ln")}, {q("ar")}], {{opacity: 0}}, 0); tl.set(".coin", {{opacity: 0}}, 0);'
+          + "".join(blur_in(q(f"n{k}"), tn + k * .07, .5) for k in range(5)) + blur_in(q("ln"), tn + .2, .4, 10)
+          + blur_in(q("ar"), tn + .3, .4, 20)
+          + "".join(f'tl.fromTo({q(f"c{k}")}, {{opacity: 0, x: 0, y: 0}}, {{opacity: 1, x: {(420 - (210 + k * 160)) * .6:.0f}, y: -330, duration: .9, ease: "power2.inOut"}}, {tn + .5 + k * .1:.3f});'
+                    f'tl.to({q(f"c{k}")}, {{opacity: 0, duration: .2}}, {tn + 1.4 + k * .1:.3f});' for k in range(5)))
+    return html, js, [(tn + .5, "coin")]
+
+
+def art_cash_big(cx, b, P):
+    html = f'<div id="{P("cs")}" style="position:absolute;left:0;right:0;top:980px;display:flex;justify-content:center;opacity:.9">{cash_stack(P("c1"), 300, 5)}{cash_stack(P("c2"), 300, 7)}{cash_stack(P("c3"), 300, 4)}</div>'
+    return html, blur_in(cx.q(P("cs")[len(cx.sid) + 1:]), 0, .6, 60), []
+
+
+def art_crash_news(cx, b, P):
+    tc = T(cx, b, "w_crash", 1.4)
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f"""
+      <div id="{P('np')}" style="position:absolute;left:130px;top:560px">{newspaper(P('nps'), 820, 'THE BOSTON POST', 'PONZI SCHEME', 'UNDER FIRE', 'AUGUST 1920')}</div>
+      <div id="{P('ch')}" style="position:absolute;left:160px;top:640px">{chart(P('chs'), 760, 520, ((0, .1), (.25, .15), (.45, .05), (.6, .2), (.75, .7), (1, 1)))}</div>
+    """
+    js = (f'tl.fromTo({q("np")}, {{opacity: 0, y: 200, rotation: -6}}, {{opacity: 1, y: 0, rotation: -2, duration: .7, ease: "expo.out"}}, 0.05);'
+          f'tl.set({q("ch")}, {{opacity: 0}}, 0);'
+          f'tl.to({q("np")}, {{opacity: .25, scale: .94, filter: "blur(6px)", duration: .4, ease: "power2.inOut"}}, {tc - .2:.3f});'
+          f'tl.to({q("ch")}, {{opacity: 1, duration: .15}}, {tc - .2:.3f});'
+          f'tl.to("#{P("chs")}-ln", {{strokeDashoffset: 0, duration: 1.0, ease: "power2.in"}}, {tc - .2:.3f});')
+    return html, js, [(tc + .6, "thud")]
+
+
+# ------------------------------------------------------------------ arts: Han van Meegeren
+def art_painting_hero(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f"""
+      <div style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 55%,#4a2d1c 0%,#1a0e08 70%,#080403 100%)"></div>
+      <div id="{P('spot')}" style="position:absolute;left:40px;top:420px;width:1000px;height:1100px;background:radial-gradient(ellipse at 50% 40%,rgba(255,226,170,.28),rgba(0,0,0,0) 60%)"></div>
+      <div id="{P('pt')}" style="position:absolute;left:230px;top:700px">{frame_painting(P('pts'), 620)}</div>
+    """
+    js = f'tl.fromTo({q("pt")}, {{scale: 1.1}}, {{scale: 1, duration: 1.5, ease: "power3.out"}}, 0);'
+    return html, js, []
+
+
+def art_painter(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f"""
+      <div id="{P('es')}" style="position:absolute;left:520px;top:640px">{easel(P('ess'), 400)}</div>
+      <div id="{P('pm')}" style="position:absolute;left:110px;top:700px">{person(P('pms'), 440, coat="#3a2f28", hat="none", hair="#8a6a4a", tache=False, tie="#2f5fa8")}</div>
+    """
+    return html, blur_in(q("es"), 0.05, .6) + blur_in(q("pm"), 0.15, .6, 60), []
+
+
+def art_gallery(cx, b, P):
+    tm = T(cx, b, "w_master", 2.0)
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f"""
+      <div style="position:absolute;left:0;right:0;top:1180px;height:12px;background:#3a2417"></div>
+      <div id="{P('p1')}" style="position:absolute;left:330px;top:560px">{frame_painting(P('p1s'), 420)}</div>
+      <div id="{P('e1')}" style="position:absolute;left:90px;top:960px">{mini(P('e1s'), 150, "#4a5a6a")}</div>
+      <div id="{P('e2')}" style="position:absolute;left:830px;top:960px">{mini(P('e2s'), 150, "#5a4a6a")}</div>
+    """
+    js = blur_in(q("p1"), 0.05, .6) + blur_in(q("e1"), .4, .5, 60) + blur_in(q("e2"), .5, .5, 60)
+    return html, js, []
+
+
+def art_cap(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f'<div id="{P("cp")}" style="position:absolute;left:330px;top:1000px;opacity:.95">{officer_cap(P("cps"), 420)}</div>'
+    return html, blur_in(q("cp"), 0.1, .6, 60), []
+
+
+def art_jail(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f"""
+      <div id="{P('pm')}" style="position:absolute;left:300px;top:640px">{person(P('pms'), 480, coat="#3a2f28", hat="none", hair="#8a6a4a", tache=False, tie="#2f5fa8")}</div>
+      <div id="{P('br')}" style="position:absolute;left:280px;top:580px">{bars(P('brs'), 520, 640)}</div>
+    """
+    js = blur_in(q("pm"), 0.05, .6) + f'tl.fromTo({q("br")}, {{y: -800}}, {{y: 0, duration: .5, ease: "bounce.out"}}, 0.3);'
+    return html, js, [(0.75, "thud")]
+
+
+def art_easel_court(cx, b, P):
+    tw = T(cx, b, "w_witness", 1.6)
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    crowd = "".join(f'<div id="{P(f"w{k}")}" style="position:absolute;left:{120 + k * 190}px;top:1080px">{mini(P(f"ws{k}"), 130, ["#4a5a6a", "#5a4a3a", "#3a4a5a", "#5a3a4a", "#4a4a3a"][k])}</div>' for k in range(5))
+    html = f"""
+      <div id="{P('es')}" style="position:absolute;left:340px;top:560px">{easel(P('ess'), 400)}</div>
+      <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><path id="{P('brush')}" d="M430 700 C470 640 520 760 560 680 S640 760 650 700" fill="none" stroke="#2f5fa8" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
+      {crowd}
+    """
+    js = (blur_in(q("es"), 0.05, .6) + f'tl.to({q("brush")}, {{strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut"}}, 0.5);'
+          + f'tl.set([{",".join(q(f"w{k}") for k in range(5))}], {{opacity: 0}}, 0);'
+          + "".join(blur_in(q(f"w{k}"), tw + k * .08, .5, 60) for k in range(5)))
+    return html, js, []
+
+
+def art_gavel(cx, b, P):
+    tg = T(cx, b, "w_gavel", 1.0)
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f'<div id="{P("gv")}" style="position:absolute;left:380px;top:1040px">{gavel(P("gvs"), 320)}</div>'
+    js = (blur_in(q("gv"), 0.05, .5, 40)
+          + f'tl.fromTo("#{P("gvs")}-head", {{rotation: -30, transformOrigin: "260px 100px"}}, {{rotation: 0, duration: .25, ease: "power4.in"}}, {tg:.3f});')
+    return html, js, [(tg + .25, "thud")]
+
+
+# ------------------------------------------------------------------ arts: salad oil swindle
+def art_tank_hero(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f"""
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#203448 0%,#0d1824 60%,#060b12 100%)"></div>
+      <div style="position:absolute;left:0;right:0;top:1500px;bottom:0;background:#0a1018"></div>
+      <div id="{P('t2')}" style="position:absolute;left:-120px;top:820px;opacity:.55">{tank(P('t2s'), 380, cut=False)}</div>
+      <div id="{P('t3')}" style="position:absolute;left:820px;top:820px;opacity:.55">{tank(P('t3s'), 380, cut=False)}</div>
+      <div id="{P('tk')}" style="position:absolute;left:190px;top:640px">{tank(P('tks'), 700, water=.85)}</div>
+    """
+    js = f'tl.fromTo({q("tk")}, {{scale: 1.08, y: 30}}, {{scale: 1, y: 0, duration: 1.5, ease: "power3.out"}}, 0);'
+    return html, js, []
+
+
+def art_tanks_row(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    tl_ = T(cx, b, "w_loan", 1.5)
+    tanks = "".join(f'<div id="{P(f"t{k}")}" style="position:absolute;left:{60 + k * 330}px;top:720px">{tank(P(f"ts{k}"), 300, cut=False)}</div>' for k in range(3))
+    html = f"""{tanks}
+      <div id="{P('cash')}" style="position:absolute;left:0;right:0;top:1130px;display:flex;justify-content:center;gap:10px">{cash_stack(P('c1'), 260, 4)}{cash_stack(P('c2'), 260, 5)}{cash_stack(P('c3'), 260, 4)}</div>
+    """
+    js = ("".join(blur_in(q(f"t{k}"), 0.05 + k * .12, .6, 80) for k in range(3))
+          + f'tl.set({q("cash")}, {{opacity: 0}}, 0);' + blur_in(q("cash"), tl_, .6, 60))
+    return html, js, [(tl_, "coin")]
+
+
+def art_inspector(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    to = T(cx, b, "w_oil", 2.0)
+    html = f"""
+      <div id="{P('tk')}" style="position:absolute;left:280px;top:640px">{tank(P('tks'), 520, cut=False)}</div>
+      <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><g id="{P('lad')}" stroke="#c9d3dc" stroke-width="10"><path d="M230 690 L230 1290 M300 690 L300 1290"/>
+        {''.join(f'<path d="M230 {720 + k * 70} L300 {720 + k * 70}"/>' for k in range(9))}</g></svg>
+      <div id="{P('in')}" style="position:absolute;left:150px;top:1060px">{person(P('ins'), 220, coat="#3f4f5f", hat="fedora", hatc="#2b333b", band="#2b333b", tache=False)}</div>
+      <div id="{P('ok')}" style="position:absolute;left:470px;top:560px;padding:14px 30px;border-radius:999px;background:#36c47a;color:#062012;font:900 52px 'Montserrat'">OIL ✓</div>
+    """
+    js = (blur_in(q("tk"), 0.05, .6) + blur_in(q("lad"), .1, .5, 20)
+          + f'tl.fromTo({q("in")}, {{x: 0, y: 0}}, {{x: 30, y: -470, duration: 1.4, ease: "power1.inOut"}}, 0.3);'
+          + f'tl.set({q("ok")}, {{opacity: 0}}, 0);'
+          + f'tl.fromTo({q("ok")}, {{opacity: 0, scale: .5}}, {{opacity: 1, scale: 1, duration: .4, ease: "back.out(2)"}}, {to:.3f});')
+    return html, js, [(to, "pop")]
+
+
+def art_tank_cut(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    tw, to = T(cx, b, "w_water", 1.2), T(cx, b, "w_layer", 2.4)
+    html = f"""
+      <div id="{P('tk')}" style="position:absolute;left:230px;top:560px">{tank(P('tks'), 620, water=.86)}</div>
+      <div id="{P('lw')}" style="position:absolute;left:0;right:0;top:960px;text-align:center;font:900 120px 'Archivo Black';color:#e8f4ff;text-shadow:0 8px 30px rgba(0,0,0,.6)">WATER</div>
+      <div id="{P('lo')}" style="position:absolute;left:0;right:0;top:700px;text-align:center;font:900 56px 'Montserrat';color:#1d1206">THIN LAYER OF OIL</div>
+    """
+    js = (blur_in(q("tk"), 0.05, .6)
+          + f'tl.fromTo("#{P("tks")}-water", {{attr: {{y: 600}}}}, {{attr: {{y: 177}}, duration: 1.0, ease: "power2.inOut"}}, {tw - .2:.3f});'
+          + f'tl.set([{q("lw")}, {q("lo")}], {{opacity: 0}}, 0);'
+          + blur_in(q("lw"), tw + .4, .5) + blur_in(q("lo"), to, .5, 10))
+    return html, js, [(tw, "whoosh")]
+
+
+def art_stock_crash(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    tc = T(cx, b, "w_crash", 1.4)
+    html = f"""
+      <div class="lbl" style="top:620px;font-size:44px">AMERICAN EXPRESS SHARES</div>
+      <div id="{P('ch')}" style="position:absolute;left:160px;top:700px">{chart(P('chs'), 760, 480, ((0, .2), (.3, .12), (.5, .18), (.62, .2), (.8, .85), (1, .9)))}</div>
+    """
+    js = blur_in(q("ch"), 0.05, .5) + f'tl.to("#{P("chs")}-ln", {{strokeDashoffset: 0, duration: {max(tc, .8):.2f}, ease: "power2.in"}}, 0.2);'
+    return html, js, [(tc + .2, "thud")]
+
+
+def art_buyer(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    tw = T(cx, b, "w_name", 2.0)
+    html = f"""
+      <div id="{P('ch')}" style="position:absolute;left:160px;top:640px;opacity:.9">{chart(P('chs'), 760, 420, ((0, .2), (.25, .8), (.45, .7), (.7, .35), (1, .02)), "#36c47a")}</div>
+      <div id="{P('pm')}" style="position:absolute;left:330px;top:760px">{person(P('pms'), 420, coat="#2f3640", hat="none", hair="#6a5a4a", glasses=True, tache=False, tie="#2f6fb0")}</div>
+    """
+    js = (blur_in(q("pm"), 0.05, .6, 60) + f'tl.to("#{P("chs")}-ln", {{strokeDashoffset: 0, duration: 1.4, ease: "power2.out"}}, 0.3);')
+    return html, js, []

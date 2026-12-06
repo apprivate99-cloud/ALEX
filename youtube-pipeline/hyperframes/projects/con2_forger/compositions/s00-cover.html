@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe2; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #3a2418 0%, #0c0604 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(255,190,120,.18) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #56c8e0; color: #04222a; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe2; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #56c8e0; }
+    .card { position: absolute; background: #f1e8d6; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s00-cover" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s00-cover-glow"></div>
+    <div class="cam" id="s00-cover-cam">
+
+      <div id="s00-cover-art" style="position:absolute;inset:0">
+      <div style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 55%,#4a2d1c 0%,#1a0e08 70%,#080403 100%)"></div>
+      <div id="s00-cover-a-spot" style="position:absolute;left:40px;top:420px;width:1000px;height:1100px;background:radial-gradient(ellipse at 50% 40%,rgba(255,226,170,.28),rgba(0,0,0,0) 60%)"></div>
+      <div id="s00-cover-a-pt" style="position:absolute;left:230px;top:700px"><svg id="s00-cover-a-pts" width="620" height="775" viewBox="0 0 400 500">
+      <defs><linearGradient id="s00-cover-a-pts-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b866"/><stop offset=".5" stop-color="#8f6424"/><stop offset="1" stop-color="#d9a955"/></linearGradient>
+      <radialGradient id="s00-cover-a-pts-b" cx=".45" cy=".4" r=".8"><stop offset="0" stop-color="#4a4a3a"/><stop offset="1" stop-color="#151510"/></radialGradient></defs>
+      <rect x="0" y="0" width="400" height="500" rx="10" fill="url(#s00-cover-a-pts-f)"/><rect x="26" y="26" width="348" height="448" fill="#5a3d16"/>
+      <rect x="40" y="40" width="320" height="420" fill="url(#s00-cover-a-pts-b)"/>
+      <path d="M90 460 Q110 330 200 318 Q290 330 310 460 Z" fill="#c9a24a"/>
+      <ellipse cx="205" cy="250" rx="58" ry="72" fill="#e6c9a5"/>
+      <path d="M140 250 Q138 160 210 158 Q272 162 268 236 Q250 196 205 196 Q160 200 150 270 Z" fill="#2f5fa8"/>
+      <path d="M262 190 Q300 150 282 120 Q252 150 246 186 Z" fill="#e8c35a"/>
+      <circle cx="160" cy="292" r="7" fill="#f6f2e6"/>
+      <path d="M186 246 Q194 242 202 246" stroke="#3a2a1f" stroke-width="4" fill="none"/><path d="M216 246 Q224 242 232 246" stroke="#3a2a1f" stroke-width="4" fill="none"/>
+      <path d="M200 290 Q210 296 222 290" stroke="#a5523f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg></div>
+    </div>
+      <div style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 60%,rgba(0,0,0,0) 100%)"></div>
+      <div class="head" id="s00-cover-h0" style="top:330px;font-size:140px;text-transform:uppercase;-webkit-text-stroke:0">He fooled</div><div class="head" id="s00-cover-h1" style="top:472px;font-size:150px;text-transform:uppercase;-webkit-text-stroke:0"><span class="hl">Goering</span></div><div id="s00-cover-co0" style="position:absolute;left:0;right:0;text-align:center;top:1080px"><span class="stamp" style="position:static;display:inline-block;font-size:130px;border-color:#e3263f;color:#e3263f">FAKE</span></div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s00-cover-a-pt", {scale: 1.1}, {scale: 1, duration: 1.5, ease: "power3.out"}, 0);tl.set("#s00-cover-co0", {opacity: 0}, 0);tl.fromTo("#s00-cover-co0", {opacity: 0, scale: 2.4, rotation: -16}, {opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in"}, 0.6);tl.to("#s00-cover-cam", {x: 12.0, y: -6.0, duration: 0.045, ease: "none"}, 0.840);tl.to("#s00-cover-cam", {x: -9.6, y: 4.8, duration: 0.045, ease: "none"}, 0.885);tl.to("#s00-cover-cam", {x: 6.6, y: -3.3, duration: 0.045, ease: "none"}, 0.930);tl.to("#s00-cover-cam", {x: -4.2, y: 2.1, duration: 0.045, ease: "none"}, 0.975);tl.to("#s00-cover-cam", {x: 1.8, y: -0.9, duration: 0.045, ease: "none"}, 1.020);tl.to("#s00-cover-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 1.065);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s00-cover"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f1e6; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #0f3326 0%, #03110c 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(80,220,150,.25) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #5ee39a; color: #062012; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f4f1e6; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #5ee39a; }
+    .card { position: absolute; background: #f1e6cc; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s07-outro2" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s07-outro2-glow"></div>
+    <div class="cam" id="s07-outro2-cam">
+
+      <div class="head" id="s07-outro2-q1" style="top:360px;font-size:96px">Would you have</div>
+      <div class="head hl" id="s07-outro2-q2" style="top:466px;font-size:118px">invested?</div>
+      <div style="position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:40px">
+        <div id="s07-outro2-a" style="width:300px;padding:28px 0;border-radius:24px;background:#36c47a;color:#08130c;font:900 64px 'Archivo Black';text-align:center">YES</div>
+        <div id="s07-outro2-b" style="width:300px;padding:28px 0;border-radius:24px;background:#e3263f;color:#fff;font:900 64px 'Archivo Black';text-align:center">NO</div>
+      </div>
+      <div class="card" id="s07-outro2-next" style="left:150px;top:850px;width:780px;padding:26px 34px;text-align:center">
+        <div style="font:900 34px Montserrat;letter-spacing:.2em;color:#e3263f">NEXT · PART 2</div>
+        <div style="font:900 52px 'Playfair Display';line-height:1.08;margin-top:8px">The forger who fooled Hermann Goering</div>
+      </div>
+      <div class="lbl" id="s07-outro2-fol" style="top:1150px"><span class="chip" style="font-size:38px">FOLLOW FOR MORE</span></div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s07-outro2-q1", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.000);tl.fromTo("#s07-outro2-q2", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.140);tl.set(["#s07-outro2-a", "#s07-outro2-b", "#s07-outro2-next", "#s07-outro2-fol"], {opacity: 0}, 0);tl.fromTo("#s07-outro2-a", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.800);tl.fromTo("#s07-outro2-b", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.900);tl.fromTo("#s07-outro2-next", {opacity: 0, y: 120, rotation: 3}, {opacity: 1, y: 0, rotation: -1, duration: .6, ease: "expo.out"}, 1.880);tl.fromTo("#s07-outro2-fol", {opacity: 0, scale: .7}, {opacity: 1, scale: 1, duration: .45, ease: "back.out(1.8)"}, 5.770);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07-outro2"] = tl;
+    })();
+  </script>
+</template>

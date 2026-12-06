@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe2; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #3a2418 0%, #0c0604 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(255,190,120,.18) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #56c8e0; color: #04222a; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe2; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #56c8e0; }
+    .card { position: absolute; background: #f1e8d6; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s03-stat" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s03-stat-glow"></div>
+    <div class="cam" id="s03-stat-cam">
+<div class="lbl" id="s03-stat-chip" style="top:330px"><span class="chip">SOLD TO GOERING</span></div><div id="s03-stat-art" style="position:absolute;inset:0"><div id="s03-stat-a-cp" style="position:absolute;left:330px;top:1000px;opacity:.95"><svg id="s03-stat-a-cps" width="420" height="252" viewBox="0 0 360 216">
+      <path d="M30 120 Q40 20 180 14 Q320 20 330 120 Z" fill="#9aa39a"/><rect x="40" y="110" width="280" height="40" fill="#3b403b"/>
+      <path d="M60 150 Q180 220 300 150 Z" fill="#1d201d"/><path d="M90 128 L270 128" stroke="#c9a24a" stroke-width="8"/></svg></div></div>
+      <div id="s03-stat-num" style="position:absolute;left:0;right:0;top:520px;text-align:center">
+        <div style="font:400 300px 'League Gothic';line-height:.9;color:#f6efe2;text-shadow:0 10px 40px rgba(0,0,0,.6)">
+          <span id="s03-stat-n">0</span>M</div>
+        <div style="font:900 64px 'Montserrat';letter-spacing:.1em;color:#56c8e0">GUILDERS</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s03-stat-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s03-stat-a-cp", {opacity: 0, y: 60, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.1);tl.set("#s03-stat-num", {opacity: 0}, 0);tl.fromTo("#s03-stat-num", {opacity: 0, scale: .8}, {opacity: 1, scale: 1, duration: .4, ease: "expo.out"}, -0.050);(function(){ const o = {v: 0}, el = document.querySelector("#s03-stat-n"); tl.to(o, {v: 1.65, duration: 1.0, ease: "power2.out", onUpdate: () => { el.textContent = o.v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); } }, 0.000); })();tl.fromTo("#s03-stat-cam", {scale: 1}, {scale: 1.05, duration: 0.22, ease: "power3.out"}, 1.1);tl.to("#s03-stat-cam", {scale: 1, duration: 0.7, ease: "power2.inOut"}, 1.4500000000000002);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s03-stat"] = tl;
+    })();
+  </script>
+</template>

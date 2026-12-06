@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #eef4fb; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #1d3247 0%, #050b12 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(120,180,255,.22) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff8a4c; color: #2a0f02; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #eef4fb; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff8a4c; }
+    .card { position: absolute; background: #eef2f6; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s03-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s03-art-glow"></div>
+    <div class="cam" id="s03-art-cam">
+<div class="lbl" id="s03-art-chip" style="top:330px"><span class="chip">WHAT THEY DIDN'T SEE</span></div><div id="s03-art-art" style="position:absolute;inset:0">
+      <div id="s03-art-a-tk" style="position:absolute;left:230px;top:560px"><svg id="s03-art-a-tks" width="620" height="806" viewBox="0 0 400 520">
+      <defs><linearGradient id="s03-art-a-tks-s" x1="0" x2="1"><stop offset="0" stop-color="#6d7a88"/><stop offset=".45" stop-color="#c9d3dc"/><stop offset="1" stop-color="#5b6672"/></linearGradient>
+      <clipPath id="s03-art-a-tks-c"><rect x="70" y="100" width="260" height="400"/></clipPath></defs>
+      <rect x="40" y="70" width="320" height="430" fill="url(#s03-art-a-tks-s)"/>
+      <ellipse cx="200" cy="70" rx="160" ry="34" fill="#dfe6ec"/><ellipse cx="200" cy="500" rx="160" ry="34" fill="#5b6672"/>
+      <path d="M40 150 Q200 184 360 150" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 230 Q200 264 360 230" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 310 Q200 344 360 310" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 390 Q200 424 360 390" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 470 Q200 504 360 470" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/>
+      <g clip-path="url(#s03-art-a-tks-c)" id="s03-art-a-tks-cut"><rect id="s03-art-a-tks-oil" x="70" y="100" width="260" height="400" fill="#e09a3c"/><rect id="s03-art-a-tks-water" x="70" y="130" width="260" height="370" fill="#3f86c9"/><path d="M70 130 Q135 120 200 130 T330 130" stroke="#bfe3ff" stroke-width="5" fill="none" id="s03-art-a-tks-line"/></g>
+      <rect x="70" y="100" width="260" height="400" fill="none" stroke="#2b333b" stroke-width="8" stroke-dasharray="18 12"/>
+    </svg></div>
+      <div id="s03-art-a-lw" style="position:absolute;left:0;right:0;top:960px;text-align:center;font:900 120px 'Archivo Black';color:#e8f4ff;text-shadow:0 8px 30px rgba(0,0,0,.6)">WATER</div>
+      <div id="s03-art-a-lo" style="position:absolute;left:0;right:0;top:700px;text-align:center;font:900 56px 'Montserrat';color:#1d1206">THIN LAYER OF OIL</div>
+    </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s03-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s03-art-a-tk", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s03-art-a-tks-water", {attr: {y: 600}}, {attr: {y: 177}, duration: 1.0, ease: "power2.inOut"}, 3.020);tl.set(["#s03-art-a-lw", "#s03-art-a-lo"], {opacity: 0}, 0);tl.fromTo("#s03-art-a-lw", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 3.62);tl.fromTo("#s03-art-a-lo", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 4.62);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s03-art"] = tl;
+    })();
+  </script>
+</template>

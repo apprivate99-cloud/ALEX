@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6efe2; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #3a2418 0%, #0c0604 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(255,190,120,.18) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #56c8e0; color: #04222a; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6efe2; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #56c8e0; }
+    .card { position: absolute; background: #f1e8d6; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s04-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s04-art-glow"></div>
+    <div class="cam" id="s04-art-cam">
+<div class="lbl" id="s04-art-chip" style="top:330px"><span class="chip">AFTER THE WAR</span></div><div id="s04-art-art" style="position:absolute;inset:0">
+      <div id="s04-art-a-pm" style="position:absolute;left:300px;top:640px"><svg id="s04-art-a-pms" width="480" height="552" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#3a2f28"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#2f5fa8"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M178 274 Q200 284 222 274" stroke="#8a4a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M136 214 Q138 150 200 148 Q262 150 264 214 Q240 180 200 180 Q160 180 136 214 Z" fill="#8a6a4a"/>
+    </svg></div>
+      <div id="s04-art-a-br" style="position:absolute;left:280px;top:580px"><svg id="s04-art-a-brs" width="520" height="640" viewBox="0 0 520 640"><rect x="0" y="40" width="520" height="26" fill="#5b6672"/><rect x="0" y="574" width="520" height="26" fill="#5b6672"/><rect x="30" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="107" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="183" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="260" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="337" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="413" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="490" y="0" width="22" height="640" rx="10" fill="#7d8792"/></svg></div>
+    </div><div id="s04-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:1180px"><span class="stamp" style="position:static;display:inline-block;font-size:100px;border-color:#e3263f;color:#e3263f">TREASON?</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s04-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s04-art-a-pm", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s04-art-a-br", {y: -800}, {y: 0, duration: .5, ease: "bounce.out"}, 0.3);tl.set("#s04-art-co0", {opacity: 0}, 0);tl.fromTo("#s04-art-co0", {opacity: 0, scale: 2.4, rotation: -16}, {opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in"}, 2.86);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04-art"] = tl;
+    })();
+  </script>
+</template>

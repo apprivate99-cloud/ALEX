@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f1e6; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #0f3326 0%, #03110c 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(80,220,150,.25) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #5ee39a; color: #062012; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f4f1e6; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #5ee39a; }
+    .card { position: absolute; background: #f1e6cc; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s01-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s01-art-glow"></div>
+    <div class="cam" id="s01-art-cam">
+<div id="s01-art-art" style="position:absolute;inset:0">
+      <div id="s01-art-a-ad" class="card" style="left:120px;top:560px;width:840px;height:700px;padding:40px;text-align:center;background:#f1e6cc">
+        <div style="font:900 34px 'Montserrat';letter-spacing:.3em;color:#7a2a2a">BOSTON · 1920</div>
+        <div style="font:900 64px 'Playfair Display';margin-top:14px">INVEST NOW</div>
+        <div id="s01-art-a-n50" style="font:400 260px 'League Gothic';line-height:.9;color:#c8233b;margin-top:10px">50%</div>
+        <div style="font:900 48px 'Montserrat'">PROFIT IN</div>
+        <div id="s01-art-a-n45" style="font:400 150px 'League Gothic';line-height:.95;color:#1d1a16">45 DAYS</div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s01-art-a-ad", {opacity: 0, y: 220, rotation: 6}, {opacity: 1, y: 0, rotation: -2, duration: .8, ease: "expo.out"}, 0.05);tl.fromTo("#s01-art-a-n50", {scale: .4, opacity: 0}, {scale: 1, opacity: 1, duration: .45, ease: "back.out(1.8)"}, 3.740);tl.fromTo("#s01-art-a-n45", {scale: .4, opacity: 0}, {scale: 1, opacity: 1, duration: .45, ease: "back.out(1.8)"}, 5.860);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01-art"] = tl;
+    })();
+  </script>
+</template>

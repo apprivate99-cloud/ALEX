@@ -1,0 +1,8 @@
+  0.00-  2.90  cover      Did you know one man's name became the word for a scam?
+  2.90- 10.30  art        In nineteen twenty, Charles Ponzi promised Boston investors fifty percent profit, in just forty five days.
+ 10.30- 16.18  art        His secret? Cheap international postal coupons, bought abroad and swapped in America.
+ 16.18- 25.82  vs         But here's the catch. To pay everyone, he'd have needed about a hundred and sixty million coupons. Only around twenty seven thousand existed.
+ 25.82- 29.42  art        So he paid old investors with new investors' money.
+ 29.42- 34.38  stat       At his peak, he was reportedly taking in two hundred and fifty thousand dollars a day.
+ 34.38- 41.62  art        Then a newspaper started digging, and it all collapsed. Investors lost around twenty million dollars.
+ 41.62- 48.70  outro2     Would you have invested? Part two: the forger who fooled Hermann Goering. Follow for more.

@@ -1,0 +1,8 @@
+  0.00-  3.66  cover      Did you know a scam made of salad oil helped make Warren Buffett rich?
+  3.66- 10.94  art        In the nineteen sixties, Tino De Angelis borrowed millions, using giant tanks of soybean oil as security.
+ 10.94- 14.94  art        Inspectors climbed up, checked the tanks, and saw oil.
+ 14.94- 21.66  art        What they didn't see? Most of each tank was water, with just a layer of oil floating on top.
+ 21.66- 27.90  stat       In nineteen sixty three it collapsed, with losses of around a hundred and fifty million dollars.
+ 27.90- 31.90  art        American Express got dragged in, and its shares crashed.
+ 31.90- 37.22  art        But one young investor bought big. His name? Warren Buffett.
+ 37.22- 40.96  outro2     Would you have spotted it? Follow for part four.

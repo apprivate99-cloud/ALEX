@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #eef4fb; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #1d3247 0%, #050b12 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(120,180,255,.22) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff8a4c; color: #2a0f02; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #eef4fb; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff8a4c; }
+    .card { position: absolute; background: #eef2f6; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s06-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s06-art-glow"></div>
+    <div class="cam" id="s06-art-cam">
+<div class="lbl" id="s06-art-chip" style="top:330px"><span class="chip">ONE INVESTOR BOUGHT BIG</span></div><div id="s06-art-art" style="position:absolute;inset:0">
+      <div id="s06-art-a-ch" style="position:absolute;left:160px;top:640px;opacity:.9"><svg id="s06-art-a-chs" width="760" height="420" viewBox="0 0 760 420"><line x1="0" x2="760" y1="0" y2="0" stroke="rgba(255,255,255,.12)" stroke-width="2"/><line x1="0" x2="760" y1="105" y2="105" stroke="rgba(255,255,255,.12)" stroke-width="2"/><line x1="0" x2="760" y1="210" y2="210" stroke="rgba(255,255,255,.12)" stroke-width="2"/><line x1="0" x2="760" y1="315" y2="315" stroke="rgba(255,255,255,.12)" stroke-width="2"/><line x1="0" x2="760" y1="420" y2="420" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+      <path id="s06-art-a-chs-ln" d="M0 84 L190 336 L342 294 L532 147 L760 8" fill="none" stroke="#36c47a" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg></div>
+      <div id="s06-art-a-pm" style="position:absolute;left:330px;top:760px"><svg id="s06-art-a-pms" width="420" height="483" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#2f3640"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#2f6fb0"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <circle cx="176" cy="232" r="19" fill="none" stroke="#1b1b1b" stroke-width="6"/><circle cx="224" cy="232" r="19" fill="none" stroke="#1b1b1b" stroke-width="6"/><path d="M195 232 L205 232" stroke="#1b1b1b" stroke-width="6"/><path d="M178 274 Q200 284 222 274" stroke="#8a4a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M136 214 Q138 150 200 148 Q262 150 264 214 Q240 180 200 180 Q160 180 136 214 Z" fill="#6a5a4a"/>
+    </svg></div>
+    </div><div id="s06-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:1240px"><span class="chip" style="font-size:56px">WARREN BUFFETT</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s06-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s06-art-a-pm", {opacity: 0, y: 60, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.to("#s06-art-a-chs-ln", {strokeDashoffset: 0, duration: 1.4, ease: "power2.out"}, 0.3);tl.set("#s06-art-co0", {opacity: 0}, 0);tl.fromTo("#s06-art-co0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)"}, 4.140);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s06-art"] = tl;
+    })();
+  </script>
+</template>
