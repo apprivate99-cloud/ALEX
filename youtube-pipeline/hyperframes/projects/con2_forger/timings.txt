@@ -1,7 +1,7 @@
-  0.00-  3.42  cover      To save his life, this man had to prove he was a fraud.
-  3.42-  8.90  art        Han van Meegeren painted fake Vermeers, so good that Hermann Goering bought one.
-  8.90- 14.34  art        After the war, that sale got him charged with treason. The punishment could be death.
- 14.34- 20.38  quote      His defence? It's a fake. I painted it. Nobody believed him.
- 20.38- 28.26  art        So he painted another one, in front of witnesses. Honestly? The most stressful art exam ever.
- 28.26- 31.58  art        Treason became fraud, and he got just one year.
- 31.58- 37.93  outro2     Criminal, or hero? Part three is a salad oil scam. Follow for more.
+  0.00-  3.34  cover      To save his life, this man had to prove he was a fraud.
+  3.34-  8.38  art        Han van Meegeren painted fake Vermeers, so good that Hermann Goering bought one.
+  8.38- 13.34  art        After the war, that sale got him charged with treason. The punishment could be death.
+ 13.34- 17.70  quote      His defence? It's a fake. I painted it. Nobody believed him.
+ 17.70- 23.90  art        So he painted another one, in front of witnesses. Honestly? The most stressful art exam ever.
+ 23.90- 27.10  art        Treason became fraud, and he got just one year.
+ 27.10- 31.86  outro2     Criminal, or hero? Part three is a salad oil scam. Follow for more.

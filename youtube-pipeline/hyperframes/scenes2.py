@@ -147,8 +147,8 @@ def outro2(b, cx):
       <div class="head" id="{cx.id('q1')}" style="top:360px;font-size:96px">{q1}</div>
       <div class="head hl" id="{cx.id('q2')}" style="top:466px;font-size:118px">{q2}</div>
       <div style="position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:40px">
-        <div id="{cx.id('a')}" style="width:300px;padding:28px 0;border-radius:24px;background:{p['good']};color:#08130c;font:900 64px 'Archivo Black';text-align:center">{b.get('a', 'YES')}</div>
-        <div id="{cx.id('b')}" style="width:300px;padding:28px 0;border-radius:24px;background:{p['stamp']};color:#fff;font:900 64px 'Archivo Black';text-align:center">{b.get('b', 'NO')}</div>
+        <div id="{cx.id('a')}" style="min-width:300px;box-sizing:border-box;padding:28px 40px;border-radius:24px;background:{p['good']};color:#08130c;font:900 64px 'Archivo Black';text-align:center">{b.get('a', 'YES')}</div>
+        <div id="{cx.id('b')}" style="min-width:300px;box-sizing:border-box;padding:28px 40px;border-radius:24px;background:{p['stamp']};color:#fff;font:900 64px 'Archivo Black';text-align:center">{b.get('b', 'NO')}</div>
       </div>
       <div class="card" id="{cx.id('next')}" style="left:150px;top:850px;width:780px;padding:26px 34px;text-align:center">
         <div style="font:900 34px Montserrat;letter-spacing:.2em;color:{p['stamp']}">NEXT · {b['part']}</div>

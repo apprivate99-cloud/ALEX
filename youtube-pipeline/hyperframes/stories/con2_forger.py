@@ -21,7 +21,7 @@ STORY = dict(
              callouts=[dict(word="goering", text="SOLD TO GOERING", kind="pill", y=1180, size=52)]),
         dict(scene="art", art="jail", chip="AFTER THE WAR",
              say="After the war, that sale got him charged with treason. The punishment could be death.",
-             callouts=[dict(word="treason", text="TREASON", kind="stamp", y=1180, size=100)]),
+             callouts=[dict(word="treason", text="TREASON", kind="stamp", y=1000, size=100)]),
         dict(scene="quote", chip="HIS DEFENCE", text="It's a fake.|I *painted* it.".replace("|", "<br/>"), word="fake", size=120, y=620,
              say="His defence? It's a fake. I painted it. Nobody believed him.",
              callouts=[dict(word="nobody", text="NOBODY BELIEVED HIM", kind="pill", y=1000, size=44)]),

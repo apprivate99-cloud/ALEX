@@ -32,14 +32,14 @@
       <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M178 274 Q200 284 222 274" stroke="#8a4a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M136 214 Q138 150 200 148 Q262 150 264 214 Q240 180 200 180 Q160 180 136 214 Z" fill="#8a6a4a"/>
     </svg></div>
       <div id="s02-art-a-br" style="position:absolute;left:280px;top:580px"><svg id="s02-art-a-brs" width="520" height="640" viewBox="0 0 520 640"><rect x="0" y="40" width="520" height="26" fill="#5b6672"/><rect x="0" y="574" width="520" height="26" fill="#5b6672"/><rect x="30" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="107" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="183" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="260" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="337" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="413" y="0" width="22" height="640" rx="10" fill="#7d8792"/><rect x="490" y="0" width="22" height="640" rx="10" fill="#7d8792"/></svg></div>
-    </div><div id="s02-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:1180px"><span class="stamp" style="position:static;display:inline-block;font-size:100px;border-color:#e3263f;color:#e3263f">TREASON</span></div>
+    </div><div id="s02-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:1000px"><span class="stamp" style="position:static;display:inline-block;font-size:100px;border-color:#e3263f;color:#e3263f">TREASON</span></div>
     </div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       
-tl.fromTo("#s02-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s02-art-a-pm", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s02-art-a-br", {y: -800}, {y: 0, duration: .5, ease: "bounce.out"}, 0.3);tl.set("#s02-art-co0", {opacity: 0}, 0);tl.fromTo("#s02-art-co0", {opacity: 0, scale: 2.4, rotation: -16}, {opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in"}, 2.34);
+tl.fromTo("#s02-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s02-art-a-pm", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s02-art-a-br", {y: -800}, {y: 0, duration: .5, ease: "bounce.out"}, 0.3);tl.set("#s02-art-co0", {opacity: 0}, 0);tl.fromTo("#s02-art-co0", {opacity: 0, scale: 2.4, rotation: -16}, {opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in"}, 2.54);
       window.__timelines = window.__timelines || {};
       window.__timelines["s02-art"] = tl;
     })();
