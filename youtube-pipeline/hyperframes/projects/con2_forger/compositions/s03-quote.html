@@ -18,21 +18,21 @@
     svg { overflow: visible; }
     
     .cam { top: 0 !important; bottom: 0 !important; }</style>
-  <div id="root" data-composition-id="s05-quote" data-width="1080" data-height="1920" data-layout-allow-overlap>
+  <div id="root" data-composition-id="s03-quote" data-width="1080" data-height="1920" data-layout-allow-overlap>
     <div class="bg"></div>
-    <div class="glow" id="s05-quote-glow"></div>
-    <div class="cam" id="s05-quote-cam">
-<div class="lbl" id="s05-quote-chip" style="top:330px"><span class="chip">HIS DEFENCE</span></div><div id="s05-quote-art" style="position:absolute;inset:0"></div>
-      <div class="head" id="s05-quote-q" style="top:620px;font-size:120px;font-style:italic;line-height:1.08">“It's a fake.<br/>I <span class="hl">painted</span> it.”</div><div id="s05-quote-co0" style="position:absolute;left:0;right:0;text-align:center;top:1000px"><span class="chip" style="font-size:44px">NOBODY BELIEVED HIM</span></div>
+    <div class="glow" id="s03-quote-glow"></div>
+    <div class="cam" id="s03-quote-cam">
+<div class="lbl" id="s03-quote-chip" style="top:330px"><span class="chip">HIS DEFENCE</span></div><div id="s03-quote-art" style="position:absolute;inset:0"></div>
+      <div class="head" id="s03-quote-q" style="top:620px;font-size:120px;font-style:italic;line-height:1.08">“It's a fake.<br/>I <span class="hl">painted</span> it.”</div><div id="s03-quote-co0" style="position:absolute;left:0;right:0;text-align:center;top:1000px"><span class="chip" style="font-size:44px">NOBODY BELIEVED HIM</span></div>
     </div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       
-tl.fromTo("#s05-quote-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.set("#s05-quote-co0", {opacity: 0}, 0);tl.fromTo("#s05-quote-co0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)"}, 4.220);tl.set("#s05-quote-q", {opacity: 0}, 0);tl.fromTo("#s05-quote-q", {opacity: 0, filter: "blur(16px)", scale: 1.06}, {opacity: 1, filter: "blur(0px)", scale: 1, duration: .5, ease: "expo.out"}, 2.020);
+tl.fromTo("#s03-quote-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.set("#s03-quote-co0", {opacity: 0}, 0);tl.fromTo("#s03-quote-co0", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)"}, 4.220);tl.set("#s03-quote-q", {opacity: 0}, 0);tl.fromTo("#s03-quote-q", {opacity: 0, filter: "blur(16px)", scale: 1.06}, {opacity: 1, filter: "blur(0px)", scale: 1, duration: .5, ease: "expo.out"}, 2.060);
       window.__timelines = window.__timelines || {};
-      window.__timelines["s05-quote"] = tl;
+      window.__timelines["s03-quote"] = tl;
     })();
   </script>
 </template>

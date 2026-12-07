@@ -2,8 +2,8 @@
 
 New format, based on what made Poyais work (64% stayed to watch):
 - Frame 0: one full-screen picture and a headline of 5 words or fewer.
-- Line 1: a "Did you know..." question about a person and something impossible.
-- 35–45 seconds, a new reveal every 5–8 seconds, real stakes early.
+- Line 1: a bold statement of the most shocking moment (not "Did you know"); create a question the viewer needs answered.
+- 28–35 seconds (Ponzi at 45 s averaged 40% viewed, so people left at ~18 s). No maths or explanations in the middle, a new reveal every 5–8 seconds, real stakes early.
 - Ending: a question people can answer in one word, then a teaser for the next part (series = subscribers).
 
 ElevenLabs settings: Archer, stability 40%, similarity 75%, style 15–25%, speaker boost on.
@@ -37,23 +37,19 @@ Pinned comment: Would you have invested? Yes or no 👇
 
 ## Part 2: The forger who fooled Goering (key: con2_forger)
 ```
-Did you know a forger fooled Hermann Goering, then had to prove it to save his life?
+To save his life, this man had to prove he was a fraud.
 
-Han van Meegeren was a Dutch painter the art world ignored.
+Han van Meegeren painted fake Vermeers, so good that Hermann Goering bought one.
 
-So he started painting fake Vermeers. Experts called them masterpieces.
-
-One was sold to Goering, for one point six five million guilders.
-
-But after the war, he was arrested for selling a national treasure to the Nazis. A crime that could mean death.
+After the war, that sale got him charged with treason. The punishment could be death.
 
 His defence? It's a fake. I painted it. Nobody believed him.
 
-So he painted another one, in front of witnesses. Honestly? The most stressful art exam in history.
+So he painted another one, in front of witnesses. Honestly? The most stressful art exam ever.
 
-Treason became fraud, and he got just one year in prison.
+Treason became fraud, and he got just one year.
 
-Criminal, or hero? Part three: the salad oil scam that helped make Warren Buffett rich. Follow for more.
+Criminal, or hero? Part three is a salad oil scam. Follow for more.
 ```
 YouTube title: He sold a FAKE painting to Goering… then had to prove it 🎨 Greatest Cons #2 #shorts
 YouTube description: Han van Meegeren sold a fake Vermeer to Hermann Goering. After the war he faced a treason charge, so he painted another "Vermeer" in front of witnesses to prove he was a forger. Criminal or hero? Part 3 next: the salad oil scam that helped make Warren Buffett rich. Follow Doolian Dollars for more.
@@ -63,19 +59,19 @@ Pinned comment: Criminal or hero? 👇
 
 ## Part 3: The salad oil swindle (key: con3_salad)
 ```
-Did you know a scam made of salad oil helped make Warren Buffett rich?
+This salad oil scam helped make Warren Buffett rich.
 
-In the nineteen sixties, Tino De Angelis borrowed millions, using giant tanks of soybean oil as security.
+In the sixties, Tino De Angelis borrowed millions against giant tanks of soybean oil.
 
 Inspectors climbed up, checked the tanks, saw oil, and went home happy.
 
-What they didn't see? Most of each tank was water, with just a layer of oil floating on top.
+But underneath? Mostly water, with a thin layer of oil on top.
 
-In nineteen sixty three it collapsed, with losses of around a hundred and fifty million dollars.
+In nineteen sixty three it collapsed. A hundred and fifty million dollars, gone.
 
 American Express got dragged in, and its shares crashed.
 
-But one young investor bought big. His name? Warren Buffett.
+One young investor bought big. Warren Buffett.
 
 Would you have spotted it? Follow for part four.
 ```
