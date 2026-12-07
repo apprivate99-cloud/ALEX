@@ -4,6 +4,7 @@ tanks were mostly water (seawater) with oil floating on top; collapsed November 
 estimated around $150-180 million; American Express was caught up and its shares fell sharply;
 Warren Buffett's partnership bought a big stake in American Express afterwards."""
 STORY = dict(
+    series="GREATEST CONS #3",
     title="History's Greatest Cons #3: The salad oil swindle",
     palette=dict(bg1="#1d3247", bg2="#050b12", glow="rgba(120,180,255,.22)", ink="#eef4fb", acc="#ff8a4c", on_acc="#2a0f02",
                  paper="#eef2f6", stamp="#e3263f", good="#36c47a", cap_hi="#ff9a62"),
@@ -18,7 +19,7 @@ STORY = dict(
         dict(scene="art", art="tanks_row", chip="NEW JERSEY · 1960s", w_loan="borrowed",
              say="In the nineteen sixties, Tino De Angelis borrowed millions, using giant tanks of soybean oil as security."),
         dict(scene="art", art="inspector", chip="THE INSPECTION", w_oil="oil",
-             say="Inspectors climbed up, checked the tanks, and saw oil."),
+             say="Inspectors climbed up, checked the tanks, saw oil, and went home happy."),
         dict(scene="art", art="tank_cut", chip="WHAT THEY DIDN'T SEE", w_water="water", w_layer="layer",
              say="What they didn't see? Most of each tank was water, with just a layer of oil floating on top."),
         dict(scene="stat", art="cash_big", chip="1963 · IT COLLAPSED", word="hundred", value=150, prefix="$", suffix="M", label="IN LOSSES",

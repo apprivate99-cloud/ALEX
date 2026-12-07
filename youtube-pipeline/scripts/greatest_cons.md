@@ -49,7 +49,7 @@ But after the war, he was arrested for selling a national treasure to the Nazis.
 
 His defence? It's a fake. I painted it. Nobody believed him.
 
-So he painted another one, in front of witnesses.
+So he painted another one, in front of witnesses. Honestly? The most stressful art exam in history.
 
 Treason became fraud, and he got just one year in prison.
 
@@ -67,7 +67,7 @@ Did you know a scam made of salad oil helped make Warren Buffett rich?
 
 In the nineteen sixties, Tino De Angelis borrowed millions, using giant tanks of soybean oil as security.
 
-Inspectors climbed up, checked the tanks, and saw oil.
+Inspectors climbed up, checked the tanks, saw oil, and went home happy.
 
 What they didn't see? Most of each tank was water, with just a layer of oil floating on top.
 

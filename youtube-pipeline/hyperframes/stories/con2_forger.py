@@ -5,6 +5,7 @@ national treasure to the enemy), a crime that could carry the death penalty; to 
 forgery he painted another 'Vermeer' in front of witnesses; convicted of fraud, sentenced to
 one year (died before serving it)."""
 STORY = dict(
+    series="GREATEST CONS #2",
     title="History's Greatest Cons #2: The forger who fooled Goering",
     palette=dict(bg1="#3a2418", bg2="#0c0604", glow="rgba(255,190,120,.18)", ink="#f6efe2", acc="#56c8e0", on_acc="#04222a",
                  paper="#f1e8d6", stamp="#e3263f", good="#36c47a", cap_hi="#6fdcf2"),
@@ -30,7 +31,7 @@ STORY = dict(
              say="His defence? It's a fake. I painted it. Nobody believed him.",
              callouts=[dict(word="nobody", text="NOBODY BELIEVED HIM", kind="pill", y=1000, size=44)]),
         dict(scene="art", art="easel_court", chip="SO HE PROVED IT", w_witness="witnesses",
-             say="So he painted another one, in front of witnesses."),
+             say="So he painted another one, in front of witnesses. Honestly? The most stressful art exam in history."),
         dict(scene="art", art="gavel", w_gavel="fraud",
              say="Treason became fraud, and he got just one year in prison.",
              callouts=[dict(word="treason", text="TREASON", kind="stamp", y=560, size=96, rot=-6),

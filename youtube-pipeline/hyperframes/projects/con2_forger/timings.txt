@@ -1,9 +1,9 @@
   0.00-  5.30  cover      Did you know a forger fooled Hermann Goering, then had to prove it to save his life?
-  5.30-  9.02  art        Han van Meegeren was a Dutch painter the art world ignored.
-  9.02- 14.58  art        So he started painting fake Vermeers. Experts called them masterpieces.
- 14.58- 19.34  stat       One was sold to Goering, for one point six five million guilders.
- 19.34- 26.26  art        But after the war, he was arrested for selling a national treasure to the Nazis. A crime that could mean death.
- 26.26- 32.26  quote      His defence? It's a fake. I painted it. Nobody believed him.
- 32.26- 36.18  art        So he painted another one, in front of witnesses.
- 36.18- 39.90  art        Treason became fraud, and he got just one year in prison.
- 39.90- 48.38  outro2     Criminal, or hero? Part three: the salad oil scam that helped make Warren Buffett rich. Follow for more.
+  5.30-  8.98  art        Han van Meegeren was a Dutch painter the art world ignored.
+  8.98- 14.54  art        So he started painting fake Vermeers. Experts called them masterpieces.
+ 14.54- 19.26  stat       One was sold to Goering, for one point six five million guilders.
+ 19.26- 26.22  art        But after the war, he was arrested for selling a national treasure to the Nazis. A crime that could mean death.
+ 26.22- 32.26  quote      His defence? It's a fake. I painted it. Nobody believed him.
+ 32.26- 40.46  art        So he painted another one, in front of witnesses. Honestly? The most stressful art exam in history.
+ 40.46- 44.18  art        Treason became fraud, and he got just one year in prison.
+ 44.18- 52.67  outro2     Criminal, or hero? Part three: the salad oil scam that helped make Warren Buffett rich. Follow for more.

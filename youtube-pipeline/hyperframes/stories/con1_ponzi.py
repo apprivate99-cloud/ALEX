@@ -4,6 +4,7 @@ everyone would have needed ~160 million coupons when ~27,000 circulated; reporte
 in ~$250,000 a day at the peak; The Boston Post investigated; collapse Aug 1920; investors
 lost around $20 million."""
 STORY = dict(
+    series="GREATEST CONS #1",
     title="History's Greatest Cons #1: Charles Ponzi",
     palette=dict(bg1="#0f3326", bg2="#03110c", glow="rgba(80,220,150,.25)", ink="#f4f1e6", acc="#5ee39a", on_acc="#062012",
                  paper="#f1e6cc", stamp="#e3263f", good="#36c47a", cap_hi="#6dffad"),

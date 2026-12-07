@@ -474,7 +474,7 @@ def chrome_html(total, p, story):
   <div id="root" data-composition-id="chrome" data-width="{W}" data-height="{H}" data-no-timeline>
     <div id="chrome-vig"></div>
     <div id="chrome-grain"></div>
-    <div id="chrome-brand"><span><i data-layout-ignore>D</i>DOOLIAN DOLLARS</span></div>
+    <div id="chrome-brand"><span><i data-layout-ignore>D</i>DOOLIAN DOLLARS{(" · " + story["series"]) if story.get("series") else ""}</span></div>
   </div>
 </template>
 """
