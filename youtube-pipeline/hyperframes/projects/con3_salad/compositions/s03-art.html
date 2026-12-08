@@ -33,7 +33,7 @@
       <rect x="70" y="100" width="260" height="400" fill="none" stroke="#2b333b" stroke-width="8" stroke-dasharray="18 12"/>
     </svg></div>
       <div id="s03-art-a-lw" style="position:absolute;left:0;right:0;top:960px;text-align:center;font:900 120px 'Archivo Black';color:#e8f4ff;text-shadow:0 8px 30px rgba(0,0,0,.6)">WATER</div>
-      <div id="s03-art-a-lo" style="position:absolute;left:0;right:0;top:700px;text-align:center;font:900 56px 'Montserrat';color:#1d1206">THIN LAYER OF OIL</div>
+      <div id="s03-art-a-lo" style="position:absolute;left:0;right:0;top:758px;text-align:center;font:900 46px 'Montserrat';color:#1d1206">THIN LAYER OF OIL</div>
     </div>
     </div>
   </div>
@@ -41,7 +41,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       
-tl.fromTo("#s03-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s03-art-a-tk", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s03-art-a-tks-water", {attr: {y: 600}}, {attr: {y: 177}, duration: 1.0, ease: "power2.inOut"}, 1.820);tl.set(["#s03-art-a-lw", "#s03-art-a-lo"], {opacity: 0}, 0);tl.fromTo("#s03-art-a-lw", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 2.42);tl.fromTo("#s03-art-a-lo", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 2.82);
+tl.fromTo("#s03-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s03-art-a-tk", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s03-art-a-tks-water", {attr: {y: 600}}, {attr: {y: 177}, duration: 1.0, ease: "power2.inOut"}, 1.340);tl.set(["#s03-art-a-lw", "#s03-art-a-lo"], {opacity: 0}, 0);tl.fromTo("#s03-art-a-lw", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 1.94);tl.fromTo("#s03-art-a-lo", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 2.5);
       window.__timelines = window.__timelines || {};
       window.__timelines["s03-art"] = tl;
     })();

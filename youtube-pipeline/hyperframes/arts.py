@@ -350,7 +350,7 @@ def art_tank_cut(cx, b, P):
     html = f"""
       <div id="{P('tk')}" style="position:absolute;left:230px;top:560px">{tank(P('tks'), 620, water=.86)}</div>
       <div id="{P('lw')}" style="position:absolute;left:0;right:0;top:960px;text-align:center;font:900 120px 'Archivo Black';color:#e8f4ff;text-shadow:0 8px 30px rgba(0,0,0,.6)">WATER</div>
-      <div id="{P('lo')}" style="position:absolute;left:0;right:0;top:700px;text-align:center;font:900 56px 'Montserrat';color:#1d1206">THIN LAYER OF OIL</div>
+      <div id="{P('lo')}" style="position:absolute;left:0;right:0;top:758px;text-align:center;font:900 46px 'Montserrat';color:#1d1206">THIN LAYER OF OIL</div>
     """
     js = (blur_in(q("tk"), 0.05, .6)
           + f'tl.fromTo("#{P("tks")}-water", {{attr: {{y: 600}}}}, {{attr: {{y: 177}}, duration: 1.0, ease: "power2.inOut"}}, {tw - .2:.3f});'
@@ -366,7 +366,7 @@ def art_stock_crash(cx, b, P):
       <div class="lbl" style="top:620px;font-size:44px">AMERICAN EXPRESS SHARES</div>
       <div id="{P('ch')}" style="position:absolute;left:160px;top:700px">{chart(P('chs'), 760, 480, ((0, .2), (.3, .12), (.5, .18), (.62, .2), (.8, .85), (1, .9)))}</div>
     """
-    js = blur_in(q("ch"), 0.05, .5) + f'tl.to("#{P("chs")}-ln", {{strokeDashoffset: 0, duration: {max(tc, .8):.2f}, ease: "power2.in"}}, 0.2);'
+    js = blur_in(q("ch"), 0.05, .5) + f'tl.to("#{P("chs")}-ln", {{strokeDashoffset: 0, duration: {max(tc - .2, .8):.2f}, ease: "none"}}, 0.0);'
     return html, js, [(tc + .2, "thud")]
 
 
