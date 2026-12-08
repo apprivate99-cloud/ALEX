@@ -1,8 +1,8 @@
-  0.00-  3.18  cover      This salad oil scam helped make Warren Buffett rich.
-  3.18-  8.46  art        In the sixties, Tino De Angelis borrowed millions against giant tanks of soybean oil.
-  8.46- 13.62  art        Inspectors climbed up, checked the tanks, saw oil, and went home happy.
- 13.62- 18.14  art        But underneath? Mostly water, with a thin layer of oil on top.
+  0.00-  3.22  cover      This salad oil scam helped make Warren Buffett rich.
+  3.22-  8.50  art        In the sixties, Tino De Angelis borrowed millions against giant tanks of soybean oil.
+  8.50- 13.66  art        Inspectors climbed up, checked the tanks, saw oil, and went home happy.
+ 13.66- 18.14  art        But underneath? Mostly water, with a thin layer of oil on top.
  18.14- 24.46  stat       In nineteen sixty three it collapsed. A hundred and fifty million dollars, gone.
- 24.46- 28.58  art        American Express got dragged in, and its shares crashed.
- 28.58- 32.46  art        One young investor bought big. Warren Buffett.
- 32.46- 36.17  outro2     Would you have spotted it? Follow for part four.
+ 24.46- 28.54  art        American Express got dragged in, and its shares crashed.
+ 28.54- 32.42  art        One young investor bought big. Warren Buffett.
+ 32.42- 36.15  outro2     Would you have spotted it? Follow for part four.
