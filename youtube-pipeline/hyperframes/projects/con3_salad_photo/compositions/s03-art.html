@@ -22,26 +22,69 @@
     <div class="bg"></div>
     <div class="glow" id="s03-art-glow"></div>
     <div class="cam" id="s03-art-cam">
-<div id="s03-art-art" style="position:absolute;inset:0">
-      <div id="s03-art-a-tk" style="position:absolute;left:230px;top:560px"><svg id="s03-art-a-tks" width="620" height="806" viewBox="0 0 400 520">
-      <defs><linearGradient id="s03-art-a-tks-s" x1="0" x2="1"><stop offset="0" stop-color="#6d7a88"/><stop offset=".45" stop-color="#c9d3dc"/><stop offset="1" stop-color="#5b6672"/></linearGradient>
-      <clipPath id="s03-art-a-tks-c"><rect x="70" y="100" width="260" height="400"/></clipPath></defs>
-      <rect x="40" y="70" width="320" height="430" fill="url(#s03-art-a-tks-s)"/>
-      <ellipse cx="200" cy="70" rx="160" ry="34" fill="#dfe6ec"/><ellipse cx="200" cy="500" rx="160" ry="34" fill="#5b6672"/>
-      <path d="M40 150 Q200 184 360 150" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 230 Q200 264 360 230" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 310 Q200 344 360 310" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 390 Q200 424 360 390" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 470 Q200 504 360 470" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/>
-      <g clip-path="url(#s03-art-a-tks-c)" id="s03-art-a-tks-cut"><rect id="s03-art-a-tks-oil" x="70" y="100" width="260" height="400" fill="#e09a3c"/><rect id="s03-art-a-tks-water" x="70" y="130" width="260" height="370" fill="#3f86c9"/><path d="M70 130 Q135 120 200 130 T330 130" stroke="#bfe3ff" stroke-width="5" fill="none" id="s03-art-a-tks-line"/></g>
-      <rect x="70" y="100" width="260" height="400" fill="none" stroke="#2b333b" stroke-width="8" stroke-dasharray="18 12"/>
-    </svg></div>
-      <div id="s03-art-a-lw" style="position:absolute;left:0;right:0;top:960px;text-align:center;font:900 120px 'Archivo Black';color:#e8f4ff;text-shadow:0 8px 30px rgba(0,0,0,.6)">WATER</div>
-      <div id="s03-art-a-lo" style="position:absolute;left:0;right:0;top:758px;text-align:center;font:900 46px 'Montserrat';color:#1d1206">THIN LAYER OF OIL</div>
-    </div><div class="lbl" id="s03-art-chip" style="top:330px"><span class="chip">WHAT THEY DIDN'T SEE</span></div>
+<div id="s03-art-art" style="position:absolute;inset:0"><canvas id="s03-art-a-cv" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px"></canvas></div><div class="lbl" id="s03-art-chip" style="top:330px"><span class="chip">WHAT THEY DIDN'T SEE</span></div><div id="s03-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:1000px;font:400 190px 'League Gothic';line-height:.9;color:#e8f4ff;text-shadow:0 10px 40px rgba(0,0,0,.6)">WATER</div><div id="s03-art-co1" style="position:absolute;left:0;right:0;text-align:center;top:470px"><span class="chip" style="font-size:46px">THIN LAYER OF OIL</span></div>
     </div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       
-tl.fromTo("#s03-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s03-art-a-tk", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s03-art-a-tks-water", {attr: {y: 600}}, {attr: {y: 177}, duration: 1.0, ease: "power2.inOut"}, 1.340);tl.set(["#s03-art-a-lw", "#s03-art-a-lo"], {opacity: 0}, 0);tl.fromTo("#s03-art-a-lw", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 1.94);tl.fromTo("#s03-art-a-lo", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 2.5);
+tl.fromTo("#s03-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);
+(function () {
+  const T3 = window.THREE; if (!T3) return;
+  const canvas = document.getElementById("s03-art-a-cv");
+  const r = new T3.WebGLRenderer({canvas, antialias: true, alpha: true, preserveDrawingBuffer: true});
+  r.setPixelRatio(1); r.setSize(1080, 1920, false);
+  r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
+  r.toneMapping = T3.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = T3.SRGBColorSpace;
+  const sc = new T3.Scene();
+  const cam = new T3.PerspectiveCamera(30, 1080 / 1920, 0.1, 100);
+  sc.add(new T3.HemisphereLight(0xbfd6ff, 0x1a1208, 0.9));
+  const key = new T3.DirectionalLight(0xffd9a8, 2.6); key.position.set(4, 7, 5); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+  key.shadow.radius = 6; sc.add(key);
+  const rim = new T3.DirectionalLight(0x7fb2ff, 1.6); rim.position.set(-5, 3, -4); sc.add(rim);
+  const fill = new T3.PointLight(0xffb070, 6, 10); fill.position.set(2.2, 1.2, 3.2); sc.add(fill);
+  // floor with soft shadow
+  const floor = new T3.Mesh(new T3.CircleGeometry(6, 64), new T3.ShadowMaterial({opacity: 0.45}));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+  // tank shell with a quarter cut away, facing the final camera
+  const R = 1.0, H = 2.4, gap = Math.PI / 2, mid = Math.atan2(2.4, 4.4);
+  const steel = new T3.MeshStandardMaterial({color: 0xc9d1da, metalness: 0.35, roughness: 0.5, side: T3.DoubleSide});
+  const shell = new T3.Mesh(new T3.CylinderGeometry(R, R, H, 96, 1, true, mid + gap / 2, Math.PI * 2 - gap), steel);
+  shell.position.y = H / 2; shell.castShadow = true; sc.add(shell);
+  const inner = new T3.MeshStandardMaterial({color: 0x4a525c, metalness: 0.4, roughness: 0.7, side: T3.BackSide});
+  const shellIn = new T3.Mesh(new T3.CylinderGeometry(R * 0.985, R * 0.985, H, 96, 1, true, mid + gap / 2, Math.PI * 2 - gap), inner);
+  shellIn.position.y = H / 2; sc.add(shellIn);
+  for (let k = 1; k < 5; k++) {  // weld bands
+    const band = new T3.Mesh(new T3.TorusGeometry(R * 1.005, 0.018, 8, 96, Math.PI * 2 - gap), steel);
+    band.rotation.x = Math.PI / 2; band.rotation.z = Math.PI / 2 - (mid + gap / 2) - (Math.PI * 2 - gap); band.position.y = H * k / 5; sc.add(band);
+  }
+  const rimRing = new T3.Mesh(new T3.TorusGeometry(R * 1.01, 0.035, 10, 96, Math.PI * 2 - gap), steel);
+  rimRing.rotation.x = Math.PI / 2; rimRing.rotation.z = Math.PI / 2 - (mid + gap / 2) - (Math.PI * 2 - gap); rimRing.position.y = H; sc.add(rimRing);
+  // contents: mostly water, a thin layer of oil on top
+  const hw = H * 0.86, ho = H * 0.06;
+  const water = new T3.Mesh(new T3.CylinderGeometry(R * 0.97, R * 0.97, hw, 96),
+    new T3.MeshStandardMaterial({color: 0x2f86e0, roughness: 0.4, metalness: 0.0, emissive: 0x0a2a55, emissiveIntensity: 0.6}));
+  water.position.y = hw / 2; sc.add(water);
+  const oil = new T3.Mesh(new T3.CylinderGeometry(R * 0.97, R * 0.97, ho, 96),
+    new T3.MeshStandardMaterial({color: 0xf0a63a, roughness: 0.6, metalness: 0.0, emissive: 0x5a3000, emissiveIntensity: 0.7}));
+  oil.position.y = hw + ho / 2; sc.add(oil);
+  const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  function render(t) {
+    // 0..tr: hover above the tank (all you can see is oil); then swing to the cut-away
+    const p = ease((t - 0.340) / 1.6), d = t * 0.03;
+    const a0 = mid + 0.9, a1 = mid;              // azimuth: start round the back (no cut visible)
+    const az = a0 + (a1 - a0) * p, rad = 0.5 + 10.0 * p + d, y = 7.6 - 3.6 * p;
+    cam.position.set(Math.sin(az) * rad, y, Math.cos(az) * rad);
+    cam.lookAt(0, 2.2 - 0.85 * p, 0);
+    r.render(sc, cam);
+  }
+  const o = {t: 0};
+  tl.fromTo(o, {t: 0}, {t: 4.120, duration: 4.120, ease: "none", onUpdate: () => render(o.t)}, 0);
+  render(0);
+})();
+tl.set("#s03-art-co0", {opacity: 0}, 0);tl.fromTo("#s03-art-co0", {opacity: 0, scale: 1.5, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: .35, ease: "expo.out"}, 1.540);tl.set("#s03-art-co1", {opacity: 0}, 0);tl.fromTo("#s03-art-co1", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)"}, 2.500);
       window.__timelines = window.__timelines || {};
       window.__timelines["s03-art"] = tl;
     })();

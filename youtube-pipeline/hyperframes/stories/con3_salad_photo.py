@@ -5,6 +5,7 @@ estimated around $150-180 million; American Express was caught up and its shares
 Warren Buffett's partnership bought a big stake in American Express afterwards."""
 STORY = dict(
     series="GREATEST CONS #3",
+    three=True,
     photos=["tino_1963.jpg", "bayonne_tanks.jpg", "buffett.jpg"],
     title="History's Greatest Cons #3: The salad oil swindle",
     palette=dict(bg1="#1d3247", bg2="#050b12", glow="rgba(120,180,255,.22)", ink="#eef4fb", acc="#ff8a4c", on_acc="#2a0f02",
@@ -21,7 +22,8 @@ STORY = dict(
              say="In the sixties, Tino De Angelis borrowed millions against giant tanks of soybean oil."),
         dict(scene="art", art="inspector", chip="THE INSPECTION", w_oil="oil",
              say="Inspectors climbed up, checked the tanks, saw oil, and went home happy."),
-        dict(scene="art", art="tank_cut", chip="WHAT THEY DIDN'T SEE", w_water="water", w_layer="layer",
+        dict(scene="art", art="tank3d", chip="WHAT THEY DIDN'T SEE", w_reveal="underneath",
+             callouts=[dict(word="water", text="WATER", kind="big", y=1000, size=190, color="#e8f4ff"), dict(word="layer", text="THIN LAYER OF OIL", kind="pill", y=470, size=46)],
              say="But underneath? Mostly water, with a thin layer of oil on top."),
         dict(scene="stat", art="photo", photo="tino_1963.jpg", mode="framed", frame_w=600, frame_y=420, dark=.62, zoom=(1.08, 1.0), chip="1963 · IT COLLAPSED", word="hundred", value=150, prefix="$", suffix="M", label="IN LOSSES",
              say="In nineteen sixty three it collapsed. A hundred and fifty million dollars, gone."),

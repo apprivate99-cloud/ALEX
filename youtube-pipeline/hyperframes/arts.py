@@ -405,3 +405,70 @@ def art_photo(cx, b, P):
     js = (f'tl.fromTo("#{mover}", {{scale: {z0}, x: {x0}, y: {y0}}}, '
           f'{{scale: {z1}, x: {x1}, y: {y1}, duration: {cx.dur + .4:.2f}, ease: "none"}}, 0);')
     return html, js, []
+
+
+# ------------------------------------------------------------------ 3D (Three.js)
+def art_tank3d(cx, b, P):
+    """3D steel tank with a cut-away. The camera starts above it (what the inspectors saw: oil on top),
+    then swings round and down to the cut-away: mostly water, a thin layer of oil.
+    Rendered from the scene timeline (a GSAP proxy tween), so every frame is a pure function of time."""
+    tr = T(cx, b, "w_reveal", 0.4)          # camera starts its swing
+    cv = P("cv")
+    html = f'<canvas id="{cv}" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px"></canvas>'
+    js = f"""
+(function () {{
+  const T3 = window.THREE; if (!T3) return;
+  const canvas = document.getElementById("{cv}");
+  const r = new T3.WebGLRenderer({{canvas, antialias: true, alpha: true, preserveDrawingBuffer: true}});
+  r.setPixelRatio(1); r.setSize(1080, 1920, false);
+  r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
+  r.toneMapping = T3.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = T3.SRGBColorSpace;
+  const sc = new T3.Scene();
+  const cam = new T3.PerspectiveCamera(30, 1080 / 1920, 0.1, 100);
+  sc.add(new T3.HemisphereLight(0xbfd6ff, 0x1a1208, 0.9));
+  const key = new T3.DirectionalLight(0xffd9a8, 2.6); key.position.set(4, 7, 5); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+  key.shadow.radius = 6; sc.add(key);
+  const rim = new T3.DirectionalLight(0x7fb2ff, 1.6); rim.position.set(-5, 3, -4); sc.add(rim);
+  const fill = new T3.PointLight(0xffb070, 6, 10); fill.position.set(2.2, 1.2, 3.2); sc.add(fill);
+  // floor with soft shadow
+  const floor = new T3.Mesh(new T3.CircleGeometry(6, 64), new T3.ShadowMaterial({{opacity: 0.45}}));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+  // tank shell with a quarter cut away, facing the final camera
+  const R = 1.0, H = 2.4, gap = Math.PI / 2, mid = Math.atan2(2.4, 4.4);
+  const steel = new T3.MeshStandardMaterial({{color: 0xc9d1da, metalness: 0.35, roughness: 0.5, side: T3.DoubleSide}});
+  const shell = new T3.Mesh(new T3.CylinderGeometry(R, R, H, 96, 1, true, mid + gap / 2, Math.PI * 2 - gap), steel);
+  shell.position.y = H / 2; shell.castShadow = true; sc.add(shell);
+  const inner = new T3.MeshStandardMaterial({{color: 0x4a525c, metalness: 0.4, roughness: 0.7, side: T3.BackSide}});
+  const shellIn = new T3.Mesh(new T3.CylinderGeometry(R * 0.985, R * 0.985, H, 96, 1, true, mid + gap / 2, Math.PI * 2 - gap), inner);
+  shellIn.position.y = H / 2; sc.add(shellIn);
+  for (let k = 1; k < 5; k++) {{  // weld bands
+    const band = new T3.Mesh(new T3.TorusGeometry(R * 1.005, 0.018, 8, 96, Math.PI * 2 - gap), steel);
+    band.rotation.x = Math.PI / 2; band.rotation.z = Math.PI / 2 - (mid + gap / 2) - (Math.PI * 2 - gap); band.position.y = H * k / 5; sc.add(band);
+  }}
+  const rimRing = new T3.Mesh(new T3.TorusGeometry(R * 1.01, 0.035, 10, 96, Math.PI * 2 - gap), steel);
+  rimRing.rotation.x = Math.PI / 2; rimRing.rotation.z = Math.PI / 2 - (mid + gap / 2) - (Math.PI * 2 - gap); rimRing.position.y = H; sc.add(rimRing);
+  // contents: mostly water, a thin layer of oil on top
+  const hw = H * 0.86, ho = H * 0.06;
+  const water = new T3.Mesh(new T3.CylinderGeometry(R * 0.97, R * 0.97, hw, 96),
+    new T3.MeshStandardMaterial({{color: 0x2f86e0, roughness: 0.4, metalness: 0.0, emissive: 0x0a2a55, emissiveIntensity: 0.6}}));
+  water.position.y = hw / 2; sc.add(water);
+  const oil = new T3.Mesh(new T3.CylinderGeometry(R * 0.97, R * 0.97, ho, 96),
+    new T3.MeshStandardMaterial({{color: 0xf0a63a, roughness: 0.6, metalness: 0.0, emissive: 0x5a3000, emissiveIntensity: 0.7}}));
+  oil.position.y = hw + ho / 2; sc.add(oil);
+  const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  function render(t) {{
+    // 0..tr: hover above the tank (all you can see is oil); then swing to the cut-away
+    const p = ease((t - {tr:.3f}) / 1.6), d = t * 0.03;
+    const a0 = mid + 0.9, a1 = mid;              // azimuth: start round the back (no cut visible)
+    const az = a0 + (a1 - a0) * p, rad = 0.5 + 10.0 * p + d, y = 7.6 - 3.6 * p;
+    cam.position.set(Math.sin(az) * rad, y, Math.cos(az) * rad);
+    cam.lookAt(0, 2.2 - 0.85 * p, 0);
+    r.render(sc, cam);
+  }}
+  const o = {{t: 0}};
+  tl.fromTo(o, {{t: 0}}, {{t: {cx.dur + .4:.3f}, duration: {cx.dur + .4:.3f}, ease: "none", onUpdate: () => render(o.t)}}, 0);
+  render(0);
+}})();
+"""
+    return html, js, [(tr + .3, "whoosh")]

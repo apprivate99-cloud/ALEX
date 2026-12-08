@@ -82,6 +82,8 @@ def build(key, narr, out_dir):
     if os.path.exists(out_dir): shutil.rmtree(out_dir)
     os.makedirs(os.path.join(out_dir, "compositions")); os.makedirs(os.path.join(out_dir, "assets"))
     shutil.copy(os.path.join(HERE, "node_modules", "gsap", "dist", "gsap.min.js"), os.path.join(out_dir, "assets", "gsap.min.js"))
+    if story.get("three"):
+        shutil.copy(os.path.join(HERE, "vendor", "three.iife.js"), os.path.join(out_dir, "assets", "three.iife.js"))
     for ph in story.get("photos", []):
         shutil.copy(os.path.join(HERE, "photos", ph), os.path.join(out_dir, "assets", ph))
     sf.write(os.path.join(out_dir, "assets", "voice.wav"), voice, SR)
@@ -128,7 +130,7 @@ def build(key, narr, out_dir):
     <meta charset="UTF-8" />
     <meta name="viewport" content="width={W}, height={H}" />
     <script src="assets/gsap.min.js"></script>
-    <style>
+{'    <script src="assets/three.iife.js"></script>' + chr(10) if story.get("three") else ""}    <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ margin: 0; width: {W}px; height: {H}px; overflow: hidden; background: {pal['bg2']}; }}
       #root {{ width: 100%; height: 100%; position: relative; }}
