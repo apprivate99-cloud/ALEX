@@ -379,3 +379,29 @@ def art_buyer(cx, b, P):
     """
     js = (blur_in(q("pm"), 0.05, .6, 60) + f'tl.to("#{P("chs")}-ln", {{strokeDashoffset: 0, duration: 1.4, ease: "power2.out"}}, 0.3);')
     return html, js, []
+
+
+# ------------------------------------------------------------------ real photos
+def art_photo(cx, b, P):
+    """A real photo with a slow Ken Burns move.
+    b: photo (file in hyperframes/photos, listed in story["photos"]), mode "cover" (full-bleed) or "framed"
+    (sharp print over a blurred copy, for small portraits), zoom=(from, to), pan=(x0, x1), pany=(y0, y1), pos (object-position),
+    dark (0-1 dimming), grade (CSS filter)."""
+    src = "assets/" + b["photo"]; z0, z1 = b.get("zoom", (1.04, 1.16)); x0, x1 = b.get("pan", (0, 0)); y0, y1 = b.get("pany", (0, 0))
+    grade = b.get("grade", "grayscale(.85) sepia(.25) contrast(1.12) brightness(.95)"); dark = b.get("dark", .2)
+    fade = ('<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 28%,'
+            'rgba(0,0,0,0) 58%,rgba(0,0,0,.8) 100%)"></div>')
+    if b.get("mode", "cover") == "framed":
+        fw = b.get("frame_w", 760)
+        inner = (f'<img src="{src}" style="position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:{grade} blur(28px) brightness(.45)"/>'
+                 f'<div id="{P("fr")}" style="position:absolute;left:{(1080 - fw) // 2}px;top:{b.get("frame_y", 380)}px;width:{fw}px;padding:18px;background:#efe8da;box-shadow:0 30px 80px rgba(0,0,0,.7)">'
+                 f'<img src="{src}" style="display:block;width:100%;filter:{grade}"/></div>')
+        mover = P("fr")
+    else:
+        inner = f'<img id="{P("img")}" src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{b.get("pos", "50% 50%")};filter:{grade}"/>'
+        mover = P("img")
+    html = (f'<div style="position:absolute;inset:0;overflow:hidden;background:#000">{inner}'
+            f'<div style="position:absolute;inset:0;background:rgba(0,0,0,{dark})"></div>{fade}</div>')
+    js = (f'tl.fromTo("#{mover}", {{scale: {z0}, x: {x0}, y: {y0}}}, '
+          f'{{scale: {z1}, x: {x1}, y: {y1}, duration: {cx.dur + .4:.2f}, ease: "none"}}, 0);')
+    return html, js, []

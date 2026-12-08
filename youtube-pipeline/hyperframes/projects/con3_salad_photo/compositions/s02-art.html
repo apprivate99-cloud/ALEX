@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #eef4fb; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #1d3247 0%, #050b12 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(120,180,255,.22) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff8a4c; color: #2a0f02; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #eef4fb; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff8a4c; }
+    .card { position: absolute; background: #eef2f6; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s02-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s02-art-glow"></div>
+    <div class="cam" id="s02-art-cam">
+<div id="s02-art-art" style="position:absolute;inset:0">
+      <div id="s02-art-a-tk" style="position:absolute;left:280px;top:640px"><svg id="s02-art-a-tks" width="520" height="676" viewBox="0 0 400 520">
+      <defs><linearGradient id="s02-art-a-tks-s" x1="0" x2="1"><stop offset="0" stop-color="#6d7a88"/><stop offset=".45" stop-color="#c9d3dc"/><stop offset="1" stop-color="#5b6672"/></linearGradient>
+      <clipPath id="s02-art-a-tks-c"><rect x="70" y="100" width="260" height="400"/></clipPath></defs>
+      <rect x="40" y="70" width="320" height="430" fill="url(#s02-art-a-tks-s)"/>
+      <ellipse cx="200" cy="70" rx="160" ry="34" fill="#dfe6ec"/><ellipse cx="200" cy="500" rx="160" ry="34" fill="#5b6672"/>
+      <path d="M40 150 Q200 184 360 150" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 230 Q200 264 360 230" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 310 Q200 344 360 310" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 390 Q200 424 360 390" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M40 470 Q200 504 360 470" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/>
+      <g clip-path="url(#s02-art-a-tks-c)" id="s02-art-a-tks-cut"></g>
+      
+    </svg></div>
+      <svg width="1080" height="1920" style="position:absolute;left:0;top:0"><g id="s02-art-a-lad" stroke="#c9d3dc" stroke-width="10"><path d="M230 690 L230 1290 M300 690 L300 1290"/>
+        <path d="M230 720 L300 720"/><path d="M230 790 L300 790"/><path d="M230 860 L300 860"/><path d="M230 930 L300 930"/><path d="M230 1000 L300 1000"/><path d="M230 1070 L300 1070"/><path d="M230 1140 L300 1140"/><path d="M230 1210 L300 1210"/><path d="M230 1280 L300 1280"/></g></svg>
+      <div id="s02-art-a-in" style="position:absolute;left:150px;top:1060px"><svg id="s02-art-a-ins" width="220" height="253" viewBox="0 0 400 460">
+      <path d="M30 460 Q50 322 200 306 Q350 322 370 460 Z" fill="#3f4f5f"/>
+      <path d="M160 312 L200 420 L240 312 Z" fill="#f4efe6"/><path d="M191 330 L200 420 L209 330 Z" fill="#c8323f"/>
+      <path d="M160 312 L200 420 L150 460 L120 330 Z" fill="rgba(0,0,0,.25)"/><path d="M240 312 L200 420 L250 460 L280 330 Z" fill="rgba(0,0,0,.25)"/>
+      <rect x="176" y="270" width="48" height="46" fill="#e7c39c"/>
+      <ellipse cx="200" cy="232" rx="64" ry="74" fill="#e7c39c"/>
+      <path d="M162 230 Q176 222 190 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M210 230 Q224 222 238 230" stroke="#2a1d14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M178 274 Q200 284 222 274" stroke="#8a4a3a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="168" rx="118" ry="20" fill="#2b333b"/><path d="M122 168 Q126 92 200 92 Q274 92 278 168 Z" fill="#2b333b"/><rect x="124" y="146" width="152" height="18" fill="#2b333b"/>
+    </svg></div>
+      <div id="s02-art-a-ok" style="position:absolute;left:470px;top:560px;padding:14px 30px;border-radius:999px;background:#36c47a;color:#062012;font:900 52px 'Montserrat'">OIL ✓</div>
+    </div><div class="lbl" id="s02-art-chip" style="top:330px"><span class="chip">THE INSPECTION</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s02-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s02-art-a-tk", {opacity: 0, y: 40, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out"}, 0.05);tl.fromTo("#s02-art-a-lad", {opacity: 0, y: 20, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 0.1);tl.fromTo("#s02-art-a-in", {x: 0, y: 0}, {x: 30, y: -470, duration: 1.4, ease: "power1.inOut"}, 0.3);tl.set("#s02-art-a-ok", {opacity: 0}, 0);tl.fromTo("#s02-art-a-ok", {opacity: 0, scale: .5}, {opacity: 1, scale: 1, duration: .4, ease: "back.out(2)"}, 2.620);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02-art"] = tl;
+    })();
+  </script>
+</template>

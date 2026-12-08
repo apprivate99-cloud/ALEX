@@ -82,6 +82,8 @@ def build(key, narr, out_dir):
     if os.path.exists(out_dir): shutil.rmtree(out_dir)
     os.makedirs(os.path.join(out_dir, "compositions")); os.makedirs(os.path.join(out_dir, "assets"))
     shutil.copy(os.path.join(HERE, "node_modules", "gsap", "dist", "gsap.min.js"), os.path.join(out_dir, "assets", "gsap.min.js"))
+    for ph in story.get("photos", []):
+        shutil.copy(os.path.join(HERE, "photos", ph), os.path.join(out_dir, "assets", ph))
     sf.write(os.path.join(out_dir, "assets", "voice.wav"), voice, SR)
 
     pal = story["palette"]

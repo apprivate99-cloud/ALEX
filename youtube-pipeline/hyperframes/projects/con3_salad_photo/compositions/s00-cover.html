@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #eef4fb; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #1d3247 0%, #050b12 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(120,180,255,.22) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff8a4c; color: #2a0f02; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #eef4fb; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff8a4c; }
+    .card { position: absolute; background: #eef2f6; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s00-cover" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s00-cover-glow"></div>
+    <div class="cam" id="s00-cover-cam">
+
+      <div id="s00-cover-art" style="position:absolute;inset:0"><div style="position:absolute;inset:0;overflow:hidden;background:#000"><img src="assets/tino_1963.jpg" style="position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:grayscale(.85) sepia(.25) contrast(1.12) brightness(.95) blur(28px) brightness(.45)"/><div id="s00-cover-a-fr" style="position:absolute;left:220px;top:600px;width:640px;padding:18px;background:#efe8da;box-shadow:0 30px 80px rgba(0,0,0,.7)"><img src="assets/tino_1963.jpg" style="display:block;width:100%;filter:grayscale(.85) sepia(.25) contrast(1.12) brightness(.95)"/></div><div style="position:absolute;inset:0;background:rgba(0,0,0,0.2)"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 58%,rgba(0,0,0,.8) 100%)"></div></div></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 60%,rgba(0,0,0,0) 100%)"></div>
+      <div class="head" id="s00-cover-h0" style="top:320px;font-size:110px;text-transform:uppercase;-webkit-text-stroke:0">A scam made</div><div class="head" id="s00-cover-h1" style="top:432px;font-size:110px;text-transform:uppercase;-webkit-text-stroke:0">of <span class="hl">salad oil</span></div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s00-cover-a-fr", {scale: 1.0, x: 0, y: 0}, {scale: 1.08, x: 0, y: 0, duration: 3.18, ease: "none"}, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s00-cover"] = tl;
+    })();
+  </script>
+</template>

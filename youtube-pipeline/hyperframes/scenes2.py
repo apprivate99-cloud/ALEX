@@ -85,7 +85,7 @@ def art(b, cx):
     c_html, c_js = chip(cx, b)
     ah, ajs, acues = run_art(cx, b)
     ch, cjs, ccues = callouts(cx, b)
-    body = f"{c_html}<div id=\"{cx.id('art')}\" style=\"position:absolute;inset:0\">{ah}</div>{ch}"
+    body = f"<div id=\"{cx.id('art')}\" style=\"position:absolute;inset:0\">{ah}</div>{c_html}{ch}"
     js = c_js + ajs + cjs + (punch(cx, cx.t(b["punch"]), 1.05) if b.get("punch") else "")
     return scene2(cx, body, "", js), acues + ccues
 
@@ -95,7 +95,7 @@ def stat(b, cx):
     ah, ajs, acues = run_art(cx, b) if b.get("art") else ("", "", [])
     ch, cjs, ccues = callouts(cx, b)
     t = cx.t(b["word"]); v = b["value"]; dec = b.get("decimals", 0)
-    body = f"""{c_html}<div id="{cx.id('art')}" style="position:absolute;inset:0">{ah}</div>
+    body = f"""<div id="{cx.id('art')}" style="position:absolute;inset:0">{ah}</div>{c_html}
       <div id="{cx.id('num')}" style="position:absolute;left:0;right:0;top:{b.get('y', 560)}px;text-align:center">
         <div style="font:400 {b.get('size', 300)}px 'League Gothic';line-height:.9;color:{cx.pal['ink']};text-shadow:0 10px 40px rgba(0,0,0,.6)">
           {b.get('prefix', '')}<span id="{cx.id('n')}">0</span>{b.get('suffix', '')}</div>
@@ -133,7 +133,7 @@ def quote(b, cx):
     ah, ajs, acues = run_art(cx, b) if b.get("art") else ("", "", [])
     ch, cjs, ccues = callouts(cx, b)
     t = cx.t(b["word"]) if b.get("word") else 0.1
-    body = f"""{c_html}<div id="{cx.id('art')}" style="position:absolute;inset:0">{ah}</div>
+    body = f"""<div id="{cx.id('art')}" style="position:absolute;inset:0">{ah}</div>{c_html}
       <div class="head" id="{cx.id('q')}" style="top:{b.get('y', 600)}px;font-size:{b.get('size', 104)}px;font-style:italic;line-height:1.08">“{hl(b['text'])}”</div>{ch}"""
     js = (c_js + ajs + cjs + f'tl.set({cx.q("q")}, {{opacity: 0}}, 0);'
           f'tl.fromTo({cx.q("q")}, {{opacity: 0, filter: "blur(16px)", scale: 1.06}}, {{opacity: 1, filter: "blur(0px)", scale: 1, duration: .5, ease: "expo.out"}}, {t:.3f});')
