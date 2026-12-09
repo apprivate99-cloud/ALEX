@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6f1e7; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #13233a 0%, #04080f 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(230,57,70,.18) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff4d5e; color: #2a0207; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6f1e7; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff4d5e; }
+    .card { position: absolute; background: #f1ebdd; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s04-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s04-art-glow"></div>
+    <div class="cam" id="s04-art-cam">
+<div id="s04-art-art" style="position:absolute;inset:0"><div style="position:absolute;left:60px;right:60px;top:610px;height:4px;background:rgba(255,255,255,.12)"></div><div style="position:absolute;left:60px;right:60px;top:1290px;height:4px;background:rgba(255,255,255,.12)"></div><div style="position:absolute;left:960px;top:600px;width:14px;height:700px;background:repeating-linear-gradient(180deg,#fff 0 28px,#111 28px 56px)"></div><div id="s04-art-a-d0" style="position:absolute;left:120px;top:640px;width:44px;height:44px;border-radius:50%;background:#e3263f;box-shadow:0 0 0 5px rgba(0,0,0,.35)"></div><div id="s04-art-a-d1" style="position:absolute;left:120px;top:728px;width:44px;height:44px;border-radius:50%;background:#f3c623;box-shadow:0 0 0 5px rgba(0,0,0,.35)"></div><div id="s04-art-a-d2" style="position:absolute;left:120px;top:816px;width:44px;height:44px;border-radius:50%;background:#36c47a;box-shadow:0 0 0 5px rgba(0,0,0,.35)"></div><div id="s04-art-a-d3" style="position:absolute;left:120px;top:904px;width:44px;height:44px;border-radius:50%;background:#4aa3ff;box-shadow:0 0 0 5px rgba(0,0,0,.35)"></div><div id="s04-art-a-d4" style="position:absolute;left:120px;top:992px;width:44px;height:44px;border-radius:50%;background:#ff8a4c;box-shadow:0 0 0 5px rgba(0,0,0,.35)"></div><div id="s04-art-a-d5" style="position:absolute;left:120px;top:1080px;width:44px;height:44px;border-radius:50%;background:#c77dff;box-shadow:0 0 0 5px rgba(0,0,0,.35)"></div><div id="s04-art-a-d6" style="position:absolute;left:120px;top:1168px;width:44px;height:44px;border-radius:50%;background:#f6f1e7;box-shadow:0 0 0 5px rgba(0,0,0,.35)"></div><div id="s04-art-a-lb" style="position:absolute;left:700px;top:574px;font:900 40px Montserrat;color:#ff6b78">ESHA NESS ↓</div></div><div class="lbl" id="s04-art-chip" style="top:330px"><span class="chip">THE FULL COURSE</span></div><div id="s04-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:420px;font:400 150px 'League Gothic';line-height:.9;color:#ff4d5e;text-shadow:0 10px 40px rgba(0,0,0,.6)">ONLY 7 FINISHED</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s04-art-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.fromTo("#s04-art-a-d0", {x: 0}, {x: 820, duration: 4.16, ease: "power1.inOut"}, 0.1);tl.fromTo("#s04-art-a-d1", {x: 0}, {x: 757, duration: 4.16, ease: "power1.inOut"}, 0.1);tl.fromTo("#s04-art-a-d2", {x: 0}, {x: 724, duration: 4.16, ease: "power1.inOut"}, 0.1);tl.fromTo("#s04-art-a-d3", {x: 0}, {x: 692, duration: 4.16, ease: "power1.inOut"}, 0.1);tl.fromTo("#s04-art-a-d4", {x: 0}, {x: 659, duration: 4.16, ease: "power1.inOut"}, 0.1);tl.fromTo("#s04-art-a-d5", {x: 0}, {x: 596, duration: 4.16, ease: "power1.inOut"}, 0.1);tl.fromTo("#s04-art-a-d6", {x: 0}, {x: 563, duration: 4.16, ease: "power1.inOut"}, 0.1);tl.fromTo("#s04-art-a-lb", {opacity: 0}, {opacity: 1, duration: .3}, 2.30);tl.set("#s04-art-co0", {opacity: 0}, 0);tl.fromTo("#s04-art-co0", {opacity: 0, scale: 1.5, filter: "blur(16px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: .35, ease: "expo.out"}, 0.100);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04-art"] = tl;
+    })();
+  </script>
+</template>

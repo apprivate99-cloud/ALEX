@@ -490,7 +490,7 @@ def art_recall_flag(cx, b, P):
         </g>
         <path id="{P('ghost')}" d="M550 196 L900 210 Q880 330 900 450 L550 436 Z" fill="none" stroke="#e3263f" stroke-width="6" stroke-dasharray="18 14" opacity="0"/>
       </svg>
-      <div class="lbl" id="{P('lb')}" style="top:920px;font-size:38px">↑ WHAT SHOULD HAVE HAPPENED</div>
+      <div class="lbl" id="{P('lb')}" style="top:900px;left:600px;right:40px;text-align:left;font-size:36px;line-height:1.3">↑ WHAT SHOULD<br/>HAVE HAPPENED</div>
     """
     js = (blur_in(cx.q(P('svg')[len(cx.sid) + 1:]), 0.05, .5)
           + f'tl.set(["#{P("ghost")}", "#{P("lb")}"], {{opacity: 0}}, 0);'
@@ -499,3 +499,58 @@ def art_recall_flag(cx, b, P):
           + f'tl.to("#{P("ghost")}", {{opacity: .9, duration: .35}}, {tf + .9:.3f});'
           + f'tl.to("#{P("lb")}", {{opacity: 1, duration: .35}}, {tf + 1.0:.3f});')
     return html, js, [(tf, "whoosh")]
+
+
+def art_betslip(cx, b, P):
+    """A 1993 betting slip: ESHA NESS 50/1, then (optionally) a VOID stamp from callouts."""
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f"""
+      <div id="{P('slip')}" class="card" style="position:absolute;left:190px;top:{b.get('slip_y', 700)}px;width:700px;padding:36px 44px;font-family:Montserrat">
+        <div style="font:900 34px Montserrat;letter-spacing:.24em;text-align:center;border-bottom:4px dashed #b9ae9a;padding-bottom:14px">BETTING SLIP</div>
+        <div style="display:flex;justify-content:space-between;font:700 30px Montserrat;margin-top:22px"><span>GRAND NATIONAL</span><span>3 APR 1993</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:26px">
+          <span style="font:900 72px 'Playfair Display'">Esha Ness</span><span style="font:900 64px 'League Gothic';color:#d4243c">50/1</span></div>
+        <div style="display:flex;justify-content:space-between;font:700 30px Montserrat;margin-top:18px;color:#6b6152"><span>STAKE £10</span><span>RETURNS £510</span></div>
+      </div>"""
+    js = f'tl.fromTo({q("slip")}, {{opacity: 0, y: 160, rotation: 6}}, {{opacity: 1, y: 0, rotation: -3, duration: .6, ease: "expo.out"}}, 0.0);'
+    return html, js, []
+
+
+def art_field(cx, b, P):
+    """Runners as coloured dots on a track. mode 'start': 30 set off and most pull up;
+    mode 'finish': 7 run the whole course, the first one highlighted."""
+    n = 30 if b.get("mode", "start") == "start" else 7
+    cols = ["#e3263f", "#f3c623", "#36c47a", "#4aa3ff", "#ff8a4c", "#c77dff", "#f6f1e7"]
+    dots, js = [], []
+    top, rows = 640, 10
+    for i in range(n):
+        r, c = i % rows, i // rows
+        y = top + r * 62 if n == 30 else top + i * 88
+        x0 = 120 - c * 70
+        dots.append(f'<div id="{P(f"d{i}")}" style="position:absolute;left:{x0}px;top:{y}px;width:44px;height:44px;border-radius:50%;'
+                    f'background:{cols[i % len(cols)]};box-shadow:0 0 0 5px rgba(0,0,0,.35)"></div>')
+        h = ((i * 2654435761) % 1000) / 1000  # seeded spread
+        if n == 30:
+            stop = 260 + h * 320 if i >= 7 else 880  # 23 pull up, 7 keep going
+            dur = 2.6 + h * 1.2
+            js.append(f'tl.fromTo("#{P(f"d{i}")}", {{x: 0}}, {{x: {stop:.0f}, duration: {dur:.2f}, ease: "power1.out"}}, {0.2 + h * .3:.2f});')
+            if i >= 7:
+                js.append(f'tl.to("#{P(f"d{i}")}", {{opacity: .22, duration: .4}}, {0.2 + h * .3 + dur * .7:.2f});')
+        else:
+            end = 820 - i * 40 - h * 30
+            js.append(f'tl.fromTo("#{P(f"d{i}")}", {{x: 0}}, {{x: {end:.0f}, duration: {cx.dur * .8:.2f}, ease: "power1.inOut"}}, 0.1);')
+    lines = "".join(f'<div style="position:absolute;left:60px;right:60px;top:{y}px;height:4px;background:rgba(255,255,255,.12)"></div>' for y in (610, 1290))
+    finish = '<div style="position:absolute;left:960px;top:600px;width:14px;height:700px;background:repeating-linear-gradient(180deg,#fff 0 28px,#111 28px 56px)"></div>'
+    label = ""
+    if n == 7:
+        tl_ = T(cx, b, "w_first", cx.dur * .7)
+        label = f'<div id="{P("lb")}" style="position:absolute;left:700px;top:{640 - 66}px;font:900 40px Montserrat;color:#ff6b78">ESHA NESS ↓</div>'
+        js.append(f'tl.fromTo("#{P("lb")}", {{opacity: 0}}, {{opacity: 1, duration: .3}}, {tl_:.2f});')
+    return lines + finish + "".join(dots) + label, "".join(js), [(0.2, "whoosh")]
+
+
+def art_headline(cx, b, P):
+    q = lambda n: cx.q(P(n)[len(cx.sid) + 1:])
+    html = f'<div id="{P("np")}" style="position:absolute;left:130px;top:{b.get("np_y", 560)}px">{newspaper(P("nps"), 820, b["np_title"], b["np_head"], b.get("np_red", ""), b.get("np_date", ""))}</div>'
+    js = f'tl.fromTo({q("np")}, {{opacity: 0, y: 200, rotation: -6, scale: 1.1}}, {{opacity: 1, y: 0, rotation: -2, scale: 1, duration: .6, ease: "expo.out"}}, 0.05);'
+    return html, js, [(0.3, "thud")]

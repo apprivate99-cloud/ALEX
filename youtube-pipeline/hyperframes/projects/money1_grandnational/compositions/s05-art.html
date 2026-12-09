@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6f1e7; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #13233a 0%, #04080f 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(230,57,70,.18) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff4d5e; color: #2a0207; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6f1e7; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff4d5e; }
+    .card { position: absolute; background: #f1ebdd; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s05-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s05-art-glow"></div>
+    <div class="cam" id="s05-art-cam">
+<div id="s05-art-art" style="position:absolute;inset:0"><div id="s05-art-a-np" style="position:absolute;left:130px;top:520px"><div class="card" id="s05-art-a-nps" style="width:820px;padding:34px 40px">
+        <div style="font:900 60px 'Playfair Display';text-align:center;border-bottom:5px double #1d1a16;padding-bottom:8px">THE DAILY RACING</div>
+        <div style="font:700 22px 'Montserrat';letter-spacing:.3em;text-align:center;margin:10px 0 16px">APRIL 1993</div>
+        <div style="font:900 70px 'Playfair Display';line-height:1.02;text-align:center">NATIONAL<br/><span style="color:#d4243c">DECLARED VOID</span></div>
+        <div style="display:flex;gap:18px;margin-top:16px"><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div></div><div style="display:flex;gap:18px;margin-top:16px"><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div></div>
+      </div></div></div><div id="s05-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:1080px"><span class="stamp" style="position:static;display:inline-block;font-size:120px;border-color:#e3263f;color:#e3263f">NO WINNER</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s05-art-a-np", {opacity: 0, y: 200, rotation: -6, scale: 1.1}, {opacity: 1, y: 0, rotation: -2, scale: 1, duration: .6, ease: "expo.out"}, 0.05);tl.set("#s05-art-co0", {opacity: 0}, 0);tl.fromTo("#s05-art-co0", {opacity: 0, scale: 2.4, rotation: -16}, {opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in"}, 4.02);tl.to("#s05-art-cam", {x: 12.0, y: -6.0, duration: 0.045, ease: "none"}, 4.260);tl.to("#s05-art-cam", {x: -9.6, y: 4.8, duration: 0.045, ease: "none"}, 4.305);tl.to("#s05-art-cam", {x: 6.6, y: -3.3, duration: 0.045, ease: "none"}, 4.350);tl.to("#s05-art-cam", {x: -4.2, y: 2.1, duration: 0.045, ease: "none"}, 4.395);tl.to("#s05-art-cam", {x: 1.8, y: -0.9, duration: 0.045, ease: "none"}, 4.440);tl.to("#s05-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 4.485);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05-art"] = tl;
+    })();
+  </script>
+</template>

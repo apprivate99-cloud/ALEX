@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6f1e7; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #13233a 0%, #04080f 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(230,57,70,.18) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff4d5e; color: #2a0207; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6f1e7; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff4d5e; }
+    .card { position: absolute; background: #f1ebdd; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s00-cover" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s00-cover-glow"></div>
+    <div class="cam" id="s00-cover-cam">
+
+      <div id="s00-cover-art" style="position:absolute;inset:0">
+      <div id="s00-cover-a-slip" class="card" style="position:absolute;left:190px;top:720px;width:700px;padding:36px 44px;font-family:Montserrat">
+        <div style="font:900 34px Montserrat;letter-spacing:.24em;text-align:center;border-bottom:4px dashed #b9ae9a;padding-bottom:14px">BETTING SLIP</div>
+        <div style="display:flex;justify-content:space-between;font:700 30px Montserrat;margin-top:22px"><span>GRAND NATIONAL</span><span>3 APR 1993</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:26px">
+          <span style="font:900 72px 'Playfair Display'">Esha Ness</span><span style="font:900 64px 'League Gothic';color:#d4243c">50/1</span></div>
+        <div style="display:flex;justify-content:space-between;font:700 30px Montserrat;margin-top:18px;color:#6b6152"><span>STAKE £10</span><span>RETURNS £510</span></div>
+      </div></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 60%,rgba(0,0,0,0) 100%)"></div>
+      <div class="head" id="s00-cover-h0" style="top:320px;font-size:150px;text-transform:uppercase;-webkit-text-stroke:0">A winner.</div><div class="head" id="s00-cover-h1" style="top:473px;font-size:150px;text-transform:uppercase;-webkit-text-stroke:0"><span class="hl">No race.</span></div><div id="s00-cover-co0" style="position:absolute;left:0;right:0;text-align:center;top:800px"><span class="stamp" style="position:static;display:inline-block;font-size:170px;border-color:#e3263f;color:#e3263f">VOID</span></div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s00-cover-a-slip", {opacity: 0, y: 160, rotation: 6}, {opacity: 1, y: 0, rotation: -3, duration: .6, ease: "expo.out"}, 0.0);tl.set("#s00-cover-co0", {opacity: 0}, 0);tl.fromTo("#s00-cover-co0", {opacity: 0, scale: 2.4, rotation: -16}, {opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in"}, 3.36);tl.to("#s00-cover-cam", {x: 12.0, y: -6.0, duration: 0.045, ease: "none"}, 3.600);tl.to("#s00-cover-cam", {x: -9.6, y: 4.8, duration: 0.045, ease: "none"}, 3.645);tl.to("#s00-cover-cam", {x: 6.6, y: -3.3, duration: 0.045, ease: "none"}, 3.690);tl.to("#s00-cover-cam", {x: -4.2, y: 2.1, duration: 0.045, ease: "none"}, 3.735);tl.to("#s00-cover-cam", {x: 1.8, y: -0.9, duration: 0.045, ease: "none"}, 3.780);tl.to("#s00-cover-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 3.825);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s00-cover"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f6f1e7; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #13233a 0%, #04080f 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(230,57,70,.18) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #ff4d5e; color: #2a0207; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f6f1e7; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #ff4d5e; }
+    .card { position: absolute; background: #f1ebdd; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #e3263f;
+              color: #e3263f; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s07-quote" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s07-quote-glow"></div>
+    <div class="cam" id="s07-quote-cam">
+<div id="s07-quote-art" style="position:absolute;inset:0"></div><div class="lbl" id="s07-quote-chip" style="top:330px"><span class="chip">STILL KNOWN AS</span></div>
+      <div class="head" id="s07-quote-q" style="top:640px;font-size:120px;font-style:italic;line-height:1.08">“The race that<br/><span class="hl">never was</span>”</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s07-quote-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.set("#s07-quote-q", {opacity: 0}, 0);tl.fromTo("#s07-quote-q", {opacity: 0, filter: "blur(16px)", scale: 1.06}, {opacity: 1, filter: "blur(0px)", scale: 1, duration: .5, ease: "expo.out"}, 1.480);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07-quote"] = tl;
+    })();
+  </script>
+</template>
