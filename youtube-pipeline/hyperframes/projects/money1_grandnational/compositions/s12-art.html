@@ -18,21 +18,25 @@
     svg { overflow: visible; }
     
     .cam { top: 0 !important; bottom: 0 !important; }</style>
-  <div id="root" data-composition-id="s07-quote" data-width="1080" data-height="1920" data-layout-allow-overlap>
+  <div id="root" data-composition-id="s12-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
     <div class="bg"></div>
-    <div class="glow" id="s07-quote-glow"></div>
-    <div class="cam" id="s07-quote-cam">
-<div id="s07-quote-art" style="position:absolute;inset:0"></div><div class="lbl" id="s07-quote-chip" style="top:330px"><span class="chip">STILL KNOWN AS</span></div>
-      <div class="head" id="s07-quote-q" style="top:640px;font-size:120px;font-style:italic;line-height:1.08">“The race that<br/><span class="hl">never was</span>”</div>
+    <div class="glow" id="s12-art-glow"></div>
+    <div class="cam" id="s12-art-cam">
+<div id="s12-art-art" style="position:absolute;inset:0"><div id="s12-art-a-np" style="position:absolute;left:130px;top:560px"><div class="card" id="s12-art-a-nps" style="width:820px;padding:34px 40px">
+        <div style="font:900 60px 'Playfair Display';text-align:center;border-bottom:5px double #1d1a16;padding-bottom:8px">THE DAILY RACING</div>
+        <div style="font:700 22px 'Montserrat';letter-spacing:.3em;text-align:center;margin:10px 0 16px">APRIL 1993</div>
+        <div style="font:900 70px 'Playfair Display';line-height:1.02;text-align:center">NATIONAL<br/><span style="color:#d4243c">DECLARED VOID</span></div>
+        <div style="display:flex;gap:18px;margin-top:16px"><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div></div><div style="display:flex;gap:18px;margin-top:16px"><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div><div style="flex:1;height:10px;background:#bdb3a2;border-radius:5px"></div></div>
+      </div></div></div>
     </div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       
-tl.fromTo("#s07-quote-chip", {opacity: 0, y: 10, scale: 0.94, filter: "blur(14px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out"}, 0.02);tl.set("#s07-quote-q", {opacity: 0}, 0);tl.fromTo("#s07-quote-q", {opacity: 0, filter: "blur(16px)", scale: 1.06}, {opacity: 1, filter: "blur(0px)", scale: 1, duration: .5, ease: "expo.out"}, 1.480);
+tl.fromTo("#s12-art-a-np", {opacity: 0, y: 200, rotation: -6, scale: 1.1}, {opacity: 1, y: 0, rotation: -2, scale: 1, duration: .6, ease: "expo.out"}, 0.05);
       window.__timelines = window.__timelines || {};
-      window.__timelines["s07-quote"] = tl;
+      window.__timelines["s12-art"] = tl;
     })();
   </script>
 </template>

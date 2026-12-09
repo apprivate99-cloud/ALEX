@@ -1,9 +1,17 @@
-  0.00-  5.18  cover      Did you know the Grand National once had a winner, but the race never officially happened?
-  5.18- 10.10  art        It was nineteen ninety three. Millions of people had money on it.
- 10.10- 17.34  art        There was a false start. But the recall flag didn't wave properly, and most of the jockeys never saw it.
- 17.34- 24.06  art        Thirty horses set off anyway. Officials waved and shouted, and some riders thought they were protesters.
- 24.06- 29.26  art        Seven horses ran the whole course. Esha Ness crossed the line first.
- 29.26- 33.94  art        Then came the news. The race was void. No winner.
- 33.94- 37.88  stat       Bookmakers had to hand back around seventy five million pounds in bets.
- 37.88- 41.02  quote      It's still called the race that never was.
- 41.02- 47.50  outro2     If you'd backed Esha Ness, would you be gutted? Follow for more money stories from sport.
+  0.00-  2.46  cover      Did you know the Grand National once had a winner,
+  2.46-  5.22  art        but the race never officially happened?
+  5.22-  7.54  art        It was nineteen ninety three.
+  7.54- 10.10  art        Millions of people had money on it.
+ 10.10- 11.98  art        There was a false start.
+ 11.98- 14.78  art        But the recall flag didn't wave properly,
+ 14.78- 17.34  art        and most of the jockeys never saw it.
+ 17.34- 19.56  art        Thirty horses set off anyway.
+ 19.56- 21.34  art        Officials waved and shouted,
+ 21.34- 24.02  art        and some riders thought they were protesters.
+ 24.02- 26.22  art        Seven horses ran the whole course.
+ 26.22- 29.26  art        Esha Ness crossed the line first.
+ 29.26- 31.06  art        Then came the news.
+ 31.06- 33.90  art        The race was void. No winner.
+ 33.90- 38.01  stat       Bookmakers had to hand back around seventy five million pounds in bets.
+ 38.01- 41.02  art        It's still called the race that never was.
+ 41.02- 47.47  outro2     If you'd backed Esha Ness, would you be gutted? Follow for more money stories from sport.

@@ -554,3 +554,6 @@ def art_headline(cx, b, P):
     html = f'<div id="{P("np")}" style="position:absolute;left:130px;top:{b.get("np_y", 560)}px">{newspaper(P("nps"), 820, b["np_title"], b["np_head"], b.get("np_red", ""), b.get("np_date", ""))}</div>'
     js = f'tl.fromTo({q("np")}, {{opacity: 0, y: 200, rotation: -6, scale: 1.1}}, {{opacity: 1, y: 0, rotation: -2, scale: 1, duration: .6, ease: "expo.out"}}, 0.05);'
     return html, js, [(0.3, "thud")]
+
+
+from racecourse import art_course, art_cash_rain  # noqa: E402,F401
