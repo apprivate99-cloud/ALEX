@@ -472,3 +472,30 @@ def art_tank3d(cx, b, P):
 }})();
 """
     return html, js, [(tr + .3, "whoosh")]
+
+
+# ------------------------------------------------------------------ The Money Game (sport)
+def art_recall_flag(cx, b, P):
+    """A starter's recall flag that stays furled: it twitches but never waves. Starting tape across the frame."""
+    tf = T(cx, b, "w_flag", 1.0)
+    html = f"""
+      <svg id="{P('svg')}" viewBox="0 0 1080 1100" width="1080" height="1100" style="position:absolute;left:0;top:420px">
+        <rect x="0" y="760" width="1080" height="18" fill="#f3efe6"/>
+        <rect x="0" y="778" width="1080" height="8" fill="#000" opacity=".25"/>
+        <rect x="528" y="170" width="22" height="760" rx="8" fill="#d9d4c8"/>
+        <circle cx="539" cy="166" r="20" fill="#e9b949"/>
+        <g id="{P('flag')}">
+          <path d="M550 196 Q590 200 600 260 Q606 330 590 400 Q575 430 550 436 Z" fill="#e3263f"/>
+          <path d="M556 210 Q585 230 588 300" stroke="#8f1424" stroke-width="6" fill="none" opacity=".6"/>
+        </g>
+        <path id="{P('ghost')}" d="M550 196 L900 210 Q880 330 900 450 L550 436 Z" fill="none" stroke="#e3263f" stroke-width="6" stroke-dasharray="18 14" opacity="0"/>
+      </svg>
+      <div class="lbl" id="{P('lb')}" style="top:920px;font-size:38px">↑ WHAT SHOULD HAVE HAPPENED</div>
+    """
+    js = (blur_in(cx.q(P('svg')[len(cx.sid) + 1:]), 0.05, .5)
+          + f'tl.set(["#{P("ghost")}", "#{P("lb")}"], {{opacity: 0}}, 0);'
+          + "".join(f'tl.fromTo("#{P("flag")}", {{rotation: 0}}, {{rotation: {r}, svgOrigin: "550 196", duration: .14, ease: "sine.inOut"}}, {tf + k * .14:.3f});'
+                    for k, r in enumerate((6, -4, 5, -2, 0)))
+          + f'tl.to("#{P("ghost")}", {{opacity: .9, duration: .35}}, {tf + .9:.3f});'
+          + f'tl.to("#{P("lb")}", {{opacity: 1, duration: .35}}, {tf + 1.0:.3f});')
+    return html, js, [(tf, "whoosh")]
