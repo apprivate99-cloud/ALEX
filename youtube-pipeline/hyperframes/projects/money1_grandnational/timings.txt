@@ -1,17 +1,17 @@
-  0.00-  2.46  cover      Did you know the Grand National once had a winner,
-  2.46-  5.22  art        but the race never officially happened?
-  5.22-  7.54  art        It was nineteen ninety three.
-  7.54- 10.10  art        Millions of people had money on it.
- 10.10- 11.98  art        There was a false start.
- 11.98- 14.78  art        But the recall flag didn't wave properly,
- 14.78- 17.34  art        and most of the jockeys never saw it.
- 17.34- 19.56  art        Thirty horses set off anyway.
- 19.56- 21.34  art        Officials waved and shouted,
- 21.34- 24.02  art        and some riders thought they were protesters.
- 24.02- 26.22  art        Seven horses ran the whole course.
- 26.22- 29.26  art        Esha Ness crossed the line first.
- 29.26- 31.06  art        Then came the news.
- 31.06- 33.90  art        The race was void. No winner.
- 33.90- 38.01  stat       Bookmakers had to hand back around seventy five million pounds in bets.
- 38.01- 41.02  art        It's still called the race that never was.
- 41.02- 47.47  outro2     If you'd backed Esha Ness, would you be gutted? Follow for more money stories from sport.
+  0.00-  2.18  cover      Did you know the Grand National once had a winner,
+  2.18-  4.46  art        but the race never officially happened?
+  4.46-  6.18  art        It was nineteen ninety three.
+  6.18-  8.06  art        Millions of people had money on it.
+  8.06-  9.34  art        There was a false start.
+  9.34- 11.50  art        But the recall flag didn't wave properly,
+ 11.50- 13.90  art        and most of the jockeys never saw it.
+ 13.90- 16.02  art        Thirty horses set off anyway.
+ 16.02- 17.74  art        Officials waved and shouted,
+ 17.74- 20.30  art        and some riders thought they were protesters.
+ 20.30- 22.41  art        Seven horses ran the whole course.
+ 22.41- 24.62  art        Esha Ness crossed the line first.
+ 24.62- 25.90  art        Then came the news.
+ 25.90- 28.38  art        The race was void. No winner.
+ 28.38- 32.30  stat       Bookmakers had to hand back around seventy five million pounds in bets.
+ 32.30- 34.98  art        It's still called the race that never was.
+ 34.98- 40.33  outro2     If you'd backed Esha Ness, would you be gutted? Follow for more money stories from sport.
