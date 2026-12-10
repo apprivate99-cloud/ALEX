@@ -92,11 +92,13 @@ def art_ticker(cx, b, P):
         out.append(f'<div id="{cid}" style="position:absolute;left:90px;top:{y}px;width:900px;height:96px;display:flex;align-items:center;'
                    f'padding:0 30px;border-radius:18px;{panel_css(pal)};font:800 42px Montserrat;color:{pal["ink"]}">'
                    f'<span style="flex:1;white-space:nowrap">{name}</span>'
-                   f'<span style="font:400 66px \'League Gothic\';color:{pal["hi"]}">£{fee}M</span></div>')
+                   f'<span style="font:400 66px \'League Gothic\';color:{pal["hi"]}">{(str(fee) + b["unit"]) if b.get("unit") else f"£{fee}M"}</span></div>')
         t = t0 + k * step
         js.append(f'tl.set("#{cid}", {{opacity: 0}}, 0);'
                   f'tl.fromTo("#{cid}", {{opacity: 0, x: 220, scale: 1.08}}, {{opacity: 1, x: 0, scale: 1, duration: .22, ease: "power3.out"}}, {t:.2f});')
         cues.append((t, "pop" if k % 2 else "coin"))
+    if b.get("no_total"):
+        return "".join(out), "".join(js), cues
     total = b.get("total", sum(f for _, f in sig))
     tid = P("tot")
     out.append(f'<div id="{tid}" style="position:absolute;left:0;right:0;top:{b.get('y0', 330) + len(sig) * 104 + 20}px;text-align:center">'
@@ -223,3 +225,66 @@ def art_rulecard(cx, b, P):
 def art_stadium(cx, b, P):
     """Backdrop only (for stat / quote / cover scenes)."""
     return stadium(P, cx.pal), _drift(P, cx, b.get("zoom", (1.0, 1.1))), []
+
+
+# ------------------------------------------------------------------ cash wall (hero for the amortisation trick)
+def _brick(w, pal):
+    return (f'<div style="width:{w:.0f}px;height:38px;margin-top:2px;border-radius:5px;'
+            f'background:linear-gradient(90deg,#a9e4c8 0 40%,#24614a 40% 60%,#a9e4c8 60%),#a9e4c8;'
+            f'box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,60,40,.45)"></div>')
+
+
+def art_cashwall(cx, b, P):
+    """A wall of cash bricks = one transfer fee. Each column is one contract year (a half column for half a year).
+    b: fee (e.g. "£88.5M"), years, w_split (columns pull apart into years), w_dim (all but year 1 fade),
+    per / per_label (amount per year), w_per, instant (visible from frame 0), head_label."""
+    pal = cx.pal
+    yrs = b.get("years", 8.5)
+    n = int(yrs + .999)
+    W, H, y0 = 860, 440, b.get("y", 560)
+    cw = W / n
+    rows = 11
+    out = [stadium(P, pal)]
+    out.append(f'<div id="{P("hd")}" style="position:absolute;left:0;right:0;top:{y0 - 270}px;text-align:center">'
+               f'<div style="font:800 36px Montserrat;letter-spacing:.22em;color:rgba(255,255,255,.75)">{b.get("head_label", "TRANSFER FEE")}</div>'
+               f'<div style="font:400 210px \'League Gothic\';line-height:.95;color:{pal["ink"]};text-shadow:0 0 60px {pal["acc"]}">{b["fee"]}</div></div>')
+    js = [_drift(P, cx)]
+    cues = []
+    if not b.get("instant"):
+        js.append(f'tl.fromTo({_q(P, "hd")}, {{opacity: 0, y: -40}}, {{opacity: 1, y: 0, duration: .35, ease: "expo.out"}}, 0.02);')
+    ts = T(cx, b, "w_split", None) if b.get("w_split") else None
+    td = T(cx, b, "w_dim", None) if b.get("w_dim") else None
+    gap = 18
+    for k in range(n):
+        half = (k == n - 1 and yrs % 1)
+        cid = P(f"col{k}")
+        bricks = "".join(_brick(cw - 6, pal) for _ in range(rows // 2 if half else rows))
+        out.append(f'<div id="{cid}" style="position:absolute;left:{110 + k * cw:.0f}px;top:{y0}px;width:{cw:.0f}px;height:{H}px;'
+                   f'display:flex;flex-direction:column;justify-content:flex-end;align-items:center">{bricks}</div>')
+        if not b.get("instant"):
+            js.append(f'tl.fromTo("#{cid}", {{y: -900, opacity: 0}}, {{y: 0, opacity: 1, duration: .45, ease: "bounce.out"}}, {.05 + k * .05:.2f});')
+        if ts is not None:
+            dx = (k - (n - 1) / 2) * gap
+            js.append(f'tl.fromTo("#{cid}", {{x: 0}}, {{x: {dx:.0f}, duration: .5, ease: "expo.out", immediateRender: false}}, {ts:.2f});')
+        if td is not None and k > 0:
+            js.append(f'tl.to("#{cid}", {{opacity: .14, duration: .3}}, {td:.2f});')
+    if ts is not None:
+        labels = "".join(f'<div style="position:absolute;left:{110 + k * cw + (k - (n - 1) / 2) * gap:.0f}px;width:{cw:.0f}px;text-align:center">'
+                         f'{"½" if (k == n - 1 and yrs % 1) else k + 1}</div>' for k in range(n))
+        out.append(f'<div id="{P("yl")}" style="position:absolute;left:0;top:{y0 + H + 14}px;width:1080px;height:50px;font:800 34px Montserrat;color:rgba(255,255,255,.7)">{labels}'
+                   f'<div style="position:absolute;left:0;right:0;top:44px;text-align:center;font:800 26px Montserrat;letter-spacing:.24em;color:rgba(255,255,255,.5)">CONTRACT YEARS</div></div>')
+        js.append(f'tl.set({_q(P, "yl")}, {{opacity: 0}}, 0);tl.to({_q(P, "yl")}, {{opacity: 1, duration: .3}}, {ts + .3:.2f});')
+        cues.append((ts, "whoosh"))
+    if td is not None:
+        js.append(f'tl.to("#{P("col0")}", {{scale: 1.12, duration: .3, ease: "back.out(2)"}}, {td:.2f});')
+        cues.append((td, "thud"))
+    if b.get("per"):
+        tp = T(cx, b, "w_per", (ts or td or cx.dur * .5) + .6)
+        out.append(f'<div id="{P("per")}" style="position:absolute;left:0;right:0;top:{y0 + H + (100 if ts is not None else 30)}px;text-align:center">'
+                   f'<span style="display:inline-block;padding:6px 34px 0;border-radius:18px;background:{pal["stamp"] if b.get("per_stamp") else pal["acc"]};'
+                   f'font:400 120px \'League Gothic\';line-height:1.05;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)">{b["per"]}</span>'
+                   f'<div style="font:800 36px Montserrat;letter-spacing:.2em;margin-top:12px;color:{pal["ink"]}">{b.get("per_label", "A YEAR")}</div></div>')
+        js.append(f'tl.set({_q(P, "per")}, {{opacity: 0}}, 0);tl.fromTo({_q(P, "per")}, {{opacity: 0, scale: 1.5, rotation: -4}}, '
+                  f'{{opacity: 1, scale: 1, rotation: 0, duration: .3, ease: "expo.out"}}, {tp:.2f});')
+        cues.append((tp, "stamp"))
+    return "".join(out), "".join(js), cues
