@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #0b2a6f 0%, #020816 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(60,130,255,.30) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #1f5bd8; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f4f7ff; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #1f5bd8; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s11-outro2" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s11-outro2-glow"></div>
+    <div class="cam" id="s11-outro2-cam">
+
+      <div class="head" id="s11-outro2-q1" style="top:360px;font-size:96px">Genius</div>
+      <div class="head hl" id="s11-outro2-q2" style="top:466px;font-size:118px">or madness?</div>
+      <div style="position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:40px">
+        <div id="s11-outro2-a" style="min-width:300px;box-sizing:border-box;padding:28px 40px;border-radius:24px;background:#2fd47a;color:#08130c;font:900 64px 'Archivo Black';text-align:center">GENIUS</div>
+        <div id="s11-outro2-b" style="min-width:300px;box-sizing:border-box;padding:28px 40px;border-radius:24px;background:#ff3b4e;color:#fff;font:900 64px 'Archivo Black';text-align:center">MADNESS</div>
+      </div>
+      <div class="card" id="s11-outro2-next" style="left:150px;top:850px;width:780px;padding:26px 34px;text-align:center">
+        <div style="font:900 34px Montserrat;letter-spacing:.2em;color:#ff3b4e">NEXT · MAN UNITED</div>
+        <div style="font:900 52px 'Playfair Display';line-height:1.08;margin-top:8px">How Man United's owners bought the club with borrowed money</div>
+      </div>
+      <div class="lbl" id="s11-outro2-fol" style="top:1150px"><span class="chip" style="font-size:38px">FOLLOW FOR MORE</span></div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s11-outro2-q1", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.000);tl.fromTo("#s11-outro2-q2", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.140);tl.set(["#s11-outro2-a", "#s11-outro2-b", "#s11-outro2-next", "#s11-outro2-fol"], {opacity: 0}, 0);tl.fromTo("#s11-outro2-a", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.520);tl.fromTo("#s11-outro2-b", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.620);tl.fromTo("#s11-outro2-next", {opacity: 0, y: 120, rotation: 3}, {opacity: 1, y: 0, rotation: -1, duration: .6, ease: "expo.out"}, 1.160);tl.fromTo("#s11-outro2-fol", {opacity: 0, scale: .7}, {opacity: 1, scale: 1, duration: .45, ease: "back.out(1.8)"}, 1.220);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s11-outro2"] = tl;
+    })();
+  </script>
+</template>

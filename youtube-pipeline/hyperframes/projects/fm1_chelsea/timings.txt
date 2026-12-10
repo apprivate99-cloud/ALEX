@@ -1,0 +1,12 @@
+  0.00-  5.18  cover      Chelsea spent six hundred million pounds on players in one season, and finished twelfth.
+  5.18-  8.02  art        In twenty twenty two, new owners took over,
+  8.02- 12.22  art        and went on the wildest spending spree the Premier League had ever seen.
+ 12.22- 16.79  stat       Enzo Fernandez, a hundred and seven million. A British record.
+ 16.79- 19.82  stat       Mykhailo Mudryk, eighty eight million.
+ 19.82- 27.30  art        The trick? Contracts up to eight and a half years long. On paper, Mudryk cost just ten million a year.
+ 27.30- 30.14  art        It didn't work. Four managers.
+ 30.14- 34.30  art        Twelfth place. Their worst finish in almost thirty years.
+ 34.30- 40.70  art        And they kept spending. In just over a year, the total passed a billion pounds.
+ 40.70- 43.42  art        Then the Premier League closed the loophole.
+ 43.42- 48.38  art        But since then? They've won the Conference League and the Club World Cup.
+ 48.38- 50.92  outro2     So, genius, or madness?

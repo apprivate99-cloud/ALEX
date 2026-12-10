@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #0b2a6f 0%, #020816 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(60,130,255,.30) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #1f5bd8; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f4f7ff; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #1f5bd8; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s04-stat" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s04-stat-glow"></div>
+    <div class="cam" id="s04-stat-cam">
+<div id="s04-stat-art" style="position:absolute;inset:0"><div id="s04-stat-a-stadium" style="position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0b2a6f,#020816)"><div style="position:absolute;left:-160px;top:40px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(190,220,255,.35) 18%,rgba(120,170,255,0) 62%)"></div><div style="position:absolute;left:720px;top:40px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(190,220,255,.35) 18%,rgba(120,170,255,0) 62%)"></div><div style="position:absolute;left:330px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(190,220,255,.35) 18%,rgba(120,170,255,0) 62%)"></div><div style="position:absolute;left:-600px;right:-600px;top:1080px;height:1500px;transform:perspective(900px) rotateX(62deg);transform-origin:50% 0;background:repeating-linear-gradient(90deg,#1d5a2c 0 120px,#226532 120px 240px);opacity:.55"><div style="position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:rgba(255,255,255,.55)"></div><div style="position:absolute;left:50%;top:380px;width:520px;height:520px;margin-left:-260px;border-radius:50%;border:8px solid rgba(255,255,255,.5)"></div></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 75%,rgba(0,0,0,.8))"></div><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(60,130,255,.30),rgba(0,0,0,0) 60%)"></div></div></div>
+      <div id="s04-stat-num" style="position:absolute;left:0;right:0;top:560px;text-align:center">
+        <div style="font:400 300px 'League Gothic';line-height:.9;color:#f4f7ff;text-shadow:0 10px 40px rgba(0,0,0,.6)">
+          £<span id="s04-stat-n">0</span>M</div>
+        <div style="font:900 64px 'Montserrat';letter-spacing:.1em;color:#1f5bd8">MYKHAILO MUDRYK</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s04-stat-a-stadium", {scale: 1.0}, {scale: 1.1, duration: 3.43, ease: "none"}, 0);tl.set("#s04-stat-num", {opacity: 0}, 0);tl.fromTo("#s04-stat-num", {opacity: 0, scale: .8}, {opacity: 1, scale: 1, duration: .4, ease: "expo.out"}, -0.050);(function(){ const o = {v: 0}, el = document.querySelector("#s04-stat-n"); tl.to(o, {v: 88.5, duration: 1.4, ease: "power2.out", onUpdate: () => { el.textContent = o.v.toLocaleString("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1}); } }, 0.000); })();tl.fromTo("#s04-stat-cam", {scale: 1}, {scale: 1.05, duration: 0.22, ease: "power3.out"}, 1.5);tl.to("#s04-stat-cam", {scale: 1, duration: 0.7, ease: "power2.inOut"}, 1.85);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04-stat"] = tl;
+    })();
+  </script>
+</template>
