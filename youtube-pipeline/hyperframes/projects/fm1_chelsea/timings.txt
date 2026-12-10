@@ -1,19 +1,19 @@
-  0.00-  2.74  art        Chelsea paid eighty eight million pounds for one player,
-  2.74-  4.86  art        but only put ten million on their books.
-  4.86-  7.57  art        Let's take you back to January twenty twenty three.
-  7.57- 10.59  art        Shakhtar Donetsk have a lightning fast Ukrainian winger.
- 10.59- 11.74  art        Mykhailo Mudryk.
- 11.74- 15.10  art        Arsenal want him. He wants Arsenal. The deal is close.
- 15.10- 17.90  art        Then Chelsea fly out to Turkey, where Shakhtar are training,
- 17.90- 19.18  art        and hijack the deal.
- 19.18- 22.62  art        Eighty eight million pounds. On an eight and a half year contract.
- 22.62- 23.54  art        Why so long?
- 23.54- 28.70  art        In football, a transfer fee is spread across the contract. Five years? Eighteen million a year.
- 28.70- 30.54  art        Eight and a half? Just ten.
- 30.54- 32.82  art        And Chelsea did it again. And again.
- 32.82- 35.02  stat       A billion pounds, in just over a year.
- 35.02- 38.06  art        Did it work? Twelfth place. Four managers.
- 38.06- 41.34  art        Then the Premier League banned it. Five years, maximum.
- 41.34- 44.38  art        And Mudryk? Twenty months out, over a doping case.
- 44.38- 47.02  art        He's on Chelsea's books until twenty thirty one.
- 47.02- 48.93  outro2     So, genius, or dodgy?
+  0.00-  2.46  art        Chelsea paid eighty eight million pounds for one player,
+  2.46-  4.82  art        but only put ten million on their books.
+  4.82-  7.43  art        Let's take you back to January twenty twenty three.
+  7.43- 10.54  art        Shakhtar Donetsk have a lightning fast Ukrainian winger.
+ 10.54- 11.74  art        Mykhailo Mudryk.
+ 11.74- 15.30  art        Arsenal want him. He wants Arsenal. The deal is close.
+ 15.30- 18.14  art        Then Chelsea fly out to Turkey, where Shakhtar are training,
+ 18.14- 19.62  art        and hijack the deal.
+ 19.62- 23.22  art        Eighty eight million pounds. On an eight and a half year contract.
+ 23.22- 24.42  art        Why so long?
+ 24.42- 29.82  art        In football, a transfer fee is spread across the contract. Five years? Eighteen million a year.
+ 29.82- 31.82  art        Eight and a half? Just ten.
+ 31.82- 34.10  art        And Chelsea did it again. And again.
+ 34.10- 36.50  stat       A billion pounds, in just over a year.
+ 36.50- 39.62  art        Did it work? Twelfth place. Four managers.
+ 39.62- 42.82  art        Then the Premier League banned it. Five years, maximum.
+ 42.82- 45.90  art        And Mudryk? Twenty months out, over a doping case.
+ 45.90- 48.78  art        He's on Chelsea's books until twenty thirty one.
+ 48.78- 50.73  outro2     So, genius, or dodgy?
