@@ -71,7 +71,7 @@ def cover(b, cx):
     lines = b["head"].split("|")
     sizes = b.get("sizes", [132] * len(lines))
     heads = "".join(f'<div class="head" id="{cx.id(f"h{k}")}" style="top:{b.get("head_y", 330) + sum(int(s * 1.02) for s in sizes[:k])}px;font-size:{sizes[k]}px;'
-                    f'text-transform:uppercase;-webkit-text-stroke:0">{hl(l)}</div>' for k, l in enumerate(lines))
+                    f'text-transform:uppercase;-webkit-text-stroke:0;{("font-family:" + b["head_font"] + ";font-weight:400;letter-spacing:.01em;line-height:.92;") if b.get("head_font") else ""}">{hl(l)}</div>' for k, l in enumerate(lines))
     body = f"""
       <div id="{cx.id('art')}" style="position:absolute;inset:0">{ah}</div>
       <div style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 60%,rgba(0,0,0,0) 100%)"></div>
