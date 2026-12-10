@@ -252,7 +252,7 @@ def art_cashwall(cx, b, P):
     cues = []
     if not b.get("instant"):
         js.append(f'tl.fromTo({_q(P, "hd")}, {{opacity: 0, y: -40}}, {{opacity: 1, y: 0, duration: .35, ease: "expo.out"}}, 0.02);')
-    ts = T(cx, b, "w_split", None) if b.get("w_split") else None
+    ts = T(cx, b, "w_split", None) if b.get("w_split") else (0.05 if b.get("split_now") else None)
     td = T(cx, b, "w_dim", None) if b.get("w_dim") else None
     gap = 18
     for k in range(n):

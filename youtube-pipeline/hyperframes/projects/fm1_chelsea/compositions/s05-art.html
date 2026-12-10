@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #0b2a6f 0%, #020816 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(60,130,255,.30) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #1f5bd8; color: #ffffff; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f4f7ff; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #1f5bd8; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s05-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s05-art-glow"></div>
+    <div class="cam" id="s05-art-cam">
+<div id="s05-art-art" style="position:absolute;inset:0"><div id="s05-art-a-stadium" style="position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0b2a6f,#020816)"><div style="position:absolute;left:-160px;top:40px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(190,220,255,.35) 18%,rgba(120,170,255,0) 62%)"></div><div style="position:absolute;left:720px;top:40px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(190,220,255,.35) 18%,rgba(120,170,255,0) 62%)"></div><div style="position:absolute;left:330px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(190,220,255,.35) 18%,rgba(120,170,255,0) 62%)"></div><div style="position:absolute;left:-600px;right:-600px;top:1080px;height:1500px;transform:perspective(900px) rotateX(62deg);transform-origin:50% 0;background:repeating-linear-gradient(90deg,#1d5a2c 0 120px,#226532 120px 240px);opacity:.55"><div style="position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:rgba(255,255,255,.55)"></div><div style="position:absolute;left:50%;top:380px;width:520px;height:520px;margin-left:-260px;border-radius:50%;border:8px solid rgba(255,255,255,.5)"></div></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 75%,rgba(0,0,0,.8))"></div><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(60,130,255,.30),rgba(0,0,0,0) 60%)"></div></div><div id="s05-art-a-ca" style="position:absolute;left:90px;top:420px;width:900px;padding:34px 40px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.18);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.55);backdrop-filter:blur(6px);border-left:16px solid #e8343a"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 110px 'League Gothic';color:#fff">ARSENAL</span><span id="s05-art-a-cas" style="font:900 34px Montserrat;letter-spacing:.14em;color:#e8343a;filter:brightness(1.4)">IN TALKS</span></div><div style="margin-top:18px;height:34px;border-radius:17px;background:rgba(255,255,255,.12);overflow:hidden"><div id="s05-art-a-cab" style="width:100%;height:100%;border-radius:17px;background:#e8343a;transform-origin:0 50%"></div></div><div style="margin-top:10px;font:800 26px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.55)">DEAL PROGRESS</div></div><div id="s05-art-a-cc" style="position:absolute;left:90px;top:830px;width:900px;padding:34px 40px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.18);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.55);backdrop-filter:blur(6px);border-left:16px solid #1f5bd8"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 110px 'League Gothic';color:#fff">CHELSEA</span><span id="s05-art-a-ccs" style="font:900 34px Montserrat;letter-spacing:.14em;color:#1f5bd8;filter:brightness(1.4)">€100M BID</span></div><div style="margin-top:18px;height:34px;border-radius:17px;background:rgba(255,255,255,.12);overflow:hidden"><div id="s05-art-a-ccb" style="width:100%;height:100%;border-radius:17px;background:#1f5bd8;transform-origin:0 50%"></div></div><div style="margin-top:10px;font:800 26px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.55)">DEAL PROGRESS</div></div></div><div id="s05-art-co0" style="position:absolute;left:0;right:0;text-align:center;top:1480px"><span class="stamp" style="position:static;display:inline-block;font-size:90px;border-color:#2fd47a;color:#2fd47a">ALMOST DONE</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s05-art-a-stadium", {scale: 1.0}, {scale: 1.08, duration: 5.60, ease: "none"}, 0);tl.fromTo("#s05-art-a-ca", {x: -1000}, {x: 0, duration: .4, ease: "expo.out", immediateRender: true}, 0.02);tl.fromTo("#s05-art-a-cab", {scaleX: 0.1}, {scaleX: 0.9, duration: .8, ease: "power2.out", immediateRender: true}, 0.10);tl.set("#s05-art-a-cc", {opacity: 0}, 0);tl.set("#s05-art-co0", {opacity: 0}, 0);tl.fromTo("#s05-art-co0", {opacity: 0, scale: 2.4, rotation: -8}, {opacity: 1, scale: 1, rotation: 0, duration: 0.24, ease: "power4.in"}, 2.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05-art"] = tl;
+    })();
+  </script>
+</template>

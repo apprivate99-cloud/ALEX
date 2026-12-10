@@ -559,3 +559,4 @@ def art_headline(cx, b, P):
 from racecourse import art_course, art_cash_rain  # noqa: E402,F401
 
 from football import art_table, art_ticker, art_amort, art_managers, art_trophies, art_rulecard, art_stadium, art_cashwall  # noqa: E402,F401
+from football2 import art_ledger, art_rewind, art_shirt, art_bidwar, art_flight, art_contract  # noqa: E402,F401
