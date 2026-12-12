@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #16406e 0%, #030a17 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(108,171,221,.30) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #6cabdd; color: #0b1f3a; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #f4f7ff; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #6cabdd; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s00-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s00-art-glow"></div>
+    <div class="cam" id="s00-art-cam">
+<div id="s00-art-art" style="position:absolute;inset:0"><div id="s00-art-a-w" style="position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 40%,#16406e,#030a17 75%)"><div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,0) 2px 120px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,0) 2px 120px)"></div><div style="position:absolute;left:190px;top:960px;width:700px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0))"></div><div style="position:absolute;left:340px;top:-200px;width:400px;height:1250px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 85%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)"></div></div><div id="s00-art-a-top" style="position:absolute;left:0;right:0;top:470px;text-align:center;font:800 46px Montserrat;letter-spacing:.14em;color:#fff">HAALAND HAS EARNED</div><div id="s00-art-a-n" style="position:absolute;left:0;right:0;top:540px;text-align:center;font:400 380px 'League Gothic';line-height:1;color:#b9e3ff;text-shadow:0 0 80px #6cabdd">£0.00</div><div id="s00-art-a-bot" style="position:absolute;left:0;right:0;top:930px;text-align:center"><span class="chip" style="font-size:40px;white-space:nowrap">SINCE YOU STARTED WATCHING</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+(function(){ const o = {v: 0.0000}, el = document.querySelector("#s00-art-a-n"); el.textContent = "£" + (0.0000).toFixed(2); tl.fromTo(o, {v: 0.0000}, {v: 3.8856, duration: 4.700, ease: "none", onUpdate: () => { el.textContent = "£" + o.v.toFixed(2); } }, 0); })();tl.fromTo("#s00-art-a-n", {scale: 1}, {scale: 1.08, duration: 4.70, ease: "none"}, 0);tl.set("#s00-art-a-bot", {opacity: 0}, 0);tl.fromTo("#s00-art-a-bot", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: .35, ease: "expo.out"}, 0.00);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s00-art"] = tl;
+    })();
+  </script>
+</template>

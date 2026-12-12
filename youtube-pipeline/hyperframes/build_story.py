@@ -95,6 +95,7 @@ def build(key, narr, out_dir):
         bw = words[first[k]: first[k] + len(b["say"].split())]
         bt = [t - starts[k] for t in wt[first[k]: first[k] + len(bw)]]
         cx = scenes.Ctx(sid, bw, bt, ends[k] - starts[k], pal, story, k == len(beats) - 1)
+        cx.start = starts[k]
         html, cues = getattr(scenes2, b["scene"], None)(b, cx) if hasattr(scenes2, b["scene"]) else getattr(scenes, b["scene"])(b, cx)
         with open(os.path.join(out_dir, "compositions", f"{sid}.html"), "w") as f: f.write(html)
         hosts.append(f'      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" '
