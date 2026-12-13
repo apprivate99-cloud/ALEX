@@ -1,11 +1,11 @@
   0.00-  7.46  art        Did you know, one football club went from a Champions League semi-final to the third tier of English football, in just six years?
-  7.46-  9.70  art        That club was Leeds United.
-  9.70- 15.02  art        It's two thousand and one. Leeds are one of the last four teams in Europe.
+  7.46-  9.74  art        That club was Leeds United.
+  9.74- 15.02  art        It's two thousand and one. Leeds are one of the last four teams in Europe.
  15.02- 21.74  art        But behind the scenes, they'd borrowed sixty million pounds, against ticket sales that hadn't even happened yet.
  21.74- 27.54  art        They spent big. Rio Ferdinand, eighteen million. A British record.
- 27.54- 31.74  art        But the plan only worked if Leeds kept playing in the Champions League.
- 31.74- 32.94  art        They didn't.
+ 27.54- 31.78  art        But the plan only worked if Leeds kept playing in the Champions League.
+ 31.78- 32.94  art        They didn't.
  32.94- 38.78  art        So the stars were sold. Ferdinand went to Manchester United for thirty million.
- 38.78- 48.22  art        Relegated in two thousand and four. Into administration in two thousand and seven. A ten point penalty, and down to League One.
- 48.22- 52.26  art        Fans even have a name for it now. Doing a Leeds.
- 52.26- 55.33  outro2     So, which club is doing a Leeds right now?
+ 38.78- 48.26  art        Relegated in two thousand and four. Into administration in two thousand and seven. A ten point penalty, and down to League One.
+ 48.26- 52.34  art        Fans even have a name for it now. Doing a Leeds.
+ 52.34- 55.39  outro2     So, which club is doing a Leeds right now?

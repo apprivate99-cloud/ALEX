@@ -91,7 +91,7 @@ def _shirt_svg(c1, c2, name, num, w=640):
             f'<stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>'
             f'<g clip-path="url(#sc{name})"><rect width="600" height="620" fill="{c1}"/>{stripes}<rect width="600" height="620" fill="url(#sh{name})"/></g>'
             f'<path d="{path}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="6"/>'
-            f'<text x="300" y="190" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="64" fill="#fff" stroke="#111" stroke-width="3" paint-order="stroke">{name}</text>'
+            f'<text x="300" y="190" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{min(64, int(300 / (0.75 * max(len(name), 1))))}" fill="#fff" stroke="#111" stroke-width="3" paint-order="stroke">{name}</text>'
             f'<text x="300" y="430" text-anchor="middle" font-family="League Gothic" font-size="250" fill="#fff" stroke="#111" stroke-width="5" paint-order="stroke">{num}</text></svg>')
 
 

@@ -39,7 +39,7 @@ def base_css(p):
     .hl {{ color: {p['acc']}; }}
     .card {{ position: absolute; background: {p['paper']}; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }}
     .stamp {{ position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid {p['stamp']};
-              color: {p['stamp']}; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }}
+              color: {p['stamp']}; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }}
     .big {{ font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }}
     svg {{ overflow: visible; }}
     """

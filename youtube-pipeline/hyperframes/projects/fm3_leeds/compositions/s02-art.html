@@ -13,7 +13,7 @@
     .hl { color: #1d428a; }
     .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
     .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
-              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }
     .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
     svg { overflow: visible; }
     
@@ -29,7 +29,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       
-(function(){ const o = {v: 2026}, el = document.querySelector("#s02-art-a-yr"); tl.fromTo(o, {v: 2026}, {v: 2001, duration: 1.43, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v); } }, 0.05); })();tl.fromTo("#s02-art-a-yr", {filter: "blur(10px)", scaleY: 1.15}, {filter: "blur(0px)", scaleY: 1, duration: .2, ease: "power2.out"}, 1.48);tl.fromTo("#s02-art-a-rw", {opacity: 1}, {opacity: .15, duration: .12, repeat: 6, yoyo: true, ease: "none"}, 0);tl.set("#s02-art-a-rw", {opacity: 0}, 1.58);tl.set("#s02-art-a-mo", {opacity: 0}, 0);tl.fromTo("#s02-art-a-mo", {opacity: 0, scale: .5}, {opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}, 1.58);tl.fromTo("#s02-art-a-bg", {scale: 1.3}, {scale: 1, duration: 5.32, ease: "power2.out"}, 0);
+(function(){ const o = {v: 2026}, el = document.querySelector("#s02-art-a-yr"); tl.fromTo(o, {v: 2026}, {v: 2001, duration: 1.39, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(o.v); } }, 0.05); })();tl.fromTo("#s02-art-a-yr", {filter: "blur(10px)", scaleY: 1.15}, {filter: "blur(0px)", scaleY: 1, duration: .2, ease: "power2.out"}, 1.44);tl.fromTo("#s02-art-a-rw", {opacity: 1}, {opacity: .15, duration: .12, repeat: 6, yoyo: true, ease: "none"}, 0);tl.set("#s02-art-a-rw", {opacity: 0}, 1.54);tl.set("#s02-art-a-mo", {opacity: 0}, 0);tl.fromTo("#s02-art-a-mo", {opacity: 0, scale: .5}, {opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}, 1.54);tl.fromTo("#s02-art-a-bg", {scale: 1.3}, {scale: 1, duration: 5.28, ease: "power2.out"}, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["s02-art"] = tl;
     })();

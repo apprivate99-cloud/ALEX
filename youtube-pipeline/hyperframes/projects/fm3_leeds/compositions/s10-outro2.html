@@ -13,7 +13,7 @@
     .hl { color: #1d428a; }
     .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
     .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
-              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); }
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }
     .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
     svg { overflow: visible; }
     
@@ -24,13 +24,13 @@
     <div class="cam" id="s10-outro2-cam">
 
       <div class="head" id="s10-outro2-q1" style="top:360px;font-size:96px">Who's doing</div>
-      <div class="head hl" id="s10-outro2-q2" style="top:466px;font-size:118px">a Leeds now?</div>
+      <div class="head hl" id="s10-outro2-q2" style="top:466px;font-size:118px;color:#9fc3ff">a Leeds now?</div>
       <div style="position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:40px">
         <div id="s10-outro2-a" style="min-width:300px;box-sizing:border-box;padding:28px 40px;border-radius:24px;background:#2fd47a;color:#08130c;font:900 64px 'Archivo Black';text-align:center">CHELSEA</div>
         <div id="s10-outro2-b" style="min-width:300px;box-sizing:border-box;padding:28px 40px;border-radius:24px;background:#ff3b4e;color:#fff;font:900 64px 'Archivo Black';text-align:center">MAN UTD</div>
       </div>
       <div class="card" id="s10-outro2-next" style="left:150px;top:850px;width:780px;padding:26px 34px;text-align:center">
-        <div style="font:900 34px Montserrat;letter-spacing:.2em;color:#ff3b4e">NEXT · NEXT</div>
+        <div style="font:900 34px Montserrat;letter-spacing:.2em;color:#ff3b4e">NEXT · THE GLAZERS</div>
         <div style="font:900 52px 'Playfair Display';line-height:1.08;margin-top:8px">How the Glazers made Man United pay for itself</div>
       </div>
       <div class="lbl" id="s10-outro2-fol" style="top:1150px"><span class="chip" style="font-size:38px">FOLLOW FOR MORE</span></div>
@@ -41,7 +41,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       
-tl.fromTo("#s10-outro2-q1", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.000);tl.fromTo("#s10-outro2-q2", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.140);tl.set(["#s10-outro2-a", "#s10-outro2-b", "#s10-outro2-next", "#s10-outro2-fol"], {opacity: 0}, 0);tl.fromTo("#s10-outro2-a", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.480);tl.fromTo("#s10-outro2-b", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.580);tl.fromTo("#s10-outro2-next", {opacity: 0, y: 120, rotation: 3}, {opacity: 1, y: 0, rotation: -1, duration: .6, ease: "expo.out"}, 1.960);tl.fromTo("#s10-outro2-fol", {opacity: 0, scale: .7}, {opacity: 1, scale: 1, duration: .45, ease: "back.out(1.8)"}, 1.487);
+tl.fromTo("#s10-outro2-q1", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.000);tl.fromTo("#s10-outro2-q2", {opacity: 0, filter: "blur(8px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out"}, 0.140);tl.set(["#s10-outro2-a", "#s10-outro2-b", "#s10-outro2-next", "#s10-outro2-fol"], {opacity: 0}, 0);tl.fromTo("#s10-outro2-a", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.440);tl.fromTo("#s10-outro2-b", {opacity: 0, y: 50}, {opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)"}, 0.540);tl.fromTo("#s10-outro2-next", {opacity: 0, y: 120, rotation: 3}, {opacity: 1, y: 0, rotation: -1, duration: .6, ease: "expo.out"}, 1.960);tl.fromTo("#s10-outro2-fol", {opacity: 0, scale: .7}, {opacity: 1, scale: 1, duration: .45, ease: "back.out(1.8)"}, 1.477);
       window.__timelines = window.__timelines || {};
       window.__timelines["s10-outro2"] = tl;
     })();

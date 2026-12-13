@@ -145,7 +145,7 @@ def outro2(b, cx):
     q1, q2 = b["question"].split("|")
     body = f"""
       <div class="head" id="{cx.id('q1')}" style="top:360px;font-size:96px">{q1}</div>
-      <div class="head hl" id="{cx.id('q2')}" style="top:466px;font-size:118px">{q2}</div>
+      <div class="head hl" id="{cx.id('q2')}" style="top:466px;font-size:118px;color:{p.get('q_hl', p['cap_hi'])}">{q2}</div>
       <div style="position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:40px">
         <div id="{cx.id('a')}" style="min-width:300px;box-sizing:border-box;padding:28px 40px;border-radius:24px;background:{p['good']};color:#08130c;font:900 64px 'Archivo Black';text-align:center">{b.get('a', 'YES')}</div>
         <div id="{cx.id('b')}" style="min-width:300px;box-sizing:border-box;padding:28px 40px;border-radius:24px;background:{p['stamp']};color:#fff;font:900 64px 'Archivo Black';text-align:center">{b.get('b', 'NO')}</div>

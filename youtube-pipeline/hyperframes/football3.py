@@ -130,7 +130,7 @@ def art_tickets(cx, b, P):
                   f'tl.to("#{tid}", {{x: {cx_}, y: {cy_}, scale: .2, rotation: {90 if k % 2 else -90}, opacity: 0, duration: .45, ease: "power3.in"}}, {ts_ + k * .04:.2f});')
     out.append(f'<div id="{P("tot")}" style="position:absolute;left:0;right:0;top:600px;text-align:center">'
                f'<div style="font:400 300px \'League Gothic\';line-height:1;color:#fff;text-shadow:0 0 80px {pal["hi"]}">{b["total"]}</div>'
-               f'<div style="font:800 46px Montserrat;letter-spacing:.18em;color:{pal["hi"]}">{b.get("label", "BORROWED TODAY")}</div></div>')
+               f'<div style="font:800 38px Montserrat;letter-spacing:.1em;white-space:nowrap;color:{pal["hi"]}">{b.get("label", "BORROWED TODAY")}</div></div>')
     js.append(f'tl.set({_q(P, "tot")}, {{opacity: 0}}, 0);tl.fromTo({_q(P, "tot")}, {{opacity: 0, scale: .3}}, {{opacity: 1, scale: 1, duration: .4, ease: "back.out(2)"}}, {ts_ + .45:.2f});')
     js.append(shake(cx, ts_ + .5, 12))
     return "".join(out), "".join(js), [(.1, "whoosh"), (ts_, "whoosh"), (ts_ + .45, "boom")]
