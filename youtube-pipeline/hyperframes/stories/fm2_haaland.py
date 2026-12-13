@@ -35,7 +35,7 @@ STORY = dict(
              say="The average UK salary? About fourteen hours."),
         dict(scene="art", art="unlock", item="house", price="£272,000", secs=329015, w_time="thursday", rank="A HOUSE",
              say="The average UK house? Paid off by Thursday."),
-        dict(scene="art", art="earned", top="AND BY NOW, HE'S EARNED", bot="SINCE YOU STARTED WATCHING", w_bot="over",
+        dict(scene="art", art="earned", top="SO FAR, HE'S EARNED", bot="OVER £30 BY THE END", w_bot="over",
              say="By the time this video ends, he's made over thirty pounds."),
         dict(scene="outro2", question="What would you|buy first?", q_word="what", next_word="first", part="NEXT", a="HOUSE", b="CAR",
              next="What does a League Two footballer actually earn?",
