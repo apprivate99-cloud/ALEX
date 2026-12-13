@@ -1,11 +1,11 @@
-  0.00-  7.46  art        Did you know, one football club went from a Champions League semi-final to the third tier of English football, in just six years?
-  7.46-  9.74  art        That club was Leeds United.
-  9.74- 15.02  art        It's two thousand and one. Leeds are one of the last four teams in Europe.
- 15.02- 21.74  art        But behind the scenes, they'd borrowed sixty million pounds, against ticket sales that hadn't even happened yet.
- 21.74- 27.54  art        They spent big. Rio Ferdinand, eighteen million. A British record.
- 27.54- 31.78  art        But the plan only worked if Leeds kept playing in the Champions League.
- 31.78- 32.94  art        They didn't.
- 32.94- 38.78  art        So the stars were sold. Ferdinand went to Manchester United for thirty million.
- 38.78- 48.26  art        Relegated in two thousand and four. Into administration in two thousand and seven. A ten point penalty, and down to League One.
- 48.26- 52.34  art        Fans even have a name for it now. Doing a Leeds.
- 52.34- 55.39  outro2     So, which club is doing a Leeds right now?
+  0.00-  7.58  art        Did you know, one football club went from a Champions League semi-final to the third tier of English football, in just six years?
+  7.58-  9.58  art        That club was Leeds United.
+  9.58- 14.06  art        It's two thousand and one. Leeds are one of the last four teams in Europe.
+ 14.06- 20.22  art        But behind the scenes, they'd borrowed sixty million pounds, against ticket sales that hadn't even happened yet.
+ 20.22- 25.10  art        They spent big. Rio Ferdinand, eighteen million. A British record.
+ 25.10- 29.10  art        But the plan only worked if Leeds kept playing in the Champions League.
+ 29.10- 30.06  art        They didn't.
+ 30.06- 35.18  art        So the stars were sold. Ferdinand went to Manchester United for thirty million.
+ 35.18- 43.34  art        Relegated in two thousand and four. Into administration in two thousand and seven. A ten point penalty, and down to League One.
+ 43.34- 47.06  art        Fans even have a name for it now. Doing a Leeds.
+ 47.06- 49.84  outro2     So, which club is doing a Leeds right now?
