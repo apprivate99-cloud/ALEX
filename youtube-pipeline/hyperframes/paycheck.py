@@ -1,0 +1,278 @@
+"""'How much does a ___ make?' kit, in the flat-illustration paycheck style.
+
+Every scene: a flat illustrated world (sky mood, stadium, pitch, crowd silhouettes), one recurring character,
+a header with a small section label, a persistent pay pill and word-timed headline lines.
+"""
+import math
+
+from football import _q, T
+from scenes import shake
+
+GOLD = "#e8b25a"
+MOODS = {
+    "dusk": ("#232a4a", "#b8612e", "#f0a35c"),
+    "day": ("#3c5a8c", "#8fb0d6", "#e9eef7"),
+    "night": ("#05070f", "#141b33", "#2a3557"),
+    "red": ("#2a0608", "#8a1418", "#d0352f"),
+    "tv": ("#0a0c12", "#161a24", "#262c3a"),
+}
+
+
+# ------------------------------------------------------------------ world
+def world(P, mood="dusk", stadium=True, pitch=True):
+    top, mid, low = MOODS[mood]
+    out = [f'<div id="{P("sky")}" style="position:absolute;inset:-60px;background:linear-gradient(180deg,{top} 0%,{mid} 55%,{low} 75%)"></div>']
+    if stadium:
+        lights = "".join(f'<div style="position:absolute;left:{x}px;top:{y}px;width:220px;height:220px;border-radius:50%;'
+                         f'background:radial-gradient(circle,rgba(255,250,235,.95) 0 7%,rgba(255,230,190,.35) 16%,rgba(255,220,170,0) 60%)"></div>'
+                         f'<div style="position:absolute;left:{x + 104}px;top:{y + 110}px;width:12px;height:{560 - y}px;background:#11131c"></div>'
+                         for x, y in ((-40, 470), (900, 470)))
+        stands = ('<div style="position:absolute;left:-40px;right:-40px;top:780px;height:420px;background:#141826;'
+                  'clip-path:polygon(0 30%,100% 30%,100% 100%,0 100%)"></div>'
+                  '<div style="position:absolute;left:-40px;right:-40px;top:900px;height:300px;'
+                  'background:radial-gradient(circle,rgba(255,255,255,.22) 0 2px,rgba(0,0,0,0) 3px) 0 0/26px 22px,#1b2032"></div>'
+                  '<div style="position:absolute;left:-40px;right:-40px;top:880px;height:22px;background:#0d1019"></div>')
+        out.append(lights + stands)
+    if pitch:
+        out.append('<div style="position:absolute;left:-60px;right:-60px;top:1190px;bottom:-60px;'
+                   'background:repeating-linear-gradient(90deg,#2f6b3a 0 140px,#2a6234 140px 280px)"></div>'
+                   '<div style="position:absolute;left:-60px;right:-60px;top:1190px;height:10px;background:rgba(255,255,255,.75)"></div>'
+                   '<div style="position:absolute;left:-60px;right:-60px;top:1190px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))"></div>')
+    return "".join(out)
+
+
+def crowd(P, y=1260, n=13, raised=(), color="#07080d", seed=3):
+    figs = []
+    for k in range(n):
+        x = -40 + k * 92 + ((k * 37 + seed) % 30)
+        h = 210 + ((k * 53 + seed) % 70)
+        arm = (f'<div style="position:absolute;left:{58 if k % 2 else -14}px;top:-60px;width:22px;height:110px;border-radius:11px;background:{color};'
+               f'transform:rotate({18 if k % 2 else -18}deg)"></div>') if k in raised else ""
+        figs.append(f'<div id="{P(f"cr{k}")}" style="position:absolute;left:{x}px;top:{y + 300 - h}px;width:90px;height:{h}px">'
+                    f'<div style="position:absolute;left:20px;top:0;width:50px;height:50px;border-radius:50%;background:{color}"></div>'
+                    f'<div style="position:absolute;left:0;top:44px;width:90px;bottom:0;border-radius:40px 40px 0 0;background:{color}"></div>{arm}</div>')
+    return "".join(figs)
+
+
+def crowd_js(P, n=13, dur=3.0, amp=10):
+    return "".join(f'tl.fromTo("#{P(f"cr{k}")}", {{y: 0}}, {{y: -{amp + (k % 3) * 4}, duration: {.32 + (k % 4) * .05:.2f}, yoyo: true, '
+                   f'repeat: {max(int(dur / (.32 + (k % 4) * .05)), 1)}, ease: "sine.inOut"}}, {(k % 5) * .07:.2f});' for k in range(n))
+
+
+# ------------------------------------------------------------------ the referee
+def referee(P, x=390, y=640, scale=1.0, pose="stand", card="#e8343a"):
+    """Flat front-facing referee (black kit). pose: stand | whistle | card | run. Returns html; parts have ids for animation."""
+    armR = {"stand": 8, "whistle": -150, "card": -172, "run": 14}[pose]
+    armL = {"stand": -8, "whistle": 8, "card": -8, "run": -14}[pose]
+    card_el = (f'<rect x="-14" y="118" width="40" height="58" rx="5" fill="{card}"/>' if pose == "card" else "")
+    whistle = ('<rect x="96" y="96" width="18" height="10" rx="4" fill="#c9ced8"/>' if pose == "whistle" else "")
+    return (f'<svg id="{P("ref")}" width="{300 * scale:.0f}" height="{600 * scale:.0f}" viewBox="0 0 220 440" '
+            f'style="position:absolute;left:{x}px;top:{y}px;overflow:visible">'
+            f'<ellipse cx="110" cy="432" rx="80" ry="12" fill="rgba(0,0,0,.35)"/>'
+            f'<g id="{P("legL")}" style="transform-origin:90px 260px"><rect x="74" y="250" width="30" height="150" rx="12" fill="#e0b08a"/>'
+            f'<rect x="72" y="330" width="34" height="80" rx="10" fill="#111"/><rect x="66" y="400" width="44" height="22" rx="9" fill="#0a0a0a"/></g>'
+            f'<g id="{P("legR")}" style="transform-origin:130px 260px"><rect x="116" y="250" width="30" height="150" rx="12" fill="#e0b08a"/>'
+            f'<rect x="114" y="330" width="34" height="80" rx="10" fill="#111"/><rect x="110" y="400" width="44" height="22" rx="9" fill="#0a0a0a"/></g>'
+            f'<rect x="66" y="236" width="88" height="58" rx="14" fill="#151515"/>'
+            f'<rect x="58" y="120" width="104" height="130" rx="30" fill="#1b1b1b"/>'
+            f'<path d="M90 120 L110 146 L130 120" fill="none" stroke="#e8343a" stroke-width="6"/>'
+            f'<rect x="76" y="150" width="20" height="14" rx="3" fill="#2e2e2e"/>'
+            f'<g id="{P("armL")}" style="transform-origin:66px 136px;transform:rotate({armL}deg)"><rect x="40" y="128" width="28" height="104" rx="14" fill="#1b1b1b"/>'
+            f'<circle cx="54" cy="238" r="14" fill="#e0b08a"/></g>'
+            f'<g id="{P("armR")}" style="transform-origin:154px 136px;transform:rotate({armR}deg)"><rect x="152" y="128" width="28" height="104" rx="14" fill="#1b1b1b"/>'
+            f'<circle cx="166" cy="238" r="14" fill="#e0b08a"/><g transform="translate(152 0)">{card_el}</g></g>'
+            f'<rect x="98" y="96" width="24" height="30" rx="8" fill="#d9a57e"/>'
+            f'<circle cx="110" cy="74" r="40" fill="#e0b08a"/>'
+            f'<path d="M72 66 Q74 30 110 30 Q148 30 148 66 Q138 48 110 48 Q84 48 72 66 Z" fill="#2b1d14"/>'
+            f'<circle cx="96" cy="78" r="4.5" fill="#1a1a1a"/><circle cx="124" cy="78" r="4.5" fill="#1a1a1a"/>'
+            f'<path d="M98 96 Q110 102 122 96" fill="none" stroke="#7a4a35" stroke-width="4" stroke-linecap="round"/>{whistle}</svg>')
+
+
+def run_js(P, t0, dur, step=.13):
+    js = []
+    n = max(int(dur / step), 1)
+    for i in range(n):
+        a = 16 if i % 2 == 0 else -16
+        t = t0 + i * step
+        js.append(f'tl.set("#{P("legL")}", {{rotation: {a}, transformOrigin: "50% 0%"}}, {t:.2f});tl.set("#{P("legR")}", {{rotation: {-a}, transformOrigin: "50% 0%"}}, {t:.2f});'
+                  f'tl.set("#{P("ref")}", {{y: {-8 if i % 2 else 0}}}, {t:.2f});')
+    return "".join(js)
+
+
+# ------------------------------------------------------------------ header
+def header(cx, b, P):
+    """Section label + pay pill + headline lines [(text, word|time, colour)]. Lines replace each other unless stack=True."""
+    st = cx.story
+    out = []
+    if b.get("label"):
+        out.append(f'<div style="position:absolute;left:0;right:0;top:300px;text-align:center;font:800 26px Montserrat;letter-spacing:.32em;color:rgba(255,255,255,.65)">{b["label"]}</div>')
+    if st.get("pay") and not b.get("no_pill"):
+        out.append(f'<div style="position:absolute;left:0;right:0;top:340px;text-align:center"><span style="display:inline-block;padding:6px 22px;border-radius:30px;'
+                   f'border:3px solid {GOLD};background:rgba(0,0,0,.35);font:800 28px Montserrat;letter-spacing:.08em;color:{GOLD}">{st["pay"]}</span></div>')
+    js = []
+    lines = b.get("heads", [])
+    stack = b.get("stack", False)
+    for k, (txt, w, col) in enumerate(lines):
+        hid = P(f"hd{k}")
+        top = 410 + (k * 96 if stack else 0)
+        size = b.get("head_size", 78)
+        out.append(f'<div id="{hid}" style="position:absolute;left:40px;right:40px;top:{top}px;text-align:center;font:900 {size}px Montserrat;'
+                   f'line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;color:{col or "#fff"};text-shadow:0 6px 24px rgba(0,0,0,.55)">{txt}</div>')
+        t = (cx.t(w) if isinstance(w, str) else w)
+        js.append(f'tl.set("#{hid}", {{opacity: 0}}, 0);tl.fromTo("#{hid}", {{opacity: 0, y: 26, scale: 1.08}}, {{opacity: 1, y: 0, scale: 1, duration: .28, ease: "expo.out"}}, {t:.2f});')
+        if not stack and k + 1 < len(lines):
+            nxt = lines[k + 1][1]
+            tn = cx.t(nxt) if isinstance(nxt, str) else nxt
+            js.append(f'tl.to("#{hid}", {{opacity: 0, y: -20, duration: .15}}, {tn - .05:.2f});')
+    return "".join(out), "".join(js)
+
+
+def _scene(cx, b, P, body_html, body_js, cues, mood="dusk", stadium=True, pitch=True):
+    h, hj = header(cx, b, P)
+    html = f'<div id="{P("all")}" style="position:absolute;inset:0">{world(P, mood, stadium, pitch)}{body_html}</div>{h}'
+    js = f'tl.fromTo("#{P("all")}", {{scale: {b.get("z0", 1.0)}}}, {{scale: {b.get("z1", 1.06)}, duration: {cx.dur + .3:.2f}, ease: "none"}}, 0);' + body_js + hj
+    return html, js, cues
+
+
+# ------------------------------------------------------------------ scenes
+def art_pc_hook(cx, b, P):
+    """Question + spinning pay counter + referee in the stadium."""
+    pal = cx.pal
+    tgt = b["amount"]
+    ref = referee(P, 390, 700, 1.0, b.get("pose", "stand"))
+    q = (f'<div style="position:absolute;left:40px;right:40px;top:300px;text-align:center;font:900 52px Montserrat;line-height:1.1;color:#fff;'
+         f'text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.6)">{b["question"]}</div>'
+         f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:420px;text-align:center;font:900 150px Montserrat;letter-spacing:-.02em;color:{GOLD};'
+         f'text-shadow:0 8px 30px rgba(0,0,0,.6)">£0</div>'
+         f'<div id="{P("sub")}" style="position:absolute;left:0;right:0;top:590px;text-align:center;font:900 56px Montserrat;color:#fff">{b.get("sub", "A YEAR")}</div>')
+    body = crowd(P, 1290, raised=(2, 7, 10)) + ref
+    js = (f'(function(){{ const o = {{v: {tgt * .11:.0f}}}, el = document.querySelector("#{P("n")}"); '
+          f'const f = (v) => "£" + Math.round(v).toLocaleString("en-GB"); el.textContent = f(o.v); '
+          f'tl.fromTo(o, {{v: {tgt * .11:.0f}}}, {{v: {tgt}, duration: {b.get("count", 1.6)}, ease: "power3.out", onUpdate: () => {{ el.textContent = f(o.v); }} }}, 0); }})();'
+          f'tl.set("#{P("sub")}", {{opacity: 0}}, 0);tl.to("#{P("sub")}", {{opacity: 1, duration: .25}}, {T(cx, b, "w_sub", 1.2):.2f});'
+          + crowd_js(P, dur=cx.dur))
+    html = f'<div id="{P("all")}" style="position:absolute;inset:0">{world(P, b.get("mood", "dusk"))}{body}</div>{q}'
+    js = f'tl.fromTo("#{P("all")}", {{scale: 1}}, {{scale: 1.06, duration: {cx.dur + .3:.2f}, ease: "none"}}, 0);' + js
+    return html, js, [(0.05, "coin"), (1.5, "pop")]
+
+
+def art_pc_ref(cx, b, P):
+    """Referee in the stadium with a pose, optional crowd, optional whistle burst at w_whistle."""
+    ref = referee(P, b.get("x", 390), b.get("y", 700), b.get("scale", 1.0), b.get("pose", "stand"))
+    body = (crowd(P, 1290, raised=b.get("raised", ())) if b.get("crowd", True) else "") + ref
+    js = crowd_js(P, dur=cx.dur) if b.get("crowd", True) else ""
+    cues = []
+    if b.get("w_whistle"):
+        tw = T(cx, b, "w_whistle", .5)
+        body += "".join(f'<div id="{P(f"w{k}")}" style="position:absolute;left:{548 + 40 * math.cos(a):.0f}px;top:{790 + 40 * math.sin(a):.0f}px;width:60px;height:10px;'
+                        f'border-radius:5px;background:#fff;transform:rotate({math.degrees(a):.0f}deg)"></div>'
+                        for k, a in enumerate((-2.4, -1.9, -1.4)))
+        js += "".join(f'tl.set("#{P(f"w{k}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"w{k}")}", {{opacity: 1, scale: .4}}, {{opacity: 0, scale: 1.6, duration: .5}}, {tw:.2f});' for k in range(3))
+        cues.append((tw, "pop"))
+    return _scene(cx, b, P, body, js, cues, b.get("mood", "dusk"))
+
+
+def art_pc_pay(cx, b, P):
+    """Pay build-up: stacked bars (basic, match fees) filling to the total. b: parts=[(label, value, word)], total."""
+    parts, total = b["parts"], b["total"]
+    ref = referee(P, 820, 820, .68, "stand")
+    out, js = [], []
+    x0, w, base = 120, 300, 1170
+    acc = 0
+    for k, (lab, val, word) in enumerate(parts):
+        h = 560 * val / total
+        col = [GOLD, "#f08a4b", "#e85d75"][k % 3]
+        bid = P(f"b{k}")
+        out.append(f'<div id="{bid}" style="position:absolute;left:{x0}px;top:{base - (acc + h):.0f}px;width:{w}px;height:{h:.0f}px;background:{col};border-radius:{"14px 14px 0 0" if k == len(parts) - 1 else "0"};'
+                   f'transform-origin:50% 100%"><div style="position:absolute;left:{w + 20}px;top:{h / 2 - 34:.0f}px;white-space:nowrap;font:900 38px Montserrat;color:#fff">{lab}'
+                   f'<div style="font:800 30px Montserrat;color:{col}">£{val:,.0f}</div></div></div>')
+        t = cx.t(word) if isinstance(word, str) else word
+        js.append(f'tl.set("#{bid}", {{opacity: 0}}, 0);tl.fromTo("#{bid}", {{opacity: 1, scaleY: 0}}, {{opacity: 1, scaleY: 1, duration: .45, ease: "expo.out"}}, {t:.2f});')
+        acc += h
+    body = "".join(out) + ref
+    return _scene(cx, b, P, body, "".join(js), [(cx.t(p[2]) if isinstance(p[2], str) else p[2], "coin") for p in parts], b.get("mood", "dusk"), pitch=True)
+
+
+def art_pc_run(cx, b, P):
+    """Referee running across the pitch with a distance counter."""
+    ref = referee(P, -260, 720, .9, "run")
+    km = b.get("km", 11)
+    dist = (f'<div id="{P("km")}" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font:900 120px Montserrat;color:#fff;'
+            f'text-shadow:0 6px 24px rgba(0,0,0,.6)">0.0 KM</div>')
+    js = (f'tl.fromTo("#{P("ref")}", {{x: 0}}, {{x: 1500, duration: {cx.dur:.2f}, ease: "none"}}, 0);' + run_js(P, 0, cx.dur) +
+          f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("km")}"); '
+          f'tl.fromTo(o, {{v: 0}}, {{v: {km}, duration: {max(T(cx, b, "w_km", cx.dur * .5), .5):.2f}, ease: "power2.out", onUpdate: () => {{ el.textContent = o.v.toFixed(1) + " KM"; }} }}, 0); }})();')
+    return _scene(cx, b, P, ref + dist, js, [(0.05, "whoosh")], b.get("mood", "day"))
+
+
+def art_pc_crowd(cx, b, P):
+    """Angry crowd filling the frame, referee small and alone."""
+    ref = referee(P, 430, 860, .62, b.get("pose", "stand"))
+    body = ref + crowd(P, 1180, n=13, raised=tuple(range(0, 13, 2)), seed=7) + crowd(P, 1330, n=13, raised=tuple(range(1, 13, 2)), color="#030305", seed=11)
+    js = crowd_js(P, dur=cx.dur, amp=16)
+    return _scene(cx, b, P, body, js, [(0.05, "boom")], b.get("mood", "red"))
+
+
+def art_pc_tv(cx, b, P):
+    """A TV replay of the referee: REPLAY tag, slow-mo scrubber, pundit-style banner."""
+    tv = (f'<div style="position:absolute;left:70px;top:640px;width:940px;height:560px;border-radius:26px;background:#0b0d12;border:14px solid #1d212c;'
+          f'box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden">'
+          f'<div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#2f6b3a 0 110px,#2a6234 110px 220px)"></div>'
+          f'<div id="{P("tvin")}" style="position:absolute;left:330px;top:40px">{referee(P, 0, 0, .78, "card")}</div>'
+          f'<div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,0) 2px 5px)"></div>'
+          f'<div style="position:absolute;left:28px;top:24px;display:flex;align-items:center;gap:12px;font:900 34px Montserrat;color:#fff">'
+          f'<span id="{P("dot")}" style="width:22px;height:22px;border-radius:50%;background:#e8343a"></span>REPLAY</div>'
+          f'<div style="position:absolute;right:28px;top:24px;font:900 34px Montserrat;color:{GOLD}">0.25×</div>'
+          f'<div style="position:absolute;left:28px;right:28px;bottom:30px;height:12px;border-radius:6px;background:rgba(255,255,255,.25)">'
+          f'<div id="{P("scrub")}" style="width:100%;height:100%;border-radius:6px;background:#e8343a;transform-origin:0 50%"></div></div></div>')
+    js = (f'tl.fromTo("#{P("scrub")}", {{scaleX: .05}}, {{scaleX: .9, duration: {cx.dur:.2f}, ease: "none"}}, 0);'
+          f'tl.fromTo("#{P("dot")}", {{opacity: 1}}, {{opacity: .2, duration: .3, yoyo: true, repeat: {int(cx.dur / .3)}}}, 0);'
+          f'tl.fromTo("#{P("tvin")}", {{scale: 1}}, {{scale: 1.25, duration: {cx.dur:.2f}, ease: "none"}}, 0);')
+    return _scene(cx, b, P, tv, js, [(0.05, "whoosh")], b.get("mood", "tv"), stadium=False, pitch=False)
+
+
+def art_pc_phone(cx, b, P):
+    """Night: a phone full of blurred abusive messages, referee silhouette."""
+    msgs = "".join(f'<div id="{P(f"m{k}")}" style="margin:14px 18px;padding:18px 22px;border-radius:22px;background:{"#2a2f3d" if k % 2 else "#3a2026"};'
+                   f'filter:blur(5px);height:{40 + (k * 17) % 40}px"></div>' for k in range(7))
+    phone = (f'<div id="{P("ph")}" style="position:absolute;left:300px;top:660px;width:480px;height:640px;border-radius:56px;background:#0b0d12;border:12px solid #2a2f3d;'
+             f'overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7)"><div style="height:40px"></div>{msgs}</div>')
+    badge = (f'<div id="{P("bdg")}" style="position:absolute;left:720px;top:630px;width:110px;height:110px;border-radius:50%;background:#e8343a;'
+             f'display:flex;align-items:center;justify-content:center;font:900 44px Montserrat;color:#fff">99+</div>')
+    js = "".join(f'tl.set("#{P(f"m{k}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"m{k}")}", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: .2}}, {.2 + k * .22:.2f});' for k in range(7))
+    js += f'tl.fromTo("#{P("ph")}", {{y: 300, rotation: 4}}, {{y: 0, rotation: -2, duration: .5, ease: "expo.out"}}, 0.02);'
+    js += f'tl.set("#{P("bdg")}", {{opacity: 0}}, 0);tl.fromTo("#{P("bdg")}", {{opacity: 0, scale: .3}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2.5)"}}, 1.0);'
+    js += shake(cx, 1.05, 10)
+    return _scene(cx, b, P, phone + badge, js, [(1.0, "thud")], b.get("mood", "night"), stadium=True, pitch=False)
+
+
+def art_pc_bars(cx, b, P):
+    """Comparison bars: small first bar, second bar shoots off the top. b: a=(label, value, display), c=(label, value, display), w_c."""
+    (al, av, ad), (cl, cv, cd) = b["a"], b["c"]
+    tc = T(cx, b, "w_c", cx.dur * .4)
+    base, maxh = 1180, 640
+    ah = 34
+    out = [f'<div style="position:absolute;left:110px;right:110px;top:{base}px;height:6px;background:rgba(255,255,255,.4)"></div>',
+           f'<div id="{P("ba")}" style="position:absolute;left:200px;top:{base - ah}px;width:240px;height:{ah}px;background:{GOLD};border-radius:10px 10px 0 0;transform-origin:50% 100%"></div>',
+           f'<div style="position:absolute;left:140px;width:360px;top:{base - ah - 70}px;text-align:center;font:900 44px Montserrat;color:#fff">{ad}</div>',
+           f'<div style="position:absolute;left:140px;width:360px;top:{base + 24}px;text-align:center;font:800 30px Montserrat;letter-spacing:.06em;color:rgba(255,255,255,.75)">{al}</div>',
+           f'<div id="{P("bc")}" style="position:absolute;left:640px;top:{base - 1500}px;width:240px;height:1500px;background:#e85d75;border-radius:10px 10px 0 0;transform-origin:50% 100%"></div>',
+           f'<div id="{P("cd")}" style="position:absolute;left:580px;width:360px;top:{base - maxh - 10}px;text-align:center;font:900 52px Montserrat;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6)">{cd}</div>',
+           f'<div style="position:absolute;left:580px;width:360px;top:{base + 24}px;text-align:center;font:800 30px Montserrat;letter-spacing:.06em;color:rgba(255,255,255,.75)">{cl}</div>',
+           referee(P, 470, base - 300, .5, "stand")]
+    js = (f'tl.fromTo("#{P("ba")}", {{scaleY: 0}}, {{scaleY: 1, duration: .4, ease: "expo.out"}}, .1);'
+          f'tl.set("#{P("bc")}", {{scaleY: 0}}, 0);tl.to("#{P("bc")}", {{scaleY: 1, duration: .9, ease: "power3.in"}}, {tc:.2f});'
+          f'tl.set("#{P("cd")}", {{opacity: 0}}, 0);tl.fromTo("#{P("cd")}", {{opacity: 0, scale: 1.4}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tc + .8:.2f});'
+          + shake(cx, tc + .85, 14))
+    return _scene(cx, b, P, "".join(out), js, [(tc, "riser"), (tc + .85, "boom")], b.get("mood", "night"), stadium=False, pitch=False)
+
+
+def art_pc_end(cx, b, P):
+    """Final question with YES / NO, referee in the stadium (loops back to the hook look)."""
+    ref = referee(P, 390, 700, 1.0, b.get("pose", "whistle"))
+    btns = (f'<div id="{P("btn")}" style="position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:40px">'
+            f'<div style="padding:22px 56px;border-radius:24px;background:#2fd47a;color:#08130c;font:900 64px Montserrat">YES</div>'
+            f'<div style="padding:22px 56px;border-radius:24px;background:#e8343a;color:#fff;font:900 64px Montserrat">NO</div></div>')
+    js = (f'tl.set("#{P("btn")}", {{opacity: 0}}, 0);tl.fromTo("#{P("btn")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}}, {T(cx, b, "w_btn", .6):.2f});'
+          + crowd_js(P, dur=cx.dur))
+    return _scene(cx, b, P, crowd(P, 1290, raised=(1, 5, 9)) + ref + btns, js, [(T(cx, b, "w_btn", .6), "pop")], b.get("mood", "dusk"))
