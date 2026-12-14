@@ -1,7 +1,7 @@
-  0.00-  4.90  art        This man kicks a football for a living and earns over a thousand times more than a doctor.
-  4.90- 11.94  art        So how much does Cristiano Ronaldo make? About one hundred and seventy eight million pounds a year.
- 11.94- 16.36  art        A GP in England earns up to around one hundred and nineteen thousand.
- 16.36- 19.50  art        Ronaldo earns that in under six hours.
- 19.50- 23.34  art        Every single day, he makes what four GPs earn in a year.
- 23.34- 28.34  art        Since you started watching this, he's made around one hundred and sixty pounds.
- 28.34- 30.06  art        So, is he worth it?
+  0.00-  4.78  art        This man kicks a football for a living and earns over a thousand times more than a doctor.
+  4.78- 11.74  art        So how much does Cristiano Ronaldo make? About one hundred and seventy eight million pounds a year.
+ 11.74- 16.24  art        A GP in England earns up to around one hundred and nineteen thousand.
+ 16.24- 19.38  art        Ronaldo earns that in under six hours.
+ 19.38- 23.18  art        Every single day, he makes what four GPs earn in a year.
+ 23.18- 28.18  art        Since you started watching this, he's made around one hundred and sixty pounds.
+ 28.18- 29.91  art        So, is he worth it?
