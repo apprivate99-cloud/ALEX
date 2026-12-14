@@ -124,6 +124,14 @@ def header(cx, b, P):
             nxt = lines[k + 1][1]
             tn = cx.t(nxt) if isinstance(nxt, str) else nxt
             js.append(f'tl.to("#{hid}", {{opacity: 0, y: -20, duration: .15}}, {tn - .05:.2f});')
+    if st.get("brand_late"):
+        from paycheck2 import brand_late
+        bh, bj = brand_late(cx, P, b.get("brand_t", 0))
+        out.append(bh); js.append(bj)
+    if st.get("live_label") and not b.get("no_live"):
+        from paycheck2 import live
+        lh, lj = live(cx, P)
+        out.append(lh); js.append(lj)
     return "".join(out), "".join(js)
 
 
