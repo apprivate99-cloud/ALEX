@@ -1,9 +1,9 @@
-  0.00-  6.14  art        How much does a Premier League referee make? About one hundred and seventy thousand pounds a year.
-  6.14-  9.62  art        Sounds like a lot. But here's the job.
-  9.62- 16.46  art        Basic pay starts around seventy two thousand. On top of that, about eleven hundred pounds a match.
- 16.46- 21.90  art        He runs around eleven kilometres a game. As far as most of the players.
- 21.90- 24.86  art        Sixty thousand fans think he's wrong.
- 24.86- 30.02  art        Every decision is replayed, slowed down, and argued about on TV.
- 30.02- 35.62  art        In twenty twenty one, Mike Dean asked to sit out a game after his family received death threats.
- 35.62- 41.70  art        And the players he's in charge of? Haaland earns that whole salary in under three days.
- 41.70- 44.22  art        So, is a referee paid enough?
+  0.00-  5.10  art        How much does a Premier League referee make? About one hundred and seventy thousand pounds a year.
+  5.10-  7.54  art        Sounds like a lot. But here's the job.
+  7.54- 13.22  art        Basic pay starts around seventy two thousand. On top of that, about eleven hundred pounds a match.
+ 13.22- 17.18  art        He runs around eleven kilometres a game. As far as most of the players.
+ 17.18- 19.58  art        Sixty thousand fans think he's wrong.
+ 19.58- 23.70  art        Every decision is replayed, slowed down, and argued about on TV.
+ 23.70- 28.74  art        In twenty twenty one, Mike Dean asked to sit out a game after his family received death threats.
+ 28.74- 33.74  art        And the players he's in charge of? Haaland earns that whole salary in under three days.
+ 33.74- 35.71  art        So, is a referee paid enough?

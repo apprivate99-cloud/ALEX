@@ -146,14 +146,18 @@ def art_pc_hook(cx, b, P):
          f'text-shadow:0 8px 30px rgba(0,0,0,.6)">£0</div>'
          f'<div id="{P("sub")}" style="position:absolute;left:0;right:0;top:590px;text-align:center;font:900 56px Montserrat;color:#fff">{b.get("sub", "A YEAR")}</div>')
     body = crowd(P, 1290, raised=(2, 7, 10)) + ref
-    js = (f'(function(){{ const o = {{v: {tgt * .11:.0f}}}, el = document.querySelector("#{P("n")}"); '
+    tn = T(cx, b, "w_num", 0)
+    cnt = b.get("count", .8)
+    js = (f'tl.set("#{P("n")}", {{opacity: 0}}, 0);'
+          f'tl.fromTo("#{P("n")}", {{opacity: 0, scale: 2.2, filter: "blur(18px)"}}, {{opacity: 1, scale: 1, filter: "blur(0px)", duration: .35, ease: "back.out(2)"}}, {tn:.2f});'
+          f'(function(){{ const o = {{v: {tgt * .4:.0f}}}, el = document.querySelector("#{P("n")}"); '
           f'const f = (v) => "£" + Math.round(v).toLocaleString("en-GB"); el.textContent = f(o.v); '
-          f'tl.fromTo(o, {{v: {tgt * .11:.0f}}}, {{v: {tgt}, duration: {b.get("count", 1.6)}, ease: "power3.out", onUpdate: () => {{ el.textContent = f(o.v); }} }}, 0); }})();'
-          f'tl.set("#{P("sub")}", {{opacity: 0}}, 0);tl.to("#{P("sub")}", {{opacity: 1, duration: .25}}, {T(cx, b, "w_sub", 1.2):.2f});'
-          + crowd_js(P, dur=cx.dur))
+          f'tl.fromTo(o, {{v: {tgt * .4:.0f}}}, {{v: {tgt}, duration: {cnt}, ease: "power3.out", onUpdate: () => {{ el.textContent = f(o.v); }} }}, {tn:.2f}); }})();'
+          f'tl.set("#{P("sub")}", {{opacity: 0}}, 0);tl.fromTo("#{P("sub")}", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: .25}}, {T(cx, b, "w_sub", tn + cnt):.2f});'
+          + shake(cx, tn + .1, 12) + crowd_js(P, dur=cx.dur))
     html = f'<div id="{P("all")}" style="position:absolute;inset:0">{world(P, b.get("mood", "dusk"))}{body}</div>{q}'
     js = f'tl.fromTo("#{P("all")}", {{scale: 1}}, {{scale: 1.06, duration: {cx.dur + .3:.2f}, ease: "none"}}, 0);' + js
-    return html, js, [(0.05, "coin"), (1.5, "pop")]
+    return html, js, [(tn, "boom"), (tn + .05, "coin")]
 
 
 def art_pc_ref(cx, b, P):

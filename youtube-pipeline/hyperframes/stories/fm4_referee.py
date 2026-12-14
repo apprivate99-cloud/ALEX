@@ -17,7 +17,7 @@ STORY = dict(
                  "twenty twenty one": "2021"},
     sfx_gain={"boom": 0.55, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.45, "riser": 0.45},
     beats=[
-        dict(scene="art", cut=None, art="pc_hook", question="How much does a<br>Premier League ref make?", amount=170000, sub="A YEAR", w_sub="year",
+        dict(scene="art", cut=None, art="pc_hook", question="How much does a<br>Premier League ref make?", amount=170000, sub="A YEAR", w_num="about",
              say="How much does a Premier League referee make? About one hundred and seventy thousand pounds a year."),
         dict(scene="art", art="pc_ref", label="THE CATCH", pose="whistle", w_whistle="here's",
              heads=[("Sounds like a lot", "sounds", None), ("Here's the job", "here's", GOLD)],
