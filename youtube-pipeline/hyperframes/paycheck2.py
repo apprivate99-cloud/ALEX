@@ -54,19 +54,18 @@ def gp(P, x, y, scale=1.0, sid="gp"):
     return person(P, x, y, scale, coat=True, sid=sid)
 
 
-def clinic(P, sid="cl"):
+def clinic(P, sid="cl", props=True):
     """Cool consulting room: teal wall, window with blinds, desk, green cross sign."""
     return (f'<div id="{P(sid)}" style="position:absolute;inset:-60px;background:linear-gradient(180deg,#1d3d4c 0%,#2f6070 60%,#3f7a88 100%)"></div>'
-            '<div style="position:absolute;left:80px;top:780px;width:260px;height:300px;border-radius:12px;background:#9fd3e0;border:14px solid #e9eef2;'
+            + ('' if not props else '<div style="position:absolute;left:80px;top:780px;width:260px;height:300px;border-radius:12px;background:#9fd3e0;border:14px solid #e9eef2;'
             'background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 14px,rgba(0,0,0,0) 14px 34px)"></div>'
             '<div style="position:absolute;left:830px;top:800px;width:150px;height:150px;border-radius:24px;background:#f2f6f8;display:flex;align-items:center;justify-content:center">'
             '<div style="position:relative;width:90px;height:90px"><div style="position:absolute;left:30px;top:0;width:30px;height:90px;background:#2fae66"></div>'
-            '<div style="position:absolute;left:0;top:30px;width:90px;height:30px;background:#2fae66"></div></div></div>'
-            '<div style="position:absolute;left:-60px;right:-60px;top:1160px;bottom:-60px;background:#c9d3d8"></div>'
+            '<div style="position:absolute;left:0;top:30px;width:90px;height:30px;background:#2fae66"></div></div></div>')
+            + '<div style="position:absolute;left:-60px;right:-60px;top:1160px;bottom:-60px;background:#c9d3d8"></div>'
             '<div style="position:absolute;left:-60px;right:-60px;top:1160px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45))"></div>'
-            '<div style="position:absolute;left:560px;top:1040px;width:460px;height:40px;border-radius:8px;background:#7a5536"></div>'
-            '<div style="position:absolute;left:600px;top:1080px;width:22px;height:180px;background:#5e3f27"></div>'
-            '<div style="position:absolute;left:960px;top:1080px;width:22px;height:180px;background:#5e3f27"></div>')
+            + ('' if not props else '<div style="position:absolute;left:740px;top:1040px;width:400px;height:40px;border-radius:8px;background:#7a5536"></div>'
+            '<div style="position:absolute;left:780px;top:1080px;width:22px;height:180px;background:#5e3f27"></div>'))
 
 
 # ------------------------------------------------------------------ shared overlays
@@ -111,7 +110,7 @@ def art_pc_split(cx, b, P):
     labels = (f'<div style="position:absolute;left:0;width:540px;top:1262px;text-align:center;font:900 40px Montserrat;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9)">{b.get("l_label", "FOOTBALLER")}</div>'
               f'<div style="position:absolute;left:540px;width:540px;top:1262px;text-align:center;font:900 40px Montserrat;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9)">{b.get("r_label", "DOCTOR")}</div>')
     mult = (f'<div id="{P("mult")}" style="position:absolute;left:0;right:0;top:330px;text-align:center">'
-            f'<div style="font:900 210px Montserrat;line-height:.95;letter-spacing:-.03em;color:{GOLD};text-shadow:0 10px 40px rgba(0,0,0,.7)">{b["mult"]}</div>'
+            f'<div style="font:900 180px Montserrat;line-height:1;letter-spacing:.01em;color:{GOLD};text-shadow:0 10px 40px rgba(0,0,0,.7)">{b["mult"]}</div>'
             f'<div style="display:inline-block;margin-top:10px;padding:10px 28px;border-radius:16px;background:#e8343a;font:900 50px Montserrat;color:#fff">{b["mult_sub"]}</div></div>')
     js = (f'tl.fromTo("#{P("mult")}", {{scale: 1.35}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {tm:.2f});'
           + shake(cx, tm + .1, 16) + crowd_js(P, dur=cx.dur))
@@ -121,7 +120,7 @@ def art_pc_split(cx, b, P):
 def art_pc_amount(cx, b, P):
     """Footballer in the stadium, the yearly figure slams in on w_num (header shows question first)."""
     tn = T(cx, b, "w_num", .5)
-    num = (f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:560px;text-align:center;font:900 170px Montserrat;letter-spacing:-.02em;color:{GOLD};'
+    num = (f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:560px;text-align:center;font:900 160px Montserrat;letter-spacing:.01em;color:{GOLD};'
            f'text-shadow:0 8px 30px rgba(0,0,0,.6)">{b["amount"]}</div>'
            f'<div id="{P("sub")}" style="position:absolute;left:0;right:0;top:740px;text-align:center;font:900 56px Montserrat;color:#fff">{b.get("sub", "A YEAR")}</div>')
     body = crowd(P, 1290, raised=(1, 4, 6, 9, 11)) + player(P, 412, 830, .85)
@@ -136,9 +135,10 @@ def art_pc_worker(cx, b, P):
     tn = T(cx, b, "w_num", .5)
     num = (f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:520px;text-align:center;font:900 150px Montserrat;color:#fff;'
            f'text-shadow:0 8px 30px rgba(0,0,0,.5)">{b["amount"]}</div>'
-           f'<div style="position:absolute;left:0;right:0;top:690px;text-align:center"><span style="padding:8px 24px;border-radius:14px;background:#2fae66;font:900 44px Montserrat;color:#fff">{b.get("sub", "A YEAR")}</span></div>')
-    js = (f'tl.set("#{P("n")}", {{opacity: 0}}, 0);'
-          f'tl.fromTo("#{P("n")}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .35, ease: "expo.out"}}, {tn:.2f});')
+           f'<div id="{P("chip")}" style="position:absolute;left:0;right:0;top:690px;text-align:center"><span style="padding:8px 24px;border-radius:14px;background:#2fae66;font:900 44px Montserrat;color:#fff">{b.get("sub", "A YEAR")}</span></div>')
+    js = (f'tl.set("#{P("n")}", {{opacity: 0}}, 0);tl.set("#{P("chip")}", {{opacity: 0}}, 0);'
+          f'tl.fromTo("#{P("n")}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .35, ease: "expo.out"}}, {tn:.2f});'
+          f'tl.to("#{P("chip")}", {{opacity: 1, duration: .25}}, {tn + .3:.2f});')
     return _scene2(cx, b, P, clinic(P), num + gp(P, 390, 790, .95), js, [(tn, "pop")])
 
 
@@ -180,15 +180,15 @@ def art_pc_people(cx, b, P):
     js = "".join(f'tl.set("#{P(f"f{k}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"f{k}")}", {{opacity: 0, y: 60, scale: .6}}, {{opacity: 1, y: 0, scale: 1, duration: .3, ease: "back.out(2.2)"}}, {t0 + k * step:.2f});'
                  f'tl.set("#{P(f"c{k}")}", {{opacity: 0}}, 0);tl.set("#{P(f"c{k}")}", {{opacity: 1}}, {t0 + k * step:.2f});'
                  + (f'tl.set("#{P(f"c{k}")}", {{opacity: 0}}, {t0 + (k + 1) * step:.2f});' if k + 1 < n else "") for k in range(n))
-    return _scene2(cx, b, P, clinic(P), figs + count, js, [(t0 + k * step, "pop") for k in range(n)])
+    return _scene2(cx, b, P, clinic(P, props=False), figs + count, js, [(t0 + k * step, "pop") for k in range(n)])
 
 
 def _split(P, mood="dusk"):
     left = (f'<div id="{P("L")}" style="position:absolute;left:0;top:0;width:540px;height:1920px;overflow:hidden">'
             f'<div style="position:absolute;left:-270px;top:0;width:1080px;height:1920px">{world(P, mood)}{crowd(P, 1290, raised=(3, 5, 8))}{player(P, 412, 760, .85, arms_up=True)}</div></div>')
     right = (f'<div id="{P("R")}" style="position:absolute;left:540px;top:0;width:540px;height:1920px;overflow:hidden">'
-             f'<div style="position:absolute;left:-270px;top:0;width:1080px;height:1920px">{clinic(P)}{gp(P, 412, 760, .85)}</div></div>')
-    seam = f'<div style="position:absolute;left:532px;top:-60px;width:16px;height:2040px;background:#fff;box-shadow:0 0 40px rgba(255,255,255,.7)"></div>'
+             f'<div style="position:absolute;left:-270px;top:0;width:1080px;height:1920px">{clinic(P, props=False)}{gp(P, 412, 760, .85)}</div></div>')
+    seam = f'<div style="position:absolute;left:532px;top:690px;width:16px;height:1290px;background:#fff;box-shadow:0 0 40px rgba(255,255,255,.7)"></div>'
     return left + right + seam
 
 
@@ -227,11 +227,11 @@ def art_pc_bignum(cx, b, P):
     st = cx.story
     rate = st["rate"]
     v0, v1 = rate * cx.start, rate * (cx.start + cx.dur)
-    big = (f'<div style="position:absolute;left:0;right:0;top:620px;text-align:center">'
-           f'<div id="{P("big")}" style="font:900 230px Montserrat;letter-spacing:-.03em;color:{GOLD};text-shadow:0 10px 40px rgba(0,0,0,.7)">£{v0:.0f}</div>'
+    big = (f'<div style="position:absolute;left:0;right:0;top:560px;text-align:center">'
+           f'<div id="{P("big")}" style="font:900 190px Montserrat;letter-spacing:.01em;color:{GOLD};text-shadow:0 10px 40px rgba(0,0,0,.7)">£{v0:.0f}</div>'
            f'<div style="font:900 44px Montserrat;letter-spacing:.1em;color:#fff">{b.get("big_sub", "AND COUNTING")}</div></div>')
     js = (f'(function(){{ const o = {{v: {v0:.4f}}}, el = document.querySelector("#{P("big")}"); '
           f'tl.fromTo(o, {{v: {v0:.4f}}}, {{v: {v1:.4f}, duration: {cx.dur:.3f}, ease: "none", onUpdate: () => {{ el.textContent = "£" + o.v.toFixed(2); }} }}, 0); }})();'
           f'tl.fromTo("#{P("big")}", {{scale: 1.3}}, {{scale: 1, duration: .35, ease: "back.out(2)"}}, 0);')
-    body = crowd(P, 1290, raised=(0, 2, 4, 6, 8, 10, 12)) + player(P, 412, 960, .7, arms_up=True)
+    body = crowd(P, 1290, raised=(0, 2, 4, 6, 8, 10, 12)) + player(P, 435, 1060, .6)
     return _scene2(cx, b, P, world(P, "night"), body + big, js + crowd_js(P, dur=cx.dur), [(0.02, "coin")])

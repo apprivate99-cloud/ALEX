@@ -117,7 +117,7 @@ def header(cx, b, P):
         top = 410 + (k * 96 if stack else 0)
         size = b.get("head_size", 78)
         out.append(f'<div id="{hid}" style="position:absolute;left:40px;right:40px;top:{top}px;text-align:center;font:900 {size}px Montserrat;'
-                   f'line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;color:{col or "#fff"};text-shadow:0 6px 24px rgba(0,0,0,.55)">{txt}</div>')
+                   f'line-height:1.05;letter-spacing:.01em;text-transform:uppercase;color:{col or "#fff"};text-shadow:0 6px 24px rgba(0,0,0,.55)">{txt}</div>')
         t = (cx.t(w) if isinstance(w, str) else w)
         js.append(f'tl.set("#{hid}", {{opacity: 0}}, 0);tl.fromTo("#{hid}", {{opacity: 0, y: 26, scale: 1.08}}, {{opacity: 1, y: 0, scale: 1, duration: .28, ease: "expo.out"}}, {t:.2f});')
         if not stack and k + 1 < len(lines):
@@ -150,7 +150,7 @@ def art_pc_hook(cx, b, P):
     ref = referee(P, 390, 700, 1.0, b.get("pose", "stand"))
     q = (f'<div style="position:absolute;left:40px;right:40px;top:300px;text-align:center;font:900 52px Montserrat;line-height:1.1;color:#fff;'
          f'text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.6)">{b["question"]}</div>'
-         f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:420px;text-align:center;font:900 150px Montserrat;letter-spacing:-.02em;color:{GOLD};'
+         f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:420px;text-align:center;font:900 150px Montserrat;letter-spacing:.01em;color:{GOLD};'
          f'text-shadow:0 8px 30px rgba(0,0,0,.6)">£0</div>'
          f'<div id="{P("sub")}" style="position:absolute;left:0;right:0;top:590px;text-align:center;font:900 56px Montserrat;color:#fff">{b.get("sub", "A YEAR")}</div>')
     body = crowd(P, 1290, raised=(2, 7, 10)) + ref
