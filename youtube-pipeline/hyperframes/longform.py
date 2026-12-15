@@ -8,10 +8,14 @@ from paycheck2 import T
 
 W, H = 1920, 1080
 GOLD, SKY, GREEN, RED, INK = "#e8b25a", "#6cabdd", "#2fae66", "#e8343a", "#f4f7ff"
-CLUBS = [("#c8102e", "#fff"), ("#6cabdd", "#fff"), ("#034694", "#fff"), ("#ef0107", "#fff"), ("#132257", "#fff"), ("#da291c", "#000"),
-         ("#7a263a", "#1bb1e7"), ("#003399", "#fff"), ("#241f20", "#fff"), ("#fdb913", "#231f20"), ("#e03a3e", "#fff"), ("#0057b8", "#fff"),
-         ("#95bfe5", "#670e36"), ("#ee2737", "#fff"), ("#d71920", "#fff"), ("#1b458f", "#c4122e"), ("#003090", "#fdbe11"), ("#fbee23", "#ed1c24"),
-         ("#000", "#fff"), ("#00a650", "#fff")]
+# 2025/26 Premier League clubs as initials in club colours: (initials, background, band, text)
+CLUBS = [("AFC", "#ef0107", "#ffffff", "#fff"), ("AVFC", "#670e36", "#95bfe5", "#95bfe5"), ("AFCB", "#da291c", "#000000", "#fff"),
+         ("BFC", "#e30613", "#ffffff", "#fff"), ("BHAFC", "#0057b8", "#ffffff", "#fff"), ("BURN", "#6c1d45", "#99d6ea", "#99d6ea"),
+         ("CFC", "#034694", "#ffffff", "#fff"), ("CPFC", "#1b458f", "#c4122e", "#fff"), ("EFC", "#003399", "#ffffff", "#fff"),
+         ("FFC", "#ffffff", "#000000", "#000"), ("LUFC", "#ffffff", "#ffcd00", "#1d428a"), ("LFC", "#c8102e", "#ffffff", "#fff"),
+         ("MCFC", "#6cabdd", "#ffffff", "#1c2c5b"), ("MUFC", "#da291c", "#fbe122", "#fff"), ("NUFC", "#241f20", "#ffffff", "#fff"),
+         ("NFFC", "#dd0000", "#ffffff", "#fff"), ("SAFC", "#eb172b", "#ffffff", "#fff"), ("THFC", "#ffffff", "#132257", "#132257"),
+         ("WHUFC", "#7a263a", "#1bb1e7", "#1bb1e7"), ("WWFC", "#fdb913", "#231f20", "#231f20")]
 
 
 def _num_js(P, nid, v0, v1, t, dur, prefix="", suffix="", dec=0):
@@ -123,20 +127,24 @@ def lf_stack(cx, b, P):
     return "".join(out), "".join(js), cues
 
 
-def shield(c1, c2, w=120):
-    return (f'<svg width="{w}" height="{w * 1.2:.0f}" viewBox="0 0 100 120"><path d="M50 4 L94 18 V58 Q94 96 50 116 Q6 96 6 58 V18 Z" fill="{c1}" stroke="rgba(255,255,255,.85)" stroke-width="4"/>'
-            f'<path d="M50 4 L50 116 Q6 96 6 58 V18 Z" fill="{c2}" opacity=".9"/></svg>')
+def tile(name, bg, band, col, w=150):
+    fs = {3: 46, 4: 33, 5: 28}.get(len(name), 28)
+    return (f'<div style="position:relative;width:{w}px;height:{w}px;margin:0 auto;border-radius:20px;background:{bg};overflow:hidden;'
+            f'border:3px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(0,0,0,.45)">'
+            f'<div style="position:absolute;left:0;right:0;bottom:0;height:22px;background:{band}"></div>'
+            f'<div style="position:absolute;left:0;right:0;top:0;bottom:22px;display:flex;align-items:center;justify-content:center;'
+            f'font:900 {fs}px Montserrat;letter-spacing:.02em;color:{col};white-space:nowrap">{name}</div></div>')
 
 
 def lf_grid(cx, b, P):
-    """20 generic club shields pop in, each tagged with the same amount; a banner states it at w_banner."""
+    """20 club initial tiles (club colours) pop in, each tagged with the same amount; a banner states it at w_banner."""
     t0, step = T(cx, b, "w_go", .2), b.get("step", .07)
     out, js = [], []
-    for k, (c1, c2) in enumerate(CLUBS):
+    for k, club in enumerate(CLUBS):
         r, c = divmod(k, 10)
-        x, y = 150 + c * 166, 170 + r * 250
+        x, y = 132 + c * 168, 180 + r * 240
         sid = P(f"g{k}")
-        out.append(f'<div id="{sid}" style="position:absolute;left:{x}px;top:{y}px;width:130px;text-align:center">{shield(c1, c2)}'
+        out.append(f'<div id="{sid}" style="position:absolute;left:{x}px;top:{y}px;width:150px;text-align:center">{tile(*club)}'
                    f'<div id="{sid}a" style="margin-top:6px;font:900 28px Montserrat;color:{GOLD};white-space:nowrap">{b["amount"]}</div></div>')
         js.append(_pop(f"#{sid}", t0 + k * step, .5, 30))
     tb = T(cx, b, "w_banner", cx.dur * .7)
