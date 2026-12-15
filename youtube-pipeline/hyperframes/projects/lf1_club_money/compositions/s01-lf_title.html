@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+  </style>
+  <div id="root" data-composition-id="s01-lf_title" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div style="position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 35%, #16285a 0%, #050914 70%)"></div>
+    <div id="s01-lf_title-glow" style="position:absolute;left:460px;top:-200px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(108,171,221,.22) 0%, rgba(0,0,0,0) 62%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,0) 3px) 0 0/44px 44px"></div>
+    <div id="s01-lf_title-cam" style="position:absolute;inset:0;transform-origin:960px 480px"><div id="s01-lf_title-t" style="position:absolute;left:0;right:0;top:300px;text-align:center"><div style="font:900 96px Montserrat;letter-spacing:.02em;color:#fff;white-space:nowrap">HOW A PREMIER LEAGUE CLUB</div><div style="font:900 150px Montserrat;letter-spacing:.02em;line-height:1.05;color:#e8b25a;white-space:nowrap;text-shadow:0 12px 50px rgba(0,0,0,.6)">MAKES MONEY</div><div id="s01-lf_title-ln" style="margin:24px auto 0;width:520px;height:10px;border-radius:5px;background:#e8b25a;transform-origin:50% 50%"></div></div></div>
+    
+    <div style="position:absolute;right:70px;top:54px;font:900 24px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.5)">DOOLIAN DOLLARS · FOOTBALL MONEY</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s01-lf_title-cam", {scale: 1}, {scale: 1.04, duration: 6.10, ease: "none"}, 0);
+      tl.fromTo("#s01-lf_title-glow", {x: -80}, {x: 80, duration: 5.80, ease: "none"}, 0);
+      tl.set("#s01-lf_title-t", {opacity: 0}, 0);tl.fromTo("#s01-lf_title-t", {opacity: 0, y: 40, filter: "blur(14px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: .6, ease: "expo.out"}, 0.42);tl.fromTo("#s01-lf_title-ln", {scaleX: 0}, {scaleX: 1, duration: .6, ease: "expo.out"}, 0.72);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01-lf_title"] = tl;
+    })();
+  </script>
+</template>

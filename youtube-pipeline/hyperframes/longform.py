@@ -93,7 +93,7 @@ def lf_chapter(cx, b, P):
     t = T(cx, b, "w_go", .15)
     html = (f'<div id="{P("c")}" style="position:absolute;left:0;right:0;top:340px;text-align:center">'
             f'<div style="display:inline-block;padding:10px 30px;border-radius:14px;background:{GOLD};font:900 44px Montserrat;letter-spacing:.24em;color:#1a1208">{b["num"]}</div>'
-            f'<div style="margin-top:30px;font:900 140px Montserrat;letter-spacing:.02em;color:#fff;white-space:nowrap;text-shadow:0 12px 50px rgba(0,0,0,.6)">{b["title"]}</div></div>')
+            f'<div style="margin-top:30px;font:900 {b.get("size", 140)}px Montserrat;letter-spacing:.02em;color:#fff;white-space:nowrap;text-shadow:0 12px 50px rgba(0,0,0,.6)">{b["title"]}</div></div>')
     js = (f'tl.set("#{P("c")}", {{opacity: 0}}, 0);tl.fromTo("#{P("c")}", {{opacity: 0, x: -160}}, {{opacity: 1, x: 0, duration: .5, ease: "expo.out"}}, {t:.2f});')
     return html, js, [(t, "whoosh")]
 
@@ -187,7 +187,7 @@ def lf_sum(cx, b, P):
     for k, (lab, v, col, w) in enumerate(b["parts"]):
         t = T(cx, {"w": w}, "w", .3 + k * .5)
         rid = P(f"p{k}")
-        out.append(f'<div id="{rid}" style="position:absolute;left:460px;width:1000px;top:{170 + k * 120}px;display:flex;justify-content:space-between;align-items:center;'
+        out.append(f'<div id="{rid}" style="position:absolute;left:360px;width:1200px;top:{170 + k * 120}px;display:flex;justify-content:space-between;align-items:center;'
                    f'font:900 58px Montserrat;color:#fff;white-space:nowrap"><span style="font-size:42px;letter-spacing:.1em;color:rgba(255,255,255,.8)">{"+ " if k else ""}{lab}</span>'
                    f'<span style="color:{col}">£{v}M</span></div>')
         js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.fromTo("#{rid}", {{opacity: 0, x: 60}}, {{opacity: 1, x: 0, duration: .3, ease: "expo.out"}}, {t:.2f});')
@@ -195,8 +195,8 @@ def lf_sum(cx, b, P):
     n = len(b["parts"])
     tt = T(cx, b, "w_total", cx.dur * .7)
     y = 170 + n * 120
-    out.append(f'<div id="{P("ln")}" style="position:absolute;left:460px;width:1000px;top:{y}px;height:6px;border-radius:3px;background:rgba(255,255,255,.6);transform-origin:0 50%"></div>'
-               f'<div id="{P("tb")}" style="position:absolute;left:460px;width:1000px;top:{y + 30}px;display:flex;justify-content:space-between;align-items:center;white-space:nowrap">'
+    out.append(f'<div id="{P("ln")}" style="position:absolute;left:360px;width:1200px;top:{y}px;height:6px;border-radius:3px;background:rgba(255,255,255,.6);transform-origin:0 50%"></div>'
+               f'<div id="{P("tb")}" style="position:absolute;left:360px;width:1200px;top:{y + 30}px;display:flex;justify-content:space-between;align-items:center;white-space:nowrap">'
                f'<span style="font:900 52px Montserrat;letter-spacing:.1em;color:#fff">{b.get("total_label", "TOTAL")}</span>'
                f'<span id="{P("tv")}" style="font:900 120px Montserrat;color:{GOLD};text-shadow:0 10px 40px rgba(0,0,0,.6)">£0M</span></div>')
     js.append(f'tl.fromTo("#{P("ln")}", {{scaleX: 0}}, {{scaleX: 1, duration: .4, ease: "expo.out"}}, {tt - .3:.2f});' + _pop(f"#{P('tb')}", tt, 1.1)

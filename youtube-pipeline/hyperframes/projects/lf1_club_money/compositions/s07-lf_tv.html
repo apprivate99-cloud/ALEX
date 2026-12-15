@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+  </style>
+  <div id="root" data-composition-id="s07-lf_tv" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div style="position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 35%, #16285a 0%, #050914 70%)"></div>
+    <div id="s07-lf_tv-glow" style="position:absolute;left:460px;top:-200px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(108,171,221,.22) 0%, rgba(0,0,0,0) 62%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,0) 3px) 0 0/44px 44px"></div>
+    <div id="s07-lf_tv-cam" style="position:absolute;inset:0;transform-origin:960px 480px"><div style="position:absolute;left:220px;top:190px;width:760px;height:480px;border-radius:30px;background:#0b1020;border:18px solid #2a3142;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden"><div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#2f6b3a 0 90px,#2a6234 90px 180px)"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:rgba(255,255,255,.7)"></div><div style="position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid rgba(255,255,255,.7)"></div><div style="position:absolute;left:24px;top:22px;padding:6px 16px;border-radius:8px;background:#e8343a;font:900 30px Montserrat;color:#fff;letter-spacing:.1em">● LIVE</div></div><div style="position:absolute;left:560px;top:700px;width:80px;height:40px;background:#2a3142"></div><div style="position:absolute;left:1080px;top:230px;width:680px"><div style="font:800 36px Montserrat;letter-spacing:.18em;color:rgba(255,255,255,.75)">LIVE UK TV GAMES</div><div id="s07-lf_tv-m" style="font:900 170px Montserrat;line-height:1;color:#fff">0</div><div id="s07-lf_tv-fb" style="margin-top:40px"><div style="font:800 36px Montserrat;letter-spacing:.18em;color:rgba(255,255,255,.75)">FACILITY FEES</div><div id="s07-lf_tv-f" style="font:900 130px Montserrat;line-height:1.05;color:#e8b25a;white-space:nowrap">£0M</div></div></div></div>
+    <div style="position:absolute;left:70px;top:50px;padding:8px 20px;border-radius:10px;border:2px solid #e8b25a;font:800 26px Montserrat;letter-spacing:.16em;color:#e8b25a">CHAPTER 1 · THE TV MONEY</div>
+    <div style="position:absolute;right:70px;top:54px;font:900 24px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.5)">DOOLIAN DOLLARS · FOOTBALL MONEY</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s07-lf_tv-cam", {scale: 1}, {scale: 1.04, duration: 11.66, ease: "none"}, 0);
+      tl.fromTo("#s07-lf_tv-glow", {x: -80}, {x: 80, duration: 11.36, ease: "none"}, 0);
+      (function(){ const o = {v: 0}, el = document.querySelector("#s07-lf_tv-m"); tl.fromTo(o, {v: 0}, {v: 30, duration: 1.4, ease: "power2.out", onUpdate: () => { el.textContent = "" + o.v.toLocaleString("en-GB", {minimumFractionDigits: 0, maximumFractionDigits: 0}) + ""; } }, 4.86); })();tl.set("#s07-lf_tv-fb", {opacity: 0}, 0);tl.fromTo("#s07-lf_tv-fb", {opacity: 0, scale: 1.2, y: 0}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 8.46);(function(){ const o = {v: 0}, el = document.querySelector("#s07-lf_tv-f"); tl.fromTo(o, {v: 0}, {v: 24.9, duration: 1.0, ease: "power2.out", onUpdate: () => { el.textContent = "£" + o.v.toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "M"; } }, 8.46); })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s07-lf_tv"] = tl;
+    })();
+  </script>
+</template>

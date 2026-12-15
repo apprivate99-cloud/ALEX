@@ -1,0 +1,11 @@
+  0.00-  7.74  lf_counter  In one season, Premier League clubs made six point eight billion pounds. And between them, they still lost nearly a billion.
+  7.74- 13.54  lf_title    So how does a Premier League club actually make its money? And where does it all go?
+ 13.54- 21.90  lf_pillars  Every club makes money in three ways. Matchday. Commercial. And the biggest of all. TV.
+ 21.90- 24.94  lf_chapter  Chapter one. The TV money.
+ 24.94- 32.26  lf_stack    Half of everything Premier League clubs earn, three point four billion pounds, comes from broadcasting.
+ 32.26- 45.26  lf_grid     And here's the surprising part. Most of it is shared equally. Every club, from the champions to the team that finishes bottom, gets around ninety seven million pounds before a ball is kicked.
+ 45.26- 53.34  lf_ladder   Then there's merit money. Finish first, and you get fifty three million. Finish bottom, just two and a half.
+ 53.34- 64.70  lf_tv       And every time you're picked for live TV, you get paid again. Liverpool were on live TV thirty times. That was worth almost twenty five million pounds.
+ 64.70- 72.54  lf_sum      Add it all up, and when Liverpool won the league, they took home a hundred and seventy five million pounds from the Premier League alone.
+ 72.54- 77.94  lf_counter  Even Southampton, who finished bottom, got a hundred and nine million.
+ 77.94- 85.80  lf_chapter  But TV money is shared. So how do the biggest clubs pull so far ahead? That's chapter two.
