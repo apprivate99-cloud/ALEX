@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #fff6ea; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #2a1c0c 0%, #07080f 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(201,164,106,.28) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #e8b25a; color: #1a1208; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #fff6ea; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #e8b25a; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s05-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s05-art-glow"></div>
+    <div class="cam" id="s05-art-cam">
+<div id="s05-art-art" style="position:absolute;inset:0"><div id="s05-art-a-all" style="position:absolute;inset:0"><div id="s05-art-a-sky" style="position:absolute;inset:-60px;background:linear-gradient(180deg,#05070f 0%,#141b33 55%,#2a3557 75%)"></div><div style="position:absolute;left:110px;right:110px;top:1180px;height:6px;background:rgba(255,255,255,.4)"></div><div id="s05-art-a-ba" style="position:absolute;left:200px;top:1150px;width:240px;height:30px;background:#2fae66;border-radius:10px 10px 0 0;transform-origin:50% 100%"></div><div style="position:absolute;left:140px;width:360px;top:1080px;text-align:center;font:900 44px Montserrat;color:#fff">21</div><div style="position:absolute;left:140px;width:360px;top:1204px;text-align:center;font:800 30px Montserrat;letter-spacing:.06em;color:rgba(255,255,255,.75)">1888-89 TOP SCORER</div><div id="s05-art-a-bc" style="position:absolute;left:640px;top:-320px;width:240px;height:1500px;background:#e8b25a;border-radius:10px 10px 0 0;transform-origin:50% 100%"></div><div id="s05-art-a-cd" style="position:absolute;left:580px;width:360px;top:560px;text-align:center;font:900 60px Montserrat;color:#1a1208">60+</div><div style="position:absolute;left:580px;width:360px;top:1204px;text-align:center;font:800 30px Montserrat;letter-spacing:.06em;color:rgba(255,255,255,.75)">KANE 2025/26</div></div><div style="position:absolute;left:0;right:0;top:300px;text-align:center;font:800 26px Montserrat;letter-spacing:.32em;color:rgba(255,255,255,.65)">THE GOALS</div><div id="s05-art-a-brand" style="position:absolute;left:0;right:0;top:214px;text-align:center"><span style="display:inline-flex;align-items:center;gap:12px;padding:10px 24px 10px 12px;border-radius:999px;background:rgba(10,12,18,.72);border:3px solid #e8b248;color:#f6ecd4;font:900 26px Montserrat;letter-spacing:.14em"><i style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#c98a1e);color:#5a3a06;font:900 22px 'Archivo Black';font-style:normal;display:flex;align-items:center;justify-content:center">D</i>DOOLIAN DOLLARS · FOOTBALL MONEY #9</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s05-art-a-all", {scale: 1.0}, {scale: 1.06, duration: 6.14, ease: "none"}, 0);tl.fromTo("#s05-art-a-ba", {scaleY: 0}, {scaleY: 1, duration: .4, ease: "expo.out"}, .1);tl.set("#s05-art-a-bc", {scaleY: 0}, 0);tl.to("#s05-art-a-bc", {scaleY: 1, duration: .8, ease: "power3.in"}, 3.38);tl.set("#s05-art-a-cd", {opacity: 0}, 0);tl.fromTo("#s05-art-a-cd", {opacity: 0, scale: 1.4}, {opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}, 4.08);tl.to("#s05-art-cam", {x: 14.0, y: -7.0, duration: 0.045, ease: "none"}, 4.130);tl.to("#s05-art-cam", {x: -11.2, y: 5.6, duration: 0.045, ease: "none"}, 4.175);tl.to("#s05-art-cam", {x: 7.7, y: -3.9, duration: 0.045, ease: "none"}, 4.220);tl.to("#s05-art-cam", {x: -4.9, y: 2.4, duration: 0.045, ease: "none"}, 4.265);tl.to("#s05-art-cam", {x: 2.1, y: -1.1, duration: 0.045, ease: "none"}, 4.310);tl.to("#s05-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 4.355);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s05-art"] = tl;
+    })();
+  </script>
+</template>

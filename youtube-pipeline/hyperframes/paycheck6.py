@@ -1,0 +1,207 @@
+"""Paycheck kit, part 6: 'modern star in 1888' scenes.
+
+A 2026 | 1888 split screen (modern striker vs a sepia Victorian footballer on a muddy pitch), a stopwatch, a mill with a
+clock-in card, 'unstoppable' comparison bars, a Ballon d'Or that didn't exist yet, and a mud-and-leather-ball ending.
+"""
+from scenes import shake
+from paycheck import GOLD, world, crowd, crowd_js
+from paycheck2 import T, _scene2, person
+
+RED9 = "#dc052d"
+SEPIA = "filter:sepia(.85) saturate(1.1) contrast(1.05)"
+
+
+def striker(P, x, y, scale=1.0, arms_up=False, sid="ks"):
+    return person(P, x, y, scale, shirt=RED9, shorts="#f4f4f4", socks=RED9, num="9", num_col="#fff", arms_up=arms_up, sid=sid)
+
+
+def victorian(P, x, y, scale=1.0, sid="vic"):
+    """1888 footballer: striped shirt, long knickerbockers, flat cap, moustache (same box as person())."""
+    base = person(P, 0, 0, scale, shirt="#f2ede2", shorts="#f2ede2", socks="#3a2a1a", sid=sid)
+    over = (f'<svg width="{300 * scale:.0f}" height="{600 * scale:.0f}" viewBox="0 0 220 440" style="position:absolute;left:0;top:0;overflow:visible">'
+            '<rect x="58" y="150" width="104" height="14" fill="#7a2b22"/><rect x="58" y="180" width="104" height="14" fill="#7a2b22"/>'
+            '<rect x="58" y="210" width="104" height="14" fill="#7a2b22"/>'
+            '<rect x="64" y="234" width="92" height="112" rx="14" fill="#f2ede2"/><rect x="108" y="250" width="4" height="96" fill="#d8d0c0"/>'
+            '<path d="M66 56 Q70 22 112 22 Q152 24 156 52 L172 60 Q170 66 150 64 L70 64 Z" fill="#4a3a2a"/>'
+            '<path d="M90 92 Q100 86 110 92 Q120 86 130 92 Q124 100 110 96 Q96 100 90 92 Z" fill="#3a2414"/></svg>')
+    return f'<div style="position:absolute;left:{x}px;top:{y}px">{base}{over}</div>'
+
+
+def mud(P):
+    """Grey sky, wooden rail, churned muddy pitch with puddles (apply sepia on a wrapper)."""
+    return ('<div style="position:absolute;inset:-60px;background:linear-gradient(180deg,#5d6670 0%,#8a8f94 60%,#a7a49c 75%)"></div>'
+            '<div style="position:absolute;left:-60px;right:-60px;top:860px;height:330px;background:#3b3a36"></div>'
+            + "".join(f'<div style="position:absolute;left:{x}px;top:920px;width:16px;height:270px;background:#5a4630"></div>' for x in range(-20, 1100, 120))
+            + '<div style="position:absolute;left:-60px;right:-60px;top:960px;height:14px;background:#6b553a"></div>'
+            '<div style="position:absolute;left:-60px;right:-60px;top:1060px;height:14px;background:#6b553a"></div>'
+            '<div style="position:absolute;left:-60px;right:-60px;top:1190px;bottom:-60px;background:linear-gradient(180deg,#5b4a32,#3e3122)"></div>'
+            + "".join(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:50%;background:rgba(150,160,165,.55)"></div>'
+                      for x, y, w, h in ((90, 1330, 220, 40), (640, 1420, 300, 50), (380, 1560, 260, 44), (820, 1250, 160, 30))))
+
+
+def leather_ball(size=120):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#7a4a22" stroke="#4a2a10" stroke-width="4"/>'
+            '<path d="M50 6 Q62 50 50 94 M8 44 Q50 34 92 44 M12 66 Q50 58 88 66" fill="none" stroke="#4a2a10" stroke-width="4"/>'
+            '<path d="M44 40 H56 M44 48 H56 M44 56 H56" stroke="#e8d6b0" stroke-width="3"/></svg>')
+
+
+def _half(P, side, inner):
+    left = 0 if side == "L" else 540
+    return (f'<div style="position:absolute;left:{left}px;top:0;width:540px;height:1920px;overflow:hidden;{SEPIA if side == "R" else ""}">'
+            f'<div style="position:absolute;left:-270px;top:0;width:1080px;height:1920px">{inner}</div></div>')
+
+
+def art_pc_era(cx, b, P):
+    """Frame-0 hook / loop: 2026 striker | 1888 sepia footballer, year tags, optional pay figures (b: l_amt, r_amt, w_l, w_r)."""
+    L = _half(P, "L", world(P, "night") + crowd(P, 1290, raised=(3, 5, 8)) + striker(P, 412, 760, .85, arms_up=b.get("arms", False)))
+    R = _half(P, "R", mud(P) + victorian(P, 412, 760, .85))
+    seam = '<div style="position:absolute;left:532px;top:520px;width:16px;height:1400px;background:#fff;box-shadow:0 0 40px rgba(255,255,255,.7)"></div>'
+    tags = "".join(f'<div style="position:absolute;left:{x}px;width:540px;top:{b.get("tag_y", 500)}px;text-align:center"><span style="display:inline-block;padding:6px 26px;'
+                   f'border-radius:14px;background:{bg};font:900 64px Montserrat;letter-spacing:.04em;color:{fg}">{yr}</span></div>'
+                   for x, yr, bg, fg in ((0, "2026", RED9, "#fff"), (540, "1888", "#c9a46a", "#2a1c0c")))
+    out, js, cues = [], [], []
+    for side, x, key, wkey in (("l", 0, "l_amt", "w_l"), ("r", 540, "r_amt", "w_r")):
+        if b.get(key):
+            t = T(cx, b, wkey, .3)
+            aid = P(f"a{side}")
+            out.append(f'<div id="{aid}" style="position:absolute;left:{x}px;width:540px;top:600px;text-align:center;font:900 {b.get("amt_size", 84)}px Montserrat;'
+                       f'letter-spacing:.01em;color:{GOLD};white-space:nowrap;text-shadow:0 0 6px #000,0 8px 30px rgba(0,0,0,.85)">{b[key]}'
+                       f'<div style="font:900 34px Montserrat;letter-spacing:.12em;color:#fff">A WEEK</div></div>')
+            js.append(f'tl.set("#{aid}", {{opacity: 0}}, 0);tl.fromTo("#{aid}", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {t:.2f});'
+                      + shake(cx, t + .05, 12))
+            cues.append((t, "boom"))
+    if b.get("btns"):
+        tb = T(cx, b, "w_btn", .4)
+        out.append(f'<div id="{P("btn")}" style="position:absolute;left:0;right:0;top:610px;display:flex;justify-content:center;gap:40px">'
+                   f'<div style="padding:20px 50px;border-radius:24px;background:#2fd47a;color:#08130c;font:900 60px Montserrat">YES</div>'
+                   f'<div style="padding:20px 50px;border-radius:24px;background:#e8343a;color:#fff;font:900 60px Montserrat">NO</div></div>')
+        js.append(f'tl.set("#{P("btn")}", {{opacity: 0}}, 0);tl.fromTo("#{P("btn")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}}, {tb:.2f});')
+        cues.append((tb, "pop"))
+    if b.get("hook"):
+        out.append(f'<div style="position:absolute;left:30px;right:30px;top:270px;text-align:center;font:900 76px Montserrat;line-height:1.08;text-transform:uppercase;'
+                   f'color:#fff;text-shadow:0 0 8px #000,0 6px 24px rgba(0,0,0,.8)">{b["hook"]}</div>')
+        js.append(shake(cx, .05, 14)); cues.append((0.0, "boom"))
+    return _scene2(cx, b, P, "", L + R + seam + tags + "".join(out), "".join(js) + crowd_js(P, dur=cx.dur), cues)
+
+
+def art_pc_stopwatch(cx, b, P):
+    """'£700 in today's money' then a stopwatch races to mm:ss (b: amount, secs, w_amt, w_go)."""
+    ta, tg = T(cx, b, "w_amt", .3), T(cx, b, "w_go", 1.5)
+    secs = b["secs"]
+    run = b.get("run", 1.6)
+    amt = (f'<div id="{P("amt")}" style="position:absolute;left:0;right:0;top:540px;text-align:center">'
+           f'<div style="font:900 150px Montserrat;letter-spacing:.01em;color:{GOLD};text-shadow:0 8px 30px rgba(0,0,0,.6)">{b["amount"]}</div>'
+           f'<div style="font:900 40px Montserrat;letter-spacing:.12em;color:#fff">{b.get("amt_sub", "IN TODAY\'S MONEY")}</div></div>')
+    watch = (f'<div style="position:absolute;left:290px;top:850px;width:460px;height:460px">'
+             f'<div style="position:absolute;left:195px;top:-40px;width:70px;height:56px;border-radius:12px;background:#c9ced8"></div>'
+             f'<div style="position:absolute;inset:0;border-radius:50%;background:#f4f1ea;border:22px solid #1c2233;box-shadow:0 30px 80px rgba(0,0,0,.6)"></div>'
+             f'<div id="{P("hand")}" style="position:absolute;left:224px;top:50px;width:12px;height:186px;border-radius:6px;background:#e8343a;transform-origin:6px 180px"></div>'
+             f'<div style="position:absolute;left:206px;top:206px;width:48px;height:48px;border-radius:50%;background:#1c2233"></div>'
+             f'<div id="{P("dig")}" style="position:absolute;left:0;right:0;top:280px;text-align:center;font:900 72px Montserrat;color:#1c2233">00:00</div></div>')
+    js = (f'tl.set("#{P("amt")}", {{opacity: 0}}, 0);tl.fromTo("#{P("amt")}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {ta:.2f});'
+          f'tl.fromTo("#{P("hand")}", {{rotation: 0}}, {{rotation: {secs / 60 * 360:.0f}, duration: {run}, ease: "power2.inOut"}}, {tg:.2f});'
+          f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("dig")}"); tl.fromTo(o, {{v: 0}}, {{v: {secs}, duration: {run}, ease: "power2.inOut", '
+          f'onUpdate: () => {{ const s = Math.round(o.v); el.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }} }}, {tg:.2f}); }})();'
+          + shake(cx, tg + run, 10))
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=False), amt + watch, js, [(ta, "coin"), (tg, "riser"), (tg + run, "boom")])
+
+
+def art_pc_mill(cx, b, P):
+    """Sepia mill: brick wall, chimney smoke, the Victorian player, and a clock-in card stamped on w_card."""
+    tc = T(cx, b, "w_card", cx.dur * .5)
+    scene = ('<div style="position:absolute;inset:-60px;background:linear-gradient(180deg,#6b6f75,#9a978f)"></div>'
+             '<div style="position:absolute;left:780px;top:420px;width:120px;height:560px;background:repeating-linear-gradient(0deg,#7a3b28 0 30px,#6a3020 30px 34px)"></div>'
+             + "".join(f'<div id="{P(f"sm{k}")}" style="position:absolute;left:{770 + k * 20}px;top:{340 - k * 70}px;width:{150 + k * 40}px;height:{110 + k * 30}px;border-radius:50%;background:rgba(60,60,60,.55)"></div>' for k in range(3))
+             + '<div style="position:absolute;left:-60px;right:-60px;top:820px;height:400px;background:repeating-linear-gradient(0deg,#8a4a32 0 38px,#6f3a26 38px 42px)"></div>'
+             + "".join(f'<div style="position:absolute;left:{x}px;top:880px;width:120px;height:150px;background:#2a2420;border:8px solid #c9b48a"></div>' for x in (60, 900))
+             + '<div style="position:absolute;left:-60px;right:-60px;top:1220px;bottom:-60px;background:#4a3e30"></div>')
+    card = (f'<div id="{P("card")}" style="position:absolute;left:510px;top:1010px;width:360px;padding:18px 0;border-radius:10px;background:#efe3c4;'
+            f'text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55);transform:rotate(-4deg)">'
+            f'<div style="font:900 30px Montserrat;letter-spacing:.14em;color:#3a2a1a">CLOCK-IN CARD</div>'
+            f'<div style="font:900 44px Montserrat;color:#7a2b22">H. KANE</div>'
+            f'<div style="font:800 30px Montserrat;color:#3a2a1a">MON · 6:00 AM</div></div>')
+    body = f'<div style="position:absolute;inset:0;{SEPIA}">{scene}{victorian(P, 160, 800, .85)}</div>' + card
+    js = (f'tl.set("#{P("card")}", {{opacity: 0}}, 0);tl.fromTo("#{P("card")}", {{opacity: 0, scale: 1.6, rotation: -14}}, {{opacity: 1, scale: 1, rotation: -4, duration: .3, ease: "back.out(2)"}}, {tc:.2f});'
+          + "".join(f'tl.fromTo("#{P(f"sm{k}")}", {{x: 0, y: 0}}, {{x: 60, y: -80, duration: {cx.dur:.2f}, ease: "none"}}, 0);' for k in range(3))
+          + shake(cx, tc + .05, 10))
+    return _scene2(cx, b, P, "", body, js, [(tc, "stamp")])
+
+
+def art_pc_power(cx, b, P):
+    """Chips pop on words (training/diet/science), then three 2026-vs-1888 bars fill on their words."""
+    out, js, cues = [], [], []
+    for k, (txt, w) in enumerate(b.get("chips", [])):
+        t = T(cx, {"w": w}, "w", .3 + k * .4)
+        cid = P(f"ch{k}")
+        out.append(f'<div id="{cid}" style="position:absolute;left:{60 + k * 330}px;width:300px;top:560px;text-align:center"><span style="display:inline-block;padding:10px 0;width:290px;'
+                   f'border-radius:16px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.3);font:900 36px Montserrat;color:#fff">{txt}</span></div>')
+        js.append(f'tl.set("#{cid}", {{opacity: 0}}, 0);tl.fromTo("#{cid}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .25, ease: "back.out(2)"}}, {t:.2f});')
+        cues.append((t, "pop"))
+    for k, (lab, w) in enumerate(b["bars"]):
+        t = T(cx, {"w": w}, "w", 2 + k * .4)
+        y = 700 + k * 170
+        out.append(f'<div style="position:absolute;left:90px;top:{y}px;font:900 44px Montserrat;letter-spacing:.06em;color:#fff">{lab}</div>'
+                   f'<div style="position:absolute;left:90px;right:90px;top:{y + 58}px;height:34px;border-radius:17px;background:rgba(255,255,255,.12);overflow:hidden">'
+                   f'<div id="{P(f"b{k}")}" style="width:96%;height:100%;border-radius:17px;background:{RED9};transform-origin:0 50%"></div></div>'
+                   f'<div style="position:absolute;left:90px;right:90px;top:{y + 100}px;height:22px;border-radius:11px;background:rgba(255,255,255,.12);overflow:hidden">'
+                   f'<div id="{P(f"o{k}")}" style="width:58%;height:100%;border-radius:11px;background:#c9a46a;transform-origin:0 50%"></div></div>')
+        js.append(f'tl.fromTo("#{P(f"b{k}")}", {{scaleX: 0}}, {{scaleX: 1, duration: .45, ease: "expo.out"}}, {t:.2f});'
+                  f'tl.fromTo("#{P(f"o{k}")}", {{scaleX: 0}}, {{scaleX: 1, duration: .45, ease: "expo.out"}}, {t + .1:.2f});')
+        cues.append((t, "whoosh"))
+    legend = (f'<div style="position:absolute;left:0;right:0;top:1215px;text-align:center;font:800 30px Montserrat;letter-spacing:.08em;color:rgba(255,255,255,.85)">'
+              f'<span style="display:inline-block;width:26px;height:18px;border-radius:9px;background:{RED9};margin-right:10px"></span>KANE '
+              f'<span style="display:inline-block;width:26px;height:18px;border-radius:9px;background:#c9a46a;margin:0 10px 0 34px"></span>1888 PLAYERS</div>')
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=False), "".join(out) + legend, "".join(js), cues)
+
+
+def ballon(size=300):
+    return (f'<svg width="{size}" height="{size * 1.3:.0f}" viewBox="0 0 100 130">'
+            f'<circle cx="50" cy="46" r="40" fill="{GOLD}"/><path d="M18 36 Q50 20 82 36 M14 56 Q50 72 86 56 M50 6 Q34 46 50 86 M50 6 Q66 46 50 86" fill="none" stroke="#a87a2a" stroke-width="3"/>'
+            f'<path d="M30 28 Q36 18 48 16" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M36 84 L64 84 L70 112 L30 112 Z" fill="#c9922f"/><rect x="22" y="110" width="56" height="14" rx="3" fill="#3a2a10"/></svg>')
+
+
+def art_pc_ballon(cx, b, P):
+    """Golden ball. mode='missing': greyed + 'NOT INVENTED' stamp and a 1888 -> 1956 timeline. mode='won': glow + '2026 WINNER'."""
+    won = b.get("mode") == "won"
+    ts = T(cx, b, "w_stamp", cx.dur * .5)
+    trophy = (f'<div id="{P("tr")}" style="position:absolute;left:390px;top:560px;{"" if won else "filter:grayscale(.8) brightness(.8)"}">{ballon(300)}</div>')
+    if won:
+        glow = f'<div id="{P("gl")}" style="position:absolute;left:240px;top:470px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(232,178,90,.55),rgba(0,0,0,0) 65%)"></div>'
+        stamp = (f'<div id="{P("st")}" style="position:absolute;left:0;right:0;top:1000px;text-align:center"><span style="display:inline-block;padding:10px 34px;border-radius:18px;'
+                 f'background:{GOLD};font:900 64px Montserrat;color:#1a1208">2026 WINNER</span></div>')
+        js = (f'tl.fromTo("#{P("gl")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .6, ease: "expo.out"}}, {ts - .2:.2f});'
+              f'tl.fromTo("#{P("tr")}", {{scale: .9}}, {{scale: 1.08, duration: .4, ease: "back.out(2)"}}, {ts:.2f});'
+              f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {ts:.2f});'
+              + shake(cx, ts + .05, 12))
+        return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=False), glow + trophy + stamp, js, [(ts, "boom")])
+    tl_y = 1120
+    tline = (f'<div id="{P("tl")}" style="position:absolute;left:120px;right:120px;top:{tl_y}px;height:8px;border-radius:4px;background:rgba(255,255,255,.5)"></div>'
+             f'<div style="position:absolute;left:90px;top:{tl_y + 26}px;font:900 48px Montserrat;color:#c9a46a">1888</div>'
+             f'<div id="{P("y56")}" style="position:absolute;right:90px;top:{tl_y + 26}px;font:900 48px Montserrat;color:{GOLD}">1956</div>')
+    stamp = (f'<div id="{P("st")}" style="position:absolute;left:0;right:0;top:880px;text-align:center"><span style="display:inline-block;padding:4px 26px;border:8px solid #e8343a;'
+             f'border-radius:14px;font:900 66px Montserrat;color:#e8343a;background:rgba(255,255,255,.95);transform:rotate(-6deg)">NOT INVENTED</span></div>')
+    ty = T(cx, b, "w_year", cx.dur * .8)
+    js = (f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 2}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {ts:.2f});'
+          f'tl.fromTo("#{P("tl")}", {{scaleX: 0}}, {{scaleX: 1, duration: .6, ease: "power2.inOut", transformOrigin: "0 50%"}}, {ty - .5:.2f});'
+          f'tl.set("#{P("y56")}", {{opacity: 0}}, 0);tl.fromTo("#{P("y56")}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {ty:.2f});'
+          + shake(cx, ts + .08, 12))
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=False), trophy + tline + stamp, js, [(ts, "stamp"), (ty, "pop")])
+
+
+def art_pc_mudpitch(cx, b, P):
+    """Sepia muddy pitch, a heavy leather ball rolls in; chips (MUDDY PITCHES / HEAVY BALL / BRUTAL TACKLES) pop on words."""
+    tb = T(cx, b, "w_ball", .3)
+    ball = f'<div id="{P("ball")}" style="position:absolute;left:470px;top:1180px">{leather_ball(140)}</div>'
+    body = f'<div style="position:absolute;inset:0;{SEPIA}">{mud(P)}{victorian(P, 150, 760, .85, sid="v1")}{victorian(P, 700, 760, .85, sid="v2")}{ball}</div>'
+    out, js, cues = [], [], []
+    for k, (txt, w) in enumerate(b["chips"]):
+        t = T(cx, {"w": w}, "w", .5 + k * .6)
+        cid = P(f"c{k}")
+        out.append(f'<div id="{cid}" style="position:absolute;left:0;right:0;top:{530 + k * 80}px;text-align:center"><span style="display:inline-block;padding:6px 26px;border-radius:14px;'
+                   f'background:#2a1c0c;border:3px solid #c9a46a;font:900 42px Montserrat;color:#f2e6c8">{txt}</span></div>')
+        js.append(f'tl.set("#{cid}", {{opacity: 0}}, 0);tl.fromTo("#{cid}", {{opacity: 0, scale: 1.4}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {t:.2f});'
+                  + shake(cx, t + .05, 8))
+        cues.append((t, "thud"))
+    js.append(f'tl.fromTo("#{P("ball")}", {{x: -600, rotation: -540}}, {{x: 0, rotation: 0, duration: 1.2, ease: "power2.out"}}, {tb:.2f});')
+    return _scene2(cx, b, P, "", body + "".join(out), "".join(js), cues)
