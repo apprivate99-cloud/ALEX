@@ -105,8 +105,8 @@ def art_pc_choose(cx, b, P):
     """Ending: you (the player) in the stadium, two choices pop in. b: opts=[(label, colour)], w_btn."""
     tb = T(cx, b, "w_btn", .4)
     opts = b.get("opts", [("HOUSE", "#2fd47a"), ("CAR", "#e8343a")])
-    btns = (f'<div id="{P("btn")}" style="position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:36px">'
-            + "".join(f'<div style="padding:22px 46px;border-radius:24px;background:{c};color:#fff;font:900 60px Montserrat;white-space:nowrap">{l}</div>' for l, c in opts)
+    btns = (f'<div id="{P("btn")}" style="position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:26px">'
+            + "".join(f'<div style="padding:22px 34px;border-radius:24px;background:{c};color:#fff;font:900 60px Montserrat;white-space:nowrap">{l}</div>' for l, c in opts)
             + '</div>')
     js = (f'tl.set("#{P("btn")}", {{opacity: 0}}, 0);tl.fromTo("#{P("btn")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}}, {tb:.2f});'
           + crowd_js(P, dur=cx.dur))
