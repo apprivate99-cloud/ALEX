@@ -6,7 +6,8 @@ sacked by Greece after a 1-0 home defeat to the Faroe Islands (Nov 2014) and app
 Bookmakers (William Hill and others) offered 2,000-1 on Elvis being found alive and 500-1 on the Loch Ness monster
 (Dallas News). UK Lotto jackpot odds 1 in 45,057,474. An anonymous fan's £50 bet at 5000-1 (potential £250,050) was cashed
 out with Ladbrokes in March 2016, before the Watford game (ten league games left), for £72,335 -> missed £177,715 (SBC News,
-ITV, Reuters). Leigh Herbert staked £5, cashed out £2 for £5,600 and let £3 ride for £15,000: £20,600 total."""
+ITV, Reuters). At 5000-1: William Hill took 25 bets, Ladbrokes 47, Sky Bet 75 (~150 across three bookies; Business Insider,
+CBS Sports, SBC News). Leigh Herbert staked £5, cashed out £2 for £5,600 and let £3 ride for £15,000: £20,600 total."""
 GOLD, BLUE, RED = "#e8b25a", "#1f4fbf", "#ff5a5f"
 STORY = dict(
     series="FOOTBALL MONEY #7",
@@ -18,7 +19,7 @@ STORY = dict(
     caption_map={"fifty pound": "£50", "fifty pounds": "£50", "a hundred and seventy seven thousand pounds": "£177,000",
                  "five thousand to one": "5000/1", "two thousand to one": "2000/1", "forty five million to one": "45 million to 1",
                  "two hundred and fifty thousand": "£250,000", "seventy two thousand": "£72,000", "five pounds": "£5",
-                 "twenty thousand": "£20,000", "twenty fifteen": "2015"},
+                 "twenty thousand": "£20,000", "twenty fifteen": "2015", "a hundred and fifty": "150"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.5, "riser": 0.45},
     beats=[
         dict(scene="art", cut=None, art="pc_number", value="£177,715", brand_t=2.0, no_pill=True, w_num=0.0, red=True,
@@ -38,6 +39,11 @@ STORY = dict(
              potential="£250,050", cash="£72,335", missed="£177,715", show_btn=False, show_miss=False,
              heads=[("£50 on Leicester", "one", None)],
              say="One fan put fifty pounds on them anyway."),
+        dict(scene="art", art="pc_odds", label="5000/1 BACKERS",
+             rows=[("WILLIAM HILL", "25 BETS", "wasn", "#16365f"), ("LADBROKES", "47 BETS", "three", "#a3121f"), ("SKY BET", "75 BETS", "bookies", "#0b4fa8")],
+             total=("TOTAL", "~150"), w_total="hundred",
+             heads=[("Not the only one", "and", None)],
+             say="And he wasn't the only one. Just three bookies took around a hundred and fifty bets at five thousand to one."),
         dict(scene="art", art="pc_table", label="MARCH 2016", pos=1, gap_label="TOP!", w_gap="top",
              heads=[("Top of the league", "top", GOLD)],
              say="By March, Leicester were top of the league. His bet could pay two hundred and fifty thousand."),

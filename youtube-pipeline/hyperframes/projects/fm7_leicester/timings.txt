@@ -1,10 +1,11 @@
   0.00-  6.62  art        This man missed out on a hundred and seventy seven thousand pounds. And it's all because of Leicester City.
-  6.62- 12.26  art        Summer twenty fifteen. Leicester had just survived relegation by six points.
- 12.26- 19.86  art        Then they hired Claudio Ranieri. A manager just sacked by Greece, after losing to the Faroe Islands.
- 19.86- 26.50  art        The bookies made them five thousand to one to win the league. Worse odds than finding Elvis alive.
- 26.50- 29.50  art        One fan put fifty pounds on them anyway.
- 29.50- 35.46  art        By March, Leicester were top of the league. His bet could pay two hundred and fifty thousand.
- 35.46- 40.50  art        The bookies offered him seventy two thousand to cash out. He took it.
- 40.50- 43.50  art        Two months later, Leicester were champions.
- 43.50- 47.82  art        That one button cost him a hundred and seventy seven thousand pounds.
- 47.82- 49.47  art        Would you have cashed out?
+  6.62- 12.22  art        Summer twenty fifteen. Leicester had just survived relegation by six points.
+ 12.22- 19.82  art        Then they hired Claudio Ranieri. A manager just sacked by Greece, after losing to the Faroe Islands.
+ 19.82- 26.46  art        The bookies made them five thousand to one to win the league. Worse odds than finding Elvis alive.
+ 26.46- 29.26  art        One fan put fifty pounds on them anyway.
+ 29.26- 36.38  art        And he wasn't the only one. Just three bookies took around a hundred and fifty bets at five thousand to one.
+ 36.38- 42.42  art        By March, Leicester were top of the league. His bet could pay two hundred and fifty thousand.
+ 42.42- 47.42  art        The bookies offered him seventy two thousand to cash out. He took it.
+ 47.42- 50.38  art        Two months later, Leicester were champions.
+ 50.38- 54.74  art        That one button cost him a hundred and seventy seven thousand pounds.
+ 54.74- 56.39  art        Would you have cashed out?

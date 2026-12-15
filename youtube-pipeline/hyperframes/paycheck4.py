@@ -188,6 +188,14 @@ def art_pc_odds(cx, b, P):
                    f'<span style="font:900 42px Montserrat;color:#fff">{lab}</span><span style="font:900 50px Montserrat;color:#fff">{odds}</span></div>')
         js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.fromTo("#{rid}", {{opacity: 0, x: -120}}, {{opacity: 1, x: 0, duration: .3, ease: "back.out(1.6)"}}, {t:.2f});')
         cues.append((t, "pop"))
+    if b.get("total"):
+        tt = T(cx, b, "w_total", 2.0)
+        n = len(b["rows"])
+        out.append(f'<div id="{P("tot")}" style="position:absolute;left:90px;right:90px;top:{560 + n * 150 + 20}px;height:130px;border-radius:22px;background:#e8b25a;'
+                   f'display:flex;align-items:center;justify-content:space-between;padding:0 34px;box-sizing:border-box;box-shadow:0 0 50px rgba(232,178,90,.5);white-space:nowrap">'
+                   f'<span style="font:900 42px Montserrat;color:#1a1208">{b["total"][0]}</span><span style="font:900 58px Montserrat;color:#1a1208">{b["total"][1]}</span></div>')
+        js.append(f'tl.set("#{P("tot")}", {{opacity: 0}}, 0);tl.fromTo("#{P("tot")}", {{opacity: 0, scale: 1.15}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tt:.2f});')
+        cues.append((tt, "coin"))
     return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=False), "".join(out), "".join(js), cues)
 
 
