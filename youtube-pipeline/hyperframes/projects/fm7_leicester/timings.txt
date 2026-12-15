@@ -1,9 +1,10 @@
-  0.00-  5.22  art        In August twenty fifteen, you could have bet one pound on Leicester City to win the Premier League.
-  5.22-  8.42  art        The odds? Five thousand to one.
-  8.42- 11.66  art        The season before, they almost got relegated.
- 11.66- 14.08  art        Nine months later, they were champions.
- 14.08- 18.74  art        Your one pound? Five thousand and one pounds.
- 18.74- 23.74  art        One fan bet fifty pounds. That's two hundred and fifty thousand.
- 23.74- 28.30  art        But with ten games left, he cashed out for seventy two thousand.
- 28.30- 32.22  art        He missed out on over one hundred and seventy thousand pounds.
- 32.22- 33.89  art        Would you have cashed out?
+  0.00-  6.22  art        One man cashed out a fifty pound bet, and missed out on a hundred and seventy seven thousand pounds.
+  6.22- 12.14  art        The season before, Leicester finished fourteenth. Just six points above relegation.
+ 12.14- 18.62  art        Then they hired Claudio Ranieri. Greece had just sacked him after losing to the Faroe Islands.
+ 18.62- 24.74  art        The bookies gave better odds on finding Elvis alive. Leicester were five thousand to one.
+ 24.74- 28.98  art        The lottery jackpot? Forty five million to one.
+ 28.98- 32.14  art        Nine months later, Leicester were champions.
+ 32.14- 35.66  art        That fan's bet would have paid two hundred and fifty thousand.
+ 35.66- 40.42  art        But with ten games left, he cashed out for seventy two thousand.
+ 40.42- 46.62  art        Another fan put five pounds on, cashed out two, and still walked away with over twenty thousand.
+ 46.62- 48.29  art        Would you have cashed out?
