@@ -4,7 +4,7 @@ Bedroom world, a phone with a bank notification, sleeping-earnings, a week calen
 """
 from scenes import shake
 from paycheck import GOLD, world, crowd, crowd_js, header
-from paycheck2 import T, _scene2, player, SKIN, HAIR
+from paycheck2 import T, _scene2, player, person, SKIN, HAIR
 
 
 def bedroom(P, night=False, win=(600, 560, 380, 420), short=False):
@@ -110,4 +110,4 @@ def art_pc_choose(cx, b, P):
             + '</div>')
     js = (f'tl.set("#{P("btn")}", {{opacity: 0}}, 0);tl.fromTo("#{P("btn")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}}, {tb:.2f});'
           + crowd_js(P, dur=cx.dur))
-    return _scene2(cx, b, P, world(P, "dusk"), crowd(P, 1290, raised=(1, 4, 7, 10)) + player(P, 412, 760, .85, arms_up=True) + btns, js, [(tb, "pop")])
+    return _scene2(cx, b, P, world(P, "dusk"), crowd(P, 1290, raised=(1, 4, 7, 10)) + (person(P, 412, 760, .85, arms_up=True, shirt="#1f4fbf", shorts="#1b2340", socks="#1f4fbf") if b.get("kit") == "blue" else player(P, 412, 760, .85, arms_up=True)) + btns, js, [(tb, "pop")])

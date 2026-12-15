@@ -123,7 +123,7 @@ def art_pc_amount(cx, b, P):
     num = (f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:560px;text-align:center;font:900 160px Montserrat;letter-spacing:.01em;color:{GOLD};'
            f'text-shadow:0 8px 30px rgba(0,0,0,.6)">{b["amount"]}</div>'
            f'<div id="{P("sub")}" style="position:absolute;left:0;right:0;top:740px;text-align:center;font:900 56px Montserrat;color:#fff">{b.get("sub", "A YEAR")}</div>')
-    body = crowd(P, 1290, raised=(1, 4, 6, 9, 11)) + player(P, 412, 830, .85)
+    body = crowd(P, 1290, raised=(1, 4, 6, 9, 11)) + (person(P, 412, 830, .85, shirt="#1f4fbf", shorts="#1b2340", socks="#1f4fbf") if b.get("kit") == "blue" else player(P, 412, 830, .85))
     js = (f'tl.set("#{P("n")}", {{opacity: 0}}, 0);tl.set("#{P("sub")}", {{opacity: 0}}, 0);'
           f'tl.fromTo("#{P("n")}", {{opacity: 0, scale: 2.2, filter: "blur(18px)"}}, {{opacity: 1, scale: 1, filter: "blur(0px)", duration: .35, ease: "back.out(2)"}}, {tn:.2f});'
           f'tl.to("#{P("sub")}", {{opacity: 1, duration: .25}}, {tn + .4:.2f});' + shake(cx, tn + .1, 12) + crowd_js(P, dur=cx.dur))
