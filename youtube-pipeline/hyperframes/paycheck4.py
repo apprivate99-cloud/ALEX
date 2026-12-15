@@ -206,8 +206,8 @@ def art_pc_number(cx, b, P):
            f'<div style="font:900 40px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.85)">{b.get("top", "MISSED OUT ON")}</div>'
            f'<div style="font:900 {b.get("size", 200)}px Montserrat;letter-spacing:.01em;line-height:1.05;color:#fff;white-space:nowrap;'
            f'text-shadow:0 0 50px rgba(255,40,40,.9),0 10px 40px rgba(0,0,0,.7)">{b["value"]}</div>'
-           + (f'<div id="{P("sub")}" style="display:inline-block;margin-top:14px;padding:8px 24px;border-radius:14px;background:rgba(255,255,255,.12);'
-              f'font:900 40px Montserrat;color:#fff;white-space:nowrap">{b["sub"]}</div>' if b.get("sub") else "") + '</div>')
+           + (f'<div id="{P("sub")}" style="display:inline-block;margin-top:14px;padding:10px 28px;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);'
+              f'font:900 44px Montserrat;color:#c8102e;white-space:nowrap">{b["sub"]}</div>' if b.get("sub") else "") + '</div>')
     js = (f'tl.fromTo("#{P("n")}", {{scale: 1.12}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {tn:.2f});'
           + (f'tl.set("#{P("sub")}", {{opacity: 0}}, 0);tl.to("#{P("sub")}", {{opacity: 1, duration: .25}}, {T(cx, b, "w_sub", tn + .8):.2f});' if b.get("sub") else "")
           + shake(cx, tn + .08, 18))

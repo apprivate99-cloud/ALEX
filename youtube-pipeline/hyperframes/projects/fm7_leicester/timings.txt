@@ -1,11 +1,11 @@
-  0.00-  6.62  art        This man missed out on a hundred and seventy seven thousand pounds. And it's all because of Leicester City.
-  6.62- 12.22  art        Summer twenty fifteen. Leicester had just survived relegation by six points.
- 12.22- 19.82  art        Then they hired Claudio Ranieri. A manager just sacked by Greece, after losing to the Faroe Islands.
- 19.82- 26.46  art        The bookies made them five thousand to one to win the league. Worse odds than finding Elvis alive.
- 26.46- 29.26  art        One fan put fifty pounds on them anyway.
- 29.26- 36.38  art        And he wasn't the only one. Just three bookies took around a hundred and fifty bets at five thousand to one.
- 36.38- 42.42  art        By March, Leicester were top of the league. His bet could pay two hundred and fifty thousand.
- 42.42- 47.42  art        The bookies offered him seventy two thousand to cash out. He took it.
- 47.42- 50.38  art        Two months later, Leicester were champions.
- 50.38- 54.74  art        That one button cost him a hundred and seventy seven thousand pounds.
- 54.74- 56.39  art        Would you have cashed out?
+  0.00-  5.58  art        This man missed out on a hundred and seventy seven thousand pounds, by pressing one button.
+  5.58- 10.58  art        Summer twenty fifteen. Leicester had just survived relegation by six points.
+ 10.58- 16.78  art        Then they hired Claudio Ranieri. A manager just sacked by Greece, after losing to the Faroe Islands.
+ 16.78- 22.58  art        The bookies made them five thousand to one to win the league. Worse odds than finding Elvis alive.
+ 22.58- 24.86  art        One fan put fifty pounds on them anyway.
+ 24.86- 31.22  art        And he wasn't the only one. Just three bookies took around a hundred and fifty bets at five thousand to one.
+ 31.22- 36.66  art        By March, Leicester were top of the league. His bet could pay two hundred and fifty thousand.
+ 36.66- 40.74  art        The bookies offered him seventy two thousand to cash out. He took it.
+ 40.74- 43.38  art        Two months later, Leicester were champions.
+ 43.38- 47.50  art        That one button cost him a hundred and seventy seven thousand pounds.
+ 47.50- 48.99  art        Would you have cashed out?

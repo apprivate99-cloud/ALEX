@@ -22,8 +22,8 @@ STORY = dict(
                  "twenty thousand": "£20,000", "twenty fifteen": "2015", "a hundred and fifty": "150"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.5, "riser": 0.45},
     beats=[
-        dict(scene="art", cut=None, art="pc_number", value="£177,715", brand_t=2.0, no_pill=True, w_num=0.0, red=True,
-             say="This man missed out on a hundred and seventy seven thousand pounds. And it's all because of Leicester City."),
+        dict(scene="art", cut=None, art="pc_number", value="£177,715", brand_t=2.0, no_pill=True, w_num=0.0, red=True, sub="WITH ONE BUTTON", w_sub="button",
+             say="This man missed out on a hundred and seventy seven thousand pounds, by pressing one button."),
         dict(scene="art", art="pc_table", label="SUMMER 2015", pos=14, gap_label="+6 PTS", w_gap="six",
              heads=[("Survived", "leicester", None)],
              say="Summer twenty fifteen. Leicester had just survived relegation by six points."),
