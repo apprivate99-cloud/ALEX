@@ -566,3 +566,4 @@ from paycheck import art_pc_hook, art_pc_ref, art_pc_pay, art_pc_run, art_pc_cro
 from paycheck2 import art_pc_split, art_pc_amount, art_pc_worker, art_pc_clock, art_pc_people, art_pc_bars2, art_pc_end2, art_pc_bignum  # noqa: E402,F401
 from paycheck3 import art_pc_wake, art_pc_sleep, art_pc_week, art_pc_choose  # noqa: E402,F401
 from paycheck4 import art_pc_slip, art_pc_climb, art_pc_trophy, art_pc_payout, art_pc_cashout, art_pc_missed, art_pc_table, art_pc_manager, art_pc_odds, art_pc_number  # noqa: E402,F401
+from paycheck5 import art_pc_years, art_pc_star, art_pc_office, art_pc_life, art_pc_year  # noqa: E402,F401

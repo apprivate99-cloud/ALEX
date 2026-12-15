@@ -65,7 +65,7 @@ def art_pc_sleep(cx, b, P):
            f'text-shadow:0 8px 30px rgba(0,0,0,.6)">{b["amount"]}</div>'
            f'<div id="{P("sub")}" style="position:absolute;left:0;right:0;top:760px;text-align:center"><span style="padding:8px 26px;border-radius:14px;background:#5b6bd9;'
            f'font:900 46px Montserrat;color:#fff">{b.get("sub", "EVERY HOUR")}</span></div>')
-    zz = "".join(f'<div id="{P(f"z{k}")}" style="position:absolute;left:{330 + k * 50}px;top:{900 - k * 60}px;font:900 {44 + k * 14}px Montserrat;color:#cfd8ff">Z</div>' for k in range(3))
+    zz = "".join(f'<div id="{P(f"z{k}")}" style="position:absolute;left:{250 + k * 50}px;top:{1010 - k * 50}px;font:900 {44 + k * 14}px Montserrat;color:#cfd8ff">Z</div>' for k in range(3))
     js = (f'tl.set("#{P("n")}", {{opacity: 0}}, 0);tl.set("#{P("sub")}", {{opacity: 0}}, 0);'
           f'tl.fromTo("#{P("n")}", {{opacity: 0, scale: 2, filter: "blur(16px)"}}, {{opacity: 1, scale: 1, filter: "blur(0px)", duration: .35, ease: "back.out(2)"}}, {tn:.2f});'
           f'tl.to("#{P("sub")}", {{opacity: 1, duration: .25}}, {tn + .35:.2f});'

@@ -210,7 +210,7 @@ def art_pc_number(cx, b, P):
     if b.get("sub"):  # centred in the dark band (y 880-1215)
         num += (f'<div style="position:absolute;left:0;right:0;top:880px;height:335px;display:flex;align-items:center;justify-content:center">'
                 f'<div id="{P("sub")}" style="padding:14px 40px;border-radius:20px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.55);'
-                f'font:900 76px Montserrat;color:#c8102e;white-space:nowrap">{b["sub"]}</div></div>')
+                f'font:900 {b.get("sub_size", 76)}px Montserrat;color:#c8102e;white-space:nowrap">{b["sub"]}</div></div>')
     js = (f'tl.fromTo("#{P("n")}", {{scale: 1.12}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {tn:.2f});'
           + (f'tl.set("#{P("sub")}", {{opacity: 0}}, 0);tl.fromTo("#{P("sub")}", {{opacity: 0, scale: 1.3}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {T(cx, b, "w_sub", tn + .8):.2f});' if b.get("sub") else "")
           + shake(cx, tn + .08, 18))
