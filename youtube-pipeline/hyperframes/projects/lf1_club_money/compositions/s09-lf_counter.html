@@ -13,8 +13,8 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s09-lf_counter-cam", {scale: 1}, {scale: 1.04, duration: 5.62, ease: "none"}, 0);
-      tl.fromTo("#s09-lf_counter-glow", {x: -80}, {x: 80, duration: 5.32, ease: "none"}, 0);
+      tl.fromTo("#s09-lf_counter-cam", {scale: 1}, {scale: 1.04, duration: 5.58, ease: "none"}, 0);
+      tl.fromTo("#s09-lf_counter-glow", {x: -80}, {x: 80, duration: 5.28, ease: "none"}, 0);
       tl.set("#s09-lf_counter-c0", {opacity: 0}, 0);tl.fromTo("#s09-lf_counter-c0", {opacity: 0, scale: 1.15, y: 0}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 0.54);(function(){ const o = {v: 0}, el = document.querySelector("#s09-lf_counter-n0"); tl.fromTo(o, {v: 0}, {v: 117.2, duration: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = "£" + o.v.toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "M"; } }, 0.54); })();
       window.__timelines = window.__timelines || {};
       window.__timelines["s09-lf_counter"] = tl;
