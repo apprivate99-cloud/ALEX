@@ -16,7 +16,7 @@ SKIN, HAIR = "#d8a27c", "#1e140d"
 
 
 def person(P, x, y, scale=1.0, shirt="#f2f2f2", shorts="#1b2b52", socks="#f2f2f2", num="", num_col="#1b2b52",
-           coat=False, arms_up=False, sid="ps"):
+           coat=False, arms_up=False, sid="ps", suit=False, hair=None):
     """Flat front-facing person. coat=True draws a doctor's white coat + stethoscope over a blue shirt."""
     armR, armL = (-150, 150) if arms_up else (8, -8)
     numsvg = (f'<text x="110" y="214" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="64" fill="{num_col}">{num}</text>' if num else "")
@@ -26,22 +26,29 @@ def person(P, x, y, scale=1.0, shirt="#f2f2f2", shorts="#1b2b52", socks="#f2f2f2
                 '<circle cx="110" cy="204" r="10" fill="#9aa3b2" stroke="#3a4250" stroke-width="4"/>'
                 '<rect x="128" y="150" width="26" height="6" rx="3" fill="#4a7bd0"/>') if coat else ""
     sleeve = "#fbfbfb" if coat else shirt
+    if suit:  # dark suit: full-length trousers, jacket with lapels, white shirt and tie
+        coat_svg = ('<path d="M58 140 Q58 120 84 118 L110 128 L136 118 Q162 120 162 140 L162 262 L58 262 Z" fill="' + suit + '"/>'
+                    '<path d="M90 120 L110 128 L130 120 L118 200 L110 206 L102 200 Z" fill="#f4f4f4"/>'
+                    '<path d="M104 128 L116 128 L118 190 L110 202 L102 190 Z" fill="#7a1f2b"/>'
+                    '<path d="M84 118 L110 206 L96 150 Z M136 118 L110 206 L124 150 Z" fill="rgba(0,0,0,.28)"/>'
+                    '<circle cx="110" cy="226" r="4" fill="rgba(255,255,255,.35)"/>')
+        sleeve, shorts, socks = suit, suit, suit
     return (f'<svg id="{P(sid)}" width="{300 * scale:.0f}" height="{600 * scale:.0f}" viewBox="0 0 220 440" '
             f'style="position:absolute;left:{x}px;top:{y}px;overflow:visible">'
             f'<ellipse cx="110" cy="432" rx="80" ry="12" fill="rgba(0,0,0,.35)"/>'
-            f'<rect x="74" y="250" width="30" height="150" rx="12" fill="{SKIN if not coat else "#2b3445"}"/>'
+            f'<rect x="74" y="250" width="30" height="150" rx="12" fill="{SKIN if not (coat or suit) else (suit or "#2b3445")}"/>'
             f'<rect x="72" y="330" width="34" height="80" rx="10" fill="{socks if not coat else "#2b3445"}"/><rect x="66" y="400" width="44" height="22" rx="9" fill="#0a0a0a"/>'
-            f'<rect x="116" y="250" width="30" height="150" rx="12" fill="{SKIN if not coat else "#2b3445"}"/>'
+            f'<rect x="116" y="250" width="30" height="150" rx="12" fill="{SKIN if not (coat or suit) else (suit or "#2b3445")}"/>'
             f'<rect x="114" y="330" width="34" height="80" rx="10" fill="{socks if not coat else "#2b3445"}"/><rect x="110" y="400" width="44" height="22" rx="9" fill="#0a0a0a"/>'
             f'<rect x="66" y="236" width="88" height="58" rx="14" fill="{shorts if not coat else "#2b3445"}"/>'
-            f'<rect x="58" y="120" width="104" height="130" rx="30" fill="{shirt if not coat else "#9cc3ec"}"/>{numsvg}{coat_svg}'
+            f'<rect x="58" y="120" width="104" height="130" rx="30" fill="{shirt if not coat else "#9cc3ec"}"/>{numsvg if not suit else ""}{coat_svg}'
             f'<g style="transform-origin:66px 136px;transform:rotate({armL}deg)"><rect x="40" y="128" width="28" height="104" rx="14" fill="{sleeve}"/>'
             f'<circle cx="54" cy="238" r="14" fill="{SKIN}"/></g>'
             f'<g style="transform-origin:154px 136px;transform:rotate({armR}deg)"><rect x="152" y="128" width="28" height="104" rx="14" fill="{sleeve}"/>'
             f'<circle cx="166" cy="238" r="14" fill="{SKIN}"/></g>'
             f'<rect x="98" y="96" width="24" height="30" rx="8" fill="#c99270"/>'
             f'<circle cx="110" cy="74" r="40" fill="{SKIN}"/>'
-            f'<path d="M70 70 Q70 26 110 26 Q150 26 150 70 Q142 40 110 42 Q80 42 70 70 Z" fill="{HAIR}"/>'
+            f'<path d="M70 70 Q70 26 110 26 Q150 26 150 70 Q142 40 110 42 Q80 42 70 70 Z" fill="{hair or HAIR}"/>'
             f'<circle cx="96" cy="78" r="4.5" fill="#1a1a1a"/><circle cx="124" cy="78" r="4.5" fill="#1a1a1a"/>'
             f'<path d="M98 96 Q110 102 122 96" fill="none" stroke="#7a4a35" stroke-width="4" stroke-linecap="round"/></svg>')
 

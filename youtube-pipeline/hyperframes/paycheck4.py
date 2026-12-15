@@ -163,7 +163,7 @@ def art_pc_table(cx, b, P):
 def art_pc_manager(cx, b, P):
     """A manager in a suit next to a scoreboard of his last result; SACKED stamp lands on w_sack."""
     ts = T(cx, b, "w_sack", cx.dur * .5)
-    mgr = person(P, 120, 760, .85, shirt="#2b3445", shorts="#2b3445", socks="#2b3445", sid="mgr")
+    mgr = person(P, 120, 760, .85, shirt="#1d2333", suit="#1d2333", hair="#c9c9c9", sid="mgr")
     (ht, hs), (at, as_) = b["score"]
     board = (f'<div style="position:absolute;left:470px;top:700px;width:540px;border-radius:22px;background:#0b0d12;border:6px solid #2a2f3d;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden">'
              f'<div style="padding:12px 0;text-align:center;background:#1c2233;font:800 28px Montserrat;letter-spacing:.12em;color:rgba(255,255,255,.75)">{b.get("board_title", "FULL TIME")}</div>'
