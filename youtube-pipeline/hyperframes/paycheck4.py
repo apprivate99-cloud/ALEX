@@ -70,12 +70,12 @@ def art_pc_trophy(cx, b, P):
            f'<path d="M140 34 Q170 34 168 62 Q164 92 134 96" fill="none" stroke="{GOLD}" stroke-width="10"/>'
            f'<rect x="80" y="128" width="20" height="36" fill="#c9922f"/><rect x="52" y="162" width="76" height="18" rx="4" fill="{GOLD}"/>'
            f'<rect x="40" y="180" width="100" height="30" rx="6" fill="#3a2a10"/><path d="M58 30 Q60 90 84 116" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="8"/></svg>')
-    conf = "".join(f'<div id="{P(f"c{k}")}" style="position:absolute;left:{(k * 83) % 1040}px;top:{-80 - (k * 37) % 120}px;width:16px;height:26px;border-radius:3px;'
+    conf = "".join(f'<div id="{P(f"c{k}")}" style="position:absolute;left:{(k * 83) % 1040}px;top:{520 + (k * 37) % 90}px;width:16px;height:26px;border-radius:3px;'
                    f'background:{["#1f4fbf", GOLD, "#fff", "#e8343a"][k % 4]}"></div>' for k in range(26))
     fans = "".join(fan(P, x, 1000, .55, arms_up=True, sid=f"f{i}") for i, x in enumerate((40, 820)))
     js = (f'tl.set("#{P("cup")}", {{opacity: 0}}, 0);'
           f'tl.fromTo("#{P("cup")}", {{opacity: 0, y: 200, scale: .6}}, {{opacity: 1, y: 0, scale: 1, duration: .5, ease: "back.out(1.8)"}}, {tt:.2f});'
-          + "".join(f'tl.set("#{P(f"c{k}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"c{k}")}", {{opacity: 1, y: 0, rotation: 0}}, {{opacity: 1, y: {700 + (k * 53) % 400}, rotation: {(k * 97) % 720 - 360}, '
+          + "".join(f'tl.set("#{P(f"c{k}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"c{k}")}", {{opacity: 1, y: 0, rotation: 0}}, {{opacity: 1, y: {500 + (k * 53) % 300}, rotation: {(k * 97) % 720 - 360}, '
                     f'duration: {2.2 + (k % 5) * .3:.1f}, ease: "none"}}, {tt + .2 + (k % 6) * .08:.2f});' for k in range(26))
           + shake(cx, tt + .3, 12))
     return _scene2(cx, b, P, world(P, "dusk"), crowd(P, 1290, raised=tuple(range(13))) + fans + cup + conf, js + crowd_js(P, dur=cx.dur, amp=16),
@@ -189,3 +189,18 @@ def art_pc_odds(cx, b, P):
         js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.fromTo("#{rid}", {{opacity: 0, x: -120}}, {{opacity: 1, x: 0, duration: .3, ease: "back.out(1.6)"}}, {t:.2f});')
         cues.append((t, "pop"))
     return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=False), "".join(out), "".join(js), cues)
+
+
+def art_pc_number(cx, b, P):
+    """Just the number: a giant red figure with a small label, slammed on frame 0 (or on w_num)."""
+    tn = T(cx, b, "w_num", 0.0)
+    num = (f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:{b.get("y", 620)}px;text-align:center">'
+           f'<div style="font:900 40px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.85)">{b.get("top", "MISSED OUT ON")}</div>'
+           f'<div style="font:900 {b.get("size", 200)}px Montserrat;letter-spacing:.01em;line-height:1.05;color:#fff;white-space:nowrap;'
+           f'text-shadow:0 0 50px rgba(255,40,40,.9),0 10px 40px rgba(0,0,0,.7)">{b["value"]}</div>'
+           + (f'<div id="{P("sub")}" style="display:inline-block;margin-top:14px;padding:8px 24px;border-radius:14px;background:rgba(255,255,255,.12);'
+              f'font:900 40px Montserrat;color:#fff;white-space:nowrap">{b["sub"]}</div>' if b.get("sub") else "") + '</div>')
+    js = (f'tl.fromTo("#{P("n")}", {{scale: 1.12}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {tn:.2f});'
+          + (f'tl.set("#{P("sub")}", {{opacity: 0}}, 0);tl.to("#{P("sub")}", {{opacity: 1, duration: .25}}, {T(cx, b, "w_sub", tn + .8):.2f});' if b.get("sub") else "")
+          + shake(cx, tn + .08, 18))
+    return _scene2(cx, b, P, world(P, "red" if b.get("red") else "night", stadium=True, pitch=False), num, js, [(tn, "boom")])
