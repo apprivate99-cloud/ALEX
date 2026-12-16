@@ -71,6 +71,15 @@ ICONS = {
              '<rect x="34" y="46" width="32" height="12" rx="3" fill="#0b1020"/></svg>',
     "tv": '<svg width="150" height="150" viewBox="0 0 100 100"><rect x="8" y="20" width="84" height="56" rx="8" fill="{c}"/><rect x="15" y="27" width="70" height="42" rx="4" fill="#0b1020"/>'
           '<path d="M40 50 L58 40 V60 Z" fill="{c}"/><rect x="36" y="80" width="28" height="6" rx="3" fill="{c}"/></svg>',
+    "globe": '<svg width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="{c}" stroke-width="7"/>'
+             '<ellipse cx="50" cy="50" rx="16" ry="38" fill="none" stroke="{c}" stroke-width="5"/><path d="M12 50 H88 M18 32 H82 M18 68 H82" stroke="{c}" stroke-width="5"/></svg>',
+    "stadium": '<svg width="150" height="150" viewBox="0 0 100 100"><path d="M8 40 Q50 18 92 40 V74 Q50 88 8 74 Z" fill="{c}"/>'
+               '<ellipse cx="50" cy="58" rx="30" ry="12" fill="#2f6b3a"/><path d="M50 46 V70" stroke="#fff" stroke-width="2"/></svg>',
+    "cash": '<svg width="150" height="150" viewBox="0 0 100 100"><rect x="8" y="26" width="84" height="48" rx="6" fill="{c}"/>'
+            '<circle cx="50" cy="50" r="13" fill="#0b1020"/><text x="50" y="57" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="20" fill="{c}">£</text>'
+            '<circle cx="20" cy="50" r="4" fill="#0b1020"/><circle cx="80" cy="50" r="4" fill="#0b1020"/></svg>',
+    "boot": '<svg width="150" height="150" viewBox="0 0 100 100"><path d="M30 18 H54 V52 L84 62 Q92 66 90 76 H14 Q10 60 26 52 Z" fill="{c}"/>'
+            '<path d="M18 82 H88" stroke="{c}" stroke-width="6" stroke-dasharray="6 8"/></svg>',
 }
 
 
@@ -83,7 +92,7 @@ def lf_pillars(cx, b, P):
         cid = P(f"k{k}")
         out.append(f'<div id="{cid}" style="position:absolute;left:{x}px;top:230px;width:480px;height:520px;border-radius:32px;background:rgba(255,255,255,.07);'
                    f'border:4px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)">'
-                   f'{ICONS[icon].format(c="#fff")}<div style="font:900 56px Montserrat;letter-spacing:.06em;color:#fff">{title}</div></div>')
+                   f'{ICONS[icon].format(c="#fff")}<div style="font:900 {b.get("card_size", 56)}px Montserrat;letter-spacing:.06em;line-height:1.15;text-align:center;padding:0 30px;color:#fff">{title}</div></div>')
         js.append(_pop(f"#{cid}", t, .7, 40)); cues.append((t, "pop"))
     if b.get("hl") is not None:
         k = b["hl"]; th = T(cx, b, "w_hl", cx.dur * .8)
@@ -210,6 +219,102 @@ def lf_sum(cx, b, P):
     js.append(f'tl.fromTo("#{P("ln")}", {{scaleX: 0}}, {{scaleX: 1, duration: .4, ease: "expo.out"}}, {tt - .3:.2f});' + _pop(f"#{P('tb')}", tt, 1.1)
               + _num_js(P, "tv", 0, b["total"], tt, 1.0, "£", "M", 1) + shake(cx, tt + 1.0, 10))
     cues += [(tt, "riser"), (tt + 1.0, "boom")]
+    return "".join(out), "".join(js), cues
+
+
+def lf_bars(cx, b, P):
+    """Horizontal ranking bars. rows=[(label, value, text, colour, word)]; label may be a CLUBS initials key (tile shown). title on top."""
+    rows = b["rows"]
+    vmax = max(r[1] for r in rows)
+    clubs = {c[0]: c for c in CLUBS}
+    out = [f'<div style="position:absolute;left:0;right:0;top:150px;text-align:center;font:800 38px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.75)">{b.get("title", "")}</div>']
+    js, cues = [], []
+    gap = b.get("gap", 108)
+    for k, (lab, v, txt, col, w) in enumerate(rows):
+        y = 235 + k * gap
+        t = T(cx, {"w": w}, "w", .3 + k * .35) if w else .3 + k * .35
+        rid = P(f"b{k}")
+        wd = 820 * v / vmax
+        if lab in clubs:
+            c = clubs[lab]
+            sub = b.get("subs", {}).get(lab, "")
+            head = (f'<div style="display:flex;align-items:center;justify-content:flex-end;gap:18px">'
+                    f'<span style="font:800 30px Montserrat;letter-spacing:.08em;color:rgba(255,255,255,.8);white-space:nowrap">{sub}</span>'
+                    f'<div style="width:84px;height:84px;position:relative"><div style="position:absolute;left:-33px;top:-33px;transform:scale(.56)">{tile(*c)}</div></div></div>')
+        else:
+            head = f'<div style="text-align:right;font:900 36px Montserrat;letter-spacing:.06em;color:#fff;white-space:nowrap">{lab}</div>'
+        out.append(f'<div id="{rid}" style="position:absolute;left:120px;top:{y}px;width:1680px;height:88px">'
+                   f'<div style="position:absolute;left:0;width:470px;top:0;height:88px;display:flex;align-items:center;justify-content:flex-end">{head}</div>'
+                   f'<div id="{rid}f" style="position:absolute;left:500px;top:8px;width:{wd:.0f}px;height:72px;border-radius:0 14px 14px 0;background:{col};transform-origin:0 50%"></div>'
+                   f'<div id="{rid}v" style="position:absolute;left:{500 + wd + 22:.0f}px;top:0;height:88px;display:flex;align-items:center;font:900 52px Montserrat;color:#fff;white-space:nowrap">{txt}</div></div>')
+        js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.to("#{rid}", {{opacity: 1, duration: .2}}, {t:.2f});'
+                  f'tl.fromTo("#{rid}f", {{scaleX: 0}}, {{scaleX: 1, duration: .6, ease: "expo.out"}}, {t:.2f});' + _pop(f"#{rid}v", t + .35, 1.3))
+        cues.append((t, "pop"))
+    if b.get("note"):
+        tn = T(cx, b, "w_note", cx.dur * .75)
+        out.append(f'<div id="{P("nt")}" style="position:absolute;left:0;right:0;top:{235 + len(rows) * gap + 10}px;text-align:center"><span style="display:inline-block;padding:10px 32px;'
+                   f'border-radius:14px;background:{b.get("note_col", GOLD)};font:900 46px Montserrat;color:#1a1208;white-space:nowrap">{b["note"]}</span></div>')
+        js.append(_pop(f"#{P('nt')}", tn, 1.4) + shake(cx, tn + .05, 8)); cues.append((tn, "boom"))
+    return "".join(out), "".join(js), cues
+
+
+def lf_amort(cx, b, P):
+    """A transfer fee card splits into n yearly boxes. fee text, n, per text, w_go (boxes), w_card, note/w_note."""
+    n, per = b["n"], b["per"]
+    tc = T(cx, b, "w_card", .2)
+    tg = T(cx, b, "w_go", tc + .8)
+    gap = 20
+    bw = min(230, (1600 - gap * (n - 1)) // n)
+    x0 = (W - (bw * n + gap * (n - 1))) // 2
+    out = [f'<div id="{P("cd")}" style="position:absolute;left:0;right:0;top:150px;text-align:center"><div style="display:inline-block;padding:18px 50px;border-radius:24px;'
+           f'background:rgba(255,255,255,.08);border:4px solid {b.get("col", GOLD)}">'
+           f'<div style="font:800 34px Montserrat;letter-spacing:.18em;color:rgba(255,255,255,.75);white-space:nowrap">{b.get("label", "TRANSFER FEE")}</div>'
+           f'<div style="font:900 120px Montserrat;line-height:1.05;color:{b.get("col", GOLD)};white-space:nowrap">{b["fee"]}</div></div></div>']
+    js = [_pop(f"#{P('cd')}", tc, 1.2)]
+    cues = [(tc, "coin")]
+    for k in range(n):
+        bid = P(f"y{k}")
+        out.append(f'<div id="{bid}" style="position:absolute;left:{x0 + k * (bw + gap)}px;top:470px;width:{bw}px;height:170px;border-radius:20px;background:rgba(255,255,255,.08);'
+                   f'border:3px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">'
+                   f'<div style="font:800 26px Montserrat;letter-spacing:.12em;color:rgba(255,255,255,.7);white-space:nowrap">YEAR {k + 1}</div>'
+                   f'<div style="font:900 {b.get("per_size", 60)}px Montserrat;color:#fff;white-space:nowrap">{per}</div></div>')
+        js.append(_pop(f"#{bid}", tg + k * b.get("step", .18), .6, -60))
+    cues.append((tg, "riser"))
+    if b.get("note"):
+        tn = T(cx, b, "w_note", cx.dur * .75)
+        out.append(f'<div id="{P("nt")}" style="position:absolute;left:0;right:0;top:700px;text-align:center"><span style="display:inline-block;padding:12px 36px;border-radius:16px;'
+                   f'background:{b.get("note_col", GOLD)};font:900 54px Montserrat;color:#1a1208;white-space:nowrap">{b["note"]}</span></div>')
+        js.append(_pop(f"#{P('nt')}", tn, 1.4) + shake(cx, tn + .05, 8)); cues.append((tn, "boom"))
+    return "".join(out), "".join(js), cues
+
+
+def lf_meter(cx, b, P):
+    """Squad-cost-ratio style meter (0..vmax %). marks=[(pct, label, colour, above)], fills=[(pct, colour, word)]."""
+    vmax = b.get("vmax", 130)
+    L, Wd, top = 160, 1600, 470
+    X = lambda v: L + Wd * v / vmax
+    out = [f'<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><div style="font:900 86px Montserrat;color:#fff;white-space:nowrap">{b["title"]}</div>'
+           f'<div style="margin-top:8px;font:800 34px Montserrat;letter-spacing:.16em;color:rgba(255,255,255,.7);white-space:nowrap">{b.get("sub", "")}</div></div>'
+           f'<div style="position:absolute;left:{L}px;top:{top}px;width:{Wd}px;height:110px;border-radius:20px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.25)"></div>'
+           f'<div id="{P("fl")}" style="position:absolute;left:{L}px;top:{top}px;width:{Wd}px;height:110px;border-radius:20px;background:{GREEN};transform-origin:0 50%"></div>'
+           f'<div id="{P("pv")}" style="position:absolute;left:{L + 30}px;top:{top}px;height:110px;display:flex;align-items:center;font:900 64px Montserrat;color:#fff;white-space:nowrap;'
+           f'text-shadow:0 4px 14px rgba(0,0,0,.6)">0%</div>']
+    js, cues = [], []
+    for k, (v, lab, col, above, w) in enumerate(b["marks"]):
+        t = T(cx, {"w": w}, "w", .3 + k * .4) if w else .3 + k * .4
+        mid = P(f"m{k}")
+        ly = top - 92 if above else top + 130
+        out.append(f'<div id="{mid}"><div style="position:absolute;left:{X(v) - 4:.0f}px;top:{top - 20}px;width:8px;height:150px;border-radius:4px;background:{col}"></div>'
+                   f'<div style="position:absolute;left:{X(v) - 200:.0f}px;width:400px;top:{ly}px;text-align:center;font:900 34px Montserrat;letter-spacing:.06em;color:{col};white-space:nowrap">{lab}</div></div>')
+        js.append(_pop(f"#{mid}", t, 1.3)); cues.append((t, "pop"))
+    prev = 0
+    js.append(f'tl.set("#{P("fl")}", {{scaleX: 0}}, 0);')
+    for k, (v, col, w) in enumerate(b["fills"]):
+        t = T(cx, {"w": w}, "w", 1 + k * 2)
+        js.append(f'tl.to("#{P("fl")}", {{scaleX: {v / vmax:.4f}, backgroundColor: "{col}", duration: .9, ease: "power2.out"}}, {t:.2f});'
+                  + _num_js(P, "pv", prev, v, t, .9, "", "%"))
+        if k: js.append(shake(cx, t + .9, 12)); cues.append((t + .9, "boom"))
+        cues.append((t, "riser")); prev = v
     return "".join(out), "".join(js), cues
 
 

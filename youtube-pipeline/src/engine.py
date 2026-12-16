@@ -200,8 +200,14 @@ def word_times(audio, script_words):
     # the recogniser expects 16 kHz
     n16 = int(len(audio) * 16000 / SR)
     a16 = np.interp(np.linspace(0, len(audio) - 1, n16), np.arange(len(audio)), audio).astype(np.float32)
-    st = _asr.create_stream(); st.accept_waveform(16000, a16); _asr.decode_stream(st)
-    toks, ts = st.result.tokens, st.result.timestamps
+    # long audio in one stream exhausts memory, so decode ~25 s chunks cut at the quietest moment near each boundary
+    toks, ts, a = [], [], 0
+    env = np.convolve(np.abs(a16), np.ones(800) / 800, mode="same")
+    while a < n16:
+        z = n16 if n16 - a < 16000 * 35 else a + 16000 * 22 + int(np.argmin(env[a + 16000 * 22: a + 16000 * 28]))
+        st = _asr.create_stream(); st.accept_waveform(16000, a16[a:z]); _asr.decode_stream(st)
+        toks += list(st.result.tokens); ts += [t + a / 16000 for t in st.result.timestamps]
+        a = z
     # rebuild recognised words (BPE pieces starting with ▁ begin a word)
     rec, rec_t = [], []
     for tk, t in zip(toks, ts):

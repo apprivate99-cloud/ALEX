@@ -13,11 +13,13 @@ from scenes import shake
 from paycheck import GOLD, world, crowd, crowd_js, header
 
 SKIN, HAIR = "#d8a27c", "#1e140d"
+SKIN_D = SKIN
 
 
 def person(P, x, y, scale=1.0, shirt="#f2f2f2", shorts="#1b2b52", socks="#f2f2f2", num="", num_col="#1b2b52",
-           coat=False, arms_up=False, sid="ps", suit=False, hair=None):
+           coat=False, arms_up=False, sid="ps", suit=False, hair=None, skin=None, stache=None):
     """Flat front-facing person. coat=True draws a doctor's white coat + stethoscope over a blue shirt."""
+    SKIN = skin or SKIN_D
     armR, armL = (-150, 150) if arms_up else (8, -8)
     numsvg = (f'<text x="110" y="214" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="64" fill="{num_col}">{num}</text>' if num else "")
     coat_svg = ('<path d="M54 126 Q58 118 84 116 L110 170 L136 116 Q162 118 166 126 L170 300 L50 300 Z" fill="#fbfbfb"/>'
@@ -50,7 +52,8 @@ def person(P, x, y, scale=1.0, shirt="#f2f2f2", shorts="#1b2b52", socks="#f2f2f2
             f'<circle cx="110" cy="74" r="40" fill="{SKIN}"/>'
             f'<path d="M70 70 Q70 26 110 26 Q150 26 150 70 Q142 40 110 42 Q80 42 70 70 Z" fill="{hair or HAIR}"/>'
             f'<circle cx="96" cy="78" r="4.5" fill="#1a1a1a"/><circle cx="124" cy="78" r="4.5" fill="#1a1a1a"/>'
-            f'<path d="M98 96 Q110 102 122 96" fill="none" stroke="#7a4a35" stroke-width="4" stroke-linecap="round"/></svg>')
+            f'<path d="M98 96 Q110 102 122 96" fill="none" stroke="#7a4a35" stroke-width="4" stroke-linecap="round"/>'
+            + (f'<path d="M92 92 Q101 84 110 90 Q119 84 128 92 Q122 99 110 95 Q98 99 92 92 Z" fill="{stache}"/>' if stache else '') + '</svg>')
 
 
 def player(P, x, y, scale=1.0, arms_up=False, sid="pl"):
