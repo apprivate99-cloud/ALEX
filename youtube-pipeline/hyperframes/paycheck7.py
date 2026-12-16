@@ -84,7 +84,8 @@ def art_pc_owner(cx, b, P):
             f'<div style="font:800 30px Montserrat;letter-spacing:.14em;color:{GOLD};white-space:nowrap">{b.get("role", "OWNER")}</div></div></div>')
     worth = (f'<div id="{P("wb")}" style="position:absolute;left:0;right:0;top:1060px;text-align:center">'
              f'<div id="{P("w")}" style="display:inline-block;padding:4px 36px;border-radius:26px;background:rgba(5,7,13,.75);border:4px solid {GOLD};'
-             f'font:900 120px Montserrat;line-height:1.1;color:{GOLD};white-space:nowrap">$0BN</div></div>')
+             f'font:900 120px Montserrat;line-height:1.1;color:{GOLD};white-space:nowrap">$0BN</div>'
+             + (f'<div style="font:900 34px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.75);margin-top:-6px">{b["worth_note"]}</div>' if b.get("worth_note") else "") + '</div>')
     fact = (f'<div id="{P("fc")}" style="position:absolute;left:40px;right:40px;top:1220px;text-align:center"><span style="display:inline-block;padding:10px 28px;'
             f'border-radius:18px;background:#fff;font:900 {b.get("fact_size", 44)}px Montserrat;color:#0b0d12;white-space:nowrap">{b["fact"]}</span></div>')
     dec = 1 if b["worth"] % 1 else 0
