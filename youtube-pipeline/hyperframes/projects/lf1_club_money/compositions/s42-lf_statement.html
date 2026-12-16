@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+  </style>
+  <div id="root" data-composition-id="s42-lf_statement" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div style="position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 35%, #16285a 0%, #050914 70%)"></div>
+    <div id="s42-lf_statement-glow" style="position:absolute;left:460px;top:-200px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(108,171,221,.22) 0%, rgba(0,0,0,0) 62%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,0) 3px) 0 0/44px 44px"></div>
+    <div id="s42-lf_statement-cam" style="position:absolute;inset:0;transform-origin:960px 480px"><div id="s42-lf_statement-l0" style="position:absolute;left:0;right:0;top:379px;text-align:center"><div style="display:inline-block;background:none;font:900 76px Montserrat;letter-spacing:.02em;line-height:1.1;color:#ffffff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.55)">2005: GLAZERS BORROW TO BUY UNITED</div></div><div id="s42-lf_statement-l1" style="position:absolute;left:0;right:0;top:502px;text-align:center"><div style="display:inline-block;padding:10px 36px;border-radius:20px;background:#e8343a;font:900 90px Montserrat;letter-spacing:.02em;line-height:1.1;color:#ffffff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.55)">THE DEBT GOES ON THE CLUB</div></div></div>
+    <div style="position:absolute;left:70px;top:50px;padding:8px 20px;border-radius:10px;border:2px solid #e8b25a;font:800 26px Montserrat;letter-spacing:.16em;color:#e8b25a">CHAPTER 5 · WHERE IT GOES</div>
+    <div style="position:absolute;right:70px;top:54px;font:900 24px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.5)">DOOLIAN DOLLARS · FOOTBALL MONEY</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s42-lf_statement-cam", {scale: 1}, {scale: 1.04, duration: 6.82, ease: "none"}, 0);
+      tl.fromTo("#s42-lf_statement-glow", {x: -80}, {x: 80, duration: 6.52, ease: "none"}, 0);
+      tl.set("#s42-lf_statement-l0", {opacity: 0}, 0);tl.fromTo("#s42-lf_statement-l0", {opacity: 0, scale: 1.25, y: 20}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 0.66);tl.set("#s42-lf_statement-l1", {opacity: 0}, 0);tl.fromTo("#s42-lf_statement-l1", {opacity: 0, scale: 1.25, y: 20}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 5.30);tl.to("#s42-lf_statement-cam", {x: 8.0, y: -4.0, duration: 0.045, ease: "none"}, 5.350);tl.to("#s42-lf_statement-cam", {x: -6.4, y: 3.2, duration: 0.045, ease: "none"}, 5.395);tl.to("#s42-lf_statement-cam", {x: 4.4, y: -2.2, duration: 0.045, ease: "none"}, 5.440);tl.to("#s42-lf_statement-cam", {x: -2.8, y: 1.4, duration: 0.045, ease: "none"}, 5.485);tl.to("#s42-lf_statement-cam", {x: 1.2, y: -0.6, duration: 0.045, ease: "none"}, 5.530);tl.to("#s42-lf_statement-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 5.575);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s42-lf_statement"] = tl;
+    })();
+  </script>
+</template>

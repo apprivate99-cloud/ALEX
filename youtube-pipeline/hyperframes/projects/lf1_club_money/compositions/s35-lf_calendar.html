@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+  </style>
+  <div id="root" data-composition-id="s35-lf_calendar" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div style="position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 35%, #16285a 0%, #050914 70%)"></div>
+    <div id="s35-lf_calendar-glow" style="position:absolute;left:460px;top:-200px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(108,171,221,.22) 0%, rgba(0,0,0,0) 62%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,0) 3px) 0 0/44px 44px"></div>
+    <div id="s35-lf_calendar-cam" style="position:absolute;inset:0;transform-origin:960px 480px"><div id="s35-lf_calendar-p0" style="position:absolute;left:300px;top:200px;width:560px;text-align:center"><div style="width:420px;margin:0 auto;border-radius:30px;overflow:hidden;background:#f4f6fb;box-shadow:0 30px 70px rgba(0,0,0,.55)"><div style="height:100px;background:#2fae66;font:900 56px Montserrat;letter-spacing:.12em;color:#fff;display:flex;align-items:center;justify-content:center">JUNE</div><div style="font:900 210px Montserrat;line-height:1.15;color:#0b1020">29</div></div><div style="margin-top:28px;display:inline-flex;align-items:center;gap:16px;padding:10px 28px;border-radius:16px;background:#2fae66"><span style="font:900 52px Montserrat;color:#fff">✓</span><span style="font:900 40px Montserrat;color:#fff;white-space:nowrap">THIS YEAR'S ACCOUNTS</span></div></div><div id="s35-lf_calendar-p1" style="position:absolute;left:1060px;top:200px;width:560px;text-align:center"><div style="width:420px;margin:0 auto;border-radius:30px;overflow:hidden;background:#f4f6fb;box-shadow:0 30px 70px rgba(0,0,0,.55)"><div style="height:100px;background:#e8343a;font:900 56px Montserrat;letter-spacing:.12em;color:#fff;display:flex;align-items:center;justify-content:center">JULY</div><div style="font:900 210px Montserrat;line-height:1.15;color:#0b1020">1</div></div><div style="margin-top:28px;display:inline-flex;align-items:center;gap:16px;padding:10px 28px;border-radius:16px;background:#e8343a"><span style="font:900 52px Montserrat;color:#fff">✗</span><span style="font:900 40px Montserrat;color:#fff;white-space:nowrap">NEXT YEAR</span></div></div></div>
+    <div style="position:absolute;left:70px;top:50px;padding:8px 20px;border-radius:10px;border:2px solid #e8b25a;font:800 26px Montserrat;letter-spacing:.16em;color:#e8b25a">CHAPTER 4 · PLAYER TRADING</div>
+    <div style="position:absolute;right:70px;top:54px;font:900 24px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.5)">DOOLIAN DOLLARS · FOOTBALL MONEY</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s35-lf_calendar-cam", {scale: 1}, {scale: 1.04, duration: 12.78, ease: "none"}, 0);
+      tl.fromTo("#s35-lf_calendar-glow", {x: -80}, {x: 80, duration: 12.48, ease: "none"}, 0);
+      tl.set("#s35-lf_calendar-p0", {opacity: 0}, 0);tl.fromTo("#s35-lf_calendar-p0", {opacity: 0, scale: 0.7, y: 40}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 3.50);tl.set("#s35-lf_calendar-p1", {opacity: 0}, 0);tl.fromTo("#s35-lf_calendar-p1", {opacity: 0, scale: 0.7, y: 40}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 8.82);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s35-lf_calendar"] = tl;
+    })();
+  </script>
+</template>

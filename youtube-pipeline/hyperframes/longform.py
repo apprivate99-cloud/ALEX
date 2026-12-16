@@ -80,6 +80,8 @@ ICONS = {
     "cash": '<svg width="150" height="150" viewBox="0 0 100 100"><rect x="8" y="26" width="84" height="48" rx="6" fill="{c}"/>'
             '<circle cx="50" cy="50" r="13" fill="#0b1020"/><text x="50" y="57" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="20" fill="{c}">£</text>'
             '<circle cx="20" cy="50" r="4" fill="#0b1020"/><circle cx="80" cy="50" r="4" fill="#0b1020"/></svg>',
+    "rules": '<svg width="150" height="150" viewBox="0 0 100 100"><rect x="20" y="14" width="60" height="78" rx="6" fill="{c}"/><rect x="36" y="8" width="28" height="14" rx="4" fill="{c}" stroke="#0b1020" stroke-width="3"/>'
+             '<path d="M30 40 H70 M30 54 H70 M30 68 H56" stroke="#0b1020" stroke-width="6" stroke-linecap="round"/></svg>',
     "boot": '<svg width="150" height="150" viewBox="0 0 100 100"><path d="M30 18 H54 V52 L84 62 Q92 66 90 76 H14 Q10 60 26 52 Z" fill="{c}"/>'
             '<path d="M18 82 H88" stroke="{c}" stroke-width="6" stroke-dasharray="6 8"/></svg>',
 }
@@ -353,6 +355,196 @@ def lf_meter(cx, b, P):
         cues.append((t, "riser")); prev = v
     return "".join(out), "".join(js), cues
 
+
+def _statement_box(txt, size, col, bg=None):
+    pad = "padding:10px 36px;border-radius:20px;" if bg else ""
+    return (f'<div style="display:inline-block;{pad}background:{bg or "none"};font:900 {size}px Montserrat;letter-spacing:.02em;line-height:1.1;'
+            f'color:{col};white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.55)">{txt}</div>')
+
+
+def lf_statement(cx, b, P):
+    """1-3 big centred lines, each popping on its word. lines=[(text, colour, word, size, bg)]."""
+    lines = b["lines"]
+    gap = b.get("gap", 40)
+    hs = [l[3] * 1.1 + (20 if l[4] else 0) for l in lines]
+    y = 500 - (sum(hs) + gap * (len(lines) - 1)) / 2
+    out, js, cues = [], [], []
+    for k, (txt, col, w, size, bg) in enumerate(lines):
+        t = T(cx, {"w": w}, "w", .2 + k * .6)
+        lid = P(f"l{k}")
+        out.append(f'<div id="{lid}" style="position:absolute;left:0;right:0;top:{y:.0f}px;text-align:center">{_statement_box(txt, size, col, bg)}</div>')
+        js.append(_pop(f"#{lid}", t, 1.25, 20)); cues.append((t, "boom" if bg else "whoosh"))
+        if bg: js.append(shake(cx, t + .05, 8))
+        y += hs[k] + gap
+    return "".join(out), "".join(js), cues
+
+
+def lf_chips(cx, b, P):
+    """Optional title, then pills popping in rows on their words; the `hl` chip is gold, bigger, with a shake. chips=[(text, word)]."""
+    chips = b["chips"]
+    rows = b.get("rows") or [chips[i:i + 3] for i in range(0, len(chips), 3)]
+    hl = b.get("hl")
+    n_rows = len(rows) + (1 if b.get("note") else 0)
+    y = 500 - (n_rows * 130) / 2 + (40 if b.get("title") else 0)
+    out = []
+    if b.get("title"):
+        out.append(f'<div style="position:absolute;left:0;right:0;top:{y - 100:.0f}px;text-align:center;font:800 40px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.75)">{b["title"]}</div>')
+    js, cues, k = [], [], 0
+    for row in rows:
+        spans = []
+        for txt, w in row:
+            t = T(cx, {"w": w}, "w", .3 + k * .5)
+            cid = P(f"h{k}")
+            big = (txt == hl)
+            spans.append(f'<span id="{cid}" style="display:inline-block;margin:0 14px;padding:14px 34px;border-radius:18px;'
+                         f'background:{GOLD if big else "rgba(255,255,255,.1)"};border:3px solid {GOLD if big else "rgba(255,255,255,.25)"};'
+                         f'font:900 {58 if big else 46}px Montserrat;color:{"#1a1208" if big else "#fff"};white-space:nowrap">{txt}</span>')
+            js.append(_pop(f"#{cid}", t, .6, 30)); cues.append((t, "boom" if big else "pop"))
+            if big: js.append(shake(cx, t + .05, 10))
+            k += 1
+        out.append(f'<div style="position:absolute;left:0;right:0;top:{y:.0f}px;text-align:center">{"".join(spans)}</div>')
+        y += 130
+    if b.get("note"):
+        tn = T(cx, b, "w_note", cx.dur * .75)
+        out.append(f'<div id="{P("nt")}" style="position:absolute;left:0;right:0;top:{y + 10:.0f}px;text-align:center"><span style="display:inline-block;padding:12px 36px;border-radius:16px;'
+                   f'background:{b.get("note_col", GOLD)};font:900 54px Montserrat;color:#1a1208;white-space:nowrap">{b["note"]}</span></div>')
+        js.append(_pop(f"#{P('nt')}", tn, 1.4) + shake(cx, tn + .05, 8)); cues.append((tn, "boom"))
+    return "".join(out), "".join(js), cues
+
+
+def lf_deal(cx, b, P):
+    """Broadcaster cards (name, games) slide in, an arrow, then the deal total and a note. parts=[(name, sub, colour, word)]."""
+    out, js, cues = [], [], []
+    for k, (name, sub, col, w) in enumerate(b["parts"]):
+        t = T(cx, {"w": w}, "w", .3 + k * .5)
+        cid = P(f"d{k}")
+        out.append(f'<div id="{cid}" style="position:absolute;left:220px;top:{230 + k * 210}px;width:520px;height:170px;border-radius:26px;background:{col};'
+                   f'box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center">'
+                   f'<div style="font:900 72px Montserrat;color:#fff;white-space:nowrap">{name}</div>'
+                   f'<div style="font:800 34px Montserrat;letter-spacing:.12em;color:rgba(255,255,255,.85);white-space:nowrap">{sub}</div></div>')
+        js.append(f'tl.set("#{cid}", {{opacity: 0}}, 0);tl.fromTo("#{cid}", {{opacity: 0, x: -120}}, {{opacity: 1, x: 0, duration: .35, ease: "expo.out"}}, {t:.2f});')
+        cues.append((t, "whoosh"))
+    tt = T(cx, b, "w_total", 1.5)
+    out.append(f'<svg id="{P("ar")}" style="position:absolute;left:790px;top:400px" width="160" height="90" viewBox="0 0 160 90"><path d="M0 35 H110 V10 L160 45 L110 80 V55 H0 Z" fill="{GOLD}"/></svg>'
+               f'<div id="{P("tot")}" style="position:absolute;left:1000px;width:720px;top:300px;text-align:center">'
+               f'<div style="font:900 190px Montserrat;line-height:1;color:{GOLD};white-space:nowrap;text-shadow:0 12px 50px rgba(0,0,0,.6)">{b["total"]}</div>'
+               f'<div style="margin-top:16px;display:inline-block;padding:8px 26px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);'
+               f'font:900 40px Montserrat;letter-spacing:.14em;color:#fff;white-space:nowrap">{b["total_label"]}</div></div>')
+    js.append(_pop(f"#{P('ar')}", tt - .2, .5) + _pop(f"#{P('tot')}", tt, 1.3) + shake(cx, tt + .1, 10)); cues.append((tt, "coin"))
+    if b.get("note"):
+        tn = T(cx, b, "w_note", cx.dur * .8)
+        out.append(f'<div id="{P("nt")}" style="position:absolute;left:1000px;width:720px;top:620px;text-align:center"><span style="display:inline-block;padding:12px 30px;border-radius:16px;'
+                   f'background:{GOLD};font:900 44px Montserrat;color:#1a1208;white-space:nowrap">{b["note"]}</span></div>')
+        js.append(_pop(f"#{P('nt')}", tn, 1.3)); cues.append((tn, "pop"))
+    return "".join(out), "".join(js), cues
+
+
+def lf_parachute(cx, b, P):
+    """A box labelled RELEGATED floats down under a parachute; the payment counts up beside it."""
+    tg = T(cx, b, "w_go", .3)
+    tn = T(cx, b, "w_num", cx.dur * .55)
+    chute = (f'<div id="{P("pc")}" style="position:absolute;left:330px;top:120px;width:460px;height:620px">'
+             '<svg width="460" height="360" viewBox="0 0 460 360"><path d="M20 170 Q230 -60 440 170 Q392 140 345 170 Q288 140 230 170 Q172 140 115 170 Q68 140 20 170 Z" fill="#e8343a"/>'
+             '<path d="M115 170 Q230 -10 345 170" fill="#ffffff" opacity=".9"/><path d="M230 0 Q205 80 230 170" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="6"/>'
+             '<path d="M20 170 L180 330 M115 170 L195 330 M230 170 L230 330 M345 170 L265 330 M440 170 L280 330" stroke="#dfe6f2" stroke-width="4"/></svg>'
+             f'<div style="position:absolute;left:150px;top:330px;width:160px;height:120px;border-radius:14px;background:#5b6b8c;border:4px solid #fff;'
+             f'display:flex;align-items:center;justify-content:center;font:900 26px Montserrat;color:#fff;letter-spacing:.06em">RELEGATED</div></div>')
+    num = (f'<div id="{P("nb")}" style="position:absolute;left:900px;width:760px;top:330px;text-align:center">'
+           f'<div id="{P("n")}" style="font:900 190px Montserrat;line-height:1;color:{GREEN};white-space:nowrap;text-shadow:0 12px 50px rgba(0,0,0,.6)">£0M</div>'
+           f'<div style="margin-top:20px;display:inline-block;padding:8px 26px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);'
+           f'font:900 40px Montserrat;letter-spacing:.12em;color:#fff;white-space:nowrap">{b.get("label", "YEAR ONE (REPORTED)")}</div></div>')
+    js = (f'tl.set("#{P("pc")}", {{opacity: 0}}, 0);tl.fromTo("#{P("pc")}", {{opacity: 0, y: -500, rotation: -6}}, {{opacity: 1, y: 0, rotation: 0, duration: 1.6, ease: "power2.out"}}, {tg:.2f});'
+          f'tl.to("#{P("pc")}", {{rotation: 3, y: 14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / 1.4))}}}, {tg + 1.6:.2f});'
+          + _pop(f"#{P('nb')}", tn, 1.2) + _num_js(P, "n", 0, b["value"], tn, 1.0, "£", "M"))
+    return chute + num, js, [(tg, "whoosh"), (tn, "coin")]
+
+
+def _seat(col, w=70):
+    return (f'<svg width="{w}" height="{w}" viewBox="0 0 100 100"><rect x="18" y="10" width="64" height="52" rx="12" fill="{col}"/>'
+            f'<rect x="10" y="56" width="80" height="18" rx="8" fill="{col}"/><rect x="18" y="74" width="10" height="20" fill="{col}"/><rect x="72" y="74" width="10" height="20" fill="{col}"/></svg>')
+
+
+def lf_seats(cx, b, P):
+    """One gold premium seat = a row of ordinary season tickets popping in."""
+    tl_, tr = T(cx, b, "w_left", .3), T(cx, b, "w_right", cx.dur * .6)
+    n = b.get("n", 6)
+    left = (f'<div id="{P("L")}" style="position:absolute;left:200px;top:250px;width:520px;height:440px;border-radius:30px;background:rgba(232,178,90,.14);border:4px solid {GOLD};'
+            f'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">{_seat(GOLD, 220)}'
+            f'<div style="font:900 52px Montserrat;color:{GOLD};white-space:nowrap">1 PREMIUM SEAT</div></div>'
+            f'<div id="{P("eq")}" style="position:absolute;left:760px;top:400px;width:120px;text-align:center;font:900 130px Montserrat;color:#fff">=</div>')
+    seats = "".join(f'<div id="{P(f"s{k}")}" style="display:inline-block;margin:10px">{_seat("#9fb0cf", 130)}</div>' for k in range(n))
+    right = (f'<div style="position:absolute;left:920px;top:250px;width:800px;height:440px;border-radius:30px;background:rgba(255,255,255,.06);border:3px solid rgba(255,255,255,.2);'
+             f'display:flex;flex-direction:column;align-items:center;justify-content:center">'
+             f'<div style="width:620px;text-align:center">{seats}</div>'
+             f'<div style="font:900 44px Montserrat;color:#fff;white-space:nowrap">SEVERAL SEASON TICKETS</div></div>')
+    js = (_pop(f"#{P('L')}", tl_, 1.2) + _pop(f"#{P('eq')}", tr - .3, 1.5)
+          + "".join(_pop(f"#{P(f's{k}')}", tr + k * .12, .4, 20) for k in range(n)))
+    return left + right, js, [(tl_, "coin"), (tr, "pop")]
+
+
+def lf_calendar(cx, b, P):
+    """Two calendar pages: 29 JUNE (green tick, this year's accounts) vs 1 JULY (red cross, next year)."""
+    out, js, cues = [], [], []
+    for k, (day, month, verdict, col, mark, w) in enumerate(b["pages"]):
+        t = T(cx, {"w": w}, "w", .4 + k * 1.2)
+        cid = P(f"p{k}")
+        x = 300 + k * 760
+        out.append(f'<div id="{cid}" style="position:absolute;left:{x}px;top:200px;width:560px;text-align:center">'
+                   f'<div style="width:420px;margin:0 auto;border-radius:30px;overflow:hidden;background:#f4f6fb;box-shadow:0 30px 70px rgba(0,0,0,.55)">'
+                   f'<div style="height:100px;background:{col};font:900 56px Montserrat;letter-spacing:.12em;color:#fff;display:flex;align-items:center;justify-content:center">{month}</div>'
+                   f'<div style="font:900 210px Montserrat;line-height:1.15;color:#0b1020">{day}</div></div>'
+                   f'<div style="margin-top:28px;display:inline-flex;align-items:center;gap:16px;padding:10px 28px;border-radius:16px;background:{col}">'
+                   f'<span style="font:900 52px Montserrat;color:#fff">{mark}</span><span style="font:900 40px Montserrat;color:#fff;white-space:nowrap">{verdict}</span></div></div>')
+        js.append(_pop(f"#{cid}", t, .7, 40)); cues.append((t, "pop" if k == 0 else "stamp"))
+    return "".join(out), "".join(js), cues
+
+
+def lf_vbars(cx, b, P):
+    """Grouped vertical bars: groups=[(label, [(bar_label, value, colour)], word)]. Shows income crashing while wages stay put."""
+    base, hmax = 760, 470
+    vmax = max(v for _, bars, _ in b["groups"] for _, v, _ in bars)
+    out, js, cues = [], [], []
+    gw = 560
+    x0 = (W - gw * len(b["groups"]) - 160 * (len(b["groups"]) - 1)) // 2
+    for g, (glab, bars, w) in enumerate(b["groups"]):
+        t = T(cx, {"w": w}, "w", .4 + g * 1.5)
+        gx = x0 + g * (gw + 160)
+        out.append(f'<div style="position:absolute;left:{gx}px;width:{gw}px;top:{base + 20}px;text-align:center;font:900 42px Montserrat;letter-spacing:.08em;color:#fff;white-space:nowrap">{glab}</div>'
+                   f'<div style="position:absolute;left:{gx}px;width:{gw}px;top:{base}px;height:6px;background:rgba(255,255,255,.5)"></div>')
+        for k, (bl, v, col) in enumerate(bars):
+            h = hmax * v / vmax
+            bid = P(f"v{g}{k}")
+            bx = gx + 40 + k * 260
+            out.append(f'<div id="{bid}" style="position:absolute;left:{bx}px;top:{base - h:.0f}px;width:220px;height:{h:.0f}px;border-radius:16px 16px 0 0;background:{col};transform-origin:50% 100%"></div>'
+                       f'<div id="{bid}l" style="position:absolute;left:{bx - 20}px;width:260px;top:{base - h - 64:.0f}px;text-align:center;font:900 40px Montserrat;color:{col};white-space:nowrap">{bl}</div>')
+            js.append(f'tl.fromTo("#{bid}", {{scaleY: 0}}, {{scaleY: 1, duration: .6, ease: "expo.out"}}, {t + k * .25:.2f});' + _pop(f"#{bid}l", t + k * .25 + .4, 1.2))
+        cues.append((t, "pop"))
+    if b.get("note"):
+        tn = T(cx, b, "w_note", cx.dur * .8)
+        out.append(f'<div id="{P("nt")}" style="position:absolute;left:0;right:0;top:150px;text-align:center"><span style="display:inline-block;padding:12px 36px;border-radius:16px;'
+                   f'background:{RED};font:900 50px Montserrat;color:#fff;white-space:nowrap">{b["note"]}</span></div>')
+        js.append(_pop(f"#{P('nt')}", tn, 1.4) + shake(cx, tn + .05, 8)); cues.append((tn, "boom"))
+    return "".join(out), "".join(js), cues
+
+
+def lf_deduct(cx, b, P):
+    """Club tiles with red points-deduction stamps underneath. items=[(club_key, stamp, name, word)]."""
+    clubs = {c[0]: c for c in CLUBS}
+    out, js, cues = [], [], []
+    n = len(b["items"])
+    for k, (key, stamp, sub, w) in enumerate(b["items"]):
+        t = T(cx, {"w": w}, "w", .4 + k)
+        x = (W - n * 420 - (n - 1) * 160) // 2 + k * 580
+        cid = P(f"c{k}")
+        out.append(f'<div id="{cid}" style="position:absolute;left:{x}px;top:170px;width:420px;text-align:center">'
+                   f'<div style="transform:scale(2);transform-origin:50% 0;height:310px">{tile(*clubs[key])}</div>'
+                   f'<div style="font:900 46px Montserrat;color:#fff;white-space:nowrap">{sub}</div></div>'
+                   f'<div id="{cid}s" style="position:absolute;left:{x}px;width:420px;top:610px;text-align:center"><span style="display:inline-block;padding:4px 30px;border:8px solid {RED};border-radius:20px;'
+                   f'background:rgba(20,0,0,.75);font:900 100px Montserrat;color:{RED};white-space:nowrap;transform:rotate(-6deg)">{stamp} PTS</span></div>')
+        js.append(_pop(f"#{cid}", t - .5, .8, 30) + f'tl.set("#{cid}s", {{opacity: 0}}, 0);tl.fromTo("#{cid}s", {{opacity: 0, scale: 2}}, {{opacity: 1, scale: 1, duration: .22, ease: "back.out(2)"}}, {t:.2f});'
+                  + shake(cx, t + .1, 12))
+        cues.append((t, "stamp"))
+    return "".join(out), "".join(js), cues
 
 SCENES = {k: v for k, v in globals().items() if k.startswith("lf_")}
 

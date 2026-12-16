@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+  </style>
+  <div id="root" data-composition-id="s40-lf_counter" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div style="position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 35%, #16285a 0%, #050914 70%)"></div>
+    <div id="s40-lf_counter-glow" style="position:absolute;left:460px;top:-200px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(108,171,221,.22) 0%, rgba(0,0,0,0) 62%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,0) 3px) 0 0/44px 44px"></div>
+    <div id="s40-lf_counter-cam" style="position:absolute;inset:0;transform-origin:960px 480px"><div id="s40-lf_counter-c0" style="position:absolute;left:160px;width:800px;top:350px;text-align:center"><div id="s40-lf_counter-n0" style="font:900 150px Montserrat;letter-spacing:.01em;line-height:1;color:#e8343a;white-space:nowrap;text-shadow:0 12px 50px rgba(0,0,0,.6)">-£0M</div><div style="margin-top:22px;display:inline-block;padding:8px 26px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);font:900 40px Montserrat;letter-spacing:.14em;color:#fff">LOST IN ONE SEASON</div></div><div id="s40-lf_counter-c1" style="position:absolute;left:960px;width:800px;top:350px;text-align:center"><div id="s40-lf_counter-n1" style="font:900 150px Montserrat;letter-spacing:.01em;line-height:1;color:#ffffff;white-space:nowrap;text-shadow:0 12px 50px rgba(0,0,0,.6)">£0BN</div><div style="margin-top:22px;display:inline-block;padding:8px 26px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);font:900 40px Montserrat;letter-spacing:.14em;color:#fff">NET DEBT</div></div><div style="position:absolute;left:0;right:0;top:260px;text-align:center;font:800 32px Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.6)">PREMIER LEAGUE CLUBS</div></div>
+    <div style="position:absolute;left:70px;top:50px;padding:8px 20px;border-radius:10px;border:2px solid #e8b25a;font:800 26px Montserrat;letter-spacing:.16em;color:#e8b25a">CHAPTER 5 · WHERE IT GOES</div>
+    <div style="position:absolute;right:70px;top:54px;font:900 24px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.5)">DOOLIAN DOLLARS · FOOTBALL MONEY</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s40-lf_counter-cam", {scale: 1}, {scale: 1.04, duration: 7.50, ease: "none"}, 0);
+      tl.fromTo("#s40-lf_counter-glow", {x: -80}, {x: 80, duration: 7.20, ease: "none"}, 0);
+      tl.set("#s40-lf_counter-c0", {opacity: 0}, 0);tl.fromTo("#s40-lf_counter-c0", {opacity: 0, scale: 1.15, y: 0}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 2.18);(function(){ const o = {v: 0}, el = document.querySelector("#s40-lf_counter-n0"); tl.fromTo(o, {v: 0}, {v: 948, duration: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = "-£" + o.v.toLocaleString("en-GB", {minimumFractionDigits: 0, maximumFractionDigits: 0}) + "M"; } }, 2.18); })();tl.set("#s40-lf_counter-c1", {opacity: 0}, 0);tl.fromTo("#s40-lf_counter-c1", {opacity: 0, scale: 1.15, y: 0}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 5.30);(function(){ const o = {v: 0}, el = document.querySelector("#s40-lf_counter-n1"); tl.fromTo(o, {v: 0}, {v: 3.6, duration: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = "£" + o.v.toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "BN"; } }, 5.30); })();tl.set("#s40-lf_counter-c0", {x: 400}, 0);tl.to("#s40-lf_counter-c0", {x: 0, duration: .35, ease: "power3.inOut"}, 5.00);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s40-lf_counter"] = tl;
+    })();
+  </script>
+</template>

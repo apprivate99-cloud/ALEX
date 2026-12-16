@@ -116,9 +116,127 @@ STORY = dict(
              fills=[(85, GREEN, "spend"), (115, RED, "past")],
              say="From this season, clubs can only spend eighty five percent of their revenue on the squad. Wages, transfers, agents. "
                  "In Europe, UEFA's limit is seventy. Spend more and you're fined. Go past a hundred and fifteen percent, and you lose points."),
-        dict(art="lf_pillars", tag_ch=CH6, cards=[("tv", "TV PAYS THE BILLS", "tv"), ("shirt", "COMMERCIAL MAKES GIANTS", "commercial"), ("cash", "WAGES EAT IT ALL", "wages")],
+        dict(art="lf_pillars", cards=[("tv", "TV PAYS THE BILLS", "tv"), ("shirt", "COMMERCIAL MAKES GIANTS", "commercial"), ("cash", "WAGES EAT IT ALL", "wages")],
              hl=1, w_hl="giants", card_size=40,
              say="So that's how a Premier League club makes money. TV pays the bills. Commercial deals make the giants. And wages eat almost all of it. "
                  "Subscribe for more football money."),
     ],
 )
+
+# ---------------------------------------------------------------- extended cut (inserted lines recorded separately, spliced in)
+# Facts: UK rights 2025/26-2028/29 £6.7bn, Sky 215 + TNT 52 = up to ~270 live games (Premier League, Dec 2023). Merit share £3.76m per place.
+# Parachute year one ~£49m (reported; PL stopped publishing breakdown after 2018/19). Liverpool-Standard Chartered ~£60m/season (FourFourTwo),
+# Man Utd-Snapdragon ~£60m (reported). Man Utd official noodle partner (Nissin). 100,000-seat new Man Utd stadium plan.
+# Amortisation: academy sales ~pure profit (Mount, Gallagher). Most PL clubs' financial year ends 30 June.
+# Glazers' 2005 leveraged takeover: ~£1bn+ interest since (Kieran Maguire est. £1.06bn). PSR: max £105m loss over 3 years;
+# 2023/24 Everton -8 (10 cut to 6, then -2), Forest -4. Chelsea bought for £2.5bn (2022); City chairman: club worth at least £7.5bn.
+CH0 = "INTRO"
+_NEW = {
+    "where does it all go?": [
+        dict(art="lf_pillars", cards=[("tv", "THE TV DEAL", "tv"), ("cash", "THE WAGE BILL", "wage"), ("rules", "THE NEW RULES", "rules")],
+             say="Over the next few minutes, we're going to follow the money. From the TV deal, to the wage bill, to the new rules that could cost clubs points.")],
+    "comes from broadcasting.": [
+        dict(art="lf_grid", tag_ch=CH1, amount="", banner="ONE DEAL FOR ALL 20 CLUBS", w_go="and", w_banner="sells",
+             say="And clubs don't sell their own TV rights. The Premier League sells them for all twenty clubs together."),
+        dict(art="lf_deal", tag_ch=CH1, parts=[("SKY", "215 LIVE GAMES", "#0072c9", "sky"), ("TNT", "52 LIVE GAMES", "#3b3b46", "tnt")],
+             total="£6.7BN", total_label="UK RIGHTS · 4 SEASONS", w_total="six", note="+ OVERSEAS DEALS ON TOP", w_note="rest",
+             say="In the UK, Sky and TNT are paying six point seven billion pounds for four seasons. That's up to two hundred and seventy live games a year. "
+                 "And the rest of the world pays even more on top.")],
+    "finish bottom, under four.": [
+        dict(art="lf_counter", tag_ch=CH1, tag="MERIT MONEY", items=[("£", 3.76, 2, "M", "FOR EVERY PLACE IN THE TABLE", GOLD, "every")],
+             say="Every place in the table is worth almost four million pounds. That's why a last-day win can be worth millions, even if there's nothing else to play for.")],
+    "a hundred and seventeen million.": [
+        dict(art="lf_parachute", tag_ch=CH1, value=49, w_go="down", w_num="parachute",
+             say="And if you go down, you don't fall off a cliff straight away. Relegated clubs get parachute payments, reported at around forty nine million pounds in the first year.")],
+    "pre-season tours.": [
+        dict(art="lf_bars", tag_ch=CH2, title="FRONT-OF-SHIRT DEALS · PER YEAR (REPORTED)", lab_w=520,
+             rows=[("LFC", 60, "~£60M", "#c8102e", "liverpool's"), ("MUFC", 60, "~£60M", RED, "manchester")],
+             subs={"LFC": "STANDARD CHARTERED", "MUFC": "SNAPDRAGON"}, gap=150,
+             say="Start with the front of the shirt. Liverpool's deal with Standard Chartered is reported at around sixty million pounds a season. "
+                 "Manchester United's with Snapdragon, around sixty too.")],
+    "liverpool, around sixty.": [
+        dict(art="lf_chips", tag_ch=CH2, title="AND EVERYTHING ELSE",
+             chips=[("SLEEVE SPONSOR", "sleeve"), ("TRAINING KIT", "training"), ("OFFICIAL AIRLINE", "airline"),
+                    ("OFFICIAL TYRE PARTNER", "tyre"), ("OFFICIAL NOODLE PARTNER", "noodle")],
+             rows=[[("SLEEVE SPONSOR", "sleeve"), ("TRAINING KIT", "training")], [("OFFICIAL AIRLINE", "airline"), ("OFFICIAL TYRE PARTNER", "tyre")],
+                   [("OFFICIAL NOODLE PARTNER", "even")]], hl="OFFICIAL NOODLE PARTNER",
+             say="Then there's everything else. Sleeve sponsors. Training kit. An official airline. An official tyre partner. Manchester United have even had an official noodle partner."),
+        dict(art="lf_pillars", tag_ch=CH2, cards=[("globe", "USA TOURS", "america"), ("globe", "ASIA TOURS", "asia"), ("shirt", "GLOBAL SHIRT SALES", "brand")],
+             hl=2, w_hl="whole", card_size=48,
+             say="And the bigger your fanbase around the world, the more all of this is worth. That's why clubs tour America and Asia every summer. "
+                 "A brand wants to be on the shirt the whole world is watching.")],
+    "fifteen percent of the total.": [
+        dict(art="lf_chips", tag_ch=CH3, title="THE REAL MONEY: HOSPITALITY", chips=[("BOXES", "boxes"), ("LOUNGES", "lounges"), ("PREMIUM SEATS", "premium")],
+             say="And the real money isn't the ordinary seats. It's hospitality. Boxes, lounges, premium seats."),
+        dict(art="lf_seats", tag_ch=CH3, w_left="one", w_right="several",
+             say="One premium seat can bring in as much as several normal season tickets.")],
+    "on matchdays in one season.": [
+        dict(art="lf_chips", tag_ch=CH3, title="TOTTENHAM HOTSPUR STADIUM", chips=[("NFL", "nfl"), ("BOXING", "boxing"), ("CONCERTS", "concerts")],
+             note="MONEY ON DAYS WITH NO FOOTBALL", w_note="money",
+             say="It hosts NFL games, boxing and concerts, so it makes money on days with no football at all."),
+        dict(art="lf_counter", tag_ch=CH3, tag="MANCHESTER UNITED · NEW STADIUM PLAN", items=[("", 100000, 0, "", "SEATS", "#ffffff", "hundred")],
+             say="It's exactly why Manchester United want to build a brand new hundred thousand seat stadium."),
+        dict(art="lf_statement", tag_ch=CH3, lines=[("BUT MATCHDAY HAS", "#ffffff", "matchday", 110, None), ("A CEILING", "#1a1208", "ceiling", 120, GOLD)],
+             say="But matchday has a ceiling. You can only fit so many people in a ground.")],
+    "five years, maximum.": [
+        dict(art="lf_statement", tag_ch=CH4, lines=[("SELL A PLAYER", "#ffffff", "selling", 110, None), ("PROFIT COUNTS NOW", "#1a1208", "profit", 110, GREEN)],
+             say="Selling works the other way. When you sell a player, the profit counts straight away."),
+        dict(art="lf_chips", tag_ch=CH4, title="ACADEMY PLAYER · COST £0", chips=[("MASON MOUNT", "homegrown"), ("CONOR GALLAGHER", "mount")],
+             note="ALMOST PURE PROFIT", w_note="almost", note_col=GREEN,
+             say="And if he came through your academy, he cost you nothing, so almost the whole fee is profit. That's why Chelsea sold homegrown players like Mason Mount and Conor Gallagher."),
+        dict(art="lf_calendar", tag_ch=CH4, pages=[("29", "JUNE", "THIS YEAR'S ACCOUNTS", GREEN, "✓", "june"), ("1", "JULY", "NEXT YEAR", RED, "✗", "helps")],
+             say="It's also why clubs rush to sell players before the thirtieth of June. For most clubs, that's the end of the financial year. "
+                 "A sale on the twenty ninth helps this year's accounts. A sale on the first of July doesn't.")],
+    "goes on pay.": [
+        dict(art="lf_vbars", tag_ch=CH5, groups=[("PREMIER LEAGUE", [("INCOME", 100, GREEN), ("WAGES", 65, RED)], "players"),
+                                                ("RELEGATED", [("INCOME", 35, GREEN), ("WAGES", 65, RED)], "relegated")],
+             note="WAGES STAY · INCOME CRASHES", w_note="crashes",
+             say="And wages are the hardest cost to cut. Players are on long contracts. Get relegated, and unless there's a relegation clause, the wages stay the same while the income crashes.")],
+    "three point six billion.": [
+        dict(art="lf_statement", tag_ch=CH5, lines=[("OWNERS' OWN LOANS", "#ffffff", "owners", 100, None), ("OR SOMETHING WORSE", "#ffffff", "worse", 100, RED)],
+             say="Some of that is owners lending their own money. But some of it is worse."),
+        dict(art="lf_statement", tag_ch=CH5, lines=[("2005: GLAZERS BORROW TO BUY UNITED", "#ffffff", "glazers", 76, None),
+                                                    ("THE DEBT GOES ON THE CLUB", "#ffffff", "debt", 90, RED)],
+             say="When the Glazers bought Manchester United in two thousand and five, they borrowed the money and put the debt on the club."),
+        dict(art="lf_counter", tag_ch=CH5, tag="MAN UTD · INTEREST PAID SINCE 2005 (EST.)", items=[("£", 1, 0, "BN", "IN INTEREST", RED, "billion")],
+             say="Since then, United have paid around a billion pounds in interest. The owners cover the gap.")],
+    "chapter six. the new rules.": [
+        dict(art="lf_counter", tag_ch=CH6, tag="OLD RULES · PROFIT & SUSTAINABILITY", items=[("-£", 105, 0, "M", "MAX LOSS OVER 3 YEARS", RED, "lose")],
+             say="Until now, clubs played by the profit and sustainability rules. Lose more than a hundred and five million pounds over three years, and you're in trouble."),
+        dict(art="lf_deduct", tag_ch=CH6, items=[("EFC", "-8", "EVERTON", "eight"), ("NFFC", "-4", "NOTTM FOREST", "four")],
+             say="In twenty twenty three, twenty four, Everton were docked eight points. Nottingham Forest, four.")],
+    "and you lose points.": [
+        dict(art="lf_statement", tag_ch=CH6, lines=[("OLD RULES: LOSSES", "#ffffff", "old", 96, None), ("NEW RULES: SPENDING VS INCOME", "#1a1208", "new", 84, GOLD)],
+             say="The big change? The old rules cared about losses. The new rules care about spending compared to what you earn."),
+        dict(art="lf_chapter", num="FINALLY", title="WHY OWN A CLUB?", size=130, w_go="so",
+             say="So is owning a Premier League club even a good business?"),
+        dict(art="lf_statement", tag_ch="WHY OWN A CLUB?", lines=[("MOST CLUBS LOSE MONEY", "#ffffff", "most", 96, None), ("BUT VALUES KEEP RISING", "#1a1208", "they're", 96, GREEN)],
+             say="Most years, most clubs lose money. But owners aren't really buying profit. They're buying something that keeps going up in value."),
+        dict(art="lf_counter", tag_ch="WHY OWN A CLUB?", tag="CLUB VALUES",
+             items=[("£", 2.5, 1, "BN", "CHELSEA · 2022 PRICE", "#4f8ff7", "chelsea"), ("£", 7.5, 1, "BN", "MAN CITY · VALUED AT", SKY, "seven")],
+             say="Chelsea were bought for two and a half billion pounds in twenty twenty two. Man City's chairman says his club is worth at least seven and a half billion.")],
+}
+
+
+def _extend(beats):
+    out = []
+    for b in beats:
+        say = b["say"]
+        if say.endswith("They owe three point six billion. The owners cover the gap."):
+            b = dict(b, say=say.replace(" The owners cover the gap.", ""))
+        out.append(b)
+        low = b["say"].lower()
+        for key, extra in _NEW.items():
+            if low.endswith(key):
+                out.extend(extra)
+    return out
+
+
+STORY["beats"] = _extend(STORY["beats"])
+STORY["caption_map"].update({
+    "six point seven billion pounds": "£6.7 billion", "two hundred and seventy": "270", "almost four million pounds": "almost £4 million",
+    "forty nine million pounds": "£49 million", "sixty million pounds": "£60 million", "a hundred thousand": "100,000",
+    "thirtieth of June": "30th of June", "twenty ninth": "29th", "first of July": "1st of July", "two thousand and five": "2005",
+    "a billion pounds": "£1 billion", "a hundred and five million pounds": "£105 million", "twenty twenty three, twenty four": "2023-24",
+    "two and a half billion pounds": "£2.5 billion", "twenty twenty two": "2022", "seven and a half billion": "£7.5 billion",
+    "eight points": "8 points", "twenty clubs": "20 clubs"})

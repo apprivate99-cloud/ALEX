@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+  </style>
+  <div id="root" data-composition-id="s16-lf_pillars" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div style="position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 35%, #16285a 0%, #050914 70%)"></div>
+    <div id="s16-lf_pillars-glow" style="position:absolute;left:460px;top:-200px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(108,171,221,.22) 0%, rgba(0,0,0,0) 62%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,0) 3px) 0 0/44px 44px"></div>
+    <div id="s16-lf_pillars-cam" style="position:absolute;inset:0;transform-origin:960px 480px"><div id="s16-lf_pillars-k0" style="position:absolute;left:160px;top:230px;width:480px;height:520px;border-radius:32px;background:rgba(255,255,255,.07);border:4px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)"><svg width="150" height="150" viewBox="0 0 100 100"><path d="M34 12 L50 20 L66 12 L90 26 L80 44 L72 40 V90 H28 V40 L20 44 L10 26 Z" fill="#fff"/><rect x="34" y="46" width="32" height="12" rx="3" fill="#0b1020"/></svg><div style="font:900 56px Montserrat;letter-spacing:.06em;line-height:1.15;text-align:center;padding:0 30px;color:#fff">SHIRT SPONSORS</div></div><div id="s16-lf_pillars-k1" style="position:absolute;left:720px;top:230px;width:480px;height:520px;border-radius:32px;background:rgba(255,255,255,.07);border:4px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)"><svg width="150" height="150" viewBox="0 0 100 100"><path d="M30 18 H54 V52 L84 62 Q92 66 90 76 H14 Q10 60 26 52 Z" fill="#fff"/><path d="M18 82 H88" stroke="#fff" stroke-width="6" stroke-dasharray="6 8"/></svg><div style="font:900 56px Montserrat;letter-spacing:.06em;line-height:1.15;text-align:center;padding:0 30px;color:#fff">KIT DEALS</div></div><div id="s16-lf_pillars-k2" style="position:absolute;left:1280px;top:230px;width:480px;height:520px;border-radius:32px;background:rgba(255,255,255,.07);border:4px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)"><svg width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="7"/><ellipse cx="50" cy="50" rx="16" ry="38" fill="none" stroke="#fff" stroke-width="5"/><path d="M12 50 H88 M18 32 H82 M18 68 H82" stroke="#fff" stroke-width="5"/></svg><div style="font:900 56px Montserrat;letter-spacing:.06em;line-height:1.15;text-align:center;padding:0 30px;color:#fff">GLOBAL TOURS</div></div></div>
+    <div style="position:absolute;left:70px;top:50px;padding:8px 20px;border-radius:10px;border:2px solid #e8b25a;font:800 26px Montserrat;letter-spacing:.16em;color:#e8b25a">CHAPTER 2 · THE COMMERCIAL GAME</div>
+    <div style="position:absolute;right:70px;top:54px;font:900 24px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.5)">DOOLIAN DOLLARS · FOOTBALL MONEY</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s16-lf_pillars-cam", {scale: 1}, {scale: 1.04, duration: 8.50, ease: "none"}, 0);
+      tl.fromTo("#s16-lf_pillars-glow", {x: -80}, {x: 80, duration: 8.20, ease: "none"}, 0);
+      tl.set("#s16-lf_pillars-k0", {opacity: 0}, 0);tl.fromTo("#s16-lf_pillars-k0", {opacity: 0, scale: 0.7, y: 40}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 3.38);tl.set("#s16-lf_pillars-k1", {opacity: 0}, 0);tl.fromTo("#s16-lf_pillars-k1", {opacity: 0, scale: 0.7, y: 40}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 4.30);tl.set("#s16-lf_pillars-k2", {opacity: 0}, 0);tl.fromTo("#s16-lf_pillars-k2", {opacity: 0, scale: 0.7, y: 40}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 5.54);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s16-lf_pillars"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+  </style>
+  <div id="root" data-composition-id="s24-lf_chips" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div style="position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 35%, #16285a 0%, #050914 70%)"></div>
+    <div id="s24-lf_chips-glow" style="position:absolute;left:460px;top:-200px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(108,171,221,.22) 0%, rgba(0,0,0,0) 62%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,0) 3px) 0 0/44px 44px"></div>
+    <div id="s24-lf_chips-cam" style="position:absolute;inset:0;transform-origin:960px 480px"><div style="position:absolute;left:0;right:0;top:375px;text-align:center;font:800 40px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.75)">THE REAL MONEY: HOSPITALITY</div><div style="position:absolute;left:0;right:0;top:475px;text-align:center"><span id="s24-lf_chips-h0" style="display:inline-block;margin:0 14px;padding:14px 34px;border-radius:18px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.25);font:900 46px Montserrat;color:#fff;white-space:nowrap">BOXES</span><span id="s24-lf_chips-h1" style="display:inline-block;margin:0 14px;padding:14px 34px;border-radius:18px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.25);font:900 46px Montserrat;color:#fff;white-space:nowrap">LOUNGES</span><span id="s24-lf_chips-h2" style="display:inline-block;margin:0 14px;padding:14px 34px;border-radius:18px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.25);font:900 46px Montserrat;color:#fff;white-space:nowrap">PREMIUM SEATS</span></div></div>
+    <div style="position:absolute;left:70px;top:50px;padding:8px 20px;border-radius:10px;border:2px solid #e8b25a;font:800 26px Montserrat;letter-spacing:.16em;color:#e8b25a">CHAPTER 3 · MATCHDAY</div>
+    <div style="position:absolute;right:70px;top:54px;font:900 24px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.5)">DOOLIAN DOLLARS · FOOTBALL MONEY</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s24-lf_chips-cam", {scale: 1}, {scale: 1.04, duration: 7.62, ease: "none"}, 0);
+      tl.fromTo("#s24-lf_chips-glow", {x: -80}, {x: 80, duration: 7.32, ease: "none"}, 0);
+      tl.set("#s24-lf_chips-h0", {opacity: 0}, 0);tl.fromTo("#s24-lf_chips-h0", {opacity: 0, scale: 0.6, y: 30}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 4.14);tl.set("#s24-lf_chips-h1", {opacity: 0}, 0);tl.fromTo("#s24-lf_chips-h1", {opacity: 0, scale: 0.6, y: 30}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 5.02);tl.set("#s24-lf_chips-h2", {opacity: 0}, 0);tl.fromTo("#s24-lf_chips-h2", {opacity: 0, scale: 0.6, y: 30}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 5.94);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s24-lf_chips"] = tl;
+    })();
+  </script>
+</template>

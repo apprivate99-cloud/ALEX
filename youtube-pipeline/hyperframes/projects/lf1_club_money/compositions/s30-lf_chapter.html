@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #f4f7ff; }
+  </style>
+  <div id="root" data-composition-id="s30-lf_chapter" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div style="position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 35%, #16285a 0%, #050914 70%)"></div>
+    <div id="s30-lf_chapter-glow" style="position:absolute;left:460px;top:-200px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(108,171,221,.22) 0%, rgba(0,0,0,0) 62%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,0) 3px) 0 0/44px 44px"></div>
+    <div id="s30-lf_chapter-cam" style="position:absolute;inset:0;transform-origin:960px 480px"><div id="s30-lf_chapter-c" style="position:absolute;left:0;right:0;top:340px;text-align:center"><div style="display:inline-block;padding:10px 30px;border-radius:14px;background:#e8b25a;font:900 44px Montserrat;letter-spacing:.24em;color:#1a1208">CHAPTER 4</div><div style="margin-top:30px;font:900 130px Montserrat;letter-spacing:.02em;color:#fff;white-space:nowrap;text-shadow:0 12px 50px rgba(0,0,0,.6)">PLAYER TRADING</div></div></div>
+    
+    <div style="position:absolute;right:70px;top:54px;font:900 24px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.5)">DOOLIAN DOLLARS · FOOTBALL MONEY</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s30-lf_chapter-cam", {scale: 1}, {scale: 1.04, duration: 4.50, ease: "none"}, 0);
+      tl.fromTo("#s30-lf_chapter-glow", {x: -80}, {x: 80, duration: 4.20, ease: "none"}, 0);
+      tl.set("#s30-lf_chapter-c", {opacity: 0}, 0);tl.fromTo("#s30-lf_chapter-c", {opacity: 0, x: -160}, {opacity: 1, x: 0, duration: .5, ease: "expo.out"}, 0.15);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s30-lf_chapter"] = tl;
+    })();
+  </script>
+</template>
