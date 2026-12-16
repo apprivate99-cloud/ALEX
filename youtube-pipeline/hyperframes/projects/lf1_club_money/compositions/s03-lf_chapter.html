@@ -13,8 +13,8 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s03-lf_chapter-cam", {scale: 1}, {scale: 1.04, duration: 3.46, ease: "none"}, 0);
-      tl.fromTo("#s03-lf_chapter-glow", {x: -80}, {x: 80, duration: 3.16, ease: "none"}, 0);
+      tl.fromTo("#s03-lf_chapter-cam", {scale: 1}, {scale: 1.04, duration: 3.30, ease: "none"}, 0);
+      tl.fromTo("#s03-lf_chapter-glow", {x: -80}, {x: 80, duration: 3.00, ease: "none"}, 0);
       tl.set("#s03-lf_chapter-c", {opacity: 0}, 0);tl.fromTo("#s03-lf_chapter-c", {opacity: 0, x: -160}, {opacity: 1, x: 0, duration: .5, ease: "expo.out"}, 0.15);
       window.__timelines = window.__timelines || {};
       window.__timelines["s03-lf_chapter"] = tl;

@@ -1,27 +1,27 @@
   0.00-  8.94  lf_counter  Premier League clubs make almost seven billion pounds a year. And in a single season, they still lost nearly a billion.
   8.94- 14.78  lf_title    So how does a Premier League club actually make its money? And where does it all go?
- 14.78- 23.04  lf_pillars  Every club makes money in three ways. Matchday. Commercial. And the biggest of all. TV.
- 23.04- 26.20  lf_chapter  Chapter one. The TV money.
- 26.20- 33.44  lf_stack    Half of everything Premier League clubs earn, three point four billion pounds, comes from broadcasting.
- 33.44- 47.01  lf_grid     And here's the surprising part. Most of it is shared equally. Last season, every club, from the champions to the team that finished bottom, got almost a hundred million pounds before a ball was kicked.
- 47.01- 54.73  lf_ladder   Then there's merit money. Finish first, and you get seventy five million. Finish bottom, under four.
- 54.73- 66.13  lf_tv       And every time you're picked for live TV, you get paid again. Arsenal were on live TV thirty three times. That was worth over twenty three million pounds.
- 66.13- 73.47  lf_sum      Add it all up, and when Arsenal won the league, they took home almost two hundred million pounds from the Premier League alone.
- 73.47- 78.87  lf_counter  Even Wolves, who finished bottom, got a hundred and seventeen million.
- 78.87- 86.47  lf_chapter  But TV money is shared. So how do the biggest clubs pull so far ahead? That's chapter two.
- 86.47- 96.24  lf_pillars  Commercial is everything that isn't TV or tickets. Shirt sponsors. Kit deals. Stadium names. Pre-season tours.
- 96.24-113.00  lf_bars     Just making the kit is worth a fortune. Man City's deal with Puma is reported at around a hundred million pounds a year. United get about ninety from Adidas. Arsenal, around seventy five. Liverpool, around sixty.
-113.00-128.54  lf_bars     That's why Liverpool brought in seven hundred and three million pounds. City, Arsenal and United, all close behind. The average Premier League club? About half that. Same TV money. Double the revenue.
-128.54-131.30  lf_chapter  Chapter three. Matchday.
-131.30-141.86  lf_counter  Tickets, hospitality, food and drink. For the first time, matchday money passed a billion pounds. But that's still only about fifteen percent of the total.
-141.86-150.28  lf_counter  A new stadium changes everything though. Tottenham's made them a hundred and twenty six million pounds on matchdays in one season.
-150.28-156.20  lf_chapter  Chapter four. Player trading. And this is where the accounting gets clever.
-156.20-165.40  lf_amort    Buy a player for a hundred million on a five year contract, and the cost is spread out. Only twenty million a year shows up in the accounts.
-165.40-179.16  lf_amort    So Chelsea handed out eight year contracts. Mudryk cost eighty eight million, but only about eleven million a year on paper. Then the league closed the loophole. Five years, maximum.
-179.16-188.04  lf_counter  And it still didn't save them. Chelsea lost two hundred and sixty two million pounds in a single year. A Premier League record.
-188.04-190.99  lf_chapter  Chapter five. Where it all goes.
-190.99-202.31  lf_stack    The answer is wages. Four point four billion pounds. Everything else has to fit in what's left. Sixty five pence of every pound goes on pay.
-202.31-212.31  lf_counter  Add transfers on top, and clubs lost nine hundred and forty eight million pounds. They owe three point six billion. The owners cover the gap.
-212.31-215.25  lf_chapter  Chapter six. The new rules.
-215.25-232.85  lf_meter    From this season, clubs can only spend eighty five percent of their revenue on the squad. Wages, transfers, agents. In Europe, UEFA's limit is seventy. Spend more and you're fined. Go past a hundred and fifteen percent, and you lose points.
-232.85-246.54  lf_pillars  So that's how a Premier League club makes money. TV pays the bills. Commercial deals make the giants. And wages eat almost all of it. Subscribe for more football money.
+ 14.78- 23.23  lf_pillars  Every club makes money in three ways. Matchday. Commercial. And the biggest of all. TV.
+ 23.23- 26.23  lf_chapter  Chapter one. The TV money.
+ 26.23- 33.55  lf_stack    Half of everything Premier League clubs earn, three point four billion pounds, comes from broadcasting.
+ 33.55- 47.11  lf_grid     And here's the surprising part. Most of it is shared equally. Last season, every club, from the champions to the team that finished bottom, got almost a hundred million pounds before a ball was kicked.
+ 47.11- 54.87  lf_ladder   Then there's merit money. Finish first, and you get seventy five million. Finish bottom, under four.
+ 54.87- 66.31  lf_tv       And every time you're picked for live TV, you get paid again. Arsenal were on live TV thirty three times. That was worth over twenty three million pounds.
+ 66.31- 73.61  lf_sum      Add it all up, and when Arsenal won the league, they took home almost two hundred million pounds from the Premier League alone.
+ 73.61- 79.05  lf_counter  Even Wolves, who finished bottom, got a hundred and seventeen million.
+ 79.05- 86.61  lf_chapter  But TV money is shared. So how do the biggest clubs pull so far ahead? That's chapter two.
+ 86.61- 96.38  lf_pillars  Commercial is everything that isn't TV or tickets. Shirt sponsors. Kit deals. Stadium names. Pre-season tours.
+ 96.38-113.18  lf_bars     Just making the kit is worth a fortune. Man City's deal with Puma is reported at around a hundred million pounds a year. United get about ninety from Adidas. Arsenal, around seventy five. Liverpool, around sixty.
+113.18-128.73  lf_bars     That's why Liverpool brought in seven hundred and three million pounds. City, Arsenal and United, all close behind. The average Premier League club? About half that. Same TV money. Double the revenue.
+128.73-131.45  lf_chapter  Chapter three. Matchday.
+131.45-141.93  lf_counter  Tickets, hospitality, food and drink. For the first time, matchday money passed a billion pounds. But that's still only about fifteen percent of the total.
+141.93-150.36  lf_counter  A new stadium changes everything though. Tottenham's made them a hundred and twenty six million pounds on matchdays in one season.
+150.36-156.32  lf_chapter  Chapter four. Player trading. And this is where the accounting gets clever.
+156.32-165.48  lf_amort    Buy a player for a hundred million on a five year contract, and the cost is spread out. Only twenty million a year shows up in the accounts.
+165.48-179.25  lf_amort    So Chelsea handed out eight year contracts. Mudryk cost eighty eight million, but only about eleven million a year on paper. Then the league closed the loophole. Five years, maximum.
+179.25-188.21  lf_counter  And it still didn't save them. Chelsea lost two hundred and sixty two million pounds in a single year. A Premier League record.
+188.21-191.07  lf_chapter  Chapter five. Where it all goes.
+191.07-202.39  lf_stack    The answer is wages. Four point four billion pounds. Everything else has to fit in what's left. Sixty five pence of every pound goes on pay.
+202.39-212.39  lf_counter  Add transfers on top, and clubs lost nine hundred and forty eight million pounds. They owe three point six billion. The owners cover the gap.
+212.39-215.34  lf_chapter  Chapter six. The new rules.
+215.34-232.94  lf_meter    From this season, clubs can only spend eighty five percent of their revenue on the squad. Wages, transfers, agents. In Europe, UEFA's limit is seventy. Spend more and you're fined. Go past a hundred and fifteen percent, and you lose points.
+232.94-246.62  lf_pillars  So that's how a Premier League club makes money. TV pays the bills. Commercial deals make the giants. And wages eat almost all of it. Subscribe for more football money.

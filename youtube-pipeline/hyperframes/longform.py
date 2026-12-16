@@ -39,15 +39,15 @@ def lf_counter(cx, b, P):
     for k, (pre, v, dec, suf, lab, col, w) in enumerate(items):
         t = T(cx, {"w": w}, "w", .2 + k)
         x = 160 + k * colw
-        out.append(f'<div id="{P(f"c{k}")}" style="position:absolute;left:{x}px;width:{colw}px;top:{b.get("y", 300)}px;text-align:center">'
-                   f'<div id="{P(f"n{k}")}" style="font:900 {b.get("size", 190)}px Montserrat;letter-spacing:.01em;line-height:1;color:{col};white-space:nowrap;'
+        out.append(f'<div id="{P(f"c{k}")}" style="position:absolute;left:{x}px;width:{colw}px;top:{b.get("y", 350)}px;text-align:center">'
+                   f'<div id="{P(f"n{k}")}" style="font:900 {b.get("size", 190 if n == 1 else 150)}px Montserrat;letter-spacing:.01em;line-height:1;color:{col};white-space:nowrap;'
                    f'text-shadow:0 12px 50px rgba(0,0,0,.6)">{pre}0{suf}</div>'
                    f'<div style="margin-top:22px;display:inline-block;padding:8px 26px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);'
                    f'font:900 40px Montserrat;letter-spacing:.14em;color:#fff">{lab}</div></div>')
         js.append(_pop(f"#{P(f'c{k}')}", t, 1.15) + _num_js(P, f"n{k}", 0, v, t, 1.1, pre, suf, dec))
         cues.append((t, "riser" if k == 0 else "boom"))
     if b.get("tag"):
-        out.append(f'<div style="position:absolute;left:0;right:0;top:{b.get("y", 300) - 90}px;text-align:center;font:800 32px Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.6)">{b["tag"]}</div>')
+        out.append(f'<div style="position:absolute;left:0;right:0;top:{b.get("y", 350) - 90}px;text-align:center;font:800 32px Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.6)">{b["tag"]}</div>')
     return "".join(out), "".join(js), cues
 
 
@@ -113,16 +113,16 @@ def lf_chapter(cx, b, P):
 
 def lf_stack(cx, b, P):
     """A total bar split into segments that grow in order. segs=[(label, value_text, frac, colour, word)]; hl index fades the others."""
-    out = [f'<div style="position:absolute;left:0;right:0;top:220px;text-align:center;font:800 40px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.75)">{b.get("top", "")}</div>'
-           f'<div style="position:absolute;left:160px;right:160px;top:330px;height:170px;border-radius:24px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.2)"></div>']
+    out = [f'<div style="position:absolute;left:0;right:0;top:280px;text-align:center;font:800 40px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.75)">{b.get("top", "")}</div>'
+           f'<div style="position:absolute;left:160px;right:160px;top:390px;height:170px;border-radius:24px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.2)"></div>']
     js, cues, x = [], [], 160
     for k, (lab, val, frac, col, w) in enumerate(b["segs"]):
         wd = 1600 * frac
         t = T(cx, {"w": w}, "w", .3 + k * .5)
         sid = P(f"s{k}")
-        out.append(f'<div id="{sid}" style="position:absolute;left:{x:.0f}px;top:330px;width:{wd:.0f}px;height:170px;background:{col};transform-origin:0 50%;'
+        out.append(f'<div id="{sid}" style="position:absolute;left:{x:.0f}px;top:390px;width:{wd:.0f}px;height:170px;background:{col};transform-origin:0 50%;'
                    f'border-radius:{"24px 0 0 24px" if k == 0 else ("0 24px 24px 0" if k == len(b["segs"]) - 1 else "0")}"></div>'
-                   f'<div id="{sid}l" style="position:absolute;left:{x:.0f}px;width:{wd:.0f}px;top:540px;text-align:center">'
+                   f'<div id="{sid}l" style="position:absolute;left:{x:.0f}px;width:{wd:.0f}px;top:600px;text-align:center">'
                    f'<div style="font:900 72px Montserrat;color:{col};white-space:nowrap">{val}</div>'
                    f'<div style="font:800 34px Montserrat;letter-spacing:.14em;color:#fff;white-space:nowrap">{lab}</div></div>')
         js.append(f'tl.fromTo("#{sid}", {{scaleX: 0}}, {{scaleX: 1, duration: .5, ease: "expo.out"}}, {t:.2f});' + _pop(f"#{sid}l", t + .2, 1.2))
@@ -179,22 +179,53 @@ def lf_ladder(cx, b, P):
     return "".join(out), "".join(js), cues
 
 
+def _tv_counters(cx, b, P):
+    """Tactics-board counters drifting around the TV pitch: home side (team colour) vs away, plus a ball passed between home counters."""
+    import random
+    rnd = random.Random(11)
+    home, away = b.get("home", ("#ef0107", "#ffffff")), b.get("away", ("#1c2c5b", "#6cabdd"))
+    seg, n = 1.6, int(cx.dur / 1.6) + 1
+    W_, H_ = 760, 480
+    out, js, paths = [], [], []
+    base = [(150, 120), (150, 360), (300, 240), (420, 110), (420, 370), (560, 240)]
+    for side, (fill, ring) in enumerate((home, away)):
+        for k, (bx, by) in enumerate(base):
+            bx = bx if side == 0 else W_ - bx + rnd.randint(-30, 30)
+            pts = [(min(max(bx + rnd.randint(-90, 90), 40), W_ - 40), min(max(by + rnd.randint(-70, 70), 100), H_ - 40)) for _ in range(n + 1)]
+            cid = P(f"tc{side}{k}")
+            out.append(f'<div id="{cid}" style="position:absolute;left:{pts[0][0] - 18}px;top:{pts[0][1] - 18}px;width:36px;height:36px;border-radius:50%;'
+                       f'background:{fill};border:5px solid {ring};box-sizing:border-box;box-shadow:0 4px 10px rgba(0,0,0,.5)"></div>')
+            for i in range(1, n + 1):
+                js.append(f'tl.to("#{cid}", {{x: {pts[i][0] - pts[0][0]}, y: {pts[i][1] - pts[0][1]}, duration: {seg}, ease: "sine.inOut"}}, {(i - 1) * seg:.2f});')
+            if side == 0: paths.append(pts)
+    # ball: hops to a different home counter at the end of each segment
+    who = [rnd.randrange(len(paths)) for _ in range(n + 1)]
+    b0 = paths[who[0]][0]
+    out.append(f'<div id="{P("tball")}" style="position:absolute;left:{b0[0] + 10}px;top:{b0[1] + 6}px;width:18px;height:18px;border-radius:50%;background:#fff;'
+               f'box-shadow:0 0 0 3px #111,0 3px 8px rgba(0,0,0,.5)"></div>')
+    for i in range(1, n + 1):
+        q = paths[who[i]][i]
+        js.append(f'tl.to("#{P("tball")}", {{x: {q[0] - b0[0]}, y: {q[1] - b0[1]}, duration: {seg * .45:.2f}, ease: "power2.out"}}, {(i - 1) * seg + seg * .55:.2f});')
+    return "".join(out), "".join(js)
+
+
 def lf_tv(cx, b, P):
     """A TV screen; a live-match counter ticks to n and the fee total counts up."""
     tg = T(cx, b, "w_go", .3)
     tf = T(cx, b, "w_fee", tg + 1.5)
+    counters_html, cjs = _tv_counters(cx, b, P)
     tv = (f'<div style="position:absolute;left:220px;top:190px;width:760px;height:480px;border-radius:30px;background:#0b1020;border:18px solid #2a3142;box-shadow:0 30px 80px rgba(0,0,0,.6);'
           f'overflow:hidden"><div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#2f6b3a 0 90px,#2a6234 90px 180px)"></div>'
           f'<div style="position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:rgba(255,255,255,.7)"></div>'
           f'<div style="position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid rgba(255,255,255,.7)"></div>'
-          f'<div style="position:absolute;left:24px;top:22px;padding:6px 16px;border-radius:8px;background:{RED};font:900 30px Montserrat;color:#fff;letter-spacing:.1em">● LIVE</div></div>'
+          + counters_html + f'<div style="position:absolute;left:24px;top:22px;padding:6px 16px;border-radius:8px;background:{RED};font:900 30px Montserrat;color:#fff;letter-spacing:.1em">● LIVE</div></div>'
           f'<div style="position:absolute;left:560px;top:700px;width:80px;height:40px;background:#2a3142"></div>')
     right = (f'<div style="position:absolute;left:1080px;top:230px;width:680px">'
              f'<div style="font:800 36px Montserrat;letter-spacing:.18em;color:rgba(255,255,255,.75)">{b.get("lab1", "LIVE UK TV GAMES")}</div>'
              f'<div id="{P("m")}" style="font:900 170px Montserrat;line-height:1;color:#fff">0</div>'
              f'<div id="{P("fb")}" style="margin-top:40px"><div style="font:800 36px Montserrat;letter-spacing:.18em;color:rgba(255,255,255,.75)">{b.get("lab2", "FACILITY FEES")}</div>'
              f'<div id="{P("f")}" style="font:900 130px Montserrat;line-height:1.05;color:{GOLD};white-space:nowrap">£0M</div></div></div>')
-    js = (_num_js(P, "m", 0, b["matches"], tg, 1.4) + _pop(f"#{P('fb')}", tf, 1.2) + _num_js(P, "f", 0, b["fee"], tf, 1.0, "£", "M", 1))
+    js = (cjs + _num_js(P, "m", 0, b["matches"], tg, 1.4) + _pop(f"#{P('fb')}", tf, 1.2) + _num_js(P, "f", 0, b["fee"], tf, 1.0, "£", "M", 1))
     return tv + right, js, [(tg, "riser"), (tf, "coin")]
 
 
@@ -204,14 +235,14 @@ def lf_sum(cx, b, P):
     for k, (lab, v, col, w) in enumerate(b["parts"]):
         t = T(cx, {"w": w}, "w", .3 + k * .5)
         rid = P(f"p{k}")
-        out.append(f'<div id="{rid}" style="position:absolute;left:360px;width:1200px;top:{170 + k * 120}px;display:flex;justify-content:space-between;align-items:center;'
+        out.append(f'<div id="{rid}" style="position:absolute;left:360px;width:1200px;top:{220 + k * 120}px;display:flex;justify-content:space-between;align-items:center;'
                    f'font:900 58px Montserrat;color:#fff;white-space:nowrap"><span style="font-size:42px;letter-spacing:.1em;color:rgba(255,255,255,.8)">{"+ " if k else ""}{lab}</span>'
                    f'<span style="color:{col}">£{v}M</span></div>')
         js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.fromTo("#{rid}", {{opacity: 0, x: 60}}, {{opacity: 1, x: 0, duration: .3, ease: "expo.out"}}, {t:.2f});')
         cues.append((t, "pop"))
     n = len(b["parts"])
     tt = T(cx, b, "w_total", cx.dur * .7)
-    y = 170 + n * 120
+    y = 220 + n * 120
     out.append(f'<div id="{P("ln")}" style="position:absolute;left:360px;width:1200px;top:{y}px;height:6px;border-radius:3px;background:rgba(255,255,255,.6);transform-origin:0 50%"></div>'
                f'<div id="{P("tb")}" style="position:absolute;left:360px;width:1200px;top:{y + 30}px;display:flex;justify-content:space-between;align-items:center;white-space:nowrap">'
                f'<span style="font:900 52px Montserrat;letter-spacing:.1em;color:#fff">{b.get("total_label", "TOTAL")}</span>'
@@ -227,11 +258,14 @@ def lf_bars(cx, b, P):
     rows = b["rows"]
     vmax = max(r[1] for r in rows)
     clubs = {c[0]: c for c in CLUBS}
-    out = [f'<div style="position:absolute;left:0;right:0;top:150px;text-align:center;font:800 38px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.75)">{b.get("title", "")}</div>']
+    gap, lw = b.get("gap", 108), b.get("lab_w", 330)
+    total = len(rows) * gap + (90 if b.get("note") else 0)
+    y0 = max(235, 510 - total // 2)
+    gx = (W - (lw + 30 + 820 + 260)) // 2
+    out = [f'<div style="position:absolute;left:0;right:0;top:{y0 - 85}px;text-align:center;font:800 38px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.75)">{b.get("title", "")}</div>']
     js, cues = [], []
-    gap = b.get("gap", 108)
     for k, (lab, v, txt, col, w) in enumerate(rows):
-        y = 235 + k * gap
+        y = y0 + k * gap
         t = T(cx, {"w": w}, "w", .3 + k * .35) if w else .3 + k * .35
         rid = P(f"b{k}")
         wd = 820 * v / vmax
@@ -243,16 +277,16 @@ def lf_bars(cx, b, P):
                     f'<div style="width:84px;height:84px;position:relative"><div style="position:absolute;left:-33px;top:-33px;transform:scale(.56)">{tile(*c)}</div></div></div>')
         else:
             head = f'<div style="text-align:right;font:900 36px Montserrat;letter-spacing:.06em;color:#fff;white-space:nowrap">{lab}</div>'
-        out.append(f'<div id="{rid}" style="position:absolute;left:120px;top:{y}px;width:1680px;height:88px">'
-                   f'<div style="position:absolute;left:0;width:470px;top:0;height:88px;display:flex;align-items:center;justify-content:flex-end">{head}</div>'
-                   f'<div id="{rid}f" style="position:absolute;left:500px;top:8px;width:{wd:.0f}px;height:72px;border-radius:0 14px 14px 0;background:{col};transform-origin:0 50%"></div>'
-                   f'<div id="{rid}v" style="position:absolute;left:{500 + wd + 22:.0f}px;top:0;height:88px;display:flex;align-items:center;font:900 52px Montserrat;color:#fff;white-space:nowrap">{txt}</div></div>')
+        out.append(f'<div id="{rid}" style="position:absolute;left:{gx}px;top:{y}px;width:{lw + 1110}px;height:88px">'
+                   f'<div style="position:absolute;left:0;width:{lw}px;top:0;height:88px;display:flex;align-items:center;justify-content:flex-end">{head}</div>'
+                   f'<div id="{rid}f" style="position:absolute;left:{lw + 30}px;top:8px;width:{wd:.0f}px;height:72px;border-radius:0 14px 14px 0;background:{col};transform-origin:0 50%"></div>'
+                   f'<div id="{rid}v" style="position:absolute;left:{lw + 30 + wd + 22:.0f}px;top:0;height:88px;display:flex;align-items:center;font:900 52px Montserrat;color:#fff;white-space:nowrap">{txt}</div></div>')
         js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.to("#{rid}", {{opacity: 1, duration: .2}}, {t:.2f});'
                   f'tl.fromTo("#{rid}f", {{scaleX: 0}}, {{scaleX: 1, duration: .6, ease: "expo.out"}}, {t:.2f});' + _pop(f"#{rid}v", t + .35, 1.3))
         cues.append((t, "pop"))
     if b.get("note"):
         tn = T(cx, b, "w_note", cx.dur * .75)
-        out.append(f'<div id="{P("nt")}" style="position:absolute;left:0;right:0;top:{235 + len(rows) * gap + 10}px;text-align:center"><span style="display:inline-block;padding:10px 32px;'
+        out.append(f'<div id="{P("nt")}" style="position:absolute;left:0;right:0;top:{y0 + len(rows) * gap + 10}px;text-align:center"><span style="display:inline-block;padding:10px 32px;'
                    f'border-radius:14px;background:{b.get("note_col", GOLD)};font:900 46px Montserrat;color:#1a1208;white-space:nowrap">{b["note"]}</span></div>')
         js.append(_pop(f"#{P('nt')}", tn, 1.4) + shake(cx, tn + .05, 8)); cues.append((tn, "boom"))
     return "".join(out), "".join(js), cues
@@ -291,9 +325,9 @@ def lf_amort(cx, b, P):
 def lf_meter(cx, b, P):
     """Squad-cost-ratio style meter (0..vmax %). marks=[(pct, label, colour, above)], fills=[(pct, colour, word)]."""
     vmax = b.get("vmax", 130)
-    L, Wd, top = 160, 1600, 470
+    L, Wd, top = 160, 1600, 520
     X = lambda v: L + Wd * v / vmax
-    out = [f'<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><div style="font:900 86px Montserrat;color:#fff;white-space:nowrap">{b["title"]}</div>'
+    out = [f'<div style="position:absolute;left:0;right:0;top:200px;text-align:center"><div style="font:900 86px Montserrat;color:#fff;white-space:nowrap">{b["title"]}</div>'
            f'<div style="margin-top:8px;font:800 34px Montserrat;letter-spacing:.16em;color:rgba(255,255,255,.7);white-space:nowrap">{b.get("sub", "")}</div></div>'
            f'<div style="position:absolute;left:{L}px;top:{top}px;width:{Wd}px;height:110px;border-radius:20px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.25)"></div>'
            f'<div id="{P("fl")}" style="position:absolute;left:{L}px;top:{top}px;width:{Wd}px;height:110px;border-radius:20px;background:{GREEN};transform-origin:0 50%"></div>'
