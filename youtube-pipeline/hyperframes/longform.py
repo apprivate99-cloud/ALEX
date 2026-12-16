@@ -46,6 +46,8 @@ def lf_counter(cx, b, P):
                    f'font:900 40px Montserrat;letter-spacing:.14em;color:#fff">{lab}</div></div>')
         js.append(_pop(f"#{P(f'c{k}')}", t, 1.15) + _num_js(P, f"n{k}", 0, v, t, 1.1, pre, suf, dec))
         cues.append((t, "riser" if k == 0 else "boom"))
+        if n == 2 and k == 1:  # first figure starts centred, slides left to make room for the second
+            js.append(f'tl.set("#{P("c0")}", {{x: {colw // 2}}}, 0);tl.to("#{P("c0")}", {{x: 0, duration: .35, ease: "power3.inOut"}}, {t - .3:.2f});')
     if b.get("tag"):
         out.append(f'<div style="position:absolute;left:0;right:0;top:{b.get("y", 350) - 90}px;text-align:center;font:800 32px Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.6)">{b["tag"]}</div>')
     return "".join(out), "".join(js), cues

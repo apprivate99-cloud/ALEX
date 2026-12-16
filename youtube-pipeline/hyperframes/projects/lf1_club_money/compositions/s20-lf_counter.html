@@ -13,9 +13,9 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s20-lf_counter-cam", {scale: 1}, {scale: 1.04, duration: 9.26, ease: "none"}, 0);
-      tl.fromTo("#s20-lf_counter-glow", {x: -80}, {x: 80, duration: 8.96, ease: "none"}, 0);
-      tl.set("#s20-lf_counter-c0", {opacity: 0}, 0);tl.fromTo("#s20-lf_counter-c0", {opacity: 0, scale: 1.15, y: 0}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 3.18);(function(){ const o = {v: 0}, el = document.querySelector("#s20-lf_counter-n0"); tl.fromTo(o, {v: 0}, {v: 262.4, duration: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = "-£" + o.v.toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "M"; } }, 3.18); })();
+      tl.fromTo("#s20-lf_counter-cam", {scale: 1}, {scale: 1.04, duration: 7.97, ease: "none"}, 0);
+      tl.fromTo("#s20-lf_counter-glow", {x: -80}, {x: 80, duration: 7.67, ease: "none"}, 0);
+      tl.set("#s20-lf_counter-c0", {opacity: 0}, 0);tl.fromTo("#s20-lf_counter-c0", {opacity: 0, scale: 1.15, y: 0}, {opacity: 1, scale: 1, y: 0, duration: .32, ease: "back.out(2)"}, 2.30);(function(){ const o = {v: 0}, el = document.querySelector("#s20-lf_counter-n0"); tl.fromTo(o, {v: 0}, {v: 262.4, duration: 1.1, ease: "power2.out", onUpdate: () => { el.textContent = "-£" + o.v.toLocaleString("en-GB", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "M"; } }, 2.30); })();
       window.__timelines = window.__timelines || {};
       window.__timelines["s20-lf_counter"] = tl;
     })();
