@@ -18,8 +18,8 @@ STORY = dict(
     beats=[
         dict(scene="art", cut=None, art="pc_era", hook="What if Kane<br>played in 1888?", brand_t=99, no_pill=True,
              say="What if Harry Kane played when the Football League began?"),
-        dict(scene="art", art="pc_era", no_pill=True, r_amt="£4", w_r="four", l_amt="£400,000", w_l="today", amt_size=80,
-             heads=[("The best paid", "the", None)], head_size=62,
+        dict(scene="art", art="pc_paypacket", label="THE PAY", no_pill=True, old=("1888 · BEST PAID", "£4"), new=("2026 · KANE", "£400,000"),
+             w_old="four", w_new="today",
              say="In eighteen eighty eight, the best players got about four pounds a week. Today, Kane is paid around four hundred thousand."),
         dict(scene="art", art="pc_stopwatch", label="IN TODAY'S MONEY", amount="£700", w_amt="seven", secs=17 * 60, w_go="kane", no_pill=True,
              heads=[("Kane earns that in…", "kane", None)], head_size=60,
