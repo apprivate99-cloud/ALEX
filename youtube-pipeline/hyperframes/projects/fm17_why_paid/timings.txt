@@ -1,9 +1,9 @@
   0.00-  3.34  art        Footballers aren't overpaid. Here's the maths.
-  3.34-  9.90  art        Last season, the twenty richest clubs in the world made twelve point four billion euros. A record.
-  9.90- 18.42  art        Sponsors and commercial deals brought in five point three billion. TV, four point seven. Tickets, just two point four.
- 18.42- 24.26  art        And who is all that money paying to watch? Not the chairman. The players.
- 24.26- 30.10  art        So when Real Madrid make one point one six billion euros, the players want their share.
- 30.10- 34.38  art        In the Premier League, sixty five pence of every pound goes on wages.
- 34.38- 41.86  art        And there are only a few hundred players good enough. Every top club wants the same ones. So the price goes up.
- 41.86- 51.06  art        But here's the crazy part. Even with all that money, Premier League clubs still lost nine hundred and forty eight million pounds last season.
- 51.06- 56.06  art        So are footballers overpaid? Or are the clubs just bad with money?
+  3.34-  8.62  art        Last season, the twenty richest clubs made a record twelve point four billion euros.
+  8.62- 20.02  art        Number five, Liverpool, eight hundred and thirty six million. Number four, PSG, eight hundred and thirty seven million. Number three, Bayern, eight hundred and sixty one million.
+ 20.02- 29.14  art        Number two, Barcelona, nine hundred and seventy five million. And number one, Real Madrid. One point one six billion euros.
+ 29.14- 32.90  art        And who are fans paying to watch? The players.
+ 32.90- 37.62  art        That's why sixty five pence of every pound in the Premier League goes on wages.
+ 37.62- 42.26  art        Only a few hundred players are good enough, and every club wants them.
+ 42.26- 47.82  art        But even then, Premier League clubs lost nine hundred and forty eight million pounds last season.
+ 47.82- 52.68  art        So are footballers overpaid? Or are clubs just bad with money?

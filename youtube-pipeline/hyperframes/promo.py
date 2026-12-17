@@ -97,7 +97,7 @@ def art_pr_rows(cx, b, P):
     th = min(150, pitch - 26)
     room = 1290 - 520 - (110 if b.get("note") else 0)
     y0 = 520 + max(0, (room - n * pitch) // 2)
-    vmax = max((r[3] or 0) for r in rows) or 1
+    vmax = b.get("vmax") or max((r[3] or 0) for r in rows) or 1
     for i, (club, lab, vt, vn, col, w) in enumerate(rows):
         t = T(cx, {"w": w}, "w", .4 + i * .6)
         rid = P(f"r{i}")
