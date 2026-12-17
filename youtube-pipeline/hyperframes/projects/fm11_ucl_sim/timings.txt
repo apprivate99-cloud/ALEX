@@ -1,0 +1,10 @@
+  0.00-  4.30  art        We put every Champions League winner since nineteen ninety two into one tournament.
+  4.30- 10.64  art        Thirty four teams, rated on how good they really were. Then we simulated every single game.
+ 10.64- 17.50  art        Mourinho's Porto knocked out Chelsea twenty twelve, then the Real Madrid Galacticos on penalties.
+ 17.50- 23.39  art        The favourites, Barcelona twenty eleven, went out in the first round to Real Madrid.
+ 23.39- 33.91  art        Last sixteen. Fergie's two United sides met, and two thousand and eight won in extra time. Liverpool knocked out the holders, PSG.
+ 33.91- 43.83  art        Quarter finals. United beat Liverpool. Bayern twenty thirteen beat Bayern twenty twenty. City and PSG went through.
+ 43.83- 50.91  art        Semi finals. United beat PSG in extra time. City smashed Bayern, three nil.
+ 50.91- 57.19  art        Which means a Manchester derby final. Comment who you think wins, before we show you.
+ 57.19- 64.43  art        It was a classic. Seven goals. And Manchester City twenty twenty three win it, four three.
+ 64.43- 74.16  art        But over ten thousand simulations, Barcelona twenty eleven won it most. So who's the greatest Champions League winner since nineteen ninety two?
