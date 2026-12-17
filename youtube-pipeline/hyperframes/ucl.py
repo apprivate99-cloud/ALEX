@@ -42,7 +42,7 @@ def tile(key, year, w, h, big=False):
     name, bg, band, col = TEAM[key]
     bh = max(8, int(h * .12))
     ns = int(min(h * (.3 if big else .27), (w - 26) / (max(len(name), 4) * .8)))
-    ys = int(h * (.36 if big else .34))
+    ys = int(min(h * (.36 if big else .34), (w - 26) / (max(len(str(year)), 4) * .8)))
     return (f'<div style="position:relative;width:{w}px;height:{h}px;border-radius:{max(12, h // 7)}px;background:{bg};overflow:hidden;'
             f'border:3px solid rgba(255,255,255,.35);box-shadow:0 10px 26px rgba(0,0,0,.5)">'
             f'<div style="position:absolute;left:0;right:0;bottom:0;height:{bh}px;background:{band}"></div>'

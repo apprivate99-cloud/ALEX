@@ -40,12 +40,12 @@ def art_ml_rank(cx, b, P):
     col = b.get("col", GOLD)
     badge = (f'<div id="{P("bd")}" style="position:absolute;left:0;right:0;top:400px;text-align:center"><span style="display:inline-block;padding:4px 40px;border-radius:30px;'
              f'background:{col};font:900 110px Montserrat;line-height:1.1;color:#1a1208">#{b["rank"]}</span></div>')
-    club = f'<div id="{P("cl")}" style="position:absolute;left:250px;top:580px">{tile(b["club"], b.get("season", "2024/25"), 580, 300, True)}</div>'
+    club = f'<div id="{P("cl")}" style="position:absolute;left:250px;top:580px">{tile(b["club"], b.get("season", "MONEY LEAGUE 2026"), 580, 300, True)}</div>'
     dec = 1 if b["value"] % 1 else 0
     num = (f'<div id="{P("nb")}" style="position:absolute;left:0;right:0;top:930px;text-align:center">'
            f'<div id="{P("n")}" style="display:inline-block;padding:4px 36px;border-radius:26px;background:rgba(5,7,13,.8);border:4px solid {col};'
            f'font:900 130px Montserrat;line-height:1.1;color:{col};white-space:nowrap">€0M</div></div>')
-    fact = (f'<div id="{P("fc")}" style="position:absolute;left:30px;right:30px;top:{1130 if b.get("stamp") else 1150}px;text-align:center"><span style="display:inline-block;padding:10px 28px;'
+    fact = (f'<div id="{P("fc")}" style="position:absolute;left:30px;right:30px;top:{1108 if b.get("stamp") else 1150}px;text-align:center"><span style="display:inline-block;padding:10px 28px;'
             f'border-radius:18px;background:#fff;font:900 {b.get("fact_size", 40)}px Montserrat;color:#0b0d12;white-space:nowrap">{b["fact"]}</span></div>')
     js = (f'tl.set("#{P("bd")}", {{opacity: 0}}, 0);tl.fromTo("#{P("bd")}", {{opacity: 0, scale: 2}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tr:.2f});'
           f'tl.set("#{P("cl")}", {{opacity: 0}}, 0);tl.fromTo("#{P("cl")}", {{opacity: 0, x: 400}}, {{opacity: 1, x: 0, duration: .4, ease: "expo.out"}}, {tr + .2:.2f});'
@@ -58,7 +58,7 @@ def art_ml_rank(cx, b, P):
         js += (f'tl.to("#{P("cl")}", {{filter: "grayscale(1)", opacity: .5, duration: .3}}, {tf:.2f});'
                f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 2}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {ts:.2f});'
                + shake(cx, ts + .1, 14))
-        club += (f'<div id="{P("st")}" style="position:absolute;left:0;right:0;top:1232px;text-align:center"><span style="display:inline-block;padding:4px 26px;'
+        club += (f'<div id="{P("st")}" style="position:absolute;left:0;right:0;top:1200px;text-align:center"><span style="display:inline-block;padding:4px 26px;'
                  f'border:6px solid {RED};border-radius:16px;background:rgba(10,0,0,.8);font:900 46px Montserrat;color:{RED};white-space:nowrap">{txt}</span></div>')
         cues.append((ts, "stamp"))
     return _scene2(cx, b, P, skyline(P), badge + club + num + fact, js, cues)

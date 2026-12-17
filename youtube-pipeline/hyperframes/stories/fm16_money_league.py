@@ -5,7 +5,7 @@
 (highest-earning English club for the first time in Money League history). Man Utd 8th (EUR 793.1m) - lowest ever.
 Sources: realmadrid.com (Deloitte summary), Sky Sports, GOAL, Al Jazeera (Jan 2026)."""
 GOLD = "#e8b25a"
-LBL = "RICHEST CLUBS IN THE WORLD · 2024/25"
+LBL = "DELOITTE MONEY LEAGUE 2026"
 STORY = dict(
     series="FOOTBALL MONEY #16",
     title="The 5 richest football clubs in the world",
