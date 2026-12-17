@@ -1,10 +1,10 @@
-  0.00-  3.06  art        What if every Champions League winner played each other?
-  3.06- 11.62  art        Every winner since nineteen ninety three. Thirty four teams. One knockout. We simulated every single game.
- 11.62- 19.82  art        And the chaos started early. Mourinho's Porto knocked out Chelsea, then Zidane's Galacticos on penalties.
- 19.82- 28.65  art        Then the biggest shock. Messi's Barcelona, the favourites, out in round one. Ronaldo's Real Madrid beat them two nil.
- 28.65- 40.17  art        Last sixteen. Fergie versus Fergie. His two thousand and eight side beat his treble winners in extra time. And Liverpool knocked out the holders, PSG.
- 40.17- 49.05  art        Quarter finals. Ronaldo's United beat Salah's Liverpool. Bayern beat Bayern. And Haaland's City cruised through.
- 49.05- 56.61  art        Semi finals. United needed extra time to beat PSG. City destroyed Bayern, three nil.
- 56.61- 64.73  art        So it's a Manchester derby final. Ronaldo against Haaland. Comment who you think wins, right now.
- 64.73- 71.93  art        And it was madness. United equalised three times, but City twenty twenty three win it, four three.
- 71.93- 82.93  art        But here's the twist. We ran it ten thousand times, and City weren't the most likely winners. Messi's Barcelona were. So who would really win?
+  0.00-  2.98  art        What if every Champions League winner played each other?
+  2.98- 11.26  art        Every winner since nineteen ninety three. Thirty four teams. One knockout. We simulated every single game.
+ 11.26- 18.06  art        And the chaos started early. Mourinho's Porto knocked out Chelsea, then Zidane's Galacticos on penalties.
+ 18.06- 26.14  art        Then the biggest shock. Messi's Barcelona, the favourites, out in round one. Ronaldo's Real Madrid beat them two nil.
+ 26.14- 35.64  art        Last sixteen. Fergie versus Fergie. His two thousand and eight side beat his treble winners in extra time. And Liverpool knocked out the holders, PSG.
+ 35.64- 43.40  art        Quarter finals. Ronaldo's United beat Salah's Liverpool. Bayern beat Bayern. And Haaland's City cruised through.
+ 43.40- 49.88  art        Semi finals. United needed extra time to beat PSG. City destroyed Bayern, three nil.
+ 49.88- 56.00  art        So it's a Manchester derby final. Ronaldo against Haaland. Comment who you think wins, right now.
+ 56.00- 62.84  art        And it was madness. United equalised three times, but City twenty twenty three win it, four three.
+ 62.84- 72.09  art        But here's the twist. We ran it ten thousand times, and City weren't the most likely winners. Messi's Barcelona were. So who would really win?
