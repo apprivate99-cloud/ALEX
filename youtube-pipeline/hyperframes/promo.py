@@ -216,3 +216,21 @@ def art_pr_dates(cx, b, P):
         js.append(_rise(f"#{pid}", t, 80))
         cues.append((t, "stamp"))
     return _scene2(cx, b, P, bg(P), "".join(out), "".join(js), cues)
+
+
+def art_pr_hook(cx, b, P):
+    """Frame-0 hook: a footballer under floodlights, a giant question word, a strike-through on w_strike and a chip on w_chip.
+    b: word ('OVERPAID?'), chip, w_strike, w_chip, kit=(shirt, shorts, num)."""
+    from paycheck2 import person
+    ts, tc = T(cx, b, "w_strike", .5), T(cx, b, "w_chip", cx.dur * .6)
+    shirt, shorts, num = b.get("kit", ("#c8102e", "#ffffff", "10"))
+    fig = f'<div id="{P("pp")}" style="position:absolute;left:300px;top:350px">' + person(P, 0, 0, 1.05, shirt=shirt, shorts=shorts, num=num, num_col="#fff", sid="hk") + '</div>'
+    word = (f'<div style="position:absolute;left:0;right:0;top:1000px;text-align:center"><span id="{P("w")}" style="position:relative;display:inline-block;'
+            f'font:900 {b.get("size", 124)}px Montserrat;line-height:1.1;color:{RED};text-shadow:0 10px 40px rgba(0,0,0,.7)">{b["word"]}'
+            f'<span id="{P("x")}" style="position:absolute;left:-10px;right:-10px;top:48%;height:16px;border-radius:8px;background:#fff;transform-origin:0 50%"></span></span></div>')
+    chip = (f'<div id="{P("ch")}" style="position:absolute;left:0;right:0;top:1185px;text-align:center"><span style="display:inline-block;padding:10px 36px;border-radius:20px;'
+            f'background:{GOLD};font:900 56px Montserrat;color:#1a1208;white-space:nowrap">{b["hook_chip"]}</span></div>')
+    js = (f'tl.fromTo("#{P("w")}", {{scale: 1.2}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, 0);' + shake(cx, .05, 14)
+          + f'tl.fromTo("#{P("x")}", {{scaleX: 0}}, {{scaleX: 1, duration: .25, ease: "power2.in"}}, {ts:.2f});'
+          + _slam(f"#{P('ch')}", tc, 1.3))
+    return _scene2(cx, b, P, bg(P), fig + word + chip, js, [(0.0, "boom"), (ts, "whoosh"), (tc, "stamp")])
