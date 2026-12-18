@@ -69,7 +69,7 @@ def art_ps_slip(cx, b, P):
     for i, (lab, val, col, w) in enumerate(rows):
         rid = P(f"r{i}")
         last = i == len(rows) - 1 and b.get("total_last")
-        h = 104 if last else 84
+        h = 100 if last else 78
         bgc = "background:rgba(53,224,138,.16);margin:0 -40px;padding:0 40px;" if last else ""
         paper += (f'<div id="{rid}" style="height:{h}px;overflow:hidden;{bgc}">'
                   f'<div id="{rid}i" style="height:{h}px;display:flex;justify-content:space-between;align-items:center;gap:20px;'
