@@ -234,3 +234,51 @@ def art_pr_hook(cx, b, P):
           + f'tl.fromTo("#{P("x")}", {{scaleX: 0}}, {{scaleX: 1, duration: .25, ease: "power2.in"}}, {ts:.2f});'
           + _slam(f"#{P('ch')}", tc, 1.3))
     return _scene2(cx, b, P, bg(P), fig + word + chip, js, [(0.0, "boom"), (ts, "whoosh"), (tc, "stamp")])
+
+
+def art_pr_payslip(cx, b, P):
+    """A paper payslip. Rows already revealed sit still; new rows pop on their word.
+    b: name, sub, rows=[(label, value, colour, word|None)] (None = already shown), enter (slide the paper in), note (footer), big=(text, word) chip."""
+    rows = b["rows"]
+    out, js, cues = [], [], []
+    top = 410
+    paper = (f'<div id="{P("pp")}" style="position:absolute;left:80px;width:920px;top:{top}px;border-radius:20px;background:#f7f4ec;'
+             f'box-shadow:0 30px 80px rgba(0,0,0,.6);padding:28px 40px 22px;box-sizing:border-box;color:#15171c">'
+             f'<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #15171c;padding-bottom:14px">'
+             f'<div><div style="font:900 30px Montserrat;letter-spacing:.24em;color:#6b6b6b">PAYSLIP</div>'
+             f'<div style="font:900 56px Montserrat;line-height:1.1">{b.get("name", "")}</div></div>'
+             f'<div style="font:800 30px Montserrat;color:#6b6b6b;white-space:nowrap">{b.get("sub", "")}</div></div>')
+    for i, (lab, val, col, w) in enumerate(rows):
+        rid = P(f"r{i}")
+        last = i == len(rows) - 1 and b.get("total_last")
+        paper += (f'<div id="{rid}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:{20 if last else 13}px 0;'
+                  f'border-bottom:2px dashed rgba(21,23,28,.25);{"background:rgba(53,224,138,.15);margin:0 -40px;padding-left:40px;padding-right:40px;" if last else ""}white-space:nowrap">'
+                  f'<span style="font:900 {40 if last else 36}px Montserrat">{lab}</span>'
+                  f'<span style="font:900 {62 if last else 50}px Montserrat;color:{col}">{val}</span></div>')
+        if w is not None:
+            t = T(cx, {"w": w}, "w", .3)
+            js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.fromTo("#{rid}", {{opacity: 0, x: -60}}, {{opacity: 1, x: 0, duration: .3, ease: "back.out(2)"}}, {t:.2f});'
+                      f'tl.fromTo("#{rid}", {{backgroundColor: "rgba(232,178,90,.45)"}}, {{backgroundColor: "rgba(232,178,90,0)", duration: 1.2}}, {t + .1:.2f});')
+            cues.append((t, "coin"))
+    if b.get("note"):
+        paper += f'<div style="margin-top:14px;font:800 22px Montserrat;letter-spacing:.08em;color:#8a8a8a;text-align:right">{b["note"]}</div>'
+    paper += '</div>'
+    out.append(paper)
+    if b.get("enter"):
+        js.insert(0, f'tl.fromTo("#{P("pp")}", {{y: 300, rotation: 4, opacity: 0}}, {{y: 0, rotation: -1, opacity: 1, duration: .45, ease: "expo.out"}}, 0);')
+        cues.insert(0, (0.0, "whoosh"))
+    if b.get("hero"):
+        ht, hs = b["hero"]
+        out.append(f'<div id="{P("hr")}" style="position:absolute;left:0;right:0;top:{b.get("hero_top", 730)}px;text-align:center">'
+                   f'<div style="font:900 170px Montserrat;color:{GOLD};line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.7)">{ht}</div>'
+                   f'<div style="margin-top:14px;font:900 58px Montserrat;letter-spacing:.2em;color:#fff">{hs}</div></div>')
+        js.append(_slam(f"#{P('hr')}", .05, 1.25))
+        cues.append((.05, "boom"))
+    if b.get("big"):
+        txt, w = b["big"]
+        tb = T(cx, {"w": w}, "w", cx.dur * .7)
+        out.append(f'<div id="{P("bg")}" style="position:absolute;left:0;right:0;top:{b.get("big_top", 1215)}px;text-align:center"><span style="display:inline-block;padding:10px 32px;'
+                   f'border-radius:20px;background:{GOLD};font:900 {b.get("big_size", 46)}px Montserrat;color:#1a1208;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.6)">{txt}</span></div>')
+        js.append(_slam(f"#{P('bg')}", tb, 1.3) + shake(cx, tb + .1, 12))
+        cues.append((tb, "stamp"))
+    return _scene2(cx, b, P, bg(P), "".join(out), "".join(js), cues)
