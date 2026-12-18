@@ -1,4 +1,4 @@
-  0.00-  5.42  art        This is Erling Haaland's payslip. Five hundred twenty five thousand pounds a week.
-  5.42- 35.02  art        But that's not what lands in his bank. His basic salary is around twenty seven million pounds a year. Then bonuses. Goals, wins, trophies. Around eighteen million more. Then sponsors like Nike and Breitling. Another fifteen million. That's sixty million pounds a year. But then the taxman takes almost half. So he still keeps around six hundred thousand pounds a week. More than his basic pay.
- 35.02- 47.14  art        The average UK worker earns seven hundred sixty seven pounds a week. The average Premier League player? Seventy nine thousand five hundred. Over a hundred times more.
- 47.14- 52.06  art        So do you think footballers get paid too much? Subscribe for more.
+  0.00-  4.90  art        This is Erling Haaland's payslip. Five hundred thousand pounds a week.
+  4.90- 33.52  art        But that's not what lands in his bank. His basic salary is around twenty six million pounds a year. Then bonuses and image rights. Goals, wins, trophies. Another ten million. That's thirty six million pounds. But the taxman takes sixteen point nine million. That's one point four million a month. So he keeps around three hundred sixty seven thousand pounds a week. And that's before his Nike deal.
+ 33.52- 45.68  art        The average UK worker earns seven hundred sixty seven pounds a week. The average Premier League player? Seventy nine thousand five hundred. Over a hundred times more.
+ 45.68- 50.60  art        So do you think footballers get paid too much? Subscribe for more.
