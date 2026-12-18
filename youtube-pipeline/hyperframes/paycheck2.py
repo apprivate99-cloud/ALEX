@@ -207,18 +207,29 @@ def art_pc_bars2(cx, b, P):
     (al, ad), (cl, cd) = b["a"], b["c"]
     tc = T(cx, b, "w_c", cx.dur * .4)
     base = 1180
+    bw, fs = b.get("bw", 240), b.get("cd_size", 60)
+    bh = base - b.get("bar_top", base - 1500)
     out = (f'<div style="position:absolute;left:110px;right:110px;top:{base}px;height:6px;background:rgba(255,255,255,.4)"></div>'
            f'<div id="{P("ba")}" style="position:absolute;left:200px;top:{base - 30}px;width:240px;height:30px;background:#2fae66;border-radius:10px 10px 0 0;transform-origin:50% 100%"></div>'
            f'<div style="position:absolute;left:140px;width:360px;top:{base - 100}px;text-align:center;font:900 44px Montserrat;color:#fff">{ad}</div>'
            f'<div style="position:absolute;left:140px;width:360px;top:{base + 24}px;text-align:center;font:800 30px Montserrat;letter-spacing:.06em;color:rgba(255,255,255,.75)">{al}</div>'
-           f'<div id="{P("bc")}" style="position:absolute;left:640px;top:{base - 1500}px;width:240px;height:1500px;background:{GOLD};border-radius:10px 10px 0 0;transform-origin:50% 100%"></div>'
-           f'<div id="{P("cd")}" style="position:absolute;left:580px;width:360px;top:560px;text-align:center;font:900 60px Montserrat;color:#1a1208">{cd}</div>'
+           f'<div id="{P("bc")}" style="position:absolute;left:{760 - bw // 2}px;top:{base - bh}px;width:{bw}px;height:{bh}px;background:{GOLD};border-radius:10px 10px 0 0;transform-origin:50% 100%"></div>'
+           f'<div id="{P("cd")}" style="position:absolute;left:580px;width:360px;top:560px;text-align:center;font:900 {fs}px Montserrat;color:#1a1208">{cd}</div>'
            f'<div style="position:absolute;left:580px;width:360px;top:{base + 24}px;text-align:center;font:800 30px Montserrat;letter-spacing:.06em;color:rgba(255,255,255,.75)">{cl}</div>')
     js = (f'tl.fromTo("#{P("ba")}", {{scaleY: 0}}, {{scaleY: 1, duration: .4, ease: "expo.out"}}, .1);'
           f'tl.set("#{P("bc")}", {{scaleY: 0}}, 0);tl.to("#{P("bc")}", {{scaleY: 1, duration: .8, ease: "power3.in"}}, {tc:.2f});'
           f'tl.set("#{P("cd")}", {{opacity: 0}}, 0);tl.fromTo("#{P("cd")}", {{opacity: 0, scale: 1.4}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tc + .7:.2f});'
           + shake(cx, tc + .75, 14))
-    return _scene2(cx, b, P, world(P, "night", stadium=False, pitch=False), out, js, [(tc, "riser"), (tc + .75, "boom")])
+    cues = [(tc, "riser"), (tc + .75, "boom")]
+    if b.get("stamp"):
+        txt, w = b["stamp"]
+        tsx = T(cx, {"w": w}, "w", cx.dur * .8)
+        out += (f'<div id="{P("st")}" style="position:absolute;left:60px;width:460px;top:700px;text-align:center"><span style="display:inline-block;padding:12px 26px;'
+                f'border-radius:18px;background:#e8343a;color:#fff;font:900 64px Montserrat;line-height:1.05;transform:rotate(-6deg);box-shadow:0 14px 40px rgba(0,0,0,.6)">{txt}</span></div>')
+        js += (f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .26, ease: "back.out(2)"}}, {tsx:.2f});'
+               + shake(cx, tsx + .08, 12))
+        cues.append((tsx, "stamp"))
+    return _scene2(cx, b, P, world(P, "night", stadium=False, pitch=False), out, js, cues)
 
 
 def art_pc_end2(cx, b, P):
