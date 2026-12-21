@@ -24,7 +24,14 @@ W, H, FPS = 1080, 1920, 30
 
 def load_voice(arg, story):
     text = " ".join(b["say"] for b in story["beats"])
-    if arg == "preview":
+    if arg == "preview" and any("voice" in b for b in story["beats"]):
+        # dialogue: each beat in its speaker's preview voice, with a short beat between lines
+        gap = np.zeros(int(SR * .22), np.float32)
+        parts = []
+        for b in story["beats"]:
+            parts += [tts(b["say"], b.get("voice", story.get("preview_voice", 25)), story.get("preview_speed", 1.12)), gap]
+        a = np.concatenate(parts[:-1])
+    elif arg == "preview":
         a = tts(text, story.get("preview_voice", 25), story.get("preview_speed", 1.12))
     else:
         a, r = sf.read(arg, dtype="float32")
