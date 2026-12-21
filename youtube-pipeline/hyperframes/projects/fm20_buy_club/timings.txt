@@ -1,5 +1,5 @@
-  0.00-  3.86  art        Have you ever dreamed of owning a football club and earning loads of money?
-  3.86- 27.76  art        Let's see. Here's one pound of Premier League club money. First, player wages. Sixty five pee. Then running the club. Stadium, staff, travel. Thirty one pee. You've got four pee left. Then transfer fees and interest on the debt. Eighteen pee. That's minus fourteen pee. For every pound.
- 27.76- 35.96  art        And it's not just the Premier League. Across England's top five divisions, ninety four percent of clubs lost money last season.
- 35.96- 42.24  art        Together they made a record nine billion pounds. And still lost one point seven billion.
- 42.24- 45.09  art        So, which football club would you want to own?
+  0.00-  3.10  art        Have you ever dreamed of owning a football club and earning loads of money?
+  3.10- 21.22  art        Let's see. Here's one pound of Premier League club money. First, player wages. Sixty five pence. Then running the club. Stadium, staff, travel. Thirty one pence. You've got four pence left. Then transfer fees and interest on the debt. Eighteen pence. That's minus fourteen pence. For every pound.
+ 21.22- 27.50  art        And it's not just the Premier League. Across England's top five divisions, ninety four per cent of clubs lost money last season.
+ 27.50- 32.34  art        Together they made a record nine billion pounds. And still lost one point seven billion.
+ 32.34- 34.55  art        So, which football club would you want to own?

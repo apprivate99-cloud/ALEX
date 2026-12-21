@@ -18,19 +18,19 @@ STORY = dict(
     palette=dict(bg1="#232a3d", bg2="#0c0f18", glow="rgba(232,178,90,.25)", ink="#fff6ea", acc=GOLD, hi="#ffd99a", on_acc="#1a1208",
                  paper="#f4f1ea", stamp="#ff3b4e", good="#35e08a", cap_hi="#ffd99a"),
     bpm=116, music_amp=0.05,
-    caption_map={"sixty five pee": "65p", "thirty one pee": "31p", "four pee": "4p", "eighteen pee": "18p", "minus fourteen pee": "−14p",
-                 "ninety four percent": "94%", "nine billion pounds": "£9 billion", "one point seven billion": "£1.7 billion", "one pound": "£1"},
+    caption_map={"sixty five pence": "65p", "thirty one pence": "31p", "four pence": "4p", "eighteen pence": "18p", "minus fourteen pence": "−14p",
+                 "ninety four per cent": "94%", "nine billion pounds": "£9 billion", "one point seven billion": "£1.7 billion", "one pound": "£1"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.35, "pop": 0.35, "coin": 0.5, "riser": 0.45},
     beats=[
         dict(scene="art", cut=None, art="dl_talk", who="fan", expr="smug", talk=False, tag="OWN A CLUB = £££?", tag_w=0.0, money=True, brand_t=99, no_pill=True,
              say="Have you ever dreamed of owning a football club and earning loads of money?"),
         dict(scene="art", art="dl_drain", frm=100, fill="one", steps=[("sixty", 35), ("thirty", 4), ("eighteen", -14)], costs=[C1, C2, C3], label=TITLE, no_pill=True,
              stamp=("−14p<br>PER £1", "minus"), stamp_box="left:520px;width:450px", stamp_top=990, stamp_size=64,
-             say="Let's see. Here's one pound of Premier League club money. First, player wages. Sixty five pee. "
-                 "Then running the club. Stadium, staff, travel. Thirty one pee. You've got four pee left. "
-                 "Then transfer fees and interest on the debt. Eighteen pee. That's minus fourteen pee. For every pound."),
+             say="Let's see. Here's one pound of Premier League club money. First, player wages. Sixty five pence. "
+                 "Then running the club. Stadium, staff, travel. Thirty one pence. You've got four pence left. "
+                 "Then transfer fees and interest on the debt. Eighteen pence. That's minus fourteen pence. For every pound."),
         dict(scene="art", art="dl_grid", label="ENGLAND'S TOP 5 DIVISIONS · 2025/26", w="ninety", tag="94% LOST MONEY", no_pill=True,
-             say="And it's not just the Premier League. Across England's top five divisions, ninety four percent of clubs lost money last season."),
+             say="And it's not just the Premier League. Across England's top five divisions, ninety four per cent of clubs lost money last season."),
         dict(scene="art", art="dl_money", label="ENGLISH FOOTBALL · ONE SEASON", no_pill=True, made=(9, "£9BN"), lost=(1.7, "−£1.7BN"),
              w_made="made", w_lost="lost", badge=("RECORD", "record"),
              say="Together they made a record nine billion pounds. And still lost one point seven billion."),
