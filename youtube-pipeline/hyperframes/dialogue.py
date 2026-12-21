@@ -236,28 +236,49 @@ def art_dl_drain(cx, b, P):
                     f'<div><div style="font:900 34px Montserrat;line-height:1.05">{lab}</div><div style="font:800 20px Montserrat;letter-spacing:.06em;opacity:.85">{sub}</div></div>'
                     f'<div style="font:900 52px Montserrat">{val}</div></div>')
     js, cues = [], []
-    if costs and not b.get("static"):
-        nid = P(f"c{len(costs) - 1}")
-        js.append(f'tl.set("#{nid}", {{opacity: 0}}, 0);tl.fromTo("#{nid}", {{opacity: 0, x: 80, scale: .9}}, {{opacity: 1, x: 0, scale: 1, duration: .3, ease: "back.out(2)"}}, {tw:.2f});')
-        cues.append((tw, "thud"))
-    if to != frm:
-        d = 1.1
-        js.append(f'tl.to("#{P("liq")}", {{height: {lvl(to):.0f}, duration: {d}, ease: "power2.inOut"}}, {tw + .15:.2f});'
-                  f'tl.fromTo("#{P("drip")}", {{opacity: 0, scaleY: .2}}, {{opacity: 1, scaleY: 1, duration: .2}}, {tw + .1:.2f});tl.to("#{P("drip")}", {{opacity: 0, duration: .25}}, {tw + d + .05:.2f});'
-                  f'(function(){{ const o = {{v: {frm}}}, el = document.querySelector("#{P("lt")}"); '
+
+    def drain(t, a, z, d=1.1):
+        lc = RED if z < 0 else (GREEN if z <= 10 else GOLD)
+        js.append(f'tl.to("#{P("liq")}", {{height: {lvl(z):.0f}, duration: {d}, ease: "power2.inOut"}}, {t + .15:.2f});'
+                  f'tl.fromTo("#{P("drip")}", {{opacity: 0, scaleY: .2}}, {{opacity: 1, scaleY: 1, duration: .2}}, {t + .1:.2f});tl.to("#{P("drip")}", {{opacity: 0, duration: .25}}, {t + d + .05:.2f});'
+                  f'(function(){{ const o = {{v: {a}}}, el = document.querySelector("#{P("lt")}"); '
                   f'const f = (v) => {{ v = Math.round(v); return v < 0 ? "\\u2212" + (-v) + "p" : (v >= 100 ? "\\u00a3" + (v / 100).toFixed(2) : v + "p"); }}; '
-                  f'tl.to(o, {{v: {to}, duration: {d}, ease: "power2.inOut", onUpdate: () => {{ el.textContent = f(o.v); }} }}, {tw + .15:.2f}); }})();'
-                  f'tl.to("#{P("pill")}", {{backgroundColor: "{lcol}", color: "{"#fff" if to < 0 or to <= 10 else "#1a1208"}", duration: .2}}, {tw + d:.2f});'
-                  f'tl.fromTo("#{P("pill")}", {{scale: 1.25}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {tw + d:.2f});')
-        cues.append((tw + .15, "whoosh"))
-        if to < 0:
-            js.append(f'tl.to("#{P("red")}", {{opacity: 1, duration: .3}}, {tw + d:.2f});tl.to("#{P("crk")}", {{opacity: 1, duration: .05}}, {tw + d:.2f});' + shake(cx, tw + d, 18))
-            cues.append((tw + d, "boom"))
+                  f'tl.fromTo(o, {{v: {a}}}, {{v: {z}, duration: {d}, ease: "power2.inOut", immediateRender: false, onUpdate: () => {{ el.textContent = f(o.v); }} }}, {t + .15:.2f}); }})();'
+                  f'tl.to("#{P("pill")}", {{backgroundColor: "{lc}", color: "{"#fff" if z <= 10 else "#1a1208"}", duration: .2}}, {t + d:.2f});'
+                  f'tl.fromTo("#{P("pill")}", {{scale: 1.25}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {t + d:.2f});')
+        cues.append((t + .15, "whoosh"))
+        if z < 0:
+            js.append(f'tl.to("#{P("red")}", {{opacity: 1, duration: .3}}, {t + d:.2f});tl.to("#{P("crk")}", {{opacity: 1, duration: .05}}, {t + d:.2f});' + shake(cx, t + d, 18))
+            cues.append((t + d, "boom"))
+
+    def card(i, t):
+        nid = P(f"c{i}")
+        js.append(f'tl.set("#{nid}", {{opacity: 0}}, 0);tl.fromTo("#{nid}", {{opacity: 0, x: 80, scale: .9}}, {{opacity: 1, x: 0, scale: 1, duration: .3, ease: "back.out(2)"}}, {t:.2f});')
+        cues.append((t, "thud"))
+
+    if b.get("steps"):
+        # one continuous jar: optional fill, then each step adds a cost card and drains - nothing re-enters
+        if b.get("fill"):
+            tf = T(cx, {"w": b["fill"]}, "w", .3)
+            js.append(f'tl.set("#{P("liq")}", {{height: 0}}, 0);tl.to("#{P("liq")}", {{height: {lvl(frm):.0f}, duration: .9, ease: "power2.out"}}, {tf:.2f});'
+                      f'tl.set("#{P("pill")}", {{opacity: 0}}, 0);tl.fromTo("#{P("pill")}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tf + .6:.2f});')
+            cues += [(tf, "coin"), (tf + .6, "pop")]
+        cur = frm
+        for i, (w, z) in enumerate(b["steps"]):
+            t = T(cx, {"w": w}, "w", cx.dur * (i + 1) / (len(b["steps"]) + 1))
+            card(i, t)
+            drain(t, cur, z)
+            cur = z
+    else:
+        if costs and not b.get("static"):
+            card(len(costs) - 1, tw)
+        if to != frm:
+            drain(tw, frm, to)
     if b.get("stamp"):
         txt, w = b["stamp"]
         ts = T(cx, {"w": w}, "w", cx.dur * .7)
-        rows.append(f'<div id="{P("st")}" style="position:absolute;left:0;right:0;top:{b.get("stamp_top", 1060)}px;text-align:center"><span style="display:inline-block;padding:14px 34px;border-radius:18px;'
-                    f'background:{RED};color:#fff;font:900 58px Montserrat;transform:rotate(-4deg);box-shadow:0 14px 40px rgba(0,0,0,.6);white-space:nowrap">{txt}</span></div>')
+        rows.append(f'<div id="{P("st")}" style="position:absolute;{b.get("stamp_box", "left:0;right:0")};top:{b.get("stamp_top", 1060)}px;text-align:center"><span style="display:inline-block;padding:14px 34px;border-radius:18px;'
+                    f'background:{RED};color:#fff;font:900 {b.get("stamp_size", 58)}px Montserrat;line-height:1.05;transform:rotate(-4deg);box-shadow:0 14px 40px rgba(0,0,0,.6);white-space:nowrap">{txt}</span></div>')
         js.append(f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .26, ease: "back.out(2)"}}, {ts:.2f});' + shake(cx, ts + .06, 14))
         cues.append((ts, "stamp"))
     return _scene2(cx, b, P, spot(P), jar + crack + pill + "".join(rows), "".join(js), cues)
@@ -314,3 +335,34 @@ def art_dl_grid(cx, b, P):
         js.append(f'tl.set("#{P("tg")}", {{opacity: 0}}, 0);tl.fromTo("#{P("tg")}", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: .26, ease: "back.out(2)"}}, {tw + 1.5:.2f});' + shake(cx, tw + 1.55, 12))
     cues = [(tw, "riser"), (tw + 1.5, "stamp")]
     return _scene2(cx, b, P, spot(P), "".join(out), "".join(js), cues)
+
+
+def art_dl_money(cx, b, P):
+    """Made vs lost: a gold bar rises above the line, a red bar drops below it. b: made=(value, text), lost=(value, text), w_made, w_lost, badge=(text, word)."""
+    (mv, mt), (lv, lt) = b["made"], b["lost"]
+    k, base = b.get("scale", 52), 1010
+    tm, tl_ = T(cx, b, "w_made", .3), T(cx, b, "w_lost", cx.dur * .6)
+    hm, hl = mv * k, lv * k
+    out = (f'<div style="position:absolute;left:110px;right:110px;top:{base - 3}px;height:6px;background:rgba(255,255,255,.75)"></div>'
+           f'<div id="{P("gm")}" style="position:absolute;left:200px;width:280px;top:{base - hm:.0f}px;height:{hm:.0f}px;background:linear-gradient(180deg,#ffd76a,#c98612);'
+           f'border-radius:14px 14px 0 0;transform-origin:50% 100%;box-shadow:0 0 40px rgba(232,178,90,.35)"></div>'
+           f'<div id="{P("gt")}" style="position:absolute;left:150px;width:380px;top:{base - hm - 110:.0f}px;text-align:center;font:900 84px Montserrat;color:{GOLD}">{mt}</div>'
+           f'<div style="position:absolute;left:150px;width:380px;top:{base + 22}px;text-align:center;font:900 34px Montserrat;letter-spacing:.12em;color:rgba(255,255,255,.8)">MADE</div>'
+           f'<div id="{P("rl")}" style="position:absolute;left:600px;width:280px;top:{base}px;height:{hl:.0f}px;background:linear-gradient(180deg,#ff5a5f,#b3121c);'
+           f'border-radius:0 0 14px 14px;transform-origin:50% 0;box-shadow:0 0 40px rgba(232,52,58,.45)"></div>'
+           f'<div id="{P("rt")}" style="position:absolute;left:550px;width:380px;top:{base + hl + 20:.0f}px;text-align:center;font:900 84px Montserrat;color:#ff5a5f">{lt}</div>'
+           f'<div style="position:absolute;left:550px;width:380px;top:{base - 64}px;text-align:center;font:900 34px Montserrat;letter-spacing:.12em;color:rgba(255,255,255,.8)">LOST</div>')
+    js = (f'tl.set("#{P("gm")}", {{scaleY: 0}}, 0);tl.to("#{P("gm")}", {{scaleY: 1, duration: .8, ease: "power3.out"}}, {tm:.2f});'
+          f'tl.set("#{P("gt")}", {{opacity: 0}}, 0);tl.fromTo("#{P("gt")}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .3, ease: "back.out(2)"}}, {tm + .6:.2f});'
+          f'tl.set("#{P("rl")}", {{scaleY: 0}}, 0);tl.to("#{P("rl")}", {{scaleY: 1, duration: .5, ease: "power3.in"}}, {tl_:.2f});'
+          f'tl.set("#{P("rt")}", {{opacity: 0}}, 0);tl.fromTo("#{P("rt")}", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: .26, ease: "back.out(2)"}}, {tl_ + .45:.2f});'
+          + shake(cx, tl_ + .5, 16))
+    cues = [(tm, "riser"), (tl_ + .45, "boom")]
+    if b.get("badge"):
+        txt, w = b["badge"]
+        tb = T(cx, {"w": w}, "w", tm + 1)
+        out += (f'<div id="{P("bd")}" style="position:absolute;left:200px;width:280px;top:{base - hm + 30:.0f}px;text-align:center"><span style="display:inline-block;padding:8px 20px;'
+                f'border-radius:14px;background:#fff;color:#1a1208;font:900 34px Montserrat;transform:rotate(-5deg)">{txt}</span></div>')
+        js += f'tl.set("#{P("bd")}", {{opacity: 0}}, 0);tl.fromTo("#{P("bd")}", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {tb:.2f});'
+        cues.append((tb, "pop"))
+    return _scene2(cx, b, P, spot(P), out, js, cues)
