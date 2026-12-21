@@ -139,7 +139,7 @@ def terrace(P):
     return world(P, "night")
 
 
-def _bust(cx, P, who, expr, expr2=None, w2=None):
+def _bust(cx, P, who, expr, expr2=None, w2=None, talk=True):
     """The talking bust with mouth flaps on the beat's spoken words, blinks, and an optional expression switch."""
     draw = fan if who == "fan" else accountant
     sid = "fn" if who == "fan" else "ac"
@@ -152,7 +152,7 @@ def _bust(cx, P, who, expr, expr2=None, w2=None):
         js.append(f'tl.set("#{P("f1")}", {{opacity: 0}}, {t2:.2f});tl.set("#{P("f2")}", {{opacity: 1}}, {t2:.2f});'
                   f'tl.fromTo("#{P("f2")}", {{scale: 1.06}}, {{scale: 1, duration: .25, ease: "back.out(3)"}}, {t2:.2f});')
         sids.append(sid + "2")
-    times = list(cx.times)
+    times = list(cx.times) if talk else []
     for i, t in enumerate(times):
         end = min(t + .14, (times[i + 1] - .03) if i + 1 < len(times) else t + .16)
         if end - t < .05: continue
@@ -170,7 +170,7 @@ def _bust(cx, P, who, expr, expr2=None, w2=None):
 def art_dl_talk(cx, b, P):
     """A character talking. b: who=fan|acc, expr, expr2+w2 (switch), tag (top chip), tag_col, tag_w (when the chip lands), money (gold £ sparkles)."""
     who = b.get("who", "fan")
-    bust, js = _bust(cx, P, who, b.get("expr", "happy"), b.get("expr2"), b.get("w2"))
+    bust, js = _bust(cx, P, who, b.get("expr", "happy"), b.get("expr2"), b.get("w2"), b.get("talk", True))
     out, cues = [bust], []
     js = [js, f'tl.fromTo("#{P("bw")}", {{y: 40, scale: .96}}, {{y: 0, scale: 1, duration: .25, ease: "expo.out"}}, 0);']
     if b.get("tag"):
@@ -275,4 +275,42 @@ def art_dl_stat(cx, b, P):
         y += int(s * 1.25) + 30
         js.append(f'tl.set("#{lid}", {{opacity: 0}}, 0);tl.fromTo("#{lid}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {t:.2f});' + shake(cx, t + .06, 10))
         cues.append((t, "boom" if col == RED else "pop"))
+    return _scene2(cx, b, P, spot(P), "".join(out), "".join(js), cues)
+
+
+def _shield(fill):
+    return (f'<svg viewBox="0 0 60 70" width="100%" height="100%"><path d="M30 3 L56 12 Q56 46 30 67 Q4 46 4 12 Z" fill="{fill}" stroke="#0e1220" stroke-width="4"/>'
+            f'<path d="M30 14 L46 20 Q46 42 30 56 Q14 42 14 20 Z" fill="rgba(255,255,255,.18)"/></svg>')
+
+
+def art_dl_grid(cx, b, P):
+    """100 club crests; on w they turn red one after another, leaving `keep` green. b: n_red, w, tag, sub."""
+    import random
+    rnd = random.Random(7)
+    n_red = b.get("n_red", 94)
+    reds = set(rnd.sample(range(100), n_red))
+    tw = T(cx, b, "w", .5)
+    cell, gap, x0, y0 = 60, 10, 195, 540
+    out, js = [], []
+    order = sorted(reds, key=lambda k: rnd.random())
+    for k in range(100):
+        r, c = divmod(k, 10)
+        cid = P(f"s{k}")
+        out.append(f'<div style="position:absolute;left:{x0 + c * (cell + gap)}px;top:{y0 + r * (cell + gap)}px;width:{cell}px;height:{cell * 1.1:.0f}px">'
+                   f'<div style="position:absolute;inset:0">{_shield(GREEN)}</div>'
+                   f'<div id="{cid}" style="position:absolute;inset:0;opacity:0">{_shield(RED)}</div></div>')
+    for i, k in enumerate(order):
+        js.append(f'tl.to("#{P(f"s{k}")}", {{opacity: 1, duration: .08}}, {tw + i * 1.4 / n_red:.2f});')
+    keep = [k for k in range(100) if k not in reds]
+    for k in keep:
+        r, c = divmod(k, 10)
+        hid = P(f"h{k}")
+        out.append(f'<div id="{hid}" style="position:absolute;left:{x0 + c * (cell + gap) - 10}px;top:{y0 + r * (cell + gap) - 8}px;width:{cell + 20}px;height:{cell * 1.1 + 16:.0f}px;'
+                   f'border-radius:16px;box-shadow:0 0 0 5px #fff,0 0 30px rgba(255,255,255,.8);opacity:0"></div>')
+        js.append(f'tl.to("#{hid}", {{opacity: 1, duration: .2}}, {tw + 1.6:.2f});')
+    if b.get("tag"):
+        out.append(f'<div id="{P("tg")}" style="position:absolute;left:0;right:0;top:420px;text-align:center"><span style="display:inline-block;padding:10px 32px;border-radius:20px;'
+                   f'background:{RED};color:#fff;font:900 64px Montserrat;box-shadow:0 14px 40px rgba(0,0,0,.55)">{b["tag"]}</span></div>')
+        js.append(f'tl.set("#{P("tg")}", {{opacity: 0}}, 0);tl.fromTo("#{P("tg")}", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: .26, ease: "back.out(2)"}}, {tw + 1.5:.2f});' + shake(cx, tw + 1.55, 12))
+    cues = [(tw, "riser"), (tw + 1.5, "stamp")]
     return _scene2(cx, b, P, spot(P), "".join(out), "".join(js), cues)
