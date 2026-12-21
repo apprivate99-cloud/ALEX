@@ -162,7 +162,7 @@ def _bust(cx, P, who, expr, expr2=None, w2=None, talk=True):
         for s in sids:
             js.append(f'tl.to("#{P(s + "e")}", {{scaleY: .1, duration: .06}}, {tb:.2f});tl.to("#{P(s + "e")}", {{scaleY: 1, duration: .08}}, {tb + .08:.2f});')
     js.append(f'tl.to("#{P("bust")}", {{y: -10, rotation: {1.2 if who == "fan" else -1}, duration: {max(cx.dur / 2, .4):.2f}, ease: "sine.inOut", yoyo: true, repeat: 1}}, 0);')
-    html = (f'<div id="{P("bw")}" style="position:absolute;left:150px;top:470px;width:780px;height:897px">'
+    html = (f'<div id="{P("bw")}" style="position:absolute;left:220px;top:540px;width:640px;height:736px">'
             f'<div id="{P("bust")}" style="position:absolute;inset:0;transform-origin:50% 90%">{svg}</div></div>')
     return html, "".join(js)
 
