@@ -11,7 +11,7 @@ NAME, SUB = "E. HAALAND", "MAN CITY"
 NOTE = "ESTIMATES · SUNDAY TIMES TAX LIST 2026"
 R = [("BASIC PAY · PER WEEK", "£500,000", "#15171c"), ("BASIC PAY · PER YEAR", "≈ £26M", "#15171c"),
      ("+ BONUSES & IMAGE RIGHTS", "≈ £10M", "#1f8f4e"), ("= TOTAL · PER YEAR", "≈ £36M", "#15171c"),
-     ("− TAX BILL", "≈ £16.9M", "#d61f33"), ("TAKE-HOME · PER WEEK", "≈ £367K", "#1f8f4e")]
+     ("− TAX BILL", "≈ £16.9M", "#d61f33"), ("TAKE-HOME · PER WEEK", ("£???", "≈ £367K", "three"), "#1f8f4e")]
 
 
 def rows(n, words):
@@ -27,23 +27,23 @@ STORY = dict(
     palette=dict(bg1="#0a1230", bg2="#05070d", glow="rgba(232,178,90,.28)", ink="#fff6ea", acc=GOLD, hi=HI, on_acc="#1a1208", paper="#f4f1ea",
                  stamp="#ff3b4e", good="#35e08a", cap_hi=HI),
     bpm=112, music_amp=0.05,
-    caption_map={"five hundred thousand pounds": "£500,000", "seventy nine thousand five hundred": "£79,500", "seven hundred sixty seven pounds": "£767",
-                 "twenty six million pounds": "£26 million", "ten million": "£10 million", "thirty six million pounds": "£36 million",
-                 "sixteen point nine million": "£16.9 million", "one point four million": "£1.4 million", "three hundred sixty seven thousand pounds": "£367,000"},
+    caption_map={"five hundred thousand pounds": "£500,000", "twenty six million": "£26 million", "ten million": "£10 million",
+                 "thirty six million": "£36 million", "sixteen point nine million pounds": "£16.9 million", "one point four million": "£1.4 million",
+                 "three hundred sixty seven thousand pounds": "£367,000", "seventy nine thousand five hundred": "£79,500", "seven hundred sixty seven pounds": "£767"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.5, "riser": 0.45},
     beats=[
-        dict(scene="art", cut=None, art="ps_star", amount="£500,000", sub="EVERY WEEK", brand_t=99, no_pill=True,
-             say="This is Erling Haaland's payslip. Five hundred thousand pounds a week."),
+        dict(scene="art", cut=None, art="ps_star", amount="£???", sub="A WEEK", brand_t=99, no_pill=True,
+             say="How much does Erling Haaland actually take home? Let's open his payslip."),
         dict(scene="art", art="ps_slip", label=LBL, no_pill=True, name=NAME, sub=SUB, note=NOTE, enter=True, total_last=True,
-             rows=[(l, v, c, w) for (l, v, c), w in zip(R, [None, "twenty", "ten", "thirty", "sixteen", "keeps"])],
-             chips=[("NOT WHAT LANDS IN HIS BANK", "lands"), ("GOALS · WINS · TROPHIES", "goals"), ("£1.4M A MONTH TO THE TAXMAN", "month", "#e8343a", "#fff"),
-                    ("AND THAT'S BEFORE NIKE", "nike", "#2fd47a", "#08130c")],
-             say="But that's not what lands in his bank. His basic salary is around twenty six million pounds a year. Then bonuses and image rights. Goals, wins, trophies. "
-                 "Another ten million. That's thirty six million pounds. But the taxman takes sixteen point nine million. That's one point four million a month. "
-                 "So he keeps around three hundred sixty seven thousand pounds a week. And that's before his Nike deal."),
-        dict(scene="art", art="pc_bars2", label="PER WEEK", no_pill=True, a=("AVERAGE UK WORKER", "£767"), c=("AVERAGE PL PLAYER", "£79,500"), w_c="premier", bw=330, cd_size=64, bar_top=430, stamp=("104×<br>MORE", "over"),
-             say="The average UK worker earns seven hundred sixty seven pounds a week. The average Premier League player? Seventy nine thousand five hundred. Over a hundred times more."),
+             rows=[(l, v, c, w) for (l, v, c), w in zip(R, ["basic", "twenty", "bonuses", "thirty", "sixteen", "lands"])],
+             chips=[("+ THE EXTRAS", "extras"), ("£1.4M EVERY MONTH", "month", "#e8343a", "#fff"), ("AND THAT'S BEFORE NIKE", "nike", "#2fd47a", "#08130c")],
+             say="Basic wage. Five hundred thousand pounds a week. That's twenty six million a year. Then the extras. Bonuses and image rights. Another ten million. "
+                 "Thirty six million in total. But then the taxman arrives. Sixteen point nine million pounds. That's one point four million every single month. "
+                 "So what actually lands in his bank? Around three hundred sixty seven thousand pounds a week. And that's before Nike pays him a penny."),
+        dict(scene="art", art="pc_bars2", label="PER WEEK", no_pill=True, a=("AVERAGE UK WORKER", "£767"), c=("AVERAGE PL PLAYER", "£79,500"), w_c="premier",
+             bw=330, cd_size=64, bar_top=430, stamp=("104×<br>MORE", "over"),
+             say="Meanwhile, the average UK worker gets seven hundred sixty seven pounds a week. The average Premier League player? Seventy nine thousand five hundred. Over a hundred times more."),
         dict(scene="art", art="ps_star", label=LBL, no_pill=True, question="PAID TOO<br>MUCH?", w_btn="footballers", w_sub="subscribe",
-             say="So do you think footballers get paid too much? Subscribe for more."),
+             say="So, are footballers paid too much? Subscribe for more."),
     ],
 )

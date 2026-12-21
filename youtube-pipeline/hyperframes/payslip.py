@@ -54,6 +54,21 @@ def art_ps_star(cx, b, P):
     return _scene2(cx, b, P, world(P, "sky"), body, "".join(js), cues)
 
 
+def _val(cx, P, rid, val, col, size, js, cues):
+    """A row value. val may be (before, after, word): shows `before` (e.g. '£???') then flips to `after` on the word."""
+    if isinstance(val, str):
+        return f'<span style="font:900 {size}px Montserrat;color:{col}">{val}</span>'
+    before, after, w = val
+    t = T(cx, {"w": w}, "w", cx.dur * .8)
+    js.append(f'tl.set("#{rid}b", {{opacity: 1}}, 0);tl.set("#{rid}a", {{opacity: 0}}, 0);'
+              f'tl.to("#{rid}b", {{opacity: 0, scale: .6, duration: .15}}, {t:.2f});'
+              f'tl.fromTo("#{rid}a", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {t + .1:.2f});')
+    cues.append((t, "boom"))
+    return (f'<span style="position:relative;display:inline-block;font:900 {size}px Montserrat">'
+            f'<span id="{rid}a" style="color:{col};display:inline-block">{after}</span>'
+            f'<span id="{rid}b" style="position:absolute;right:0;top:0;color:#8a8a8a;display:inline-block">{before}</span></span>')
+
+
 def art_ps_slip(cx, b, P):
     """One continuous payslip. Rows already shown sit still; new rows grow the paper smoothly on their word (no re-entry).
     b: name, sub, note, rows=[(label, value, colour, word|None)], total_last, chips=[(text, word, bg, fg)] (each replaces the last)."""
@@ -75,7 +90,7 @@ def art_ps_slip(cx, b, P):
                   f'<div id="{rid}i" style="height:{h}px;display:flex;justify-content:space-between;align-items:center;gap:20px;'
                   f'border-bottom:2px dashed rgba(21,23,28,.25);white-space:nowrap;box-sizing:border-box">'
                   f'<span style="font:900 {40 if last else 36}px Montserrat">{lab}</span>'
-                  f'<span style="font:900 {64 if last else 52}px Montserrat;color:{col}">{val}</span></div></div>')
+                  + _val(cx, P, rid, val, col, 64 if last else 52, js, cues) + '</div></div>')
         if w is not None:
             t = T(cx, {"w": w}, "w", .3)
             js.append(f'tl.set("#{rid}", {{height: 0, opacity: 0}}, 0);'
