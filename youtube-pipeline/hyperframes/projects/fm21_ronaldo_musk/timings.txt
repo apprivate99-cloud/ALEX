@@ -1,7 +1,7 @@
-  0.00-  3.74  art        How long would it take Ronaldo to catch Elon Musk's net worth?
-  3.74- 10.06  art        Ronaldo is already worth about one point four billion dollars. Football's first billionaire.
- 10.06- 19.98  art        And he's the highest-paid athlete on the planet. Three hundred million dollars a year. In Saudi Arabia, there's no income tax on his wages.
- 19.98- 23.55  art        Musk is worth about nine hundred fifty billion dollars.
- 23.55- 35.15  art        At three hundred million a year, Ronaldo would need about three thousand one hundred sixty years. He'd catch him in the year fifty one eighty six. Aged three thousand two hundred one.
- 35.15- 48.11  art        But here's the problem. In one single day this June, Musk's fortune jumped one hundred sixty four billion dollars. That's five hundred forty nine years of Ronaldo's pay. In one day.
- 48.11- 52.39  art        So who would you rather be? Ronaldo, or Musk?
+  0.00-  3.72  art        How long would it take Ronaldo to catch Elon Musk's net worth?
+  3.72-  9.98  art        Ronaldo is already worth about one point four billion dollars. Football's first billionaire.
+  9.98- 19.90  art        And he's the highest-paid athlete on the planet. Three hundred million dollars a year. In Saudi Arabia, there's no income tax on his wages.
+ 19.90- 23.50  art        Musk is worth about nine hundred fifty billion dollars.
+ 23.50- 35.10  art        At three hundred million a year, Ronaldo would need about three thousand one hundred sixty years. He'd catch him in the year fifty one eighty six. Aged three thousand two hundred one.
+ 35.10- 48.02  art        But here's the problem. In one single day this June, Musk's fortune jumped one hundred sixty four billion dollars. That's five hundred forty nine years of Ronaldo's pay. In one day.
+ 48.02- 52.29  art        So who would you rather be? Ronaldo, or Musk?

@@ -32,8 +32,8 @@ def art_rm_vs(cx, b, P):
     head = b.get("headline", "HOW LONG TO<br>CATCH MUSK?")
     out = [f'<div id="{P("hl")}" style="position:absolute;left:30px;right:30px;top:{b.get("hl_top", 380)}px;text-align:center;font:900 {b.get("hl_size", 88)}px Montserrat;line-height:1.02;color:#fff;'
            f'text-shadow:0 8px 30px rgba(0,0,0,.7)">{head}</div>',
-           f'<div style="position:absolute;left:150px;top:760px;width:270px;height:540px">{no7(P, 0, 0, .9)}</div>',
-           f'<div style="position:absolute;left:660px;top:760px;width:270px;height:540px">{boss(P, 0, 0, .9)}</div>',
+           f'<div style="position:absolute;left:158px;top:750px;width:255px;height:510px">{no7(P, 0, 0, .85)}</div>',
+           f'<div style="position:absolute;left:668px;top:750px;width:255px;height:510px">{boss(P, 0, 0, .85)}</div>',
            f'<div id="{P("rk")}" style="position:absolute;left:930px;top:720px;width:70px;height:140px;transform:rotate(18deg)">{ROCKET}</div>',
            f'<div style="position:absolute;left:0;right:0;top:{b.get("vs_top", 880)}px;text-align:center;font:900 80px Montserrat;color:rgba(255,255,255,.9);text-shadow:0 6px 20px rgba(0,0,0,.6)">VS</div>']
     if not b.get("buttons"):
@@ -52,10 +52,10 @@ def art_rm_vs(cx, b, P):
 
 def art_rm_pay(cx, b, P):
     """The No.7 alone: big yearly figure, then a '0% INCOME TAX' badge."""
-    m_html, m_js = _money(cx, P, items=[(160, 760, 92, "$", -14), (420, 790, 62, "$", -6), (660, 790, 62, "$", 12), (920, 760, 88, "$", 8)])
+    m_html, m_js = _money(cx, P, items=[(170, 750, 88, "$", -14), (360, 780, 60, "$", -6), (720, 780, 60, "$", 12), (910, 750, 84, "$", 8)])
     out = (f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:370px;text-align:center;font:900 170px Montserrat;line-height:1;color:{GOLD};text-shadow:0 10px 40px rgba(0,0,0,.7)">{b["amount"]}</div>'
            f'<div id="{P("s")}" style="position:absolute;left:0;right:0;top:550px;text-align:center;font:900 56px Montserrat;letter-spacing:.18em;color:#fff">{b.get("sub", "A YEAR")}</div>'
-           f'<div style="position:absolute;left:412px;top:840px;width:255px;height:510px">{no7(P, 0, 0, .85)}</div>')
+           f'<div style="position:absolute;left:428px;top:820px;width:225px;height:450px">{no7(P, 0, 0, .75)}</div>')
     tn, tbd = T(cx, b, "w_num", .3), T(cx, b, "w_badge", cx.dur * .7)
     js = (m_js + f'tl.set("#{P("n")}", {{opacity: 0}}, 0);tl.set("#{P("s")}", {{opacity: 0}}, 0);'
           f'tl.fromTo("#{P("n")}", {{opacity: 0, scale: 2}}, {{opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}}, {tn:.2f});tl.to("#{P("s")}", {{opacity: 1, duration: .25}}, {tn + .3:.2f});'
