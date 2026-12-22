@@ -177,3 +177,51 @@ def art_bd_rank(cx, b, P):
         js.append(f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});' + shake(cx, t + .05, 12))
         cues.append((t, "stamp"))
     return _wrap(cx, b, P, "".join(out), "".join(js), cues)
+
+
+def cash_stack(P, cid, left, top, w, h, label, lab_col="#1a1208"):
+    """A brick of banknotes: green note edges, lighter top face, paper band with the figure on it."""
+    return (f'<div id="{P(cid)}" style="position:absolute;left:{left}px;top:{top}px;width:{w}px;height:{h}px;transform-origin:50% 100%">'
+            f'<div style="position:absolute;left:0;right:0;top:0;height:34px;border-radius:10px;background:linear-gradient(180deg,#7fd3a0,#4fae78);border:4px solid #1d4a31"></div>'
+            f'<div style="position:absolute;left:0;right:0;top:26px;bottom:0;border-radius:0 0 10px 10px;border:4px solid #1d4a31;'
+            f'background:repeating-linear-gradient(180deg,#3f9b67 0 9px,#2c7a4f 9px 12px,#5cbf86 12px 14px)"></div>'
+            f'<div style="position:absolute;left:-8px;right:-8px;top:{max(40, h // 2 - 40)}px;height:80px;background:#f4f1ea;border:4px solid #1d4a31;border-radius:6px;'
+            f'text-align:center;font:900 52px Montserrat;line-height:72px;color:{lab_col}">{label}</div></div>')
+
+
+def art_bd_cash(cx, b, P):
+    """Hook: the No.7 stood on a small wad of cash next to a far bigger wad topped by a '?' silhouette."""
+    from paycheck2 import person
+    head = b.get("head", "RONALDO ISN'T EVEN<br><span style=\"color:#f2c46b\">TOP 3</span>")
+    base = 1250
+    lh, rh = b.get("left_h", 150), b.get("right_h", 420)
+    out = (f'<div style="position:absolute;left:40px;right:40px;top:325px;text-align:center;font:900 64px Montserrat;line-height:1.08;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.7)">{head}</div>'
+           '<div style="position:absolute;left:80px;right:80px;top:1236px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))"></div>'
+           + cash_stack(P, "ls", 110, base - lh, 330, lh, b.get("left_lab", "$1.4BN"))
+           + cash_stack(P, "rs", 590, base - rh, 380, rh, b.get("right_lab", "$???"), "#c8102e")
+           + f'<div id="{P("lp")}" style="position:absolute;left:170px;top:{base - lh - 420 + 6}px;width:210px;height:420px">'
+           + person(P, 0, 0, .7, shirt="#f5c518", shorts="#1e3f9e", socks="#f5c518", num="7", num_col="#1e3f9e", sid=P("p1")) + '</div>'
+           + f'<div id="{P("rp")}" style="position:absolute;left:675px;top:{base - rh - 420 + 6}px;width:210px;height:420px;filter:drop-shadow(0 0 18px rgba(242,196,107,.35))">'
+           + person(P, 0, 0, .7, shirt="#1a1a20", shorts="#111116", socks="#1a1a20", num="?", num_col="#f2c46b", skin="#2a2a31", hair="#16161a", sid=P("p2")) + '</div>')
+    js = (f'tl.fromTo("#{P("rp")}", {{y: 0}}, {{y: -10, duration: .8, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .8))}}}, 0);'
+          f'tl.fromTo("#{P("rs")}", {{scaleY: .96}}, {{scaleY: 1.0, duration: .6, ease: "back.out(2)"}}, 0);')
+    cues = [(0.0, "boom")]
+    if b.get("w_grow"):
+        t = T(cx, b, "w_grow", 1)
+        js += f'tl.to("#{P("rs")}", {{scaleY: 1.06, duration: .2, yoyo: true, repeat: 1}}, {t:.2f});' + shake(cx, t, 10)
+        cues.append((t, "stamp"))
+    return _wrap(cx, b, P, out, js, cues)
+
+
+def art_bd_cta(cx, b, P):
+    """Ending: Bolkiah shirt on the hanger + a big SUBSCRIBE button that presses on its word."""
+    t = T(cx, b, "w_sub", .3)
+    out = (f'<div id="{P("sh")}" style="position:absolute;left:350px;top:420px;width:380px;height:430px;transform-origin:50% 0">'
+           + shirt("BOLKIAH", "1", "#141418", GOLD, "rgba(0,0,0,.35)", cid=P("nk")) + '</div>'
+           f'<div style="position:absolute;left:0;right:0;top:900px;text-align:center;font:900 54px Montserrat;line-height:1.1;color:#fff">{b.get("head", "MORE FOOTBALL MONEY")}</div>'
+           f'<div id="{P("bt")}" style="position:absolute;left:0;right:0;top:1010px;text-align:center"><span style="display:inline-block;padding:20px 54px;border-radius:22px;'
+           f'background:#e8343a;color:#fff;font:900 64px Montserrat;box-shadow:0 14px 40px rgba(232,52,58,.45)">▶ SUBSCRIBE</span></div>')
+    js = (f'tl.fromTo("#{P("sh")}", {{rotation: -3}}, {{rotation: 3, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / 1.1))}}}, 0);'
+          f'tl.set("#{P("bt")}", {{opacity: 0}}, 0);tl.fromTo("#{P("bt")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {t:.2f});'
+          f'tl.to("#{P("bt")}", {{scale: .92, duration: .12, yoyo: true, repeat: 1}}, {t + .6:.2f});')
+    return _wrap(cx, b, P, out, js, [(t, "pop")])
