@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #fff6ea; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #3a0f1a 0%, #070305 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(255,59,78,.2) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #f2c46b; color: #1a1208; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #fff6ea; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #f2c46b; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s01-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s01-art-glow"></div>
+    <div class="cam" id="s01-art-cam">
+<div id="s01-art-art" style="position:absolute;inset:0"><div id="s01-art-a-all" style="position:absolute;inset:0"><div style="position:absolute;inset:-60px;background:radial-gradient(80% 55% at 50% 38%,#3a0f1a 0%,#16070c 60%,#070305 100%)"></div><div style="position:absolute;inset:-60px;background-image:radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.8px);background-size:22px 22px"></div><div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.55))"></div><div style="position:absolute;left:0;right:0;top:150px;text-align:center"><span style="display:inline-block;padding:10px 26px;border-radius:14px;background:rgba(0,0,0,.55);border:2px solid rgba(53,224,138,.6);font:800 30px Montserrat;letter-spacing:.06em;color:#fff">RONALDO SINCE YOU STARTED WATCHING: <span id="s01-art-a-tk" style="color:#35e08a">£47</span></span></div><div id="s01-art-a-r0" style="position:absolute;left:60px;right:60px;top:380px"><div style="font:900 36px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.75)">AVERAGE UK WORKER · A YEAR</div><div style="font:900 130px Montserrat;line-height:1.05;color:#ffffff;text-shadow:0 10px 30px rgba(0,0,0,.6)">£39,039</div><div style="margin-top:14px;height:70px;border-radius:16px;background:rgba(255,255,255,.08);overflow:hidden"><div id="s01-art-a-b0" style="height:100%;width:100%;background:#ffffff;transform-origin:0 50%"></div></div></div><div id="s01-art-a-r1" style="position:absolute;left:60px;right:60px;top:760px"><div style="font:900 36px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.75)">RONALDO · A YEAR (≈£232M)</div><div style="font:900 130px Montserrat;line-height:1.05;color:#f2c46b;text-shadow:0 10px 30px rgba(0,0,0,.6)">$300M</div><div style="margin-top:14px;height:70px;border-radius:16px;background:rgba(255,255,255,.08);overflow:hidden"><div id="s01-art-a-b1" style="height:100%;width:100%;background:#f2c46b;transform-origin:0 50%"></div></div></div><div id="s01-art-a-st" style="position:absolute;left:0;right:0;top:1100px;text-align:center"><span style="display:inline-block;padding:10px 30px;border:7px solid #ff3b4e;border-radius:16px;font:900 60px Montserrat;color:#ff3b4e;transform:rotate(-4deg);background:rgba(0,0,0,.4)">≈6,000× MORE</span></div></div><div id="s01-art-a-brand" style="position:absolute;left:0;right:0;top:214px;text-align:center"><span style="display:inline-flex;align-items:center;gap:12px;padding:10px 24px 10px 12px;border-radius:999px;background:rgba(10,12,18,.72);border:3px solid #e8b248;color:#f6ecd4;font:900 26px Montserrat;letter-spacing:.14em"><i style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#c98a1e);color:#5a3a06;font:900 22px 'Archivo Black';font-style:normal;display:flex;align-items:center;justify-content:center">D</i>DOOLIAN DOLLARS · FOOTBALL MONEY #22</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s01-art-a-all", {scale: 1.0}, {scale: 1.06, duration: 8.26, ease: "none"}, 0);(function(){ const o = {v: 47.021}, el = document.querySelector("#s01-art-a-tk"); tl.to(o, {v: 105.686, duration: 7.96, ease: "none", onUpdate: () => { el.textContent = "£" + Math.floor(o.v).toLocaleString("en-GB"); } }, 0); })();tl.set("#s01-art-a-r0", {opacity: 0}, 0);tl.fromTo("#s01-art-a-r0", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: .25, ease: "expo.out"}, 0.34);tl.set("#s01-art-a-b0", {scaleX: 0}, 0);tl.to("#s01-art-a-b0", {scaleX: 0.006, duration: .6, ease: "power3.out"}, 0.49);tl.set("#s01-art-a-r1", {opacity: 0}, 0);tl.fromTo("#s01-art-a-r1", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: .25, ease: "expo.out"}, 4.92);tl.set("#s01-art-a-b1", {scaleX: 0}, 0);tl.to("#s01-art-a-b1", {scaleX: 1.0, duration: .6, ease: "power3.out"}, 5.07);tl.to("#s01-art-cam", {x: 16.0, y: -8.0, duration: 0.045, ease: "none"}, 5.120);tl.to("#s01-art-cam", {x: -12.8, y: 6.4, duration: 0.045, ease: "none"}, 5.165);tl.to("#s01-art-cam", {x: 8.8, y: -4.4, duration: 0.045, ease: "none"}, 5.210);tl.to("#s01-art-cam", {x: -5.6, y: 2.8, duration: 0.045, ease: "none"}, 5.255);tl.to("#s01-art-cam", {x: 2.4, y: -1.2, duration: 0.045, ease: "none"}, 5.300);tl.to("#s01-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 5.345);tl.set("#s01-art-a-st", {opacity: 0}, 0);tl.fromTo("#s01-art-a-st", {opacity: 0, scale: 1.8}, {opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}, 7.06);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s01-art"] = tl;
+    })();
+  </script>
+</template>

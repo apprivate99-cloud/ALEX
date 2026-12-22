@@ -574,4 +574,5 @@ from promo import art_pr_payslip, art_pr_hook, art_pr_big, art_pr_tiles, art_pr_
 from payslip import art_ps_star, art_ps_slip
 from dialogue import art_dl_talk, art_dl_drain, art_dl_stat, art_dl_grid, art_dl_money
 from musk import art_rm_vs, art_rm_pay, art_rm_race
+from bold import art_bd_hook, art_bd_bars, art_bd_rate, art_bd_meter
 from ml import art_ml_hook, art_ml_rank  # noqa: E402,F401
