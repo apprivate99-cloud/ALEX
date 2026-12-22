@@ -13,19 +13,20 @@ def bg(P):
             '<div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5))"></div>')
 
 
-def shirt(name="RONALDO", num="7"):
+def shirt(name="RONALDO", num="7", kit=None, trim=None, inner="#a8830a", cid="nk", nsize=23):
+    KIT, KIT2 = kit or globals()["KIT"], trim or globals()["KIT2"]
     return ('<svg viewBox="0 0 300 340" width="100%" height="100%">'
             f'<path d="M100 40 Q150 64 200 40 L288 82 L258 152 L228 138 L228 330 L72 330 L72 138 L42 152 L12 82 Z" fill="{KIT}" stroke="#1b1b22" stroke-width="6" stroke-linejoin="round"/>'
-            '<defs><clipPath id="nk"><path d="M102 41 Q150 26 198 41 Q150 70 102 41 Z"/></clipPath></defs>'
-            '<path d="M102 41 Q150 26 198 41 Q150 70 102 41 Z" fill="#a8830a"/>'
-            '<g clip-path="url(#nk)"><path d="M96 56 L150 36 L204 56" fill="none" stroke="#1b1b22" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<defs><clipPath id="' + cid + '"><path d="M102 41 Q150 26 198 41 Q150 70 102 41 Z"/></clipPath></defs>'
+            '<path d="M102 41 Q150 26 198 41 Q150 70 102 41 Z" fill="' + inner + '"/>'
+            '<g clip-path="url(#' + cid + ')"><path d="M96 56 L150 36 L204 56" fill="none" stroke="#1b1b22" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
             '<path d="M96 56 L150 36 L204 56" fill="none" stroke="#d4d7de" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>'
             '<path d="M150 38 L150 22 Q150 8 162 8 Q174 8 174 20" fill="none" stroke="#1b1b22" stroke-width="10" stroke-linecap="round"/>'
             '<path d="M150 38 L150 22 Q150 8 162 8 Q174 8 174 20" fill="none" stroke="#d4d7de" stroke-width="5" stroke-linecap="round"/>'
             f'<path d="M108 42 Q150 68 192 42" fill="none" stroke="{KIT2}" stroke-width="10"/>'
             f'<path d="M22 92 L50 105 M278 92 L250 105" stroke="{KIT2}" stroke-width="10"/>'
             '<path d="M228 140 L228 330 L200 330 Q215 240 228 140 Z" fill="rgba(0,0,0,.12)"/>'
-            f'<text x="150" y="126" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="23" letter-spacing="1" fill="{KIT2}">{name}</text>'
+            f'<text x="150" y="126" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{nsize}" letter-spacing="1" fill="{KIT2}">{name}</text>'
             f'<text x="150" y="258" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="128" fill="{KIT2}">{num}</text></svg>')
 
 
@@ -129,3 +130,50 @@ def art_bd_end(cx, b, P):
           f'tl.to(o, {{v: {val}, duration: {max(tw - .1, .5):.2f}, ease: "power1.out", onUpdate: () => {{ el.textContent = "£" + Math.round(o.v); }} }}, 0.1); }})();'
           f'tl.fromTo("#{P("m")}", {{scale: 1.15}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {tw:.2f});')
     return _wrap(cx, b, P, out, js, [(0.0, "coin"), (tw, "stamp")])
+
+
+def art_bd_rank(cx, b, P):
+    """Countdown on one hanger spot. items=[dict(w, rank, name, val, sub, kit, trim, inner, num, shirt_name, flip)].
+    Each new shirt swings in from the right as the last swings out left (flip=True: turns over in place instead)."""
+    out, js, cues = [], [], []
+    if b.get("head"):
+        out.append(f'<div style="position:absolute;left:40px;right:40px;top:360px;text-align:center;font:900 64px Montserrat;line-height:1.08;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.7)">{b["head"]}</div>')
+    items = b["items"]
+    top = b.get("top", 500)
+    ts = [T(cx, {"w": it["w"]}, "w", .05 + i) if it.get("w") else 0.0 for i, it in enumerate(items)]
+    for i, it in enumerate(items):
+        iid, sid = P(f"i{i}"), P(f"s{i}")
+        rank = (f'<div style="position:absolute;left:190px;top:{top + 10}px;width:120px;height:120px;border-radius:50%;background:{it.get("rank_bg", GOLD)};'
+                f'color:#1a1208;font:900 56px Montserrat;line-height:120px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)">#{it["rank"]}</div>') if it.get("rank") else ""
+        lab = ""
+        if it.get("name"):
+            lab = (f'<div style="position:absolute;left:0;right:0;top:{top + 500}px;text-align:center;font:900 58px Montserrat;color:#fff">{it["name"]}</div>'
+                   f'<div style="position:absolute;left:0;right:0;top:{top + 570}px;text-align:center;font:900 96px Montserrat;color:{it.get("val_col", GOLD)};text-shadow:0 10px 30px rgba(0,0,0,.6)">{it["val"]}</div>')
+            if it.get("sub"):
+                lab += f'<div style="position:absolute;left:0;right:0;top:{top + 685}px;text-align:center;font:800 30px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.7)">{it["sub"]}</div>'
+        sh = shirt(it.get("shirt_name", ""), it.get("num", ""), it.get("kit"), it.get("trim"), it.get("inner", "rgba(0,0,0,.35)"), cid=P(f"nk{i}"), nsize=it.get("nsize", 23))
+        out.append(f'<div id="{iid}" style="position:absolute;inset:0">'
+                   f'<div id="{sid}" style="position:absolute;left:350px;top:{top}px;width:380px;height:430px;transform-origin:50% 0">{sh}</div>{rank}{lab}</div>')
+        t = ts[i]
+        if i:
+            js.append(f'tl.set("#{iid}", {{opacity: 0}}, 0);')
+            if it.get("flip"):
+                js.append(f'tl.fromTo("#{iid}", {{opacity: 1, scaleX: 0}}, {{scaleX: 1, duration: .35, ease: "back.out(1.6)"}}, {t:.2f});')
+            else:
+                js.append(f'tl.fromTo("#{iid}", {{opacity: 1, x: 1150, rotation: 8}}, {{x: 0, rotation: 0, duration: .45, ease: "power3.out"}}, {t:.2f});')
+            cues.append((t, "whoosh" if not it.get("flip") else "boom"))
+        if i + 1 < len(items):
+            tn = ts[i + 1]
+            if items[i + 1].get("flip"):
+                js.append(f'tl.to("#{iid}", {{scaleX: 0, duration: .2, ease: "power2.in"}}, {max(tn - .2, t + .2):.2f});tl.set("#{iid}", {{opacity: 0}}, {tn:.2f});')
+            else:
+                js.append(f'tl.to("#{iid}", {{x: -1150, rotation: -8, duration: .4, ease: "power3.in"}}, {max(tn - .3, t + .2):.2f});tl.set("#{iid}", {{opacity: 0}}, {max(tn - .3, t + .2) + .4:.2f});')
+        js.append(f'tl.fromTo("#{sid}", {{rotation: -3}}, {{rotation: 3, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / 1.1))}}}, 0);')
+    if b.get("stamp"):
+        txt, w = b["stamp"]
+        t = T(cx, {"w": w}, "w", .5)
+        out.append(f'<div id="{P("st")}" style="position:absolute;left:0;right:0;top:{top + 560}px;text-align:center"><span style="display:inline-block;padding:10px 30px;'
+                   f'border:7px solid {RED};border-radius:16px;font:900 64px Montserrat;color:{RED};transform:rotate(-6deg);background:rgba(0,0,0,.45)">{txt}</span></div>')
+        js.append(f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});' + shake(cx, t + .05, 12))
+        cues.append((t, "stamp"))
+    return _wrap(cx, b, P, "".join(out), "".join(js), cues)

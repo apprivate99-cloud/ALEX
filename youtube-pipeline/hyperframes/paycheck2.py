@@ -8,6 +8,7 @@ a live 'HE'S EARNED' counter running on the global clock, a fill-up clock and a 
 def T(cx, b, key, default):
     v = b.get(key)
     if v is None or v == "": return default
+    if isinstance(v, (list, tuple)): return cx.t(v[0], v[1])
     return v if isinstance(v, (int, float)) else cx.t(v)
 from scenes import shake
 from paycheck import GOLD, world, crowd, crowd_js, header
