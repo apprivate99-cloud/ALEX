@@ -30,7 +30,7 @@ STORY = dict(
              items=[dict(rank=1, name="???", val="$???", shirt_name="", num="?", kit="#22222a", trim="#888892", rank_bg="#ff3b4e"),
                     dict(w="faiq", flip=True, rank=1, name="FAIQ BOLKIAH", val="$20BN", sub="FAMILY FORTUNE (EST.)", shirt_name="BOLKIAH", num="1",
                          kit="#141418", trim=GOLD, rank_bg="#ff3b4e")],
-             say="And number one. Faiq Bolkiah. He was on Leicester City's books, but never played a Premier League game. He's the nephew of the Sultan of Brunei, and his family's fortune is an estimated twenty billion dollars."),
+             say="And number one. Faiq Bolkiah. He was on Leicester City's books, but never played a Premier League game. He's the nephew of the Sultan of Brunei, and his family's fortune is estimated twenty billion dollars."),
         dict(scene="art", art="bd_cta", no_pill=True, w_sub="subscribe",
              say="Subscribe for more football money."),
     ],
