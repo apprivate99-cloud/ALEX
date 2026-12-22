@@ -15,11 +15,11 @@ def bg(P):
 
 def shirt(name="RONALDO", num="7"):
     return ('<svg viewBox="0 0 300 340" width="100%" height="100%">'
-            '<path d="M150 4 Q150 -6 160 -4" fill="none"/>'
-            '<path d="M138 30 Q138 6 150 6 Q162 6 162 18" fill="none" stroke="#c9ccd4" stroke-width="6" stroke-linecap="round"/>'
-            '<path d="M62 52 L150 30 L238 52" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round"/>'
             f'<path d="M100 40 Q150 64 200 40 L288 82 L258 152 L228 138 L228 330 L72 330 L72 138 L42 152 L12 82 Z" fill="{KIT}" stroke="#1b1b22" stroke-width="6" stroke-linejoin="round"/>'
-            f'<path d="M112 42 Q150 66 188 42" fill="none" stroke="{KIT2}" stroke-width="10"/>'
+            '<path d="M104 41 Q150 30 196 41 Q150 62 104 41 Z" fill="#b8900c"/>'
+            '<path d="M150 50 L150 24 Q150 10 162 10 Q174 10 174 22" fill="none" stroke="#1b1b22" stroke-width="10" stroke-linecap="round"/>'
+            '<path d="M150 50 L150 24 Q150 10 162 10 Q174 10 174 22" fill="none" stroke="#d4d7de" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M108 42 Q150 68 192 42" fill="none" stroke="{KIT2}" stroke-width="10"/>'
             f'<path d="M22 92 L50 105 M278 92 L250 105" stroke="{KIT2}" stroke-width="10"/>'
             '<path d="M228 140 L228 330 L200 330 Q215 240 228 140 Z" fill="rgba(0,0,0,.12)"/>'
             f'<text x="150" y="172" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="23" letter-spacing="1" fill="{KIT2}">{name}</text>'
