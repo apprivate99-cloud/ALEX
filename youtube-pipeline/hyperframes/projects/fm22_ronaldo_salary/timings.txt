@@ -1,4 +1,4 @@
-  0.00-  6.38  art        Cristiano Ronaldo earns your whole year's salary in under ninety minutes. Less than one football match.
-  6.38- 14.34  art        The average full-time worker in the UK earns thirty nine thousand pounds a year. Ronaldo earns three hundred million dollars.
- 14.34- 20.06  art        That's four hundred forty pounds every minute. Over seven pounds every second.
- 20.06- 24.87  art        So while you watched this, he made another one hundred fifty pounds.
+  0.00-  5.82  art        Cristiano Ronaldo earns your whole year's salary in under ninety minutes. Less than one football match.
+  5.82- 12.74  art        The average full-time worker in the UK earns thirty nine thousand pounds a year. Ronaldo earns three hundred million dollars.
+ 12.74- 17.46  art        That's four hundred forty pounds every minute. Over seven pounds every second.
+ 17.46- 20.99  art        So while you watched this, he made another one hundred fifty pounds.
