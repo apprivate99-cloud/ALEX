@@ -9,10 +9,10 @@ MONEY = [(160, 740, 92, "£", -14), (290, 680, 70, "$", 10), (420, 775, 62, "£"
          (790, 680, 72, "£", -10), (920, 740, 88, "$", 8)]
 
 
-def _money(cx, P, t0=0.0):
+def _money(cx, P, t0=0.0, items=None):
     """Gold £/$ signs above the player's head: pop in, then bob gently for the rest of the scene."""
     out, js = [], []
-    for i, (x, y, s, ch, r) in enumerate(MONEY):
+    for i, (x, y, s, ch, r) in enumerate(items or MONEY):
         mid = P(f"m{i}")
         out.append(f'<div id="{mid}" style="position:absolute;left:{x - s // 2}px;top:{y}px;width:{s}px;text-align:center;'
                    f'font:900 {s}px Montserrat;color:{GOLD};text-shadow:0 0 30px rgba(232,178,90,.7),0 8px 20px rgba(0,0,0,.6);transform:rotate({r}deg)">{ch}</div>')

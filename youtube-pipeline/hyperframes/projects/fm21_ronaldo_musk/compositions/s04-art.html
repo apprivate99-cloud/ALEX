@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #fff6ea; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #232a3d 0%, #0c0f18 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(232,178,90,.25) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #e8b25a; color: #1a1208; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #fff6ea; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #e8b25a; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s04-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s04-art-glow"></div>
+    <div class="cam" id="s04-art-cam">
+<div id="s04-art-art" style="position:absolute;inset:0"><div id="s04-art-a-all" style="position:absolute;inset:0"><div style="position:absolute;inset:-60px;background:radial-gradient(70% 50% at 50% 40%,#2b3247 0%,#12151f 70%,#0a0c12 100%)"></div><div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,#151a28,#0a0c12)"></div><div style="position:absolute;left:140px;top:1250px;width:800px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))"></div><div id="s04-art-a-l0" style="position:absolute;left:30px;right:30px;top:520px;text-align:center;font:900 80px Montserrat;line-height:1.05;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.7)">IN ONE DAY</div><div id="s04-art-a-l1" style="position:absolute;left:30px;right:30px;top:650px;text-align:center;font:900 180px Montserrat;line-height:1.05;color:#2fae66;text-shadow:0 10px 40px rgba(0,0,0,.7)">+$164BN</div><div id="s04-art-a-l2" style="position:absolute;left:30px;right:30px;top:905px;text-align:center;font:900 110px Montserrat;line-height:1.05;color:#e8343a;text-shadow:0 10px 40px rgba(0,0,0,.7)">= 549 YEARS</div><div id="s04-art-a-l3" style="position:absolute;left:30px;right:30px;top:1072px;text-align:center;font:900 56px Montserrat;line-height:1.05;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.7)">OF RONALDO'S PAY</div></div><div style="position:absolute;left:0;right:0;top:300px;text-align:center;font:800 26px Montserrat;letter-spacing:.32em;color:rgba(255,255,255,.65)">ELON MUSK · JUNE 2026</div><div id="s04-art-a-brand" style="position:absolute;left:0;right:0;top:214px;text-align:center"><span style="display:inline-flex;align-items:center;gap:12px;padding:10px 24px 10px 12px;border-radius:999px;background:rgba(10,12,18,.72);border:3px solid #e8b248;color:#f6ecd4;font:900 26px Montserrat;letter-spacing:.14em"><i style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#c98a1e);color:#5a3a06;font:900 22px 'Archivo Black';font-style:normal;display:flex;align-items:center;justify-content:center">D</i>DOOLIAN DOLLARS · FOOTBALL MONEY #21</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s04-art-a-all", {scale: 1.0}, {scale: 1.06, duration: 13.10, ease: "none"}, 0);tl.set("#s04-art-a-l0", {opacity: 0}, 0);tl.fromTo("#s04-art-a-l0", {opacity: 0, scale: 1.5}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 2.66);tl.to("#s04-art-cam", {x: 10.0, y: -5.0, duration: 0.045, ease: "none"}, 2.720);tl.to("#s04-art-cam", {x: -8.0, y: 4.0, duration: 0.045, ease: "none"}, 2.765);tl.to("#s04-art-cam", {x: 5.5, y: -2.8, duration: 0.045, ease: "none"}, 2.810);tl.to("#s04-art-cam", {x: -3.5, y: 1.8, duration: 0.045, ease: "none"}, 2.855);tl.to("#s04-art-cam", {x: 1.5, y: -0.8, duration: 0.045, ease: "none"}, 2.900);tl.to("#s04-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 2.945);tl.set("#s04-art-a-l1", {opacity: 0}, 0);tl.fromTo("#s04-art-a-l1", {opacity: 0, scale: 1.5}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 5.34);tl.to("#s04-art-cam", {x: 10.0, y: -5.0, duration: 0.045, ease: "none"}, 5.400);tl.to("#s04-art-cam", {x: -8.0, y: 4.0, duration: 0.045, ease: "none"}, 5.445);tl.to("#s04-art-cam", {x: 5.5, y: -2.8, duration: 0.045, ease: "none"}, 5.490);tl.to("#s04-art-cam", {x: -3.5, y: 1.8, duration: 0.045, ease: "none"}, 5.535);tl.to("#s04-art-cam", {x: 1.5, y: -0.8, duration: 0.045, ease: "none"}, 5.580);tl.to("#s04-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 5.625);tl.set("#s04-art-a-l2", {opacity: 0}, 0);tl.fromTo("#s04-art-a-l2", {opacity: 0, scale: 1.5}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 8.46);tl.to("#s04-art-cam", {x: 10.0, y: -5.0, duration: 0.045, ease: "none"}, 8.520);tl.to("#s04-art-cam", {x: -8.0, y: 4.0, duration: 0.045, ease: "none"}, 8.565);tl.to("#s04-art-cam", {x: 5.5, y: -2.8, duration: 0.045, ease: "none"}, 8.610);tl.to("#s04-art-cam", {x: -3.5, y: 1.8, duration: 0.045, ease: "none"}, 8.655);tl.to("#s04-art-cam", {x: 1.5, y: -0.8, duration: 0.045, ease: "none"}, 8.700);tl.to("#s04-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 8.745);tl.set("#s04-art-a-l3", {opacity: 0}, 0);tl.fromTo("#s04-art-a-l3", {opacity: 0, scale: 1.5}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 10.42);tl.to("#s04-art-cam", {x: 10.0, y: -5.0, duration: 0.045, ease: "none"}, 10.480);tl.to("#s04-art-cam", {x: -8.0, y: 4.0, duration: 0.045, ease: "none"}, 10.525);tl.to("#s04-art-cam", {x: 5.5, y: -2.8, duration: 0.045, ease: "none"}, 10.570);tl.to("#s04-art-cam", {x: -3.5, y: 1.8, duration: 0.045, ease: "none"}, 10.615);tl.to("#s04-art-cam", {x: 1.5, y: -0.8, duration: 0.045, ease: "none"}, 10.660);tl.to("#s04-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 10.705);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s04-art"] = tl;
+    })();
+  </script>
+</template>
