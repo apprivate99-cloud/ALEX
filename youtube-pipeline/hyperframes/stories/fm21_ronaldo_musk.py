@@ -31,7 +31,7 @@ STORY = dict(
              lines=[("ELON MUSK", "#fff", 0.05, 80), ("$950BN", GOLD, "nine", 190)],
              say="Musk is worth about nine hundred fifty billion dollars."),
         dict(scene="art", art="rm_race", label="RONALDO CATCHING MUSK", no_pill=True,
-             rows=[("YEARS NEEDED", 0, 3160, "need", "#fff", "n", ""), ("THE YEAR", 2026, 5186, "catch", GOLD, "plain", ""), ("HIS AGE", 41, 3201, "aged", KIT, "n", "")],
+             rows=[("YEARS NEEDED", 0, 3160, "need", "#fff", "n", ""), ("THE YEAR", 2026, 5186, "catch", GOLD, "plain", ""), ("HIS AGE", 41, 3201, "eighty", KIT, "n", "")],
              say="At three hundred million a year, Ronaldo would need about three thousand one hundred sixty years. He'd catch him in the year fifty one eighty six. Aged three thousand two hundred one."),
         dict(scene="art", art="dl_stat", label="ELON MUSK · JUNE 2026", no_pill=True, y0=520,
              lines=[("IN ONE DAY", "#fff", "single", 80), ("+$164BN", GREEN, "jumped", 180), ("= 549 YEARS", RED, "five", 110), ("OF RONALDO'S PAY", "#fff", "ronaldo", 56)],

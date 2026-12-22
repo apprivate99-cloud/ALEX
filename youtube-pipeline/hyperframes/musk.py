@@ -86,7 +86,7 @@ def art_rm_race(cx, b, P):
                    f'<div style="font:900 30px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.7)">{lab}</div>'
                    f'<div style="font:900 120px Montserrat;line-height:1.05;color:{col};text-shadow:0 10px 30px rgba(0,0,0,.6)"><span id="{P(f"v{i}")}"></span>{suf}</div></div>')
         js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.fromTo("#{rid}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .25, ease: "expo.out"}}, {t:.2f});'
-                  + _count(P, f"v{i}", a, z, t, 1.1, fmt))
+                  + _count(P, f"v{i}", a, z, t, .8, fmt))
         cues.append((t, "riser" if i == 0 else "pop"))
         y += 190
     t0 = T(cx, {"w": b["rows"][0][3]}, "w", .4)
@@ -95,5 +95,5 @@ def art_rm_race(cx, b, P):
                '<div style="position:absolute;left:120px;top:1170px;font:900 30px Montserrat;letter-spacing:.12em;color:rgba(255,255,255,.75)">RONALDO</div>'
                f'<div style="position:absolute;left:120px;top:1210px;width:840px;height:50px;border-radius:25px;background:rgba(255,255,255,.1)"></div>'
                f'<div id="{P("rb")}" style="position:absolute;left:120px;top:1210px;width:840px;height:50px;border-radius:25px;background:{KIT};transform-origin:0 50%"></div>')
-    js.append(f'tl.set("#{P("rb")}", {{scaleX: .004}}, 0);tl.to("#{P("rb")}", {{scaleX: 1, duration: {max(cx.dur - t0 - .3, .5):.2f}, ease: "power1.in"}}, {t0:.2f});')
+    js.append(f'tl.set("#{P("rb")}", {{scaleX: .004}}, 0);tl.to("#{P("rb")}", {{scaleX: 1, duration: {max(cx.dur - t0 - .6, .5):.2f}, ease: "power1.in"}}, {t0:.2f});')
     return _scene2(cx, b, P, spot(P), "".join(out), "".join(js), cues)
