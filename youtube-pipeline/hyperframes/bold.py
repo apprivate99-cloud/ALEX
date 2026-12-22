@@ -1,114 +1,128 @@
-"""Bold kit: no pitch, huge type that fills the frame from frame 0, LED scoreboard accents,
-and a live 'he has earned £X since you started watching' ticker that runs across every scene (uses cx.start)."""
+"""Shirt kit (#22): a hanging No.7 shirt, a match clock, a coin tower vs a single coin, falling coins.
+Moderate type, one idea per scene, visuals first."""
 from scenes import shake
 from paycheck2 import T, _scene2
 
-RED, GOLD, GREEN, WHITE = "#ff3b4e", "#f2c46b", "#35e08a", "#ffffff"
-PER_SEC = 7.37  # Ronaldo £/second: $300m / 1.29 / 31,536,000
+RED, GOLD, GREEN = "#ff3b4e", "#f2c46b", "#35e08a"
+KIT, KIT2 = "#f5c518", "#1e3f9e"
 
 
 def bg(P):
-    return ('<div style="position:absolute;inset:-60px;background:radial-gradient(80% 55% at 50% 38%,#3a0f1a 0%,#16070c 60%,#070305 100%)"></div>'
-            '<div style="position:absolute;inset:-60px;background-image:radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.8px);background-size:22px 22px"></div>'
-            '<div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.55))"></div>')
+    return ('<div style="position:absolute;inset:-60px;background:radial-gradient(70% 45% at 50% 40%,#3a1420 0%,#1a0a10 60%,#080406 100%)"></div>'
+            '<div style="position:absolute;left:190px;top:380px;width:700px;height:900px;background:radial-gradient(closest-side,rgba(255,230,190,.16),rgba(0,0,0,0))"></div>'
+            '<div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5))"></div>')
 
 
-def ticker(cx, P, b):
-    """Small live counter at the top: earnings since frame 0 of the video."""
-    if b.get("no_ticker"):
-        return "", ""
-    s0 = getattr(cx, "start", 0.0)
-    a, z = s0 * PER_SEC, (s0 + cx.dur) * PER_SEC
-    html = (f'<div style="position:absolute;left:0;right:0;top:150px;text-align:center">'
-            f'<span style="display:inline-block;padding:10px 26px;border-radius:14px;background:rgba(0,0,0,.55);border:2px solid rgba(53,224,138,.6);'
-            f'font:800 30px Montserrat;letter-spacing:.06em;color:#fff">RONALDO SINCE YOU STARTED WATCHING: <span id="{P("tk")}" style="color:{GREEN}">£{a:.0f}</span></span></div>')
-    js = (f'(function(){{ const o = {{v: {a:.3f}}}, el = document.querySelector("#{P("tk")}"); '
-          f'tl.to(o, {{v: {z:.3f}, duration: {cx.dur:.2f}, ease: "none", onUpdate: () => {{ el.textContent = "£" + Math.floor(o.v).toLocaleString("en-GB"); }} }}, 0); }})();')
-    return html, js
+def shirt(name="RONALDO", num="7"):
+    return ('<svg viewBox="0 0 300 340" width="100%" height="100%">'
+            '<path d="M150 4 Q150 -6 160 -4" fill="none"/>'
+            '<path d="M138 30 Q138 6 150 6 Q162 6 162 18" fill="none" stroke="#c9ccd4" stroke-width="6" stroke-linecap="round"/>'
+            '<path d="M62 52 L150 30 L238 52" fill="none" stroke="#c9ccd4" stroke-width="8" stroke-linecap="round"/>'
+            f'<path d="M100 40 Q150 64 200 40 L288 82 L258 152 L228 138 L228 330 L72 330 L72 138 L42 152 L12 82 Z" fill="{KIT}" stroke="#1b1b22" stroke-width="6" stroke-linejoin="round"/>'
+            f'<path d="M112 42 Q150 66 188 42" fill="none" stroke="{KIT2}" stroke-width="10"/>'
+            f'<path d="M22 92 L50 105 M278 92 L250 105" stroke="{KIT2}" stroke-width="10"/>'
+            '<path d="M228 140 L228 330 L200 330 Q215 240 228 140 Z" fill="rgba(0,0,0,.12)"/>'
+            f'<text x="150" y="172" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="23" letter-spacing="1" fill="{KIT2}">{name}</text>'
+            f'<text x="150" y="305" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="128" fill="{KIT2}">{num}</text></svg>')
+
+
+def coin(size=70):
+    return (f'<svg viewBox="0 0 60 60" width="{size}" height="{size}"><circle cx="30" cy="30" r="27" fill="#f2c46b" stroke="#8a5a12" stroke-width="4"/>'
+            '<circle cx="30" cy="30" r="19" fill="none" stroke="#c98e2a" stroke-width="3"/>'
+            '<text x="30" y="40" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="28" fill="#8a5a12">£</text></svg>')
+
+
+def _clock(P, cid, left, top, w=460, h=200, fs=120, txt="00:00"):
+    return (f'<div id="{P(cid)}" style="position:absolute;left:{left}px;top:{top}px;width:{w}px;height:{h}px;border-radius:24px;background:#0b0b0e;border:6px solid #2b2b33;'
+            f'box-shadow:0 24px 60px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.9)">'
+            f'<div style="position:absolute;left:0;right:0;top:14px;text-align:center;font:800 22px Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.55)">MATCH CLOCK</div>'
+            f'<div id="{P(cid + "t")}" style="position:absolute;left:0;right:0;top:{int(h * .27)}px;text-align:center;font:700 {fs}px \'Courier New\',monospace;line-height:1;color:{RED};'
+            f'text-shadow:0 0 22px rgba(255,59,78,.8)">{txt}</div></div>')
 
 
 def _wrap(cx, b, P, body, js, cues):
-    th, tj = ticker(cx, P, b)
-    return _scene2(cx, b, P, bg(P) + th, body, tj + js, cues)
+    return _scene2(cx, b, P, bg(P), body, js, cues)
 
 
-def art_bd_hook(cx, b, P):
-    """Frame-0 hook: stacked giant lines, fully visible at t=0 (no fade-in), plus a scoreboard clock running 00:00 -> 90:00."""
-    out, y = [], b.get("y0", 330)
-    for i, (txt, col, size) in enumerate(b["lines"]):
-        out.append(f'<div style="position:absolute;left:20px;right:20px;top:{y}px;text-align:center;font:900 {size}px Montserrat;line-height:1;color:{col};white-space:nowrap;'
-                   f'letter-spacing:-.01em;text-shadow:0 10px 40px rgba(0,0,0,.8)">{txt}</div>')
-        y += int(size * 1.08) + 8
-    cy = b.get("clock_top", 1010)
-    out.append(f'<div style="position:absolute;left:240px;top:{cy}px;width:600px;height:260px;border-radius:26px;background:#0b0b0e;border:6px solid #2b2b33;'
-               f'box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.9)">'
-               f'<div style="position:absolute;left:0;right:0;top:20px;text-align:center;font:800 26px Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.55)">MATCH CLOCK</div>'
-               f'<div id="{P("clk")}" style="position:absolute;left:0;right:0;top:62px;text-align:center;font:700 150px \'Courier New\',monospace;line-height:1;color:{RED};'
-               f'text-shadow:0 0 24px rgba(255,59,78,.8)">00:00</div></div>')
-    run = b.get("clock_run", max(cx.dur - .3, 1))
-    js = (f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("clk")}"); '
-          f'tl.to(o, {{v: 90, duration: {run:.2f}, ease: "power1.in", onUpdate: () => {{ const m = Math.floor(o.v); el.textContent = String(m).padStart(2, "0") + ":00"; }} }}, 0); }})();'
-          + shake(cx, run, 14))
-    return _wrap(cx, b, P, "".join(out), js, [(0.0, "boom"), (run, "stamp")])
+def art_bd_shirt(cx, b, P):
+    """Hook: short question + the No.7 shirt swinging on its hanger; the match clock drops in and runs 00:00 -> 90:00."""
+    head = b.get("head", "YOUR SALARY<br>IN <span style=\"color:#f2c46b\">90 MINUTES?</span>")
+    out = (f'<div style="position:absolute;left:40px;right:40px;top:360px;text-align:center;font:900 68px Montserrat;line-height:1.08;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.7)">{head}</div>'
+           f'<div id="{P("sh")}" style="position:absolute;left:330px;top:540px;width:420px;height:476px;transform-origin:50% 0">{shirt()}</div>'
+           + _clock(P, "ck", 310, 1060))
+    tc = T(cx, b, "w_clock", .9)
+    end = T(cx, b, "w_end", cx.dur - .3)
+    js = (f'tl.fromTo("#{P("sh")}", {{rotation: -3}}, {{rotation: 3, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / 1.1))}}}, 0);'
+          f'tl.set("#{P("ck")}", {{opacity: 0}}, 0);tl.fromTo("#{P("ck")}", {{opacity: 0, y: 80}}, {{opacity: 1, y: 0, duration: .35, ease: "back.out(1.8)"}}, {tc:.2f});'
+          f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("ckt")}"); '
+          f'tl.to(o, {{v: 90, duration: {max(end - tc - .3, .5):.2f}, ease: "power1.in", onUpdate: () => {{ el.textContent = String(Math.floor(o.v)).padStart(2, "0") + ":00"; }} }}, {tc + .3:.2f}); }})();'
+          f'tl.fromTo("#{P("ck")}", {{scale: 1.12}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {end:.2f});' + shake(cx, end, 12))
+    return _wrap(cx, b, P, out, js, [(0.0, "whoosh"), (tc, "pop"), (end, "stamp")])
 
 
-def art_bd_bars(cx, b, P):
-    """Two rows: label + giant figure + bar. The second bar is so big it bursts the frame; the first is a sliver."""
-    out, js, cues = [], [], []
-    rows = b["rows"]  # (label, figure, colour, word, bar_frac)
-    y = b.get("y0", 400)
-    for i, (lab, fig, col, w, frac) in enumerate(rows):
-        t = T(cx, {"w": w}, "w", .2 + i)
-        rid = P(f"r{i}")
-        out.append(f'<div id="{rid}" style="position:absolute;left:60px;right:60px;top:{y}px">'
-                   f'<div style="font:900 36px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.75)">{lab}</div>'
-                   f'<div style="font:900 {b.get("fig_size", 130)}px Montserrat;line-height:1.05;color:{col};text-shadow:0 10px 30px rgba(0,0,0,.6)">{fig}</div>'
-                   f'<div style="margin-top:14px;height:70px;border-radius:16px;background:rgba(255,255,255,.08);overflow:hidden">'
-                   f'<div id="{P(f"b{i}")}" style="height:100%;width:100%;background:{col};transform-origin:0 50%"></div></div></div>')
-        js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.fromTo("#{rid}", {{opacity: 0, x: -60}}, {{opacity: 1, x: 0, duration: .25, ease: "expo.out"}}, {t:.2f});'
-                  f'tl.set("#{P(f"b{i}")}", {{scaleX: 0}}, 0);tl.to("#{P(f"b{i}")}", {{scaleX: {max(frac, .006)}, duration: .6, ease: "power3.out"}}, {t + .15:.2f});')
-        cues.append((t, "pop" if i == 0 else "boom"))
-        if i:
-            js.append(shake(cx, t + .2, 16))
-        y += b.get("gap", 400)
-    if b.get("stamp"):
-        txt, w = b["stamp"]
-        t = T(cx, {"w": w}, "w", cx.dur * .75)
-        out.append(f'<div id="{P("st")}" style="position:absolute;left:0;right:0;top:{b.get("stamp_top", 1180)}px;text-align:center"><span style="display:inline-block;padding:10px 30px;'
-                   f'border:7px solid {RED};border-radius:16px;font:900 60px Montserrat;color:{RED};transform:rotate(-4deg);background:rgba(0,0,0,.4)">{txt}</span></div>')
-        js.append(f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});')
-        cues.append((t, "stamp"))
-    return _wrap(cx, b, P, "".join(out), "".join(js), cues)
+def art_bd_tower(cx, b, P):
+    """One coin for 'you' vs a coin tower for Ronaldo that grows out of the top of the frame; stamp lands on the gap."""
+    tl_, tr = T(cx, b, "w_left", .3), T(cx, b, "w_right", cx.dur * .5)
+    ts = T(cx, b, "w_stamp", tr + .8)
+    base = 1250
+    out = (f'<div id="{P("l")}" style="position:absolute;left:120px;width:340px;top:{base - 260}px;text-align:center">'
+           f'<div style="font:900 30px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.7)">AVERAGE UK WORKER</div>'
+           f'<div style="font:900 76px Montserrat;color:#fff;margin-top:4px">£39,039</div>'
+           f'<div style="margin:16px auto 0;width:110px">{coin(110)}</div></div>'
+           f'<div id="{P("rl")}" style="position:absolute;left:600px;width:360px;top:400px;text-align:center">'
+           f'<div style="font:900 30px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.7)">RONALDO</div>'
+           f'<div style="font:900 84px Montserrat;color:{GOLD};margin-top:4px">$300M</div></div>'
+           f'<div id="{P("tw")}" style="position:absolute;left:700px;width:160px;top:560px;height:{base - 560}px;transform-origin:50% 100%;border-radius:14px 14px 6px 6px;'
+           f'background:repeating-linear-gradient(180deg,#f2c46b 0 22px,#c98e2a 22px 26px);border:4px solid #8a5a12;box-shadow:0 20px 50px rgba(0,0,0,.6)"></div>'
+           f'<div id="{P("st")}" style="position:absolute;left:110px;width:360px;top:640px;text-align:center"><span style="display:inline-block;padding:8px 22px;'
+           f'border:6px solid {RED};border-radius:14px;font:900 50px Montserrat;color:{RED};transform:rotate(-6deg);background:rgba(0,0,0,.35)">{b.get("stamp", "≈6,000×<br>MORE")}</span></div>')
+    js = (f'tl.set("#{P("l")}", {{opacity: 0}}, 0);tl.fromTo("#{P("l")}", {{opacity: 0, y: 40}}, {{opacity: 1, y: 0, duration: .3, ease: "expo.out"}}, {tl_:.2f});'
+          f'tl.set("#{P("tw")}", {{scaleY: 0}}, 0);tl.set("#{P("rl")}", {{opacity: 0}}, 0);'
+          f'tl.to("#{P("tw")}", {{scaleY: 1, duration: .9, ease: "power3.out"}}, {tr:.2f});'
+          f'tl.fromTo("#{P("rl")}", {{opacity: 0, scale: 1.4}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tr + .6:.2f});'
+          f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {ts:.2f});'
+          + shake(cx, tr + .7, 12))
+    return _wrap(cx, b, P, out, js, [(tl_, "pop"), (tr, "riser"), (ts, "stamp")])
+
+
+RAIN = [(170, 0.0), (330, .45), (520, .2), (700, .65), (870, .3), (250, .9), (610, 1.1), (800, .05)]
 
 
 def art_bd_rate(cx, b, P):
-    """A giant rate that swaps in place: steps=[(figure, unit, colour, word)]. Each replaces the last with a punch."""
+    """Coins rain down behind a rate that swaps in place: steps=[(figure, unit, colour, word)]."""
     out, js, cues = [], [], []
+    for i, (x, d) in enumerate(RAIN):
+        cid = P(f"c{i}")
+        out.append(f'<div id="{cid}" style="position:absolute;left:{x}px;top:380px;opacity:.85">{coin(64)}</div>')
+        n = max(1, int(cx.dur / 1.3))
+        js.append(f'tl.fromTo("#{cid}", {{y: -40, rotation: 0, opacity: 0}}, {{y: 860, rotation: 260, opacity: .85, duration: 1.3, ease: "power1.in", repeat: {n}}}, {d:.2f});')
     steps = b["steps"]
     for i, (fig, unit, col, w) in enumerate(steps):
         t = T(cx, {"w": w}, "w", .1 + i)
         sid = P(f"s{i}")
-        out.append(f'<div id="{sid}" style="position:absolute;left:0;right:0;top:{b.get("top", 500)}px;text-align:center">'
-                   f'<div style="font:900 {b.get("size", 300)}px Montserrat;line-height:1;color:{col};text-shadow:0 14px 50px rgba(0,0,0,.7)">{fig}</div>'
-                   f'<div style="margin-top:20px;font:900 72px Montserrat;letter-spacing:.12em;color:#fff">{unit}</div></div>')
-        js.append(f'tl.set("#{sid}", {{opacity: 0}}, 0);tl.fromTo("#{sid}", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});'
-                  + shake(cx, t + .05, 14))
+        out.append(f'<div id="{sid}" style="position:absolute;left:0;right:0;top:620px;text-align:center">'
+                   f'<div style="display:inline-block;padding:30px 60px;border-radius:30px;background:rgba(10,4,8,.72);box-shadow:0 30px 80px rgba(0,0,0,.6)">'
+                   f'<div style="font:900 170px Montserrat;line-height:1;color:{col}">{fig}</div>'
+                   f'<div style="margin-top:12px;font:900 48px Montserrat;letter-spacing:.14em;color:#fff">{unit}</div></div></div>')
+        js.append(f'tl.set("#{sid}", {{opacity: 0}}, 0);tl.fromTo("#{sid}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});'
+                  + shake(cx, t + .05, 10))
         if i + 1 < len(steps):
             tn = T(cx, {"w": steps[i + 1][3]}, "w", t + 1)
-            js.append(f'tl.to("#{sid}", {{opacity: 0, scale: .7, duration: .15}}, {max(tn - .15, t + .3):.2f});')
-        cues.append((t, "boom"))
+            js.append(f'tl.to("#{sid}", {{opacity: 0, scale: .8, duration: .15}}, {max(tn - .15, t + .3):.2f});')
+        cues.append((t, "coin"))
     return _wrap(cx, b, P, "".join(out), "".join(js), cues)
 
 
-def art_bd_meter(cx, b, P):
-    """Ending: the ticker goes giant. Counter from earnings-so-far to earnings at the end of the video."""
-    s0 = getattr(cx, "start", 0.0)
-    a, z = s0 * PER_SEC, (s0 + cx.dur) * PER_SEC
-    out = (f'<div style="position:absolute;left:30px;right:30px;top:{b.get("top", 420)}px;text-align:center;font:900 78px Montserrat;line-height:1.05;color:#fff">{b.get("head", "WHILE YOU<br>WATCHED THIS")}</div>'
-           f'<div id="{P("m")}" style="position:absolute;left:0;right:0;top:{b.get("top", 420) + 230}px;text-align:center;font:900 300px Montserrat;line-height:1;color:{GREEN};'
-           f'text-shadow:0 0 60px rgba(53,224,138,.45)">£{a:.0f}</div>'
-           f'<div style="position:absolute;left:0;right:0;top:{b.get("top", 420) + 580}px;text-align:center;font:900 52px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.8)">{b.get("sub", "RONALDO EARNED")}</div>')
-    js = (f'(function(){{ const o = {{v: {a:.3f}}}, el = document.querySelector("#{P("m")}"); '
-          f'tl.to(o, {{v: {z:.3f}, duration: {cx.dur:.2f}, ease: "none", onUpdate: () => {{ el.textContent = "£" + Math.floor(o.v); }} }}, 0); }})();')
-    b = dict(b, no_ticker=True)
-    return _wrap(cx, b, P, out, js, [(0.0, "coin")])
+def art_bd_end(cx, b, P):
+    """Ending: small shirt, 'while you watched this', counter 0 -> spoken value landing exactly on its word."""
+    val = b.get("value", 150)
+    tw = T(cx, b, "w_val", cx.dur - .5)
+    out = (f'<div style="position:absolute;left:390px;top:390px;width:300px;height:340px">{shirt()}</div>'
+           f'<div style="position:absolute;left:0;right:0;top:780px;text-align:center;font:900 56px Montserrat;color:#fff">WHILE YOU WATCHED THIS</div>'
+           f'<div id="{P("m")}" style="position:absolute;left:0;right:0;top:940px;text-align:center;font:900 200px Montserrat;line-height:1;color:{GREEN};'
+           f'text-shadow:0 0 50px rgba(53,224,138,.4)">£0</div>'
+           f'<div style="position:absolute;left:0;right:0;top:865px;text-align:center;font:900 40px Montserrat;letter-spacing:.16em;color:rgba(255,255,255,.75)">HE MADE ANOTHER</div>')
+    js = (f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("m")}"); '
+          f'tl.to(o, {{v: {val}, duration: {max(tw - .1, .5):.2f}, ease: "power1.out", onUpdate: () => {{ el.textContent = "£" + Math.round(o.v); }} }}, 0.1); }})();'
+          f'tl.fromTo("#{P("m")}", {{scale: 1.15}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {tw:.2f});')
+    return _wrap(cx, b, P, out, js, [(0.0, "coin"), (tw, "stamp")])
