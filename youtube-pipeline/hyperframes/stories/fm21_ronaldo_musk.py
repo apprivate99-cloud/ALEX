@@ -23,7 +23,7 @@ STORY = dict(
     beats=[
         dict(scene="art", cut=None, art="rm_vs", brand_t=99, no_pill=True,
              say="How long would it take Ronaldo to catch Elon Musk's net worth?"),
-        dict(scene="art", art="rm_pay", label="BLOOMBERG BILLIONAIRES INDEX", no_pill=True, amount="$1.4BN", sub="NET WORTH", w_num="one", badge="FOOTBALL'S FIRST BILLIONAIRE", w_badge="first",
+        dict(scene="art", art="rm_pay", label="BLOOMBERG BILLIONAIRES INDEX", no_pill=True, amount="$1.4BN", sub="NET WORTH", w_num="one", badge="FOOTBALL'S FIRST BILLIONAIRE", w_badge="first", badge_size=42,
              say="Ronaldo is already worth about one point four billion dollars. Football's first billionaire."),
         dict(scene="art", art="rm_pay", label="HIGHEST-PAID ATHLETE · FORBES 2026", no_pill=True, amount="$300M", sub="A YEAR", w_num="three", badge="0% INCOME TAX", w_badge="no",
              say="And he's the highest-paid athlete on the planet. Three hundred million dollars a year. In Saudi Arabia, there's no income tax on his wages."),

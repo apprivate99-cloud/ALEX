@@ -62,7 +62,7 @@ def art_rm_pay(cx, b, P):
           + shake(cx, tn + .1, 12))
     cues = [(tn, "boom")]
     if b.get("badge"):
-        out += _tag(P, "bd", 0, 1080, 640, b["badge"], GREEN, "#fff", 52).replace("left:0px;width:1080px", "left:0;right:0")
+        out += _tag(P, "bd", 0, 1080, 640, b["badge"], GREEN, "#fff", b.get("badge_size", 52)).replace("left:0px;width:1080px", "left:0;right:0")
         js += f'tl.set("#{P("bd")}", {{opacity: 0}}, 0);tl.fromTo("#{P("bd")}", {{opacity: 0, scale: 1.7, rotation: -6}}, {{opacity: 1, scale: 1, rotation: -3, duration: .28, ease: "back.out(2)"}}, {tbd:.2f});'
         cues.append((tbd, "stamp"))
     return _scene2(cx, b, P, world(P, "night"), m_html + out, js, cues)
