@@ -26,7 +26,7 @@ STORY = dict(
         dict(scene="art", art="bd_rate", no_pill=True,
              steps=[("£34", "ONE MATCH TICKET", "#ffffff", "thirty"), ("69 SECS", "OF BRUNO", "#35e08a", "sixty")],
              say="And one match ticket? Thirty four pounds. That's sixty nine seconds of Bruno."),
-        dict(scene="art", art="bd_cta", no_pill=True, w_sub="subscribe", shirt=("FERNANDES", "8", "#da291c", "#ffffff"),
-             say="Subscribe for more football money."),
+        dict(scene="art", art="bd_cta", no_pill=True, w_sub="subscribe", head="MORE FOOTBALL VIDEOS", shirt=("FERNANDES", "8", "#da291c", "#ffffff"),
+             say="Subscribe for more football videos."),
     ],
 )
