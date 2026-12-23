@@ -119,6 +119,45 @@ def _manager(P, x, y, scale, pose):
             f'<path d="M98 96 Q110 102 122 96" fill="none" stroke="#7a4a35" stroke-width="4" stroke-linecap="round"/></svg>')
 
 
+def tactics_board(P, x, y, w=460, h=330):
+    """Green tactics board on a stand with magnets that keep shuffling and an arrow that keeps redrawing."""
+    mags = [("#e8343a", .22, .30), ("#e8343a", .22, .70), ("#e8343a", .50, .50), ("#e8343a", .72, .28), ("#e8343a", .72, .72),
+            ("#3d7be0", .40, .22), ("#3d7be0", .40, .78), ("#3d7be0", .62, .50)]
+    out = [f'<div style="position:absolute;left:{x + w / 2 - 8:.0f}px;top:{y + h}px;width:16px;height:150px;background:#2a2f3d"></div>'
+           f'<div style="position:absolute;left:{x + w / 2 - 90:.0f}px;top:{y + h + 140}px;width:180px;height:14px;border-radius:7px;background:#2a2f3d"></div>'
+           f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:16px;background:#2f8a4a;border:10px solid #e6e8ee;'
+           f'box-shadow:0 20px 40px rgba(0,0,0,.5);overflow:hidden">'
+           f'<div style="position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:rgba(255,255,255,.7)"></div>'
+           f'<div style="position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border:4px solid rgba(255,255,255,.7);border-radius:50%"></div>'
+           f'<div style="position:absolute;left:0;top:30%;width:60px;height:40%;border:4px solid rgba(255,255,255,.7);border-left:none"></div>'
+           f'<div style="position:absolute;right:0;top:30%;width:60px;height:40%;border:4px solid rgba(255,255,255,.7);border-right:none"></div>'
+           f'<svg viewBox="0 0 {w} {h}" style="position:absolute;inset:0;width:100%;height:100%"><path id="{P("arr")}" d="M{w*.22:.0f} {h*.7:.0f} Q{w*.45:.0f} {h*.95:.0f} {w*.7:.0f} {h*.45:.0f}" '
+           f'fill="none" stroke="#fff59d" stroke-width="7" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400"/>'
+           f'<path id="{P("arh")}" d="M{w*.7 - 18:.0f} {h*.45 + 4:.0f} L{w*.7:.0f} {h*.45:.0f} L{w*.7 - 6:.0f} {h*.45 + 20:.0f}" fill="none" stroke="#fff59d" stroke-width="7" stroke-linecap="round"/></svg>']
+    for k, (c, fx, fy) in enumerate(mags):
+        out.append(f'<div id="{P(f"mg{k}")}" style="position:absolute;left:{w * fx - 17:.0f}px;top:{h * fy - 17:.0f}px;width:34px;height:34px;border-radius:50%;background:{c};'
+                   f'border:4px solid #fff;box-shadow:0 4px 8px rgba(0,0,0,.4)"></div>')
+    out.append('</div>')
+    return "".join(out)
+
+
+def tactics_js(P, dur):
+    js = [f'tl.fromTo("#{P("arr")}", {{strokeDashoffset: 400}}, {{strokeDashoffset: 0, duration: .9, ease: "power2.out", repeat: {max(1, int(dur / 1.4))}, repeatDelay: .5}}, .1);']
+    moves = [(40, -20), (-30, 30), (50, 10), (-40, -30), (30, 40), (-50, 20), (40, -40), (-30, -20)]
+    for k, (dx, dy) in enumerate(moves):
+        js.append(f'tl.fromTo("#{P(f"mg{k}")}", {{x: 0, y: 0}}, {{x: {dx}, y: {dy}, duration: {.6 + (k % 3) * .2:.1f}, ease: "sine.inOut", yoyo: true, '
+                  f'repeat: {max(1, int(dur / (.6 + (k % 3) * .2)))}}}, {(k % 4) * .1:.1f});')
+    return "".join(js)
+
+
+def idle_js(P, dur):
+    """Keeps the figure alive: a gentle bob and a gesturing arm."""
+    if _KIND[0] != "manager":
+        return ""
+    return (f'tl.fromTo("#{P("ref")}", {{y: 0}}, {{y: -10, duration: .55, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(dur / .55))}}}, 0);'
+            f'tl.fromTo("#{P("ref")}", {{rotation: -2}}, {{rotation: 2, duration: .7, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(dur / .7))}, transformOrigin: "50% 100%"}}, 0);')
+
+
 def run_js(P, t0, dur, step=.13):
     js = []
     n = max(int(dur / step), 1)
@@ -169,7 +208,8 @@ def header(cx, b, P):
 def _scene(cx, b, P, body_html, body_js, cues, mood="dusk", stadium=True, pitch=True):
     h, hj = header(cx, b, P)
     html = f'<div id="{P("all")}" style="position:absolute;inset:0">{world(P, mood, stadium, pitch)}{body_html}</div>{h}'
-    js = f'tl.fromTo("#{P("all")}", {{scale: {b.get("z0", 1.0)}}}, {{scale: {b.get("z1", 1.06)}, duration: {cx.dur + .3:.2f}, ease: "none"}}, 0);' + body_js + hj
+    js = (f'tl.fromTo("#{P("all")}", {{scale: {b.get("z0", 1.0)}}}, {{scale: {b.get("z1", 1.06)}, duration: {cx.dur + .3:.2f}, ease: "none"}}, 0);' + body_js + hj
+          + (idle_js(P, cx.dur) if f'id="{P("ref")}"' in body_html and b.get("art") != "pc_run" else ""))
     return html, js, cues
 
 
@@ -178,13 +218,14 @@ def art_pc_hook(cx, b, P):
     """Question + spinning pay counter + referee in the stadium."""
     pal = cx.pal
     tgt = b["amount"]
-    ref = referee(P, 390, 700, 1.0, b.get("pose", "stand"))
+    board = b.get("board")
+    ref = referee(P, 110 if board else 390, 700, 1.0, b.get("pose", "stand"))
     q = (f'<div style="position:absolute;left:40px;right:40px;top:{b.get("q_top", 300)}px;text-align:center;font:900 {b.get("q_size", 52)}px Montserrat;line-height:1.1;color:#fff;'
          f'text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.6)">{b["question"]}</div>'
          f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:420px;text-align:center;font:900 150px Montserrat;letter-spacing:.01em;color:{GOLD};'
          f'text-shadow:0 8px 30px rgba(0,0,0,.6)">£0</div>'
          f'<div id="{P("sub")}" style="position:absolute;left:0;right:0;top:590px;text-align:center;font:900 56px Montserrat;color:#fff">{b.get("sub", "A YEAR")}</div>')
-    body = crowd(P, 1290, raised=(2, 7, 10)) + ref
+    body = (tactics_board(P, 520, 760) if board else "") + crowd(P, 1290, raised=(2, 7, 10)) + ref
     tn = T(cx, b, "w_num", 0)
     cnt = b.get("count", .8)
     js = (f'tl.set("#{P("n")}", {{opacity: 0}}, 0);'
@@ -193,7 +234,7 @@ def art_pc_hook(cx, b, P):
           f'const f = (v) => "£" + Math.round(v).toLocaleString("en-GB"); el.textContent = f(o.v); '
           f'tl.fromTo(o, {{v: {tgt * .4:.0f}}}, {{v: {tgt}, duration: {cnt}, ease: "power3.out", onUpdate: () => {{ el.textContent = f(o.v); }} }}, {tn:.2f}); }})();'
           f'tl.set("#{P("sub")}", {{opacity: 0}}, 0);tl.fromTo("#{P("sub")}", {{opacity: 0, y: 20}}, {{opacity: 1, y: 0, duration: .25}}, {T(cx, b, "w_sub", tn + cnt):.2f});'
-          + shake(cx, tn + .1, 12) + crowd_js(P, dur=cx.dur))
+          + shake(cx, tn + .1, 12) + crowd_js(P, dur=cx.dur) + (tactics_js(P, cx.dur) if board else "") + idle_js(P, cx.dur))
     html = f'<div id="{P("all")}" style="position:absolute;inset:0">{world(P, b.get("mood", "dusk"))}{body}</div>{q}'
     js = f'tl.fromTo("#{P("all")}", {{scale: 1}}, {{scale: 1.06, duration: {cx.dur + .3:.2f}, ease: "none"}}, 0);' + js
     return html, js, [(tn, "boom"), (tn + .05, "coin")]
@@ -323,7 +364,7 @@ def art_pc_end(cx, b, P):
 
 def art_pc_top3(cx, b, P):
     """Podium: rows=[(rank, name, club, display, word)] given in reveal order (3rd, 2nd, 1st). Blocks rise on their words."""
-    slots = [(70, 220, "#c9ced8"), (710, 220, "#c9ced8"), (390, 300, GOLD)]
+    slots = [(710, 160, "#d08a4b"), (70, 230, "#c9ced8"), (390, 300, GOLD)]
     base = 1180
     out, js, cues = [f'<div style="position:absolute;left:60px;right:60px;top:{base}px;height:8px;background:rgba(255,255,255,.5)"></div>'], [], []
     for k, (rank, name, club, disp, w) in enumerate(b["rows"]):
@@ -332,12 +373,13 @@ def art_pc_top3(cx, b, P):
         bid, lid = P(f"p{k}"), P(f"l{k}")
         out.append(f'<div id="{bid}" style="position:absolute;left:{x}px;top:{base - h}px;width:300px;height:{h}px;border-radius:16px 16px 0 0;background:{col};transform-origin:50% 100%;'
                    f'box-shadow:0 20px 40px rgba(0,0,0,.4)"><div style="position:absolute;left:0;right:0;top:18px;text-align:center;font:900 76px Montserrat;color:rgba(0,0,0,.55)">{rank}</div></div>'
-                   f'<div id="{lid}" style="position:absolute;left:{x - 20}px;width:340px;top:{base - h - 165}px;text-align:center">'
+                   f'<div id="{lid}" style="position:absolute;left:{x - 20}px;width:340px;top:{base - h - 165 - (48 if "<br>" in name else 0)}px;text-align:center">'
                    f'<div style="font:900 44px Montserrat;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)">{name}</div>'
                    f'<div style="font:800 24px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.75)">{club}</div>'
                    f'<div style="font:900 50px Montserrat;color:{GOLD};text-shadow:0 4px 18px rgba(0,0,0,.6)">{disp}</div></div>')
         js.append(f'tl.set("#{bid}", {{scaleY: 0}}, 0);tl.to("#{bid}", {{scaleY: 1, duration: .45, ease: "back.out(1.6)"}}, {t:.2f});'
-                  f'tl.set("#{lid}", {{opacity: 0}}, 0);tl.fromTo("#{lid}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .3, ease: "expo.out"}}, {t + .3:.2f});')
+                  f'tl.set("#{lid}", {{opacity: 0}}, 0);tl.fromTo("#{lid}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .3, ease: "expo.out"}}, {t + .3:.2f});'
+                  f'tl.to("#{lid}", {{y: -10, duration: .6, ease: "sine.inOut", yoyo: true, repeat: {max(1, int((cx.dur - t) / .6))}}}, {t + .65:.2f});')
         cues.append((t, "coin"))
         if rank.endswith("1"):
             js.append(shake(cx, t + .4, 12)); cues.append((t + .4, "boom"))
