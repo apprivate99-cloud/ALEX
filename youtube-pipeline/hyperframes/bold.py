@@ -367,3 +367,102 @@ def art_bd_paid(cx, b, P):
           f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {w_pay:.2f});'
           + shake(cx, w_pay + .05, 12))
     return _wrap(cx, b, P, out, js, [(.1, "riser"), (w_pay, "stamp")])
+
+
+def stadium(roof="#e8ecf2", stand="#8b97a8", pitch="#3fae5a"):
+    return ('<svg viewBox="0 0 400 220" width="100%" height="100%">'
+            f'<path d="M20 200 L50 70 L350 70 L380 200 Z" fill="{stand}" stroke="#1b1b22" stroke-width="6" stroke-linejoin="round"/>'
+            '<path d="M60 92 L340 92 M52 120 L348 120 M44 148 L356 148" stroke="rgba(0,0,0,.25)" stroke-width="5"/>'
+            f'<path d="M30 70 L370 70 L360 40 L40 40 Z" fill="{roof}" stroke="#1b1b22" stroke-width="6" stroke-linejoin="round"/>'
+            f'<ellipse cx="200" cy="196" rx="150" ry="18" fill="{pitch}" stroke="#1b1b22" stroke-width="5"/>'
+            '<path d="M80 40 L80 18 M320 40 L320 18" stroke="#1b1b22" stroke-width="6"/><circle cx="80" cy="14" r="8" fill="#fff59d" stroke="#1b1b22" stroke-width="4"/>'
+            '<circle cx="320" cy="14" r="8" fill="#fff59d" stroke="#1b1b22" stroke-width="4"/></svg>')
+
+
+def _stamp(P, sid, txt, col, left, top, w=520, size=60, rot=-8):
+    return (f'<div id="{P(sid)}" style="position:absolute;left:{left}px;width:{w}px;top:{top}px;text-align:center"><span style="display:inline-block;padding:8px 26px;border:7px solid {col};'
+            f'border-radius:14px;font:900 {size}px Montserrat;white-space:nowrap;color:{col};transform:rotate({rot}deg);background:rgba(0,0,0,.35)">{txt}</span></div>')
+
+
+def _stamp_js(cx, P, sid, t):
+    return (f'tl.set("#{P(sid)}", {{opacity: 0}}, 0);tl.fromTo("#{P(sid)}", {{opacity: 0, scale: 1.9}}, {{opacity: 1, scale: 1, duration: .22, ease: "back.out(2)"}}, {t:.2f});'
+            + shake(cx, t + .05, 12))
+
+
+def art_bd_sold(cx, b, P):
+    """Hook mid-action: a SOLD stamp slamming on a stadium while an owner shakes hands with an identical copy of himself,
+    a cash briefcase passing between them."""
+    from paycheck2 import person
+    out = (f'<div style="position:absolute;left:40px;right:40px;top:330px;text-align:center;font:900 60px Montserrat;line-height:1.08;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.6)">{b.get("head", "SELLING YOUR HOUSE<br>TO YOURSELF?")}</div>'
+           f'<div id="{P("sd")}" style="position:absolute;left:240px;top:500px;width:600px;height:330px">{stadium()}</div>'
+           + _stamp(P, "st", "SOLD", "#ff3b4e", 280, 560, 520, 96, -10)
+           + f'<div id="{P("a")}" style="position:absolute;left:250px;top:840px;width:210px;height:420px">' + person(P, 0, 0, .7, suit="#1b1f2a", hair="#2a1d14", sid=P("o1")) + '</div>'
+           + f'<div id="{P("b")}" style="position:absolute;left:620px;top:840px;width:210px;height:420px;transform:scaleX(-1)">' + person(P, 0, 0, .7, suit="#1b1f2a", hair="#2a1d14", sid=P("o2")) + '</div>'
+           + f'<div id="{P("bc")}" style="position:absolute;left:470px;top:1010px;width:140px;height:100px;border-radius:12px;background:#6b4a2a;border:5px solid #1b1b22">'
+           '<div style="position:absolute;left:45px;top:-22px;width:50px;height:24px;border:6px solid #1b1b22;border-bottom:none;border-radius:10px 10px 0 0"></div>'
+           '<div style="position:absolute;left:0;right:0;top:24px;text-align:center;font:900 44px Montserrat;color:#f2c46b">£</div></div>'
+           f'<div style="position:absolute;left:250px;width:210px;top:1240px;text-align:center;font:900 26px Montserrat;letter-spacing:.12em;color:#fff">OWNER</div>'
+           f'<div style="position:absolute;left:620px;width:210px;top:1240px;text-align:center;font:900 26px Montserrat;letter-spacing:.12em;color:#fff">ALSO OWNER</div>')
+    js = (f'tl.fromTo("#{P("st")}", {{scale: 1.5, opacity: .6}}, {{scale: 1, opacity: 1, duration: .25, ease: "back.out(2)"}}, 0);' + shake(cx, .2, 14)
+          + f'tl.fromTo("#{P("bc")}", {{x: -90}}, {{x: 90, duration: .8, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .8))}}}, 0);'
+          f'tl.fromTo("#{P("a")}", {{y: 0}}, {{y: -6, duration: .4, yoyo: true, repeat: {max(1, int(cx.dur / .4))}}}, 0);'
+          f'tl.fromTo("#{P("b")}", {{y: -6}}, {{y: 0, duration: .4, yoyo: true, repeat: {max(1, int(cx.dur / .4))}}}, 0);'
+          f'tl.fromTo("#{P("sd")}", {{rotation: -1}}, {{rotation: 1, duration: .5, yoyo: true, repeat: {max(1, int(cx.dur / .5))}}}, 0);')
+    return _wrap(cx, b, P, out, js, [(0.0, "stamp")])
+
+
+def art_bd_cards(cx, b, P):
+    """Cards stack in one by one (nothing restarts): cards=[(club, ground, price, year, colour, word)], each gets a SOLD stamp."""
+    out, js, cues = [], [], []
+    y = b.get("y0", 420)
+    for i, (club, ground, price, year, col, w) in enumerate(b["cards"]):
+        t = T(cx, {"w": w}, "w", .1 + i)
+        cid = P(f"k{i}")
+        out.append(f'<div id="{cid}" style="position:absolute;left:70px;width:940px;top:{y}px;height:250px;border-radius:26px;background:rgba(5,25,35,.55);border:3px solid rgba(255,255,255,.25);'
+                   f'box-shadow:0 20px 50px rgba(0,0,0,.35)">'
+                   f'<div style="position:absolute;left:24px;top:30px;width:300px;height:170px">{stadium(roof=col)}</div>'
+                   f'<div style="position:absolute;left:350px;top:30px;font:900 46px Montserrat;color:#fff">{club}</div>'
+                   f'<div style="position:absolute;left:350px;top:88px;font:800 28px Montserrat;letter-spacing:.1em;color:rgba(255,255,255,.7)">{ground} · {year}</div>'
+                   f'<div style="position:absolute;left:350px;top:130px;font:900 84px Montserrat;color:#f2c46b">{price}</div>'
+                   + _stamp(P, f"s{i}", "SOLD", "#ff3b4e", 560, 130, 360, 52, -10).replace('position:absolute;', 'position:absolute;z-index:2;', 1) + '</div>')
+        js.append(f'tl.set("#{cid}", {{opacity: 0}}, 0);tl.fromTo("#{cid}", {{opacity: 1, x: 1100}}, {{x: 0, duration: .4, ease: "power3.out"}}, {t:.2f});'
+                  + _stamp_js(cx, P, f"s{i}", t + .45))
+        cues += [(t, "whoosh"), (t + .45, "stamp")]
+        y += 280
+    return _wrap(cx, b, P, "".join(out), "".join(js), cues)
+
+
+def art_bd_ledger(cx, b, P):
+    """A ledger card: 'ON PAPER' -> a red LOSS that flips to a green PROFIT on w_flip, then a 'RULES ✓' tick."""
+    tf, tr = T(cx, b, "w_flip", cx.dur * .5), T(cx, b, "w_rules", cx.dur * .75)
+    out = (f'<div style="position:absolute;left:140px;top:430px;width:800px;height:640px;border-radius:30px;background:#f4f1ea;border:6px solid #1b1b22;box-shadow:0 30px 70px rgba(0,0,0,.4)">'
+           f'<div style="position:absolute;left:0;right:0;top:40px;text-align:center;font:900 40px Montserrat;letter-spacing:.2em;color:#555">THE ACCOUNTS</div>'
+           + "".join(f'<div style="position:absolute;left:70px;right:70px;top:{130 + k * 46}px;height:6px;border-radius:3px;background:#d8d2c6"></div>' for k in range(4))
+           + f'<div id="{P("l")}" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:900 120px Montserrat;color:#e8343a">LOSS</div>'
+           f'<div id="{P("p")}" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:900 120px Montserrat;color:#1fae68">PROFIT</div>'
+           f'<div id="{P("r")}" style="position:absolute;left:0;right:0;top:500px;text-align:center"><span style="display:inline-block;padding:10px 28px;border-radius:16px;background:#1fae68;color:#fff;font:900 40px Montserrat">SPENDING RULES ✓</span></div></div>'
+           + f'<div id="{P("sb")}" style="position:absolute;left:0;right:0;top:1110px;text-align:center;font:900 40px Montserrat;color:#fff">(ON PAPER)</div>')
+    js = (f'tl.fromTo("#{P("l")}", {{rotationX: 0}}, {{rotationX: 90, duration: .18, ease: "power2.in"}}, {tf - .18:.2f});'
+          f'tl.set("#{P("p")}", {{opacity: 0, rotationX: -90}}, 0);tl.to("#{P("p")}", {{opacity: 1, rotationX: 0, duration: .25, ease: "back.out(2)"}}, {tf:.2f});'
+          f'tl.set("#{P("r")}", {{opacity: 0}}, 0);tl.fromTo("#{P("r")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tr:.2f});'
+          f'tl.fromTo("#{P("l")}", {{x: -4}}, {{x: 4, duration: .08, yoyo: true, repeat: {max(1, int(tf / .08))}}}, 0);' + shake(cx, tf + .05, 10))
+    return _wrap(cx, b, P, out, js, [(tf, "pop"), (tr, "coin")])
+
+
+def art_bd_collapse(cx, b, P):
+    """The stadium shakes and cracks while stamps pile on: stamps=[(text, colour, word)]."""
+    out = [f'<div id="{P("sd")}" style="position:absolute;left:190px;top:420px;width:700px;height:385px">{stadium(roof=b.get("roof", "#ffffff"))}'
+           f'<svg id="{P("ck")}" viewBox="0 0 400 220" style="position:absolute;inset:0;width:100%;height:100%"><path d="M200 40 L185 90 L215 120 L190 170 L210 205" fill="none" stroke="#1b1b22" stroke-width="7" stroke-linejoin="round"/></svg></div>',
+           f'<div style="position:absolute;left:0;right:0;top:820px;text-align:center;font:900 44px Montserrat;letter-spacing:.12em;color:#fff">{b.get("name", "DERBY COUNTY")}</div>']
+    js = [f'tl.fromTo("#{P("sd")}", {{rotation: -1.5}}, {{rotation: 1.5, duration: .12, yoyo: true, repeat: {max(1, int(cx.dur / .12))}}}, 0);',
+          f'tl.set("#{P("ck")}", {{opacity: 0}}, 0);']
+    cues = []
+    ys = [900, 1010, 1120]
+    for i, (txt, col, w) in enumerate(b["stamps"]):
+        t = T(cx, {"w": w}, "w", .3 + i)
+        out.append(_stamp(P, f"s{i}", txt, col, 140 + (i % 2) * 120, ys[i], 560, 62, -8 + i * 6))
+        js.append(_stamp_js(cx, P, f"s{i}", t))
+        cues.append((t, "stamp"))
+        if i == 0:
+            js.append(f'tl.to("#{P("ck")}", {{opacity: 1, duration: .1}}, {t:.2f});')
+    return _wrap(cx, b, P, "".join(out), "".join(js), cues)

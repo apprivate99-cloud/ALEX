@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #fff6ea; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #36c2b4 0%, #08394a 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(255,255,255,.15) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #f2c46b; color: #1a1208; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #fff6ea; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #f2c46b; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s02-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s02-art-glow"></div>
+    <div class="cam" id="s02-art-cam">
+<div id="s02-art-art" style="position:absolute;inset:0"><div id="s02-art-a-all" style="position:absolute;inset:0"><div style="position:absolute;inset:-60px;background:radial-gradient(70% 45% at 50% 40%,#36c2b4 0%,#127c8a 60%,#08394a 100%)"></div><div style="position:absolute;inset:-200px;background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,255,255,.08) 0deg 9deg,rgba(0,0,0,0) 9deg 22deg);mask-image:radial-gradient(closest-side at 50% 38%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side at 50% 38%,#000 30%,transparent 100%)"></div><div style="position:absolute;left:190px;top:380px;width:700px;height:900px;background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(0,0,0,0))"></div><div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(4,30,40,.45))"></div><div style="position:absolute;left:140px;top:430px;width:800px;height:640px;border-radius:30px;background:#f4f1ea;border:6px solid #1b1b22;box-shadow:0 30px 70px rgba(0,0,0,.4)"><div style="position:absolute;left:0;right:0;top:40px;text-align:center;font:900 40px Montserrat;letter-spacing:.2em;color:#555">THE ACCOUNTS</div><div style="position:absolute;left:70px;right:70px;top:130px;height:6px;border-radius:3px;background:#d8d2c6"></div><div style="position:absolute;left:70px;right:70px;top:176px;height:6px;border-radius:3px;background:#d8d2c6"></div><div style="position:absolute;left:70px;right:70px;top:222px;height:6px;border-radius:3px;background:#d8d2c6"></div><div style="position:absolute;left:70px;right:70px;top:268px;height:6px;border-radius:3px;background:#d8d2c6"></div><div id="s02-art-a-l" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:900 120px Montserrat;color:#e8343a">LOSS</div><div id="s02-art-a-p" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:900 120px Montserrat;color:#1fae68">PROFIT</div><div id="s02-art-a-r" style="position:absolute;left:0;right:0;top:500px;text-align:center"><span style="display:inline-block;padding:10px 28px;border-radius:16px;background:#1fae68;color:#fff;font:900 40px Montserrat">SPENDING RULES ✓</span></div></div><div id="s02-art-a-sb" style="position:absolute;left:0;right:0;top:1110px;text-align:center;font:900 40px Montserrat;color:#fff">(ON PAPER)</div></div><div id="s02-art-a-brand" style="position:absolute;left:0;right:0;top:214px;text-align:center"><span style="display:inline-flex;align-items:center;gap:12px;padding:10px 24px 10px 12px;border-radius:999px;background:rgba(10,12,18,.72);border:3px solid #e8b248;color:#f6ecd4;font:900 26px Montserrat;letter-spacing:.14em"><i style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#c98a1e);color:#5a3a06;font:900 22px 'Archivo Black';font-style:normal;display:flex;align-items:center;justify-content:center">D</i>DOOLIAN DOLLARS · FOOTBALL MONEY #25</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s02-art-a-all", {scale: 1.0}, {scale: 1.06, duration: 6.28, ease: "none"}, 0);tl.fromTo("#s02-art-a-l", {rotationX: 0}, {rotationX: 90, duration: .18, ease: "power2.in"}, 3.10);tl.set("#s02-art-a-p", {opacity: 0, rotationX: -90}, 0);tl.to("#s02-art-a-p", {opacity: 1, rotationX: 0, duration: .25, ease: "back.out(2)"}, 3.28);tl.set("#s02-art-a-r", {opacity: 0}, 0);tl.fromTo("#s02-art-a-r", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}, 3.80);tl.fromTo("#s02-art-a-l", {x: -4}, {x: 4, duration: .08, yoyo: true, repeat: 41}, 0);tl.to("#s02-art-cam", {x: 10.0, y: -5.0, duration: 0.045, ease: "none"}, 3.330);tl.to("#s02-art-cam", {x: -8.0, y: 4.0, duration: 0.045, ease: "none"}, 3.375);tl.to("#s02-art-cam", {x: 5.5, y: -2.8, duration: 0.045, ease: "none"}, 3.420);tl.to("#s02-art-cam", {x: -3.5, y: 1.8, duration: 0.045, ease: "none"}, 3.465);tl.to("#s02-art-cam", {x: 1.5, y: -0.8, duration: 0.045, ease: "none"}, 3.510);tl.to("#s02-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 3.555);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02-art"] = tl;
+    })();
+  </script>
+</template>
