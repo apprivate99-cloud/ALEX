@@ -562,7 +562,7 @@ from football import art_table, art_ticker, art_amort, art_managers, art_trophie
 from football2 import art_ledger, art_rewind, art_shirt, art_bidwar, art_flight, art_contract  # noqa: E402,F401
 from wage import art_earned, art_figure, art_unlock  # noqa: E402,F401
 from football3 import art_ladder, art_dictionary, art_reveal, art_tickets  # noqa: E402,F401
-from paycheck import art_pc_hook, art_pc_ref, art_pc_pay, art_pc_run, art_pc_crowd, art_pc_tv, art_pc_phone, art_pc_bars, art_pc_end  # noqa: E402,F401
+from paycheck import art_pc_hook, art_pc_ref, art_pc_pay, art_pc_run, art_pc_crowd, art_pc_tv, art_pc_phone, art_pc_bars, art_pc_end, art_pc_top3  # noqa: E402,F401
 from paycheck2 import art_pc_split, art_pc_amount, art_pc_worker, art_pc_clock, art_pc_people, art_pc_bars2, art_pc_end2, art_pc_bignum  # noqa: E402,F401
 from paycheck3 import art_pc_wake, art_pc_sleep, art_pc_week, art_pc_choose  # noqa: E402,F401
 from paycheck4 import art_pc_slip, art_pc_climb, art_pc_trophy, art_pc_payout, art_pc_cashout, art_pc_missed, art_pc_table, art_pc_manager, art_pc_odds, art_pc_number  # noqa: E402,F401

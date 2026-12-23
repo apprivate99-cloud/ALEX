@@ -60,8 +60,14 @@ def crowd_js(P, n=13, dur=3.0, amp=10):
 
 
 # ------------------------------------------------------------------ the referee
+_KIND = ["ref"]
+
+
 def referee(P, x=390, y=640, scale=1.0, pose="stand", card="#e8343a"):
-    """Flat front-facing referee (black kit). pose: stand | whistle | card | run. Returns html; parts have ids for animation."""
+    """Flat front-facing referee (black kit). pose: stand | whistle | card | run. Returns html; parts have ids for animation.
+    When the story sets figure="manager" the same body is drawn as a suited manager (trousers, jacket, shirt and tie)."""
+    if _KIND[0] == "manager":
+        return _manager(P, x, y, scale, pose)
     armR = {"stand": 8, "whistle": -150, "card": -172, "run": 14}[pose]
     armL = {"stand": -8, "whistle": 8, "card": -8, "run": -14}[pose]
     card_el = (f'<rect x="-14" y="118" width="40" height="58" rx="5" fill="{card}"/>' if pose == "card" else "")
@@ -86,6 +92,31 @@ def referee(P, x=390, y=640, scale=1.0, pose="stand", card="#e8343a"):
             f'<path d="M72 66 Q74 30 110 30 Q148 30 148 66 Q138 48 110 48 Q84 48 72 66 Z" fill="#2b1d14"/>'
             f'<circle cx="96" cy="78" r="4.5" fill="#1a1a1a"/><circle cx="124" cy="78" r="4.5" fill="#1a1a1a"/>'
             f'<path d="M98 96 Q110 102 122 96" fill="none" stroke="#7a4a35" stroke-width="4" stroke-linecap="round"/>{whistle}</svg>')
+
+
+def _manager(P, x, y, scale, pose):
+    armR = {"stand": 8, "whistle": -150, "card": -150, "run": 14}[pose]
+    armL = {"stand": -8, "whistle": 8, "card": -8, "run": -14}[pose]
+    J, T_ = "#1f2a44", "#161d30"
+    return (f'<svg id="{P("ref")}" width="{300 * scale:.0f}" height="{600 * scale:.0f}" viewBox="0 0 220 440" '
+            f'style="position:absolute;left:{x}px;top:{y}px;overflow:visible">'
+            f'<ellipse cx="110" cy="432" rx="80" ry="12" fill="rgba(0,0,0,.35)"/>'
+            f'<g id="{P("legL")}" style="transform-origin:90px 260px"><rect x="72" y="240" width="34" height="170" rx="10" fill="{T_}"/>'
+            f'<rect x="64" y="400" width="46" height="22" rx="9" fill="#0a0a0a"/></g>'
+            f'<g id="{P("legR")}" style="transform-origin:130px 260px"><rect x="114" y="240" width="34" height="170" rx="10" fill="{T_}"/>'
+            f'<rect x="110" y="400" width="46" height="22" rx="9" fill="#0a0a0a"/></g>'
+            f'<rect x="58" y="120" width="104" height="146" rx="28" fill="{J}"/>'
+            f'<path d="M90 120 L110 170 L130 120 Z" fill="#f4f1ea"/><path d="M106 128 L114 128 L117 168 L110 178 L103 168 Z" fill="#c8102e"/>'
+            f'<path d="M90 120 L104 176 L82 150 Z M130 120 L116 176 L138 150 Z" fill="#2c3a5c"/>'
+            f'<g id="{P("armL")}" style="transform-origin:66px 136px;transform:rotate({armL}deg)"><rect x="40" y="128" width="28" height="104" rx="14" fill="{J}"/>'
+            f'<circle cx="54" cy="238" r="14" fill="#e0b08a"/></g>'
+            f'<g id="{P("armR")}" style="transform-origin:154px 136px;transform:rotate({armR}deg)"><rect x="152" y="128" width="28" height="104" rx="14" fill="{J}"/>'
+            f'<circle cx="166" cy="238" r="14" fill="#e0b08a"/></g>'
+            f'<rect x="98" y="96" width="24" height="30" rx="8" fill="#d9a57e"/>'
+            f'<circle cx="110" cy="74" r="40" fill="#e0b08a"/>'
+            f'<path d="M72 66 Q74 30 110 30 Q148 30 148 66 Q138 48 110 48 Q84 48 72 66 Z" fill="#2b1d14"/>'
+            f'<circle cx="96" cy="78" r="4.5" fill="#1a1a1a"/><circle cx="124" cy="78" r="4.5" fill="#1a1a1a"/>'
+            f'<path d="M98 96 Q110 102 122 96" fill="none" stroke="#7a4a35" stroke-width="4" stroke-linecap="round"/></svg>')
 
 
 def run_js(P, t0, dur, step=.13):
@@ -148,7 +179,7 @@ def art_pc_hook(cx, b, P):
     pal = cx.pal
     tgt = b["amount"]
     ref = referee(P, 390, 700, 1.0, b.get("pose", "stand"))
-    q = (f'<div style="position:absolute;left:40px;right:40px;top:300px;text-align:center;font:900 52px Montserrat;line-height:1.1;color:#fff;'
+    q = (f'<div style="position:absolute;left:40px;right:40px;top:{b.get("q_top", 300)}px;text-align:center;font:900 {b.get("q_size", 52)}px Montserrat;line-height:1.1;color:#fff;'
          f'text-transform:uppercase;text-shadow:0 6px 24px rgba(0,0,0,.6)">{b["question"]}</div>'
          f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:420px;text-align:center;font:900 150px Montserrat;letter-spacing:.01em;color:{GOLD};'
          f'text-shadow:0 8px 30px rgba(0,0,0,.6)">£0</div>'
@@ -268,8 +299,8 @@ def art_pc_bars(cx, b, P):
            f'<div id="{P("ba")}" style="position:absolute;left:200px;top:{base - ah}px;width:240px;height:{ah}px;background:{GOLD};border-radius:10px 10px 0 0;transform-origin:50% 100%"></div>',
            f'<div style="position:absolute;left:140px;width:360px;top:{base - ah - 70}px;text-align:center;font:900 44px Montserrat;color:#fff">{ad}</div>',
            f'<div style="position:absolute;left:140px;width:360px;top:{base + 24}px;text-align:center;font:800 30px Montserrat;letter-spacing:.06em;color:rgba(255,255,255,.75)">{al}</div>',
-           f'<div id="{P("bc")}" style="position:absolute;left:640px;top:{base - 1500}px;width:240px;height:1500px;background:#e85d75;border-radius:10px 10px 0 0;transform-origin:50% 100%"></div>',
-           f'<div id="{P("cd")}" style="position:absolute;left:580px;width:360px;top:{base - maxh - 10}px;text-align:center;font:900 52px Montserrat;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6)">{cd}</div>',
+           f'<div id="{P("bc")}" style="position:absolute;left:640px;top:{base - b.get("cap", 1500)}px;width:240px;height:{b.get("cap", 1500)}px;background:#e85d75;border-radius:10px 10px 0 0;transform-origin:50% 100%"></div>',
+           f'<div id="{P("cd")}" style="position:absolute;left:580px;width:360px;top:{base - b.get("cap", maxh + 10) - 72}px;text-align:center;font:900 52px Montserrat;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6)">{cd}</div>',
            f'<div style="position:absolute;left:580px;width:360px;top:{base + 24}px;text-align:center;font:800 30px Montserrat;letter-spacing:.06em;color:rgba(255,255,255,.75)">{cl}</div>',
            referee(P, 470, base - 300, .5, "stand")]
     js = (f'tl.fromTo("#{P("ba")}", {{scaleY: 0}}, {{scaleY: 1, duration: .4, ease: "expo.out"}}, .1);'
@@ -288,3 +319,38 @@ def art_pc_end(cx, b, P):
     js = (f'tl.set("#{P("btn")}", {{opacity: 0}}, 0);tl.fromTo("#{P("btn")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}}, {T(cx, b, "w_btn", .6):.2f});'
           + crowd_js(P, dur=cx.dur))
     return _scene(cx, b, P, crowd(P, 1290, raised=(1, 5, 9)) + ref + btns, js, [(T(cx, b, "w_btn", .6), "pop")], b.get("mood", "dusk"))
+
+
+def art_pc_top3(cx, b, P):
+    """Podium: rows=[(rank, name, club, display, word)] given in reveal order (3rd, 2nd, 1st). Blocks rise on their words."""
+    slots = [(70, 220, "#c9ced8"), (710, 220, "#c9ced8"), (390, 300, GOLD)]
+    base = 1180
+    out, js, cues = [f'<div style="position:absolute;left:60px;right:60px;top:{base}px;height:8px;background:rgba(255,255,255,.5)"></div>'], [], []
+    for k, (rank, name, club, disp, w) in enumerate(b["rows"]):
+        x, h, col = slots[k] if len(b["rows"]) == 3 else slots[min(k, 2)]
+        t = T(cx, {"w": w}, "w", .2 + k)
+        bid, lid = P(f"p{k}"), P(f"l{k}")
+        out.append(f'<div id="{bid}" style="position:absolute;left:{x}px;top:{base - h}px;width:300px;height:{h}px;border-radius:16px 16px 0 0;background:{col};transform-origin:50% 100%;'
+                   f'box-shadow:0 20px 40px rgba(0,0,0,.4)"><div style="position:absolute;left:0;right:0;top:18px;text-align:center;font:900 76px Montserrat;color:rgba(0,0,0,.55)">{rank}</div></div>'
+                   f'<div id="{lid}" style="position:absolute;left:{x - 20}px;width:340px;top:{base - h - 165}px;text-align:center">'
+                   f'<div style="font:900 44px Montserrat;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)">{name}</div>'
+                   f'<div style="font:800 24px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.75)">{club}</div>'
+                   f'<div style="font:900 50px Montserrat;color:{GOLD};text-shadow:0 4px 18px rgba(0,0,0,.6)">{disp}</div></div>')
+        js.append(f'tl.set("#{bid}", {{scaleY: 0}}, 0);tl.to("#{bid}", {{scaleY: 1, duration: .45, ease: "back.out(1.6)"}}, {t:.2f});'
+                  f'tl.set("#{lid}", {{opacity: 0}}, 0);tl.fromTo("#{lid}", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .3, ease: "expo.out"}}, {t + .3:.2f});')
+        cues.append((t, "coin"))
+        if rank.endswith("1"):
+            js.append(shake(cx, t + .4, 12)); cues.append((t + .4, "boom"))
+    return _scene(cx, b, P, "".join(out), "".join(js), cues, b.get("mood", "night"), stadium=True, pitch=False)
+
+
+def _with_figure(fn):
+    def run(cx, b, P):
+        _KIND[0] = cx.story.get("figure", "ref")
+        return fn(cx, b, P)
+    run.__name__, run.__doc__ = fn.__name__, fn.__doc__
+    return run
+
+
+for _n in [k for k in list(globals()) if k.startswith("art_pc_")]:
+    globals()[_n] = _with_figure(globals()[_n])

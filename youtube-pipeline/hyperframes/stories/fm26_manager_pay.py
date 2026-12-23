@@ -1,33 +1,39 @@
-"""Football Money #26: How much does a Premier League manager make?
-- Arteta ~£15m a year incl. ~£5m bonuses after the title (Football Whispers / Pulse Sports, 2026-27 estimates).
-- Xabi Alonso (Chelsea) & Oliver Glasner (Forest) ~£11.5m each; Unai Emery ~£8m (same reports; estimates).
-- ONS median full-time salary £39,039 -> 15,000,000 / 39,039 = 384 years.
-- Chelsea paid Antonio Conte & staff £26.6m after sacking him in 2018 (Sky Sports, Chelsea accounts) - PL-era record."""
-GOLD, RED, GREEN = "#f2c46b", "#ff3b4e", "#35e08a"
+"""Football Money #26: How much does a Premier League manager make? (same format as #4 referee)
+- Average: no official figure; reports put a typical/mid-table PL manager at ~£4-6m a year -> "around five million" (BusinessDay, Football Whispers).
+  £5m / 52 = £96,154 a week.
+- Top 3 (2026-27 estimates, Football Whispers / Pulse Sports): Arteta ~£15m (incl. ~£5m title bonuses), Xabi Alonso (Chelsea) ~£11.5m,
+  Oliver Glasner (Forest) ~£11.5m.
+- ONS median full-time salary £39,039 -> £15m = 384 years."""
+GOLD, RED = "#e8b25a", "#ff5a5f"
 STORY = dict(
     series="FOOTBALL MONEY #26",
     title="How much does a Premier League manager make?",
-    brand_late=True,
-    theme="purple",
-    palette=dict(bg1="#9d6cf2", bg2="#24125e", glow="rgba(255,255,255,.15)", ink="#fff6ea", acc=GOLD, hi="#ffd99a", on_acc="#1a1208",
-                 paper="#f4f1ea", stamp=RED, good=GREEN, cap_hi="#ffd99a"),
-    bpm=120, music_amp=0.05,
-    caption_map={"three hundred eighty four years": "384 years", "fifteen million pounds": "£15 million", "eleven and a half": "11.5",
-                 "eight million": "£8 million", "twenty six point six million pounds": "£26.6 million"},
-    sfx_gain={"boom": 0.6, "stamp": 0.6, "pop": 0.35, "whoosh": 0.4, "coin": 0.45, "riser": 0.45},
+    figure="manager",
+    pay="£5M A YEAR (AVG)",
+    palette=dict(bg1="#232a4a", bg2="#07080f", glow="rgba(232,178,90,.28)", ink="#fff6ea", acc=GOLD, hi="#ffd99a",
+                 on_acc="#1a1208", paper="#f4f1ea", stamp="#ff3b4e", good="#35e08a", cap_hi="#ffd99a"),
+    bpm=118, music_amp=0.05,
+    caption_map={"five million pounds": "£5 million", "ninety six thousand pounds": "£96,000", "eleven and a half million": "£11.5 million",
+                 "fifteen million": "£15 million", "three hundred eighty four years": "384 years", "sixty thousand": "60,000"},
+    sfx_gain={"boom": 0.55, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.45, "riser": 0.45},
     beats=[
-        dict(scene="art", art="bd_years", cut=None, brand_t=99, no_pill=True, z1=1.03, w_end="years", years=384,
-             say="You'd have to work three hundred eighty four years to earn what Mikel Arteta makes in one season."),
-        dict(scene="art", art="bd_chart", no_pill=True, label="MANAGER PAY (EST.)", w_last="sacking", w_end="leave",
-             fmt=lambda v: f"£{v:g}M",
-             rows=[("ARTETA", 15, GOLD, "ARSENAL"), ("ALONSO", 11.5, "#3d7be0", "CHELSEA"), ("GLASNER", 11.5, "#e8343a", "FOREST"),
-                   ("EMERY", 8, "#8fb3ff", "VILLA"), ("CONTE", 26.6, RED, "SACKED")],
-             say="He's on about fifteen million pounds a year. Xabi Alonso and Oliver Glasner, around eleven and a half. Unai Emery, eight. "
-                 "But the biggest payday? A sacking. Chelsea paid Antonio Conte twenty six point six million pounds to leave."),
-        dict(scene="art", art="bd_rate", no_pill=True,
-             steps=[("£15M", "FOR WINNING THE LEAGUE", GREEN, 0.1), ("£26.6M", "FOR GETTING SACKED", RED, "sacked")],
-             say="That's more for getting sacked than Arteta got for winning the league."),
-        dict(scene="art", art="bd_cta", no_pill=True, w_sub="subscribe", head="MORE FOOTBALL VIDEOS", shirt=("MANAGER", "1", "#141418", GOLD),
-             say="Subscribe for more football videos."),
+        dict(scene="art", cut=None, art="pc_hook", question="How much does a Premier<br>League manager make?", q_size=48, q_top=290, amount=5000000, sub="A YEAR (AVERAGE)", w_num="around",
+             say="How much does a Premier League manager make? On average, around five million pounds a year."),
+        dict(scene="art", art="pc_ref", label="THE AVERAGE", pose="whistle",
+             heads=[("£96,000 a week", "that's", GOLD)],
+             say="That's ninety six thousand pounds every week."),
+        dict(scene="art", art="pc_top3", label="THE TOP 3",
+             rows=[("=2", "GLASNER", "NOTTM FOREST", "£11.5M", "glasner"), ("=2", "ALONSO", "CHELSEA", "£11.5M", "alonso"), ("1", "ARTETA", "ARSENAL", "£15M", "arteta")],
+             say="But the top three earn way more. Oliver Glasner at Forest and Xabi Alonso at Chelsea, around eleven and a half million each. "
+                 "And number one, Mikel Arteta at Arsenal. About fifteen million."),
+        dict(scene="art", art="pc_bars", label="YOU vs ARTETA", a=("YOU", 39039, "£39K"), c=("ARTETA", 15000000, "£15M"), w_c="three",
+             heads=[("384 years' pay", "three", GOLD)], cap=560,
+             say="That's three hundred eighty four years of your salary."),
+        dict(scene="art", art="pc_crowd", label="THE CATCH", pose="stand",
+             heads=[("Lose 5 games…", "lose", None), ("60,000 want you out", "sixty", RED)],
+             say="But lose five games, and sixty thousand fans want you sacked."),
+        dict(scene="art", art="pc_end", label="YOU DECIDE", w_btn="could",
+             heads=[("Could you do it?", "could", GOLD)],
+             say="So, could you be a Premier League manager?"),
     ],
 )
