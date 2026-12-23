@@ -253,3 +253,37 @@ def art_bd_cta(cx, b, P):
           f'tl.set("#{P("bt")}", {{opacity: 0}}, 0);tl.fromTo("#{P("bt")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {t:.2f});'
           f'tl.to("#{P("bt")}", {{scale: .92, duration: .12, yoyo: true, repeat: 1}}, {t + .6:.2f});')
     return _wrap(cx, b, P, out, js, [(t, "pop")])
+
+
+def art_bd_chart(cx, b, P):
+    """Horizontal bar chart: rows=[(name, value, colour, tag)] scaled to the biggest. All but the last grow in quickly;
+    the last (the winner) grows on w_last with a shake."""
+    rows = b["rows"]
+    vmax = max(r[1] for r in rows)
+    left, width, y = 110, 860, b.get("y0", 410)
+    gap = b.get("gap", 168)
+    t_last = T(cx, b, "w_last", cx.dur * .6)
+    out, js, cues = [], [], [(0.0, "whoosh")]
+    for i, (name, v, col, tag) in enumerate(rows):
+        w = max(int(width * v / vmax), 16)
+        last = i == len(rows) - 1
+        bid, vid = P(f"b{i}"), P(f"v{i}")
+        tg = f' <span style="font:800 22px Montserrat;letter-spacing:.12em;color:rgba(255,255,255,.55)">{tag}</span>' if tag else ""
+        inside = w > 420
+        val_style = (f'left:{left + w - 230}px;width:210px;text-align:right;color:#1a1208' if inside else f'left:{left + w + 16}px;color:#fff')
+        out.append(f'<div style="position:absolute;left:{left}px;top:{y}px;font:900 36px Montserrat;color:#fff">{name}{tg}</div>'
+                   f'<div style="position:absolute;left:{left}px;top:{y + 50}px;width:{width}px;height:72px;border-radius:14px;background:rgba(255,255,255,.06)"></div>'
+                   f'<div id="{bid}" style="position:absolute;left:{left}px;top:{y + 50}px;width:{w}px;height:72px;border-radius:14px;background:{col};transform-origin:0 50%;'
+                   f'box-shadow:0 10px 30px rgba(0,0,0,.45)"></div>'
+                   f'<div id="{vid}" style="position:absolute;{val_style};top:{y + 58}px;font:900 48px Montserrat">{b["fmt"](v) if "fmt" in b else "$" + str(v) + "BN"}</div>')
+        t = t_last if last else .15 + i * .22
+        js.append(f'tl.set("#{bid}", {{scaleX: 0}}, 0);tl.set("#{vid}", {{opacity: 0}}, 0);'
+                  f'tl.to("#{bid}", {{scaleX: 1, duration: {1.0 if last else .45}, ease: "power3.out"}}, {t:.2f});'
+                  f'tl.to("#{vid}", {{opacity: 1, duration: .2}}, {t + (.7 if last else .3):.2f});')
+        if last:
+            js.append(shake(cx, t + .8, 14))
+            cues.append((t, "riser")); cues.append((t + .8, "boom"))
+        else:
+            cues.append((t, "pop"))
+        y += gap
+    return _wrap(cx, b, P, "".join(out), "".join(js), cues)
