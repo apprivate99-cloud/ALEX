@@ -7,10 +7,21 @@ RED, GOLD, GREEN = "#ff3b4e", "#f2c46b", "#35e08a"
 KIT, KIT2 = "#f5c518", "#1e3f9e"
 
 
-def bg(P):
-    return ('<div style="position:absolute;inset:-60px;background:radial-gradient(70% 45% at 50% 40%,#3a1420 0%,#1a0a10 60%,#080406 100%)"></div>'
-            '<div style="position:absolute;left:190px;top:380px;width:700px;height:900px;background:radial-gradient(closest-side,rgba(255,230,190,.16),rgba(0,0,0,0))"></div>'
-            '<div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5))"></div>')
+THEMES = {
+    "dark": ("#3a1420", "#1a0a10", "#080406", "rgba(255,230,190,.16)", "rgba(0,0,0,.5)", None),
+    "blue": ("#4f8ff7", "#2456c9", "#10286b", "rgba(255,255,255,.22)", "rgba(6,18,60,.45)", "rgba(255,255,255,.09)"),
+    "teal": ("#36c2b4", "#127c8a", "#08394a", "rgba(255,255,255,.2)", "rgba(4,30,40,.45)", "rgba(255,255,255,.08)"),
+    "purple": ("#9d6cf2", "#5a2fb8", "#24125e", "rgba(255,255,255,.2)", "rgba(20,8,50,.45)", "rgba(255,255,255,.08)"),
+}
+
+
+def bg(P, theme="dark"):
+    c1, c2, c3, spot_c, floor, rays = THEMES.get(theme, THEMES["dark"])
+    ray = (f'<div style="position:absolute;inset:-200px;background:repeating-conic-gradient(from 0deg at 50% 38%,{rays} 0deg 9deg,rgba(0,0,0,0) 9deg 22deg);'
+           f'mask-image:radial-gradient(closest-side at 50% 38%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side at 50% 38%,#000 30%,transparent 100%)"></div>') if rays else ""
+    return (f'<div style="position:absolute;inset:-60px;background:radial-gradient(70% 45% at 50% 40%,{c1} 0%,{c2} 60%,{c3} 100%)"></div>' + ray +
+            f'<div style="position:absolute;left:190px;top:380px;width:700px;height:900px;background:radial-gradient(closest-side,{spot_c},rgba(0,0,0,0))"></div>'
+            f'<div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),{floor})"></div>')
 
 
 def shirt(name="RONALDO", num="7", kit=None, trim=None, inner="#a8830a", cid="nk", nsize=23):
@@ -45,7 +56,7 @@ def _clock(P, cid, left, top, w=460, h=200, fs=120, txt="00:00"):
 
 
 def _wrap(cx, b, P, body, js, cues):
-    return _scene2(cx, b, P, bg(P), body, js, cues)
+    return _scene2(cx, b, P, bg(P, b.get("theme", cx.story.get("theme", "dark"))), body, js, cues)
 
 
 def art_bd_shirt(cx, b, P):
@@ -317,7 +328,7 @@ def art_bd_shred(cx, b, P):
            '<div style="position:absolute;left:0;right:0;top:70px;text-align:center;font:900 30px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.35)">SHREDDER</div></div>',
            f'<div id="{P("pl")}" style="position:absolute;left:690px;top:790px;width:210px;height:420px">'
            + person(P, 0, 0, .7, shirt=kit, shorts=b.get("shorts", "#ffffff"), socks=b.get("socks", "#111111"), num=num, num_col=trim, sid=P("p1")) + '</div>',
-           f'<div style="position:absolute;left:640px;width:310px;top:1220px;text-align:center;font:900 30px Montserrat;letter-spacing:.14em;color:{kit}">{b.get("name", "BRUNO")}</div>']
+           f'<div style="position:absolute;left:640px;width:310px;top:1220px;text-align:center;font:900 30px Montserrat;letter-spacing:.14em;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6)">{b.get("name", "BRUNO")}</div>']
     js = [f'tl.fromTo("#{P("tk")}", {{y: 0}}, {{y: 200, duration: {end:.2f}, ease: "none"}}, 0);',
           f'tl.to("#{P("tk")}", {{x: 4, duration: .06, yoyo: true, repeat: {int(end / .06)}}}, 0);',
           f'tl.fromTo("#{P("pl")}", {{y: 0}}, {{y: -8, duration: .6, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .6))}}}, 0);',
