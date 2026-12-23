@@ -245,7 +245,7 @@ def art_bd_cta(cx, b, P):
     """Ending: Bolkiah shirt on the hanger + a big SUBSCRIBE button that presses on its word."""
     t = T(cx, b, "w_sub", .3)
     out = (f'<div id="{P("sh")}" style="position:absolute;left:350px;top:420px;width:380px;height:430px;transform-origin:50% 0">'
-           + shirt("BOLKIAH", "1", "#141418", GOLD, "rgba(0,0,0,.35)", cid=P("nk")) + '</div>'
+           + shirt(*b.get("shirt", ("BOLKIAH", "1", "#141418", GOLD)), "rgba(0,0,0,.35)", cid=P("nk")) + '</div>'
            f'<div style="position:absolute;left:0;right:0;top:900px;text-align:center;font:900 54px Montserrat;line-height:1.1;color:#fff">{b.get("head", "MORE FOOTBALL MONEY")}</div>'
            f'<div id="{P("bt")}" style="position:absolute;left:0;right:0;top:1010px;text-align:center"><span style="display:inline-block;padding:20px 54px;border-radius:22px;'
            f'background:#e8343a;color:#fff;font:900 64px Montserrat;box-shadow:0 14px 40px rgba(232,52,58,.45)">▶ SUBSCRIBE</span></div>')
@@ -291,3 +291,68 @@ def art_bd_chart(cx, b, P):
             cues.append((t, "pop"))
         y += gap
     return _wrap(cx, b, P, "".join(out), "".join(js), cues)
+
+
+def _ticket(price="£646", club="SEASON TICKET", col="#da291c"):
+    return (f'<div style="position:absolute;inset:0;border-radius:18px;background:#f4f1ea;border:5px solid #1b1b22;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.5)">'
+            f'<div style="height:46px;background:{col};color:#fff;font:900 24px Montserrat;letter-spacing:.16em;line-height:46px;text-align:center">{club}</div>'
+            f'<div style="text-align:center;font:900 64px Montserrat;color:#1b1b22;margin-top:10px">{price}</div>'
+            f'<div style="text-align:center;font:800 18px Montserrat;letter-spacing:.2em;color:#777">2026/27 · ADULT</div></div>')
+
+
+def art_bd_shred(cx, b, P):
+    """Hook, mid-action at frame 0: a season ticket already half into a shredder, coins spraying out to a player in his
+    club shirt, a match clock running up to b['clock_to'] minutes by w_end."""
+    from paycheck2 import person
+    kit, trim, num = b.get("kit", "#da291c"), b.get("trim", "#ffffff"), b.get("num", "8")
+    end = T(cx, b, "w_end", cx.dur - .3)
+    out = [f'<div style="position:absolute;left:40px;right:40px;top:330px;text-align:center;font:900 58px Montserrat;line-height:1.08;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.7)">{b.get("head", "YOUR SEASON TICKET")}</div>',
+           _clock(P, "ck", 330, 420, 420, 170, 100),
+           # ticket sliding down into the shredder slot (behind the shredder front)
+           f'<div id="{P("tk")}" style="position:absolute;left:150px;top:690px;width:300px;height:190px">{_ticket(b.get("price", "£646"), b.get("tk_label", "SEASON TICKET"), kit)}</div>',
+           # shredder body
+           '<div style="position:absolute;left:110px;top:860px;width:380px;height:210px;border-radius:22px;background:linear-gradient(180deg,#3b3f4a,#23262e);border:5px solid #111;box-shadow:0 20px 40px rgba(0,0,0,.6)">'
+           '<div style="position:absolute;left:30px;right:30px;top:-6px;height:16px;border-radius:8px;background:#0b0c10"></div>'
+           '<div style="position:absolute;left:24px;bottom:22px;width:22px;height:22px;border-radius:50%;background:#35e08a;box-shadow:0 0 14px #35e08a"></div>'
+           '<div style="position:absolute;left:0;right:0;top:70px;text-align:center;font:900 30px Montserrat;letter-spacing:.2em;color:rgba(255,255,255,.35)">SHREDDER</div></div>',
+           f'<div id="{P("pl")}" style="position:absolute;left:690px;top:790px;width:210px;height:420px">'
+           + person(P, 0, 0, .7, shirt=kit, shorts=b.get("shorts", "#ffffff"), socks=b.get("socks", "#111111"), num=num, num_col=trim, sid=P("p1")) + '</div>',
+           f'<div style="position:absolute;left:640px;width:310px;top:1220px;text-align:center;font:900 30px Montserrat;letter-spacing:.14em;color:{kit}">{b.get("name", "BRUNO")}</div>']
+    js = [f'tl.fromTo("#{P("tk")}", {{y: 0}}, {{y: 200, duration: {end:.2f}, ease: "none"}}, 0);',
+          f'tl.to("#{P("tk")}", {{x: 4, duration: .06, yoyo: true, repeat: {int(end / .06)}}}, 0);',
+          f'tl.fromTo("#{P("pl")}", {{y: 0}}, {{y: -8, duration: .6, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .6))}}}, 0);',
+          f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("ckt")}"); '
+          f'tl.to(o, {{v: {b.get("clock_to", 22)}, duration: {end:.2f}, ease: "none", onUpdate: () => {{ el.textContent = String(Math.floor(o.v)).padStart(2, "0") + ":" + String(Math.floor((o.v % 1) * 60)).padStart(2, "0"); }} }}, 0); }})();',
+          f'tl.fromTo("#{P("ck")}", {{scale: 1.12}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {end:.2f});' + shake(cx, end, 12)]
+    for i in range(8):
+        cid = P(f"c{i}")
+        out.insert(4, f'<div id="{cid}" style="position:absolute;left:{420 + (i % 3) * 14}px;top:{960 + (i % 2) * 20}px">{coin(54)}</div>')
+        d = .7
+        js.append(f'tl.fromTo("#{cid}", {{x: 0, y: 0, opacity: 1, rotation: 0}}, {{keyframes: [{{x: {150 + i * 12}, y: {-160 - (i % 4) * 30}, duration: {d / 2}, ease: "power1.out"}}, '
+                  f'{{x: {320 + (i % 3) * 20}, y: {-40 + (i % 3) * 20}, opacity: 0, duration: {d / 2}, ease: "power1.in"}}], rotation: 300, repeat: {max(1, int(cx.dur / d))}, repeatDelay: .05}}, {(i * .09):.2f});')
+    return _wrap(cx, b, P, "".join(out), "".join(js), [(0.0, "whoosh"), (end, "stamp")])
+
+
+def art_bd_paid(cx, b, P):
+    """First half as a bar: 0' to 45'. The fill and the clock run together; at pay_min a PAID stamp lands, then it runs on to HALF-TIME."""
+    pay, w_pay = b.get("pay_min", 21.7), T(cx, b, "w_pay", cx.dur * .5)
+    left, width, top = 100, 880, 700
+    run_end = T(cx, b, "w_half", cx.dur - .4)
+    xp = left + int(width * pay / 45)
+    out = (_clock(P, "ck", 330, 420, 420, 170, 100)
+           + f'<div style="position:absolute;left:{left}px;top:{top}px;width:{width}px;height:90px;border-radius:20px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.2)"></div>'
+           f'<div id="{P("f")}" style="position:absolute;left:{left}px;top:{top}px;width:{width}px;height:90px;border-radius:20px;background:linear-gradient(90deg,#35e08a,#1fae68);transform-origin:0 50%"></div>'
+           f'<div style="position:absolute;left:{left - 20}px;top:{top + 110}px;font:900 30px Montserrat;color:rgba(255,255,255,.7)">KICK-OFF</div>'
+           f'<div style="position:absolute;left:{left + width - 170}px;top:{top + 110}px;font:900 30px Montserrat;color:rgba(255,255,255,.7)">HALF-TIME</div>'
+           f'<div style="position:absolute;left:{xp - 3}px;top:{top - 30}px;width:6px;height:150px;background:#fff"></div>'
+           f'<div id="{P("st")}" style="position:absolute;left:{xp - 260}px;width:520px;top:{top + 165}px;text-align:center"><span style="display:inline-block;padding:10px 26px;border:7px solid #35e08a;'
+           f'border-radius:16px;font:900 52px Montserrat;white-space:nowrap;color:#35e08a;transform:rotate(-5deg);background:rgba(0,0,0,.45)">{b.get("stamp", "TICKET PAID ✓")}</span></div>'
+           f'<div style="position:absolute;left:0;right:0;top:{top + 320}px;text-align:center;font:900 44px Montserrat;color:#fff">{b.get("sub", "£646 IN 22 MINUTES")}</div>')
+    js = (f'tl.set("#{P("f")}", {{scaleX: 0}}, 0);tl.to("#{P("f")}", {{scaleX: {pay / 45:.3f}, duration: {max(w_pay - .1, .5):.2f}, ease: "none"}}, .1);'
+          f'tl.to("#{P("f")}", {{scaleX: 1, duration: {max(run_end - w_pay - .3, .4):.2f}, ease: "none"}}, {w_pay + .3:.2f});'
+          f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("ckt")}"); '
+          f'tl.to(o, {{v: {pay}, duration: {max(w_pay - .1, .5):.2f}, ease: "none", onUpdate: () => {{ el.textContent = String(Math.floor(o.v)).padStart(2, "0") + ":00"; }} }}, .1);'
+          f'tl.to(o, {{v: 45, duration: {max(run_end - w_pay - .3, .4):.2f}, ease: "none", onUpdate: () => {{ el.textContent = String(Math.floor(o.v)).padStart(2, "0") + ":00"; }} }}, {w_pay + .3:.2f}); }})();'
+          f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {w_pay:.2f});'
+          + shake(cx, w_pay + .05, 12))
+    return _wrap(cx, b, P, out, js, [(.1, "riser"), (w_pay, "stamp")])

@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #fff6ea; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #3a1420 0%, #080406 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(218,41,28,.2) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #f2c46b; color: #1a1208; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #fff6ea; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #f2c46b; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s02-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s02-art-glow"></div>
+    <div class="cam" id="s02-art-cam">
+<div id="s02-art-art" style="position:absolute;inset:0"><div id="s02-art-a-all" style="position:absolute;inset:0"><div style="position:absolute;inset:-60px;background:radial-gradient(70% 45% at 50% 40%,#3a1420 0%,#1a0a10 60%,#080406 100%)"></div><div style="position:absolute;left:190px;top:380px;width:700px;height:900px;background:radial-gradient(closest-side,rgba(255,230,190,.16),rgba(0,0,0,0))"></div><div style="position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5))"></div><div id="s02-art-a-ck" style="position:absolute;left:330px;top:420px;width:420px;height:170px;border-radius:24px;background:#0b0b0e;border:6px solid #2b2b33;box-shadow:0 24px 60px rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.9)"><div style="position:absolute;left:0;right:0;top:14px;text-align:center;font:800 22px Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.55)">MATCH CLOCK</div><div id="s02-art-a-ckt" style="position:absolute;left:0;right:0;top:45px;text-align:center;font:700 100px 'Courier New',monospace;line-height:1;color:#ff3b4e;text-shadow:0 0 22px rgba(255,59,78,.8)">00:00</div></div><div style="position:absolute;left:100px;top:700px;width:880px;height:90px;border-radius:20px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.2)"></div><div id="s02-art-a-f" style="position:absolute;left:100px;top:700px;width:880px;height:90px;border-radius:20px;background:linear-gradient(90deg,#35e08a,#1fae68);transform-origin:0 50%"></div><div style="position:absolute;left:80px;top:810px;font:900 30px Montserrat;color:rgba(255,255,255,.7)">KICK-OFF</div><div style="position:absolute;left:810px;top:810px;font:900 30px Montserrat;color:rgba(255,255,255,.7)">HALF-TIME</div><div style="position:absolute;left:521px;top:670px;width:6px;height:150px;background:#fff"></div><div id="s02-art-a-st" style="position:absolute;left:264px;width:520px;top:865px;text-align:center"><span style="display:inline-block;padding:10px 26px;border:7px solid #35e08a;border-radius:16px;font:900 52px Montserrat;white-space:nowrap;color:#35e08a;transform:rotate(-5deg);background:rgba(0,0,0,.45)">TICKET PAID ✓</span></div><div style="position:absolute;left:0;right:0;top:1020px;text-align:center;font:900 44px Montserrat;color:#fff">£646 IN 22 MINUTES</div></div><div id="s02-art-a-brand" style="position:absolute;left:0;right:0;top:214px;text-align:center"><span style="display:inline-flex;align-items:center;gap:12px;padding:10px 24px 10px 12px;border-radius:999px;background:rgba(10,12,18,.72);border:3px solid #e8b248;color:#f6ecd4;font:900 26px Montserrat;letter-spacing:.14em"><i style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#c98a1e);color:#5a3a06;font:900 22px 'Archivo Black';font-style:normal;display:flex;align-items:center;justify-content:center">D</i>DOOLIAN DOLLARS · FOOTBALL MONEY #24</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.fromTo("#s02-art-a-all", {scale: 1.0}, {scale: 1.06, duration: 3.58, ease: "none"}, 0);tl.set("#s02-art-a-f", {scaleX: 0}, 0);tl.to("#s02-art-a-f", {scaleX: 0.482, duration: 1.28, ease: "none"}, .1);tl.to("#s02-art-a-f", {scaleX: 1, duration: 0.94, ease: "none"}, 1.68);(function(){ const o = {v: 0}, el = document.querySelector("#s02-art-a-ckt"); tl.to(o, {v: 21.7, duration: 1.28, ease: "none", onUpdate: () => { el.textContent = String(Math.floor(o.v)).padStart(2, "0") + ":00"; } }, .1);tl.to(o, {v: 45, duration: 0.94, ease: "none", onUpdate: () => { el.textContent = String(Math.floor(o.v)).padStart(2, "0") + ":00"; } }, 1.68); })();tl.set("#s02-art-a-st", {opacity: 0}, 0);tl.fromTo("#s02-art-a-st", {opacity: 0, scale: 1.8}, {opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}, 1.38);tl.to("#s02-art-cam", {x: 12.0, y: -6.0, duration: 0.045, ease: "none"}, 1.430);tl.to("#s02-art-cam", {x: -9.6, y: 4.8, duration: 0.045, ease: "none"}, 1.475);tl.to("#s02-art-cam", {x: 6.6, y: -3.3, duration: 0.045, ease: "none"}, 1.520);tl.to("#s02-art-cam", {x: -4.2, y: 2.1, duration: 0.045, ease: "none"}, 1.565);tl.to("#s02-art-cam", {x: 1.8, y: -0.9, duration: 0.045, ease: "none"}, 1.610);tl.to("#s02-art-cam", {x: 0.0, y: 0.0, duration: 0.045, ease: "none"}, 1.655);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s02-art"] = tl;
+    })();
+  </script>
+</template>
