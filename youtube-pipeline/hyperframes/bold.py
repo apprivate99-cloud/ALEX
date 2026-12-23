@@ -276,13 +276,17 @@ def art_bd_chart(cx, b, P):
                    f'<div id="{bid}" style="position:absolute;left:{left}px;top:{y + 50}px;width:{w}px;height:72px;border-radius:14px;background:{col};transform-origin:0 50%;'
                    f'box-shadow:0 10px 30px rgba(0,0,0,.45)"></div>'
                    f'<div id="{vid}" style="position:absolute;{val_style};top:{y + 58}px;font:900 48px Montserrat">{b["fmt"](v) if "fmt" in b else "$" + str(v) + "BN"}</div>')
-        t = t_last if last else .15 + i * .22
+        n_small = len(rows) - 1
+        t_end = T(cx, b, "w_end", cx.dur - .3)
+        step = max((t_last - .1) / max(n_small, 1), .3)
+        t = t_last if last else .1 + i * step
+        d = max(t_end - t_last, .8) if last else min(step * .95, 1.2)
         js.append(f'tl.set("#{bid}", {{scaleX: 0}}, 0);tl.set("#{vid}", {{opacity: 0}}, 0);'
-                  f'tl.to("#{bid}", {{scaleX: 1, duration: {1.0 if last else .45}, ease: "power3.out"}}, {t:.2f});'
-                  f'tl.to("#{vid}", {{opacity: 1, duration: .2}}, {t + (.7 if last else .3):.2f});')
+                  f'tl.to("#{bid}", {{scaleX: 1, duration: {d:.2f}, ease: "{"power1.inOut" if last else "power2.out"}"}}, {t:.2f});'
+                  f'tl.to("#{vid}", {{opacity: 1, duration: .2}}, {t + d * .8:.2f});')
         if last:
-            js.append(shake(cx, t + .8, 14))
-            cues.append((t, "riser")); cues.append((t + .8, "boom"))
+            js.append(shake(cx, t + d, 14))
+            cues.append((t, "riser")); cues.append((t + d, "boom"))
         else:
             cues.append((t, "pop"))
         y += gap
