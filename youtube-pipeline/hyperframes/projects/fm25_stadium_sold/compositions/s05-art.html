@@ -29,7 +29,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       
-tl.fromTo("#s05-art-a-all", {scale: 1.0}, {scale: 1.06, duration: 3.20, ease: "none"}, 0);tl.fromTo("#s05-art-a-sh", {rotation: -3}, {rotation: 3, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 2}, 0);tl.set("#s05-art-a-bt", {opacity: 0}, 0);tl.fromTo("#s05-art-a-bt", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}, 0.10);tl.to("#s05-art-a-bt", {scale: .92, duration: .12, yoyo: true, repeat: 1}, 0.70);
+tl.fromTo("#s05-art-a-all", {scale: 1.0}, {scale: 1.06, duration: 2.45, ease: "none"}, 0);tl.fromTo("#s05-art-a-sh", {rotation: -3}, {rotation: 3, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1}, 0);tl.set("#s05-art-a-bt", {opacity: 0}, 0);tl.fromTo("#s05-art-a-bt", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}, 0.10);tl.to("#s05-art-a-bt", {scale: .92, duration: .12, yoyo: true, repeat: 1}, 0.70);
       window.__timelines = window.__timelines || {};
       window.__timelines["s05-art"] = tl;
     })();
