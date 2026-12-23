@@ -457,10 +457,10 @@ def art_bd_collapse(cx, b, P):
     js = [f'tl.fromTo("#{P("sd")}", {{rotation: -1.5}}, {{rotation: 1.5, duration: .12, yoyo: true, repeat: {max(1, int(cx.dur / .12))}}}, 0);',
           f'tl.set("#{P("ck")}", {{opacity: 0}}, 0);']
     cues = []
-    ys = [900, 1010, 1120]
+    ys = [900, 1035, 1170]
     for i, (txt, col, w) in enumerate(b["stamps"]):
         t = T(cx, {"w": w}, "w", .3 + i)
-        out.append(_stamp(P, f"s{i}", txt, col, 140 + (i % 2) * 120, ys[i], 560, 62, -8 + i * 6))
+        out.append(_stamp(P, f"s{i}", txt, col, 190, ys[i], 700, 54, (-3, 2, -2)[i % 3]))
         js.append(_stamp_js(cx, P, f"s{i}", t))
         cues.append((t, "stamp"))
         if i == 0:
