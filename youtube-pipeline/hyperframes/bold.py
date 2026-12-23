@@ -466,3 +466,33 @@ def art_bd_collapse(cx, b, P):
         if i == 0:
             js.append(f'tl.to("#{P("ck")}", {{opacity: 1, duration: .1}}, {t:.2f});')
     return _wrap(cx, b, P, "".join(out), "".join(js), cues)
+
+
+def art_bd_years(cx, b, P):
+    """Hook mid-action: YOU (work shirt) vs a suited manager under falling notes; a year counter is already flipping
+    from start_year and lands on start_year+years at w_end, with a big 'N YEARS' stamp."""
+    from paycheck2 import person
+    y0, yrs = b.get("start_year", 2026), b.get("years", 384)
+    end = T(cx, b, "w_end", cx.dur - .4)
+    out = [f'<div style="position:absolute;left:0;right:0;top:330px;text-align:center;font:900 56px Montserrat;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.6)">{b.get("head", "YOU vs ARTETA")}</div>',
+           f'<div style="position:absolute;left:340px;top:420px;width:400px;height:200px;border-radius:24px;background:#f4f1ea;border:6px solid #1b1b22;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden">'
+           f'<div style="height:52px;background:#e8343a;color:#fff;font:900 26px Montserrat;letter-spacing:.2em;line-height:52px;text-align:center">YEAR</div>'
+           f'<div id="{P("yr")}" style="text-align:center;font:900 110px Montserrat;color:#1b1b22;line-height:140px">{y0}</div></div>',
+           f'<div id="{P("a")}" style="position:absolute;left:190px;top:800px;width:210px;height:420px">' + person(P, 0, 0, .7, shirt="#4a6fa5", shorts="#2b2b33", socks="#2b2b33", sid=P("p1")) + '</div>',
+           f'<div id="{P("b")}" style="position:absolute;left:680px;top:800px;width:210px;height:420px">' + person(P, 0, 0, .7, suit="#141418", hair="#2a1d14", sid=P("p2")) + '</div>',
+           f'<div style="position:absolute;left:140px;width:310px;top:1228px;text-align:center;font:900 28px Montserrat;letter-spacing:.12em;color:#fff">YOU · £39K</div>',
+           f'<div style="position:absolute;left:630px;width:310px;top:1228px;text-align:center;font:900 28px Montserrat;letter-spacing:.12em;color:#f2c46b">{b.get("name", "ARTETA · £15M")}</div>',
+           _stamp(P, "st", f"{yrs} YEARS", "#ff3b4e", 190, 665, 700, 66, -3)]
+    js = [f'(function(){{ const o = {{v: {y0}}}, el = document.querySelector("#{P("yr")}"); '
+          f'tl.to(o, {{v: {y0 + yrs}, duration: {end:.2f}, ease: "power1.in", onUpdate: () => {{ el.textContent = Math.floor(o.v); }} }}, 0); }})();',
+          f'tl.fromTo("#{P("a")}", {{rotation: -2}}, {{rotation: 2, duration: .3, yoyo: true, repeat: {max(1, int(cx.dur / .3))}, transformOrigin: "50% 100%"}}, 0);',
+          f'tl.fromTo("#{P("b")}", {{y: 0}}, {{y: -8, duration: .5, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .5))}}}, 0);',
+          _stamp_js(cx, P, "st", end)]
+    notes = []
+    for i in range(6):
+        nid = P(f"n{i}")
+        notes.append(f'<div id="{nid}" style="position:absolute;left:{650 + (i % 3) * 70}px;top:800px;width:90px;height:46px;border-radius:6px;background:#3fae5a;border:4px solid #1b1b22;'
+                     f'font:900 26px Montserrat;color:#e9ffe9;text-align:center;line-height:38px">£</div>')
+        js.append(f'tl.fromTo("#{nid}", {{y: -40, opacity: 0, rotation: -20}}, {{y: 380, opacity: 1, rotation: 25, duration: 1.1, ease: "power1.in", repeat: {max(1, int(cx.dur / 1.1))}}}, {i * .18:.2f});')
+    out[2:2] = notes
+    return _wrap(cx, b, P, "".join(out), "".join(js), [(0.0, "whoosh"), (end, "stamp")])
