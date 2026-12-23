@@ -1,6 +1,6 @@
-  0.00-  6.02  art        How much does a Premier League manager make? On average, around five million pounds a year.
-  6.02-  9.18  art        That's ninety six thousand pounds every week.
-  9.18- 25.82  art        But the top three earn way more. Oliver Glasner and Xabi Alonso, eleven and a half million each. Mauricio Pochettino at Man United, up to fifteen million. And number one, Mikel Arteta at Arsenal. Twenty five million.
- 25.82- 29.12  art        That's six hundred forty years of your salary.
- 29.12- 33.20  art        But lose five games, and sixty thousand fans want you sacked.
- 33.20- 36.14  art        So, could you be a Premier League manager?
+  0.00-  4.50  art        How much does a Premier League manager make? On average, around five million pounds a year.
+  4.50-  7.62  art        That's ninety six thousand pounds every week.
+  7.62- 21.58  art        But the top three earn way more. Oliver Glasner and Xabi Alonso, eleven and a half million each. Mauricio Pochettino at Man United, up to fifteen million. And number one, Mikel Arteta at Arsenal. Twenty five million.
+ 21.58- 24.66  art        That's six hundred forty years of your salary.
+ 24.66- 27.82  art        But lose five games, and all the fans want you sacked.
+ 27.82- 30.11  art        So, could you be a Premier League manager?

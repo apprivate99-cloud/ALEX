@@ -294,7 +294,25 @@ def art_pc_crowd(cx, b, P):
     ref = referee(P, 430, 860, .62, b.get("pose", "stand"))
     body = ref + crowd(P, 1180, n=13, raised=tuple(range(0, 13, 2)), seed=7) + crowd(P, 1330, n=13, raised=tuple(range(1, 13, 2)), color="#030305", seed=11)
     js = crowd_js(P, dur=cx.dur, amp=16)
-    return _scene(cx, b, P, body, js, [(0.05, "boom")], b.get("mood", "red"))
+    cues = [(0.05, "boom")]
+    spots = [(40, 530, -3), (620, 575, 3), (70, 690, 2), (600, 735, -2)]
+    tw = b.get("tweets", [])
+    t0 = T(cx, b, "w_tweets", .3)
+    gap = max((cx.dur - t0 - .4) / max(len(tw), 1), .25)
+    for k, (handle, text) in enumerate(tw):
+        x, y, r = spots[k % 4]
+        tid = P(f"tw{k}")
+        body += (f'<div id="{tid}" style="position:absolute;left:{x}px;top:{y}px;width:420px;padding:14px 18px;border-radius:18px;background:#fff;'
+                 f'box-shadow:0 14px 34px rgba(0,0,0,.5);transform:rotate({r}deg);font-family:Montserrat">'
+                 f'<div style="display:flex;align-items:center;gap:10px"><div style="width:40px;height:40px;border-radius:50%;background:{["#e8343a", "#3d7be0", "#2fae68", "#f2a33a"][k % 4]}"></div>'
+                 f'<div style="font:800 20px Montserrat;color:#111">{handle}</div><div style="margin-left:auto;font:900 24px Montserrat;color:#111">𝕏</div></div>'
+                 f'<div style="font:800 30px Montserrat;color:#111;margin-top:6px;line-height:1.15">{text}</div>'
+                 f'<div style="font:700 18px Montserrat;color:#888;margin-top:6px">♥ {(k * 7 + 3) % 9 + 1}.{k + 2}K · ↻ {(k * 5 + 2) % 9 + 1}K</div></div>')
+        t = t0 + k * gap
+        js += (f'tl.set("#{tid}", {{opacity: 0}}, 0);tl.fromTo("#{tid}", {{opacity: 0, scale: .4, y: 40}}, {{opacity: 1, scale: 1, y: 0, duration: .28, ease: "back.out(2)"}}, {t:.2f});'
+               f'tl.to("#{tid}", {{y: -8, duration: .5, ease: "sine.inOut", yoyo: true, repeat: {max(1, int((cx.dur - t) / .5))}}}, {t + .3:.2f});')
+        cues.append((t, "pop"))
+    return _scene(cx, b, P, body, js, cues, b.get("mood", "red"))
 
 
 def art_pc_tv(cx, b, P):
