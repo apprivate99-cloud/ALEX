@@ -61,6 +61,7 @@ def crowd_js(P, n=13, dur=3.0, amp=10):
 
 # ------------------------------------------------------------------ the referee
 _KIND = ["ref"]
+_KIT = [("#c8102e", "#f4f4f4", "10")]
 
 
 def referee(P, x=390, y=640, scale=1.0, pose="stand", card="#e8343a"):
@@ -68,6 +69,18 @@ def referee(P, x=390, y=640, scale=1.0, pose="stand", card="#e8343a"):
     When the story sets figure="manager" the same body is drawn as a suited manager (trousers, jacket, shirt and tie)."""
     if _KIND[0] == "manager":
         return _manager(P, x, y, scale, pose)
+    if _KIND[0] == "player":
+        _KIND[0] = "ref"
+        svg = referee(P, x, y, scale, "stand" if pose == "card" else pose)
+        _KIND[0] = "player"
+        kit, sh, num = _KIT[0]
+        svg = (svg.replace('fill="#1b1b1b"', f'fill="{kit}"').replace('fill="#151515"', f'fill="{sh}"')
+               .replace('<rect x="72" y="330" width="34" height="80" rx="10" fill="#111"/>', f'<rect x="72" y="330" width="34" height="80" rx="10" fill="{kit}"/>')
+               .replace('<rect x="114" y="330" width="34" height="80" rx="10" fill="#111"/>', f'<rect x="114" y="330" width="34" height="80" rx="10" fill="{kit}"/>')
+               .replace('<path d="M90 120 L110 146 L130 120" fill="none" stroke="#e8343a" stroke-width="6"/>', '<path d="M90 120 L110 140 L130 120" fill="none" stroke="#fff" stroke-width="7"/>')
+               .replace('<rect x="76" y="150" width="20" height="14" rx="3" fill="#2e2e2e"/>', f'<text x="110" y="222" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="58" fill="#fff">{num}</text>')
+               .replace('<rect x="96" y="96" width="18" height="10" rx="4" fill="#c9ced8"/>', ''))
+        return svg
     armR = {"stand": 8, "whistle": -150, "card": -172, "run": 14}[pose]
     armL = {"stand": -8, "whistle": 8, "card": -8, "run": -14}[pose]
     card_el = (f'<rect x="-14" y="118" width="40" height="58" rx="5" fill="{card}"/>' if pose == "card" else "")
@@ -205,7 +218,21 @@ def header(cx, b, P):
     return "".join(out), "".join(js)
 
 
+def snow(P, dur, n=36):
+    html, js = [], []
+    for k in range(n):
+        x, sz = (k * 137) % 1080, 6 + (k * 7) % 10
+        fid = P(f"sn{k}")
+        html.append(f'<div id="{fid}" style="position:absolute;left:{x}px;top:-40px;width:{sz}px;height:{sz}px;border-radius:50%;background:rgba(255,255,255,.85)"></div>')
+        d = 3.2 + (k % 5) * .6
+        js.append(f'tl.fromTo("#{fid}", {{y: {-(k * 211) % 1900}, x: 0}}, {{y: 2000, x: {(-1) ** k * 60}, duration: {d:.1f}, ease: "none", repeat: {max(1, int(dur / d) + 1)}}}, 0);')
+    return "".join(html), "".join(js)
+
+
 def _scene(cx, b, P, body_html, body_js, cues, mood="dusk", stadium=True, pitch=True):
+    if cx.story.get("snow"):
+        sh, sj = snow(P, cx.dur)
+        body_html += sh; body_js += sj
     h, hj = header(cx, b, P)
     html = f'<div id="{P("all")}" style="position:absolute;inset:0">{world(P, mood, stadium, pitch)}{body_html}</div>{h}'
     js = (f'tl.fromTo("#{P("all")}", {{scale: {b.get("z0", 1.0)}}}, {{scale: {b.get("z1", 1.06)}, duration: {cx.dur + .3:.2f}, ease: "none"}}, 0);' + body_js + hj
@@ -281,9 +308,9 @@ def art_pc_run(cx, b, P):
     """Referee running across the pitch with a distance counter."""
     ref = referee(P, -260, 720, .9, "run")
     km = b.get("km", 11)
-    dist = (f'<div id="{P("km")}" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font:900 120px Montserrat;color:#fff;'
-            f'text-shadow:0 6px 24px rgba(0,0,0,.6)">0.0 KM</div>')
-    js = (f'tl.fromTo("#{P("ref")}", {{x: 0}}, {{x: 1500, duration: {cx.dur:.2f}, ease: "none"}}, 0);' + run_js(P, 0, cx.dur) +
+    dist = (f'<div id="{P("km")}" style="position:absolute;left:0;right:0;top:{b.get("km_top", 1150)}px;text-align:center;font:900 120px Montserrat;color:#fff;'
+            f'text-shadow:0 6px 24px rgba(0,0,0,.6);{"display:none" if b.get("no_km") else ""}">0.0 KM</div>')
+    js = (f'tl.fromTo("#{P("ref")}", {{x: {b.get("x_from", 0)}}}, {{x: {b.get("x_to", 1500)}, duration: {cx.dur:.2f}, ease: "none"}}, 0);' + run_js(P, 0, cx.dur) +
           f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("km")}"); '
           f'tl.fromTo(o, {{v: 0}}, {{v: {km}, duration: {max(T(cx, b, "w_km", cx.dur * .5), .5):.2f}, ease: "power2.out", onUpdate: () => {{ el.textContent = o.v.toFixed(1) + " KM"; }} }}, 0); }})();')
     return _scene(cx, b, P, ref + dist, js, [(0.05, "whoosh")], b.get("mood", "day"))
@@ -407,6 +434,7 @@ def art_pc_top3(cx, b, P):
 def _with_figure(fn):
     def run(cx, b, P):
         _KIND[0] = cx.story.get("figure", "ref")
+        _KIT[0] = cx.story.get("kit", _KIT[0])
         return fn(cx, b, P)
     run.__name__, run.__doc__ = fn.__name__, fn.__doc__
     return run
@@ -414,3 +442,32 @@ def _with_figure(fn):
 
 for _n in [k for k in list(globals()) if k.startswith("art_pc_")]:
     globals()[_n] = _with_figure(globals()[_n])
+
+
+def art_pc_cal(cx, b, P):
+    """A festive calendar strip of `days` squares; a football lands on each match day on its word (games=[(day, word)])."""
+    days = b.get("days", 13)
+    cols, size, gap = 5, 160, 22
+    x0 = (1080 - (cols * size + (cols - 1) * gap)) // 2
+    y0 = b.get("y0", 640)
+    out, js, cues = [], [], []
+    for d in range(days):
+        x, y = x0 + (d % cols) * (size + gap), y0 + (d // cols) * (size + gap)
+        out.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{size}px;height:{size}px;border-radius:18px;background:#f4f1ea;border:4px solid #1b1b22;overflow:hidden">'
+                   f'<div style="height:34px;background:#c8102e;color:#fff;font:900 20px Montserrat;letter-spacing:.14em;line-height:34px;text-align:center">DAY</div>'
+                   f'<div style="text-align:center;font:900 64px Montserrat;color:#1b1b22;line-height:110px">{d + 1}</div></div>')
+    for k, (day, w) in enumerate(b["games"]):
+        d = day - 1
+        x, y = x0 + (d % cols) * (size + gap), y0 + (d // cols) * (size + gap)
+        t = T(cx, {"w": w}, "w", .2 + k * .5)
+        bid = P(f"g{k}")
+        out.append(f'<div id="{bid}" style="position:absolute;left:{x + 10}px;top:{y + 10}px;width:{size - 20}px;height:{size - 20}px;border-radius:50%;'
+                   f'background:radial-gradient(circle at 35% 30%,#fff,#d9dde5);border:5px solid #1b1b22;display:flex;align-items:center;justify-content:center;'
+                   f'font:900 72px Montserrat">⚽</div>')
+        js.append(f'tl.set("#{bid}", {{opacity: 0}}, 0);tl.fromTo("#{bid}", {{opacity: 1, y: -500, rotation: -180}}, {{y: 0, rotation: 0, duration: .45, ease: "bounce.out"}}, {t:.2f});'
+                  f'tl.to("#{bid}", {{scale: 1.06, duration: .4, yoyo: true, repeat: {max(1, int((cx.dur - t) / .4))}}}, {t + .5:.2f});')
+        cues.append((t + .3, "thud"))
+    return _scene(cx, b, P, "".join(out), "".join(js), cues, b.get("mood", "night"), stadium=False, pitch=False)
+
+
+art_pc_cal = _with_figure(art_pc_cal)
