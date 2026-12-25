@@ -18,7 +18,7 @@ STORY = dict(
                  "one hundred and forty eight thousand": "£148,000"},
     sfx_gain={"boom": 0.55, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.45, "riser": 0.45},
     beats=[
-        dict(scene="art", art="pc_run", cut=None, no_km=True, no_pill=True, x_from=430, x_to=560, mood="night", match=True,
+        dict(scene="art", art="pc_run", cut=None, no_km=True, no_pill=True, x_from=430, x_to=1250, mood="night",
              heads=[("Boxing Day.", 0.0, GOLD), ("You're a Prem player", "you're", None)], head_size=70,
              say="Imagine it's Boxing Day, and you're a Premier League footballer."),
         dict(scene="art", art="pc_sheet", label="CHRISTMAS DAY", mood="night", no_pill=True,
