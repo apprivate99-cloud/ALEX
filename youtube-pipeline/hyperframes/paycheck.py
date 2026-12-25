@@ -305,12 +305,30 @@ def art_pc_pay(cx, b, P):
 
 
 def art_pc_run(cx, b, P):
-    """Referee running across the pitch with a distance counter."""
+    """Figure running across the pitch with a distance counter. match=True adds a ball at his feet and chasing opponents."""
     ref = referee(P, -260, 720, .9, "run")
     km = b.get("km", 11)
     dist = (f'<div id="{P("km")}" style="position:absolute;left:0;right:0;top:{b.get("km_top", 1150)}px;text-align:center;font:900 120px Montserrat;color:#fff;'
             f'text-shadow:0 6px 24px rgba(0,0,0,.6);{"display:none" if b.get("no_km") else ""}">0.0 KM</div>')
-    js = (f'tl.fromTo("#{P("ref")}", {{x: {b.get("x_from", 0)}}}, {{x: {b.get("x_to", 1500)}, duration: {cx.dur:.2f}, ease: "none"}}, 0);' + run_js(P, 0, cx.dur) +
+    mover = P("ref")
+    extra_js = ""
+    if b.get("match"):
+        ops = []
+        keep = _KIT[0]
+        for k, (dx, dy, sc, kit) in enumerate([(290, -40, .78, ("#1d4fa8", "#ffffff", "4")), (560, -10, .74, ("#1d4fa8", "#ffffff", "8")),
+                                               (-270, -50, .76, keep[:2] + ("7",))]):
+            Q = (lambda kk: (lambda key: P(f"o{kk}{key}")))(k)
+            _KIT[0] = kit
+            ops.append(referee(Q, -260 + dx, 720 + dy + int(540 * (.9 - sc)), sc, "run"))
+            extra_js += run_js(Q, (k + 1) * .06, cx.dur, step=.14 + k * .01)
+        _KIT[0] = keep
+        ball = (f'<div id="{P("ball")}" style="position:absolute;left:10px;top:1196px;width:62px;height:62px;border-radius:50%;'
+                f'background:radial-gradient(circle at 35% 30%,#fff,#d9dde5);border:4px solid #1b1b22;display:flex;align-items:center;justify-content:center;font:900 44px Montserrat">⚽</div>')
+        ref = f'<div id="{P("grp")}" style="position:absolute;inset:0">{"".join(ops)}{ref}{ball}</div>'
+        mover = P("grp")
+        extra_js += (f'tl.fromTo("#{P("ball")}", {{rotation: 0}}, {{rotation: {int(cx.dur * 360)}, duration: {cx.dur:.2f}, ease: "none"}}, 0);'
+                     f'tl.fromTo("#{P("ball")}", {{x: 0, y: 0}}, {{x: 40, y: -26, duration: .26, ease: "sine.out", yoyo: true, repeat: {max(1, int(cx.dur / .26))}}}, 0);')
+    js = (f'tl.fromTo("#{mover}", {{x: {b.get("x_from", 0)}}}, {{x: {b.get("x_to", 1500)}, duration: {cx.dur:.2f}, ease: "none"}}, 0);' + run_js(P, 0, cx.dur) + extra_js +
           f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("km")}"); '
           f'tl.fromTo(o, {{v: 0}}, {{v: {km}, duration: {max(T(cx, b, "w_km", cx.dur * .5), .5):.2f}, ease: "power2.out", onUpdate: () => {{ el.textContent = o.v.toFixed(1) + " KM"; }} }}, 0); }})();')
     return _scene(cx, b, P, ref + dist, js, [(0.05, "whoosh")], b.get("mood", "day"))
@@ -471,3 +489,40 @@ def art_pc_cal(cx, b, P):
 
 
 art_pc_cal = _with_figure(art_pc_cal)
+
+
+def art_pc_sheet(cx, b, P):
+    """A schedule sheet on a clipboard: rows=[(time, item, word, style)] tick in on their words; style 'x' is struck out in red."""
+    rows = b["rows"]
+    top, w = b.get("top", 560), 820
+    left = (1080 - w) // 2
+    h = 150 + len(rows) * 112
+    out = [f'<div id="{P("sh")}" style="position:absolute;left:{left}px;top:{top}px;width:{w}px;height:{h}px">'
+           f'<div style="position:absolute;inset:0;border-radius:26px;background:#8a5a32;box-shadow:0 30px 70px rgba(0,0,0,.55)"></div>'
+           f'<div style="position:absolute;left:24px;right:24px;top:44px;bottom:24px;border-radius:10px;background:#f7f4ec"></div>'
+           f'<div style="position:absolute;left:{w / 2 - 110:.0f}px;top:-18px;width:220px;height:64px;border-radius:14px;background:linear-gradient(180deg,#d9dde5,#9aa1ad);border:4px solid #1b1b22"></div>'
+           f'<div style="position:absolute;left:0;right:0;top:66px;text-align:center;font:900 34px Montserrat;letter-spacing:.18em;color:#c8102e">{b.get("title", "25 DEC · SCHEDULE")}</div>']
+    js, cues = [], []
+    for k, (tm, item, wd, style) in enumerate(rows):
+        y = 130 + k * 112
+        rid = P(f"r{k}")
+        strike = style == "x"
+        col = "#c8102e" if strike else "#1b1b22"
+        mark = "✗" if strike else "✓"
+        out.append(f'<div id="{rid}" style="position:absolute;left:60px;right:60px;top:{y}px;height:96px;border-bottom:3px dashed #d8d2c6;display:flex;align-items:center;gap:26px">'
+                   f'<div style="font:900 38px Montserrat;color:#777;width:130px">{tm}</div>'
+                   f'<div style="position:relative;font:900 44px Montserrat;color:{col};flex:1">{item}'
+                   + (f'<div id="{P(f"st{k}")}" style="position:absolute;left:-6px;right:-6px;top:50%;height:7px;margin-top:-3px;background:#c8102e;transform-origin:0 50%"></div>' if strike else "")
+                   + f'</div><div id="{P(f"m{k}")}" style="font:900 52px Montserrat;color:{"#c8102e" if strike else "#1fae68"}">{mark}</div></div>')
+        t = T(cx, {"w": wd}, "w", .2 + k * .6)
+        js.append(f'tl.set("#{rid}", {{opacity: 0}}, 0);tl.fromTo("#{rid}", {{opacity: 0, x: -40}}, {{opacity: 1, x: 0, duration: .3, ease: "expo.out"}}, {t:.2f});'
+                  f'tl.set("#{P(f"m{k}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"m{k}")}", {{opacity: 0, scale: 2}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t + .3:.2f});')
+        if strike:
+            js.append(f'tl.set("#{P(f"st{k}")}", {{scaleX: 0}}, 0);tl.to("#{P(f"st{k}")}", {{scaleX: 1, duration: .3, ease: "power2.out"}}, {t + .35:.2f});' + shake(cx, t + .6, 10))
+        cues.append((t + .3, "thud" if strike else "pop"))
+    out.append('</div>')
+    js.append(f'tl.fromTo("#{P("sh")}", {{rotation: -1.5, y: 0}}, {{rotation: 1.5, y: -10, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / 1.1))}}}, 0);')
+    return _scene(cx, b, P, "".join(out), "".join(js), cues, b.get("mood", "night"), stadium=True, pitch=False)
+
+
+art_pc_sheet = _with_figure(art_pc_sheet)
