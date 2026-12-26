@@ -496,3 +496,52 @@ def art_bd_years(cx, b, P):
         js.append(f'tl.fromTo("#{nid}", {{y: -40, opacity: 0, rotation: -20}}, {{y: 380, opacity: 1, rotation: 25, duration: 1.1, ease: "power1.in", repeat: {max(1, int(cx.dur / 1.1))}}}, {i * .18:.2f});')
     out[2:2] = notes
     return _wrap(cx, b, P, "".join(out), "".join(js), [(0.0, "whoosh"), (end, "stamp")])
+
+
+def art_bd_meter(cx, b, P):
+    """'Pause when he's earned it': a £ counter already running at frame 0 plus his time clock, both racing (time-lapse)
+    to each item's price on its word; item cards drop into a list one by one and get an EARNED tick as they're passed.
+    items=[(emoji, name, price, time_label, word)], rate = £ per minute."""
+    rate, items = b["rate"], b["items"]
+    out = [f'<div style="position:absolute;left:40px;right:40px;top:300px;text-align:center;font:900 46px Montserrat;line-height:1.1;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.5)">{b.get("head", "")}</div>',
+           f'<div id="{P("n")}" style="position:absolute;left:0;right:0;top:400px;text-align:center;font:900 130px Montserrat;color:#f2c46b;text-shadow:0 10px 30px rgba(0,0,0,.5)">£{b.get("start", 4):.2f}</div>',
+           f'<div style="position:absolute;left:0;right:0;top:560px;text-align:center"><span style="display:inline-block;padding:8px 26px;border-radius:14px;background:rgba(0,0,0,.45);'
+           f'font:900 40px Montserrat;letter-spacing:.08em;color:#fff">{b.get("who", "SALAH")}\'S TIME <span id="{P("ck")}" style="color:#35e08a">0:00:00</span></span></div>']
+    js = [f'(function(){{ const o = {{v: 0}}, n = document.querySelector("#{P("n")}"), c = document.querySelector("#{P("ck")}"); '
+          f'const f = (v) => "£" + (v < 100 ? v.toFixed(2) : Math.round(v).toLocaleString("en-GB")); '
+          f'const g = (m) => {{ const s = Math.floor(m * 60); return Math.floor(s / 3600) + ":" + String(Math.floor(s / 60) % 60).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }}; '
+          f'const u = () => {{ n.textContent = f(o.v); c.textContent = g(o.v / {rate}); }}; o.v = {b.get("start", 4)}; u();']
+    prev_t, cues = 0.0, []
+    y0 = 650
+    for k, (emo, name, price, tl_, w) in enumerate(items):
+        t = T(cx, {"w": w}, "w", .6 + k)
+        js.append(f'tl.to(o, {{v: {price}, duration: {max(t - prev_t, .3):.2f}, ease: "{"power1.in" if k == 0 else "power2.in"}", onUpdate: u}}, {prev_t:.2f});')
+        prev_t = t
+    js.append('})();')
+    for k, (emo, name, price, tl_, w) in enumerate(items):
+        t = T(cx, {"w": w}, "w", .6 + k)
+        y = y0 + k * 112
+        cid, sid = P(f"c{k}"), P(f"s{k}")
+        out.append(f'<div id="{cid}" style="position:absolute;left:110px;width:860px;top:{y}px;height:100px;border-radius:22px;background:rgba(6,18,60,.55);border:3px solid rgba(255,255,255,.25);'
+                   f'display:flex;align-items:center;gap:22px;padding:0 26px;box-sizing:border-box">'
+                   f'<div style="font-size:60px">{emo}</div><div style="flex:1"><div style="font:900 38px Montserrat;color:#fff">{name}</div>'
+                   f'<div style="font:800 26px Montserrat;color:#f2c46b">£{price:,}</div></div>'
+                   f'<div style="font:900 30px Montserrat;color:rgba(255,255,255,.75)">{tl_}</div>'
+                   f'<div style="position:relative;width:58px;height:46px"><div id="{P(f"lk{k}")}" style="position:absolute;inset:0;font-size:36px;text-align:center">🔒</div>'
+                   f'<div id="{sid}" style="position:absolute;inset:0;font:900 30px Montserrat;color:#08130c;background:#35e08a;border-radius:12px;text-align:center;line-height:46px">✓</div></div></div>')
+        js.append(f'tl.fromTo("#{cid}", {{opacity: .42, scale: .97}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});'
+                  f'tl.set("#{P(f"lk{k}")}", {{opacity: 0}}, {t:.2f});'
+                  f'tl.set("#{sid}", {{opacity: 0}}, 0);tl.fromTo("#{sid}", {{opacity: 0, scale: 2.2}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});'
+                  f'tl.fromTo("#{cid}", {{borderColor: "rgba(255,255,255,.25)"}}, {{borderColor: "#35e08a", duration: .2}}, {t:.2f});')
+        cues += [(t, "coin")]
+    if b.get("stamp"):
+        ts = T(cx, b, "w_stamp", cx.dur - .8)
+        out.append(_stamp(P, "fin", b["stamp"], "#ff3b4e", 140, 1212, 800, 54, -3))
+        js.append(_stamp_js(cx, P, "fin", ts)); cues.append((ts, "stamp"))
+    for i in range(10):
+        cid2 = P(f"cn{i}")
+        out.insert(0, f'<div id="{cid2}" style="position:absolute;left:{60 + i * 100}px;top:-80px;opacity:.22">{coin(40)}</div>')
+        d = 2.4 + (i % 4) * .5
+        js.append(f'tl.fromTo("#{cid2}", {{y: {-(i * 173) % 900}, rotation: 0}}, {{y: 2100, rotation: 360, duration: {d:.1f}, ease: "none", repeat: {max(1, int(cx.dur / d) + 1)}}}, 0);')
+    js.append(f'tl.fromTo("#{P("n")}", {{scale: 1}}, {{scale: 1.05, duration: .3, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .3))}}}, 0);')
+    return _wrap(cx, b, P, "".join(out), "".join(js), cues)
