@@ -11,8 +11,12 @@ RED9 = "#dc052d"
 SEPIA = "filter:sepia(.85) saturate(1.1) contrast(1.05)"
 
 
+_K = [dict(shirt=RED9, shorts="#f4f4f4", socks=RED9, num="9", num_col="#fff", hair=None, tag=RED9)]
+
+
 def striker(P, x, y, scale=1.0, arms_up=False, sid="ks"):
-    return person(P, x, y, scale, shirt=RED9, shorts="#f4f4f4", socks=RED9, num="9", num_col="#fff", arms_up=arms_up, sid=sid)
+    k = _K[0]
+    return person(P, x, y, scale, shirt=k["shirt"], shorts=k["shorts"], socks=k["socks"], num=k["num"], num_col=k["num_col"], arms_up=arms_up, sid=sid, hair=k.get("hair"))
 
 
 def victorian(P, x, y, scale=1.0, sid="vic"):
@@ -58,7 +62,7 @@ def art_pc_era(cx, b, P):
     seam = '<div style="position:absolute;left:532px;top:520px;width:16px;height:1400px;background:#fff;box-shadow:0 0 40px rgba(255,255,255,.7)"></div>'
     tags = "".join(f'<div style="position:absolute;left:{x}px;width:540px;top:{b.get("tag_y", 500)}px;text-align:center"><span style="display:inline-block;padding:6px 26px;'
                    f'border-radius:14px;background:{bg};font:900 64px Montserrat;letter-spacing:.04em;color:{fg}">{yr}</span></div>'
-                   for x, yr, bg, fg in ((0, "2026", RED9, "#fff"), (540, "1888", "#c9a46a", "#2a1c0c")))
+                   for x, yr, bg, fg in ((0, "2026", _K[0]["tag"], _K[0].get("tag_fg", "#fff")), (540, "1888", "#c9a46a", "#2a1c0c")))
     out, js, cues = [], [], []
     for side, x, key, wkey in (("l", 0, "l_amt", "w_l"), ("r", 540, "r_amt", "w_r")):
         if b.get(key):
@@ -118,7 +122,7 @@ def art_pc_mill(cx, b, P):
     card = (f'<div id="{P("card")}" style="position:absolute;left:510px;top:1010px;width:360px;padding:18px 0;border-radius:10px;background:#efe3c4;'
             f'text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55);transform:rotate(-4deg)">'
             f'<div style="font:900 30px Montserrat;letter-spacing:.14em;color:#3a2a1a">CLOCK-IN CARD</div>'
-            f'<div style="font:900 44px Montserrat;color:#7a2b22">H. KANE</div>'
+            f'<div style="font:900 44px Montserrat;color:#7a2b22">{_K[0].get("card", "H. KANE")}</div>'
             f'<div style="font:800 30px Montserrat;color:#3a2a1a">MON · 6:00 AM</div></div>')
     body = f'<div style="position:absolute;inset:0;{SEPIA}">{scene}{victorian(P, 160, 800, .85)}</div>' + card
     js = (f'tl.set("#{P("card")}", {{opacity: 0}}, 0);tl.fromTo("#{P("card")}", {{opacity: 0, scale: 1.6, rotation: -14}}, {{opacity: 1, scale: 1, rotation: -4, duration: .3, ease: "back.out(2)"}}, {tc:.2f});'
@@ -224,7 +228,7 @@ def art_pc_paypacket(cx, b, P):
           f'display:flex;align-items:center;justify-content:center;font:900 46px Montserrat;color:#0b0d12;box-shadow:0 10px 30px rgba(0,0,0,.5)">VS</div>')
     new = (f'<div id="{P("new")}" style="position:absolute;left:70px;right:70px;top:950px;height:300px;border-radius:28px;background:linear-gradient(160deg,#1d2b55,#0b0f1e);'
            f'border:4px solid rgba(255,255,255,.15);box-shadow:0 24px 60px rgba(0,0,0,.55);padding:30px 40px;box-sizing:border-box">'
-           f'<div style="display:inline-block;padding:6px 20px;border-radius:12px;background:{RED9};font:900 34px Montserrat;letter-spacing:.06em;color:#fff;white-space:nowrap">{ntag}</div>'
+           f'<div style="display:inline-block;padding:6px 20px;border-radius:12px;background:{_K[0]["tag"]};font:900 34px Montserrat;letter-spacing:.06em;color:{_K[0].get("tag_fg", "#fff")};white-space:nowrap">{ntag}</div>'
            f'<div style="margin-top:18px;padding:16px 24px;border-radius:20px;background:rgba(255,255,255,.95)">'
            f'<div style="display:flex;align-items:center;gap:12px;font:800 28px Montserrat;color:#56607a;white-space:nowrap">'
            f'<span style="display:inline-block;width:26px;height:26px;border-radius:7px;background:#2fae66"></span>BANK · WEEKLY WAGES</div>'
@@ -234,3 +238,56 @@ def art_pc_paypacket(cx, b, P):
           f'tl.set("#{P("new")}", {{opacity: 0}}, 0);tl.fromTo("#{P("new")}", {{opacity: 0, y: 140, scale: .9}}, {{opacity: 1, y: 0, scale: 1, duration: .35, ease: "back.out(1.8)"}}, {tn:.2f});'
           + shake(cx, tn + .1, 14))
     return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=False), old + vs + new, js, [(to, "thud"), (tn, "coin"), (tn + .05, "boom")])
+
+
+def art_pc_fall(cx, b, P):
+    """Hook: the striker is already running on a modern floodlit pitch that is cracking under him; at w_fall the pitch
+    opens, he drops through a tunnel while the year spins 2026 -> 1888, and lands with a splat on a sepia muddy field
+    (he stays in colour). Victorian players look on; the question sits on top."""
+    t1 = T(cx, b, "w_fall", .9)
+    t2 = t1 + b.get("fall", 1.1)
+    crack = ('<svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:100%;height:100%">'
+             f'<path id="{P("ck")}" d="M300 1290 L380 1270 L430 1300 L520 1275 L560 1310 L640 1280 L700 1305 L790 1285" fill="none" stroke="#0b0d12" stroke-width="10" '
+             'stroke-linejoin="round" stroke-dasharray="700" stroke-dashoffset="700"/></svg>')
+    hole = f'<div id="{P("hole")}" style="position:absolute;left:290px;top:1210px;width:500px;height:150px;border-radius:50%;background:radial-gradient(#000 55%,#1a1208)"></div>'
+    modern = (f'<div id="{P("mod")}" style="position:absolute;inset:0">{world(P, "night")}{crowd(P, 1420, raised=(2, 6, 9))}{crack}{hole}</div>')
+    lines = "".join(f'<div id="{P(f"ln{k}")}" style="position:absolute;left:{(k * 97) % 1040}px;top:0;width:8px;height:{220 + (k * 53) % 200}px;border-radius:4px;background:rgba(255,230,190,.35)"></div>' for k in range(14))
+    tunnel = (f'<div id="{P("tun")}" style="position:absolute;inset:-60px;background:radial-gradient(circle at 50% 50%,#3a2a14,#07060a 70%)">{lines}'
+              f'<div id="{P("yr")}" style="position:absolute;left:0;right:0;top:900px;text-align:center;font:900 220px Montserrat;color:#f2c46b;text-shadow:0 10px 40px rgba(0,0,0,.8)">2026</div></div>')
+    splats = "".join(f'<div id="{P(f"sp{k}")}" style="position:absolute;left:{530 + dx}px;top:{1240 + dy}px;width:{w}px;height:{w * .7:.0f}px;border-radius:50%;background:#4a3a24"></div>'
+                     for k, (dx, dy, w) in enumerate([(-200, -30, 70), (-140, -80, 46), (140, -60, 60), (200, -20, 40), (-40, -110, 36), (60, -100, 50)]))
+    old = (f'<div id="{P("old")}" style="position:absolute;inset:0;{SEPIA}">{mud(P)}{victorian(P, 60, 780, .78, sid="v1")}{victorian(P, 790, 780, .78, sid="v2")}{splats}</div>')
+    hero = f'<div id="{P("h")}" style="position:absolute;left:412px;top:760px;transform-origin:50% 100%">{striker(P, 0, 0, .85)}</div>'
+    q = (f'<div style="position:absolute;left:30px;right:30px;top:270px;text-align:center;font:900 72px Montserrat;line-height:1.08;text-transform:uppercase;'
+         f'color:#fff;text-shadow:0 0 8px #000,0 6px 24px rgba(0,0,0,.8)">{b.get("hook", "")}</div>')
+    js = (f'tl.fromTo("#{P("ck")}", {{strokeDashoffset: 380}}, {{strokeDashoffset: 0, duration: {t1:.2f}, ease: "power1.in"}}, 0);'
+          f'tl.fromTo("#{P("mod")}", {{x: -5}}, {{x: 5, duration: .06, yoyo: true, repeat: {max(1, int(t1 / .06))}}}, 0);'
+          f'tl.fromTo("#{P("h")}", {{y: 0}}, {{y: -14, duration: .18, yoyo: true, repeat: {max(1, int(t1 / .18))}, ease: "sine.inOut"}}, 0);'
+          f'tl.set("#{P("hole")}", {{scale: 0}}, 0);tl.to("#{P("hole")}", {{scale: 1, duration: .2, ease: "back.out(2)"}}, {t1:.2f});'
+          f'tl.to("#{P("h")}", {{y: 420, scaleY: .85, duration: .2, ease: "power2.in"}}, {t1 + .1:.2f});'
+          f'tl.set("#{P("tun")}", {{opacity: 0}}, 0);tl.set("#{P("tun")}", {{opacity: 1}}, {t1 + .33:.2f});tl.set("#{P("mod")}", {{opacity: 0}}, {t1 + .33:.2f});'
+          f'tl.set("#{P("h")}", {{y: -900, scaleY: 1}}, {t1 + .33:.2f});'
+          f'tl.to("#{P("h")}", {{y: 0, rotation: 360, duration: {t2 - t1 - .33:.2f}, ease: "power1.in"}}, {t1 + .33:.2f});'
+          + "".join(f'tl.fromTo("#{P(f"ln{k}")}", {{y: 2100}}, {{y: -400, duration: .35, ease: "none", repeat: {max(1, int((t2 - t1) / .35) + 1)}}}, {t1 + .33 + (k % 5) * .06:.2f});' for k in range(14))
+          + f'(function(){{ const o = {{v: 2026}}, el = document.querySelector("#{P("yr")}"); tl.to(o, {{v: 1888, duration: {t2 - t1 - .45:.2f}, ease: "power2.out", '
+          f'onUpdate: () => {{ el.textContent = Math.round(o.v); }} }}, {t1 + .35:.2f}); }})();'
+          f'tl.set("#{P("old")}", {{opacity: 0}}, 0);tl.set("#{P("old")}", {{opacity: 1}}, {t2:.2f});tl.set("#{P("tun")}", {{opacity: 0}}, {t2:.2f});'
+          f'tl.to("#{P("h")}", {{scaleY: .78, scaleX: 1.12, duration: .1}}, {t2:.2f});tl.to("#{P("h")}", {{scaleY: 1, scaleX: 1, duration: .35, ease: "elastic.out(1,.5)"}}, {t2 + .1:.2f});'
+          + "".join(f'tl.fromTo("#{P(f"sp{k}")}", {{scale: 0, x: 0, y: 0}}, {{scale: 1, x: {dx}, y: {dy}, duration: .35, ease: "power2.out"}}, {t2:.2f});'
+                    for k, (dx, dy) in enumerate([(-60, -40), (-30, -90), (40, -70), (70, -20), (-10, -120), (20, -110)]))
+          + shake(cx, t2, 18)
+          + f'tl.fromTo("#{P("h")}", {{rotation: -3}}, {{rotation: 3, duration: .5, yoyo: true, repeat: {max(1, int((cx.dur - t2) / .5))}, ease: "sine.inOut"}}, {t2 + .5:.2f});')
+    return _scene2(cx, b, P, "", modern + tunnel + old + hero + q, js, [(t1, "thud"), (t1 + .33, "whoosh"), (t2, "boom")])
+
+
+def _kit_wrap(fn):
+    def run(cx, b, P):
+        if cx.story.get("striker"):
+            _K[0] = {**_K[0], **cx.story["striker"]}
+        return fn(cx, b, P)
+    run.__name__, run.__doc__ = fn.__name__, fn.__doc__
+    return run
+
+
+for _n in [k for k in list(globals()) if k.startswith("art_pc_")]:
+    globals()[_n] = _kit_wrap(globals()[_n])
