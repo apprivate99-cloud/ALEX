@@ -33,7 +33,7 @@ STORY = dict(
              heads=[("Could he hack it?", "could", GOLD)],
              say="But could he hack it? The muddy pitches, the heavy leather ball, the brutal tackles."),
         dict(scene="art", art="pc_era", btns=True, w_btn="what", no_pill=True, tag_y=520, btn_top=650,
-             heads=[("What do you think?", "what", GOLD), ("Could Haaland hack it?", "could", GOLD)], head_size=62,
+             heads=[("What do you think?", "what", GOLD), ("Could Haaland hack it?", "could", GOLD)], head_size=54,
              say="What do you think? Could Haaland hack it?"),
     ],
 )
