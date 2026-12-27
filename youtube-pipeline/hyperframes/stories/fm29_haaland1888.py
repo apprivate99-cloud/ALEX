@@ -15,7 +15,7 @@ STORY = dict(
                  "fifteen minutes": "15 minutes", "twenty one": "21", "thirty six": "36"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.35, "pop": 0.35, "coin": 0.5, "riser": 0.45},
     beats=[
-        dict(scene="art", cut=None, art="pc_fall", hook="What if Haaland<br>played in 1888?", brand_t=99, no_pill=True, w_fall=0.7,
+        dict(scene="art", cut=None, art="pc_fall", hook="What if Haaland<br>played in 1888?", brand_t=99, no_pill=True, start_falling=True,
              say="What if Erling Haaland played when the Football League began?"),
         dict(scene="art", art="pc_paypacket", label="THE PAY", no_pill=True, old=("1888 · BEST PAID", "£4"), new=("2026 · HAALAND", "£525,000"),
              w_old="four", w_new="haaland",
@@ -26,7 +26,7 @@ STORY = dict(
         dict(scene="art", art="pc_mill", label="MONDAY MORNING", w_card="mill", no_pill=True,
              heads=[("He'd need a day job", "back", None)], head_size=60,
              say="Back then, he'd need a day job, in a mill or a factory."),
-        dict(scene="art", art="pc_bars2", label="THE GOALS", a=("1888-89 TOP SCORER", "21"), c=("HAALAND 2022/23", "36"), w_c="haaland", no_pill=True,
+        dict(scene="art", art="pc_bars2", label="THE GOALS", a=("1888-89 TOP SCORER", "21"), c=("HAALAND 2022/23", "36"), w_c="haaland", no_pill=True, bar_top=700, a_h=280, cd_top=720,
              say="The top scorer that first season got twenty one goals. Haaland once scored thirty six in a single Premier League season."),
         dict(scene="art", art="pc_mudpitch", label="1888 CONDITIONS", w_ball="could", no_pill=True,
              chips=[("MUDDY PITCHES", "muddy"), ("HEAVY LEATHER BALL", "heavy"), ("BRUTAL TACKLES", "brutal")],

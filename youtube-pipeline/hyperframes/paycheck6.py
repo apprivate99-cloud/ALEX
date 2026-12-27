@@ -244,7 +244,8 @@ def art_pc_fall(cx, b, P):
     """Hook: the striker is already running on a modern floodlit pitch that is cracking under him; at w_fall the pitch
     opens, he drops through a tunnel while the year spins 2026 -> 1888, and lands with a splat on a sepia muddy field
     (he stays in colour). Victorian players look on; the question sits on top."""
-    t1 = T(cx, b, "w_fall", .9)
+    early = b.get("start_falling", False)
+    t1 = -0.12 if early else T(cx, b, "w_fall", .9)
     t2 = t1 + b.get("fall", 1.1)
     crack = ('<svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:100%;height:100%">'
              f'<path id="{P("ck")}" d="M300 1290 L380 1270 L430 1300 L520 1275 L560 1310 L640 1280 L700 1305 L790 1285" fill="none" stroke="#0b0d12" stroke-width="10" '
@@ -260,11 +261,16 @@ def art_pc_fall(cx, b, P):
     hero = f'<div id="{P("h")}" style="position:absolute;left:412px;top:760px;transform-origin:50% 100%">{striker(P, 0, 0, .85)}</div>'
     q = (f'<div style="position:absolute;left:30px;right:30px;top:270px;text-align:center;font:900 72px Montserrat;line-height:1.08;text-transform:uppercase;'
          f'color:#fff;text-shadow:0 0 8px #000,0 6px 24px rgba(0,0,0,.8)">{b.get("hook", "")}</div>')
-    js = (f'tl.fromTo("#{P("ck")}", {{strokeDashoffset: 380}}, {{strokeDashoffset: 0, duration: {t1:.2f}, ease: "power1.in"}}, 0);'
-          f'tl.fromTo("#{P("mod")}", {{x: -5}}, {{x: 5, duration: .06, yoyo: true, repeat: {max(1, int(t1 / .06))}}}, 0);'
-          f'tl.fromTo("#{P("h")}", {{y: 0}}, {{y: -14, duration: .18, yoyo: true, repeat: {max(1, int(t1 / .18))}, ease: "sine.inOut"}}, 0);'
-          f'tl.set("#{P("hole")}", {{scale: 0}}, 0);tl.to("#{P("hole")}", {{scale: 1, duration: .2, ease: "back.out(2)"}}, {t1:.2f});'
-          f'tl.to("#{P("h")}", {{y: 420, scaleY: .85, duration: .2, ease: "power2.in"}}, {t1 + .1:.2f});'
+    if early:
+        js = (f'tl.set("#{P("ck")}", {{strokeDashoffset: 0}}, 0);'
+              f'tl.fromTo("#{P("h")}", {{y: 120, rotation: -12, scaleY: .92}}, {{y: 420, rotation: -25, scaleY: .85, duration: .2, ease: "power2.in"}}, 0);')
+    else:
+        js = (f'tl.fromTo("#{P("ck")}", {{strokeDashoffset: 380}}, {{strokeDashoffset: 0, duration: {t1:.2f}, ease: "power1.in"}}, 0);'
+              f'tl.fromTo("#{P("mod")}", {{x: -5}}, {{x: 5, duration: .06, yoyo: true, repeat: {max(1, int(t1 / .06))}}}, 0);'
+              f'tl.fromTo("#{P("h")}", {{y: 0}}, {{y: -14, duration: .18, yoyo: true, repeat: {max(1, int(t1 / .18))}, ease: "sine.inOut"}}, 0);'
+              f'tl.set("#{P("hole")}", {{scale: 0}}, 0);tl.to("#{P("hole")}", {{scale: 1, duration: .2, ease: "back.out(2)"}}, {t1:.2f});'
+              f'tl.to("#{P("h")}", {{y: 420, scaleY: .85, duration: .2, ease: "power2.in"}}, {t1 + .1:.2f});')
+    js += (
           f'tl.set("#{P("tun")}", {{opacity: 0}}, 0);tl.set("#{P("tun")}", {{opacity: 1}}, {t1 + .33:.2f});tl.set("#{P("mod")}", {{opacity: 0}}, {t1 + .33:.2f});'
           f'tl.set("#{P("h")}", {{y: -900, scaleY: 1}}, {t1 + .33:.2f});'
           f'tl.to("#{P("h")}", {{y: 0, rotation: 360, duration: {t2 - t1 - .33:.2f}, ease: "power1.in"}}, {t1 + .33:.2f});'
