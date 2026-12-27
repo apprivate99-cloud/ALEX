@@ -1,7 +1,7 @@
   0.00-  3.10  art        What if Erling Haaland played when the Football League began?
-  3.10- 11.02  art        In eighteen eighty eight, the best players got about four pounds a week. Haaland is paid around five hundred and twenty five thousand.
- 11.02- 17.42  art        That's about seven hundred pounds in today's money. Haaland earns that in under fifteen minutes.
- 17.42- 21.96  art        Back then, he'd need a day job, in a mill or a factory.
- 21.96- 29.60  art        The top scorer that first season got twenty one goals. Haaland once scored thirty six in a single Premier League season.
- 29.60- 35.52  art        But could he hack it? The muddy pitches, the heavy leather ball, the brutal tackles.
- 35.52- 37.10  art        What do you think?
+  3.10- 11.06  art        In eighteen eighty eight, the best players got about four pounds a week. Haaland is paid around five hundred and twenty five thousand.
+ 11.06- 17.46  art        That's about seven hundred pounds in today's money. Haaland earns that in under fifteen minutes.
+ 17.46- 21.99  art        Back then, he'd need a day job, in a mill or a factory.
+ 21.99- 29.59  art        The top scorer that first season got twenty one goals. Haaland once scored thirty six in a single Premier League season.
+ 29.59- 35.47  art        But could he hack it? The muddy pitches, the heavy leather ball, the brutal tackles.
+ 35.47- 37.03  art        What do you think?

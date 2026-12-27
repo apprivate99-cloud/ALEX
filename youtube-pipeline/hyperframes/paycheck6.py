@@ -76,7 +76,7 @@ def art_pc_era(cx, b, P):
             cues.append((t, "boom"))
     if b.get("btns"):
         tb = T(cx, b, "w_btn", .4)
-        out.append(f'<div id="{P("btn")}" style="position:absolute;left:0;right:0;top:610px;display:flex;justify-content:center;gap:40px">'
+        out.append(f'<div id="{P("btn")}" style="position:absolute;left:0;right:0;top:{b.get("btn_top", 610)}px;display:flex;justify-content:center;gap:40px">'
                    f'<div style="padding:20px 50px;border-radius:24px;background:#2fd47a;color:#08130c;font:900 60px Montserrat">YES</div>'
                    f'<div style="padding:20px 50px;border-radius:24px;background:#e8343a;color:#fff;font:900 60px Montserrat">NO</div></div>')
         js.append(f'tl.set("#{P("btn")}", {{opacity: 0}}, 0);tl.fromTo("#{P("btn")}", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .35, ease: "back.out(2)"}}, {tb:.2f});')
@@ -93,10 +93,10 @@ def art_pc_stopwatch(cx, b, P):
     ta, tg = T(cx, b, "w_amt", .3), T(cx, b, "w_go", 1.5)
     secs = b["secs"]
     run = b.get("run", 1.6)
-    amt = (f'<div id="{P("amt")}" style="position:absolute;left:0;right:0;top:540px;text-align:center">'
-           f'<div style="font:900 150px Montserrat;letter-spacing:.01em;color:{GOLD};text-shadow:0 8px 30px rgba(0,0,0,.6)">{b["amount"]}</div>'
+    amt = (f'<div id="{P("amt")}" style="position:absolute;left:0;right:0;top:{b.get("amt_top", 540)}px;text-align:center">'
+           f'<div style="font:900 {b.get("amt_size", 150)}px Montserrat;letter-spacing:.01em;color:{GOLD};text-shadow:0 8px 30px rgba(0,0,0,.6)">{b["amount"]}</div>'
            f'<div style="font:900 40px Montserrat;letter-spacing:.12em;color:#fff">{b.get("amt_sub", "IN TODAY\'S MONEY")}</div></div>')
-    watch = (f'<div style="position:absolute;left:290px;top:850px;width:460px;height:460px">'
+    watch = (f'<div style="position:absolute;left:300px;top:810px;width:440px;height:440px">'
              f'<div style="position:absolute;left:195px;top:-40px;width:70px;height:56px;border-radius:12px;background:#c9ced8"></div>'
              f'<div style="position:absolute;inset:0;border-radius:50%;background:#f4f1ea;border:22px solid #1c2233;box-shadow:0 30px 80px rgba(0,0,0,.6)"></div>'
              f'<div id="{P("hand")}" style="position:absolute;left:224px;top:50px;width:12px;height:186px;border-radius:6px;background:#e8343a;transform-origin:6px 180px"></div>'
@@ -114,8 +114,8 @@ def art_pc_mill(cx, b, P):
     """Sepia mill: brick wall, chimney smoke, the Victorian player, and a clock-in card stamped on w_card."""
     tc = T(cx, b, "w_card", cx.dur * .5)
     scene = ('<div style="position:absolute;inset:-60px;background:linear-gradient(180deg,#6b6f75,#9a978f)"></div>'
-             '<div style="position:absolute;left:780px;top:420px;width:120px;height:560px;background:repeating-linear-gradient(0deg,#7a3b28 0 30px,#6a3020 30px 34px)"></div>'
-             + "".join(f'<div id="{P(f"sm{k}")}" style="position:absolute;left:{770 + k * 20}px;top:{340 - k * 70}px;width:{150 + k * 40}px;height:{110 + k * 30}px;border-radius:50%;background:rgba(60,60,60,.55)"></div>' for k in range(3))
+             '<div style="position:absolute;left:780px;top:640px;width:120px;height:340px;background:repeating-linear-gradient(0deg,#7a3b28 0 30px,#6a3020 30px 34px)"></div>'
+             + "".join(f'<div id="{P(f"sm{k}")}" style="position:absolute;left:{790 + k * 40}px;top:{560 - k * 30}px;width:{120 + k * 30}px;height:{110 + k * 30}px;border-radius:50%;background:rgba(60,60,60,.55)"></div>' for k in range(3))
              + '<div style="position:absolute;left:-60px;right:-60px;top:820px;height:400px;background:repeating-linear-gradient(0deg,#8a4a32 0 38px,#6f3a26 38px 42px)"></div>'
              + "".join(f'<div style="position:absolute;left:{x}px;top:880px;width:120px;height:150px;background:#2a2420;border:8px solid #c9b48a"></div>' for x in (60, 900))
              + '<div style="position:absolute;left:-60px;right:-60px;top:1220px;bottom:-60px;background:#4a3e30"></div>')
@@ -126,7 +126,7 @@ def art_pc_mill(cx, b, P):
             f'<div style="font:800 30px Montserrat;color:#3a2a1a">MON · 6:00 AM</div></div>')
     body = f'<div style="position:absolute;inset:0;{SEPIA}">{scene}{victorian(P, 160, 800, .85)}</div>' + card
     js = (f'tl.set("#{P("card")}", {{opacity: 0}}, 0);tl.fromTo("#{P("card")}", {{opacity: 0, scale: 1.6, rotation: -14}}, {{opacity: 1, scale: 1, rotation: -4, duration: .3, ease: "back.out(2)"}}, {tc:.2f});'
-          + "".join(f'tl.fromTo("#{P(f"sm{k}")}", {{x: 0, y: 0}}, {{x: 60, y: -80, duration: {cx.dur:.2f}, ease: "none"}}, 0);' for k in range(3))
+          + "".join(f'tl.fromTo("#{P(f"sm{k}")}", {{x: 0, y: 0}}, {{x: 90, y: -20, duration: {cx.dur:.2f}, ease: "none"}}, 0);' for k in range(3))
           + shake(cx, tc + .05, 10))
     return _scene2(cx, b, P, "", body, js, [(tc, "stamp")])
 
@@ -219,14 +219,14 @@ def art_pc_paypacket(cx, b, P):
     env = ('<svg width="230" height="170" viewBox="0 0 230 170"><rect x="6" y="20" width="218" height="144" rx="10" fill="#b98a52" stroke="#6b4a26" stroke-width="5"/>'
            '<path d="M6 30 L115 100 L224 30" fill="none" stroke="#6b4a26" stroke-width="5"/>'
            '<text x="115" y="150" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="34" fill="#3a2414">Wages</text></svg>')
-    old = (f'<div id="{P("old")}" style="position:absolute;left:70px;right:70px;top:540px;height:330px;border-radius:28px;background:#d9ccb2;'
+    old = (f'<div id="{P("old")}" style="position:absolute;left:70px;right:70px;top:480px;height:320px;border-radius:28px;background:#d9ccb2;'
            f'box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;align-items:center;gap:34px;padding:0 44px;box-sizing:border-box">{env}'
            f'<div><div style="display:inline-block;padding:6px 20px;border-radius:12px;background:#6b4a26;font:900 34px Montserrat;letter-spacing:.06em;color:#f2e6c8;white-space:nowrap">{otag}</div>'
            f'<div style="font:900 150px Georgia,serif;line-height:1.05;color:#3a2414;white-space:nowrap">{oamt}</div>'
            f'<div style="font:900 36px Montserrat;letter-spacing:.12em;color:#6b4a26">A WEEK</div></div></div>')
-    vs = (f'<div id="{P("vs")}" style="position:absolute;left:480px;top:852px;width:120px;height:120px;border-radius:50%;background:#fff;'
+    vs = (f'<div id="{P("vs")}" style="position:absolute;left:490px;top:822px;width:100px;height:100px;border-radius:50%;background:#fff;'
           f'display:flex;align-items:center;justify-content:center;font:900 46px Montserrat;color:#0b0d12;box-shadow:0 10px 30px rgba(0,0,0,.5)">VS</div>')
-    new = (f'<div id="{P("new")}" style="position:absolute;left:70px;right:70px;top:950px;height:300px;border-radius:28px;background:linear-gradient(160deg,#1d2b55,#0b0f1e);'
+    new = (f'<div id="{P("new")}" style="position:absolute;left:70px;right:70px;top:944px;height:300px;border-radius:28px;background:linear-gradient(160deg,#1d2b55,#0b0f1e);'
            f'border:4px solid rgba(255,255,255,.15);box-shadow:0 24px 60px rgba(0,0,0,.55);padding:30px 40px;box-sizing:border-box">'
            f'<div style="display:inline-block;padding:6px 20px;border-radius:12px;background:{_K[0]["tag"]};font:900 34px Montserrat;letter-spacing:.06em;color:{_K[0].get("tag_fg", "#fff")};white-space:nowrap">{ntag}</div>'
            f'<div style="margin-top:18px;padding:16px 24px;border-radius:20px;background:rgba(255,255,255,.95)">'
