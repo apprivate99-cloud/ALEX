@@ -10,7 +10,7 @@ STORY = dict(
     striker=dict(shirt="#6cabdd", shorts="#ffffff", socks="#6cabdd", num="9", num_col="#ffffff", hair="#e6c27a", tag="#6cabdd", tag_fg="#0b1a2e", card="E. HAALAND"),
     palette=dict(bg1="#2a1c0c", bg2="#07080f", glow="rgba(201,164,106,.28)", ink="#fff6ea", acc=GOLD, hi="#ffd99a",
                  on_acc="#1a1208", paper="#f4f1ea", stamp="#ff3b4e", good="#35e08a", cap_hi="#ffd99a"),
-    bpm=116, music_amp=0.05,
+    bpm=116, music_amp=0.05, tail=1.2,
     caption_map={"eighteen eighty eight": "1888", "four pounds": "£4", "five hundred and twenty five thousand": "£525,000", "seven hundred pounds": "£700",
                  "fifteen minutes": "15 minutes", "twenty one": "21", "thirty six": "36"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.35, "pop": 0.35, "coin": 0.5, "riser": 0.45},
@@ -33,7 +33,7 @@ STORY = dict(
              heads=[("Could he hack it?", "could", GOLD)],
              say="But could he hack it? The muddy pitches, the heavy leather ball, the brutal tackles."),
         dict(scene="art", art="pc_era", btns=True, w_btn="what", no_pill=True, tag_y=520, btn_top=650,
-             heads=[("What do you think?", "what", GOLD)], head_size=62,
-             say="What do you think?"),
+             heads=[("What do you think?", "what", GOLD), ("Could Haaland hack it?", "could", GOLD)], head_size=62,
+             say="What do you think? Could Haaland hack it?"),
     ],
 )
