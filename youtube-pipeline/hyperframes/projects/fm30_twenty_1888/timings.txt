@@ -1,4 +1,4 @@
-  0.00-  6.70  art        You fall into eighteen eighty eight with a twenty pound note. And you're rich. For about ten seconds.
-  6.70- 12.18  art        The very best players got up to four pounds a week. You could pay a star for five weeks.
- 12.18- 19.86  art        A ticket's about sixpence. That's eight hundred tickets. Every home game for seventy two years.
- 19.86- 30.36  art        Then they look at your note. It's plastic, with a King on it. Victoria's on the throne. Fake. You're broke. In eighteen eighty eight.
+  0.00-  8.66  art        You fall through the pitch into an eighteen eighty eight football match, with a twenty pound note. And you're rich. For about ten seconds.
+  8.66- 14.15  art        The very best players got up to four pounds a week. You could pay a star for five weeks.
+ 14.15- 21.82  art        A ticket's about sixpence. That's eight hundred tickets. Every home game for seventy two years.
+ 21.82- 32.35  art        Then they look at your note. It's plastic, with a King on it. Victoria's on the throne. Fake. You're broke. In eighteen eighty eight.

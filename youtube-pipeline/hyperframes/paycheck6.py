@@ -262,7 +262,7 @@ def art_pc_fall(cx, b, P):
     note = (f'<div style="position:absolute;left:190px;top:200px;width:120px;height:64px;border-radius:8px;background:#8e5bb5;border:4px solid #2a1840;'
             f'transform:rotate(-14deg);font:900 34px Montserrat;color:#fff;text-align:center;line-height:56px">£20</div>') if b.get("note") else ""
     hero = f'<div id="{P("h")}" style="position:absolute;left:412px;top:760px;transform-origin:50% 100%">{striker(P, 0, 0, .85)}{note}</div>'
-    q = (f'<div style="position:absolute;left:30px;right:30px;top:270px;text-align:center;font:900 72px Montserrat;line-height:1.08;text-transform:uppercase;'
+    q = (f'<div id="{P("q")}" style="position:absolute;left:30px;right:30px;top:270px;text-align:center;font:900 72px Montserrat;line-height:1.08;text-transform:uppercase;'
          f'color:#fff;text-shadow:0 0 8px #000,0 6px 24px rgba(0,0,0,.8)">{b.get("hook", "")}</div>')
     if early:
         js = (f'tl.set("#{P("ck")}", {{strokeDashoffset: 0}}, 0);'
@@ -276,6 +276,7 @@ def art_pc_fall(cx, b, P):
     js += (
           f'tl.set("#{P("tun")}", {{opacity: 0}}, 0);tl.set("#{P("tun")}", {{opacity: 1}}, {t1 + .33:.2f});tl.set("#{P("mod")}", {{opacity: 0}}, {t1 + .33:.2f});'
           f'tl.set("#{P("h")}", {{y: -900, scaleY: 1}}, {t1 + .33:.2f});'
+          f'tl.to("#{P("q")}", {{opacity: 0, duration: .1}}, {max(t1 + .25, 0):.2f});tl.to("#{P("q")}", {{opacity: 1, duration: .15}}, {t2 + .1:.2f});tl.fromTo("#{P("q")}", {{scale: 1.3}}, {{scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false}}, {t2 + .1:.2f});'
           f'tl.to("#{P("h")}", {{y: 0, rotation: 360, duration: {t2 - t1 - .33:.2f}, ease: "power1.in"}}, {t1 + .33:.2f});'
           + "".join(f'tl.fromTo("#{P(f"ln{k}")}", {{y: 2100}}, {{y: -400, duration: .35, ease: "none", repeat: {max(1, int((t2 - t1) / .35) + 1)}}}, {t1 + .33 + (k % 5) * .06:.2f});' for k in range(14))
           + f'(function(){{ const o = {{v: 2026}}, el = document.querySelector("#{P("yr")}"); tl.to(o, {{v: 1888, duration: {t2 - t1 - .45:.2f}, ease: "power2.out", '

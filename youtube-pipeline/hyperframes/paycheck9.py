@@ -618,8 +618,9 @@ def art_v_race(cx, b, P):
            f'<div id="{P("bar")}" style="height:100%;width:0;background:linear-gradient(90deg,#4f9fd8,#6cabdd)"></div></div>'
            f'<div id="{P("done")}" style="position:absolute;left:{BL + BW / 2 - 200:.0f}px;width:400px;top:{BT - 2}px;text-align:center"><span style="display:inline-block;padding:2px 24px;border-radius:14px;'
            f'background:#2a9d4b;border:4px solid #fff;font:900 40px Montserrat;color:#fff;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-2deg)">HE PASSED IT ✓</span></div>')
-    lines = "".join(f'<div id="{P(f"sl{k}")}" style="position:absolute;left:0;top:{_rnd(k + 70, 600, 1000):.0f}px;width:{_rnd(k, 120, 260):.0f}px;height:7px;border-radius:4px;background:rgba(255,255,255,.3)"></div>' for k in range(6))
-    hero = f'<div id="{P("h")}" style="position:absolute;left:70px;top:560px;transform-origin:50% 100%">{striker(P, 0, 0, .8)}</div>'
+    lines = "".join(f'<div id="{P(f"sl{k}")}" style="position:absolute;left:0;top:{_rnd(k + 70, 900, 1220):.0f}px;width:{_rnd(k, 120, 260):.0f}px;height:7px;border-radius:4px;background:rgba(255,255,255,.3)"></div>' for k in range(6))
+    hero = (f'<div style="position:absolute;left:60px;top:1196px;width:260px;height:44px;border-radius:50%;background:rgba(0,0,0,.45)"></div>'
+            f'<div id="{P("h")}" style="position:absolute;left:70px;top:740px;transform-origin:50% 100%">{striker(P, 0, 0, .8)}</div>')
     CL, CT, CH, CG, CW = 450, 560, 104, 122, 560
     cards, flies = "", ""
     for i, (big, sub, col, w) in enumerate(b["cards"]):
@@ -629,13 +630,13 @@ def art_v_race(cx, b, P):
         flies += f'<div id="{P(f"f{i}")}" style="position:absolute;left:200px;top:700px;transform:scale(.6)">{_note("£52", "#4f9fd8", 200)}</div>'
     cta = ""
     if b.get("cta"):
-        cta = (f'<div id="{P("cta")}" style="position:absolute;left:0;right:0;top:1090px;text-align:center"><span style="display:inline-block;padding:12px 34px;border-radius:20px;background:{GOLD};'
-               f'font:900 54px Montserrat;color:#1a1208;box-shadow:0 14px 40px rgba(0,0,0,.5)">{b["cta"][0]}</span></div>')
+        cta = (f'<div id="{P("cta")}" style="position:absolute;left:{CL}px;width:{CW}px;top:1040px;text-align:center"><span style="display:inline-block;padding:12px 26px;border-radius:20px;background:{GOLD};'
+               f'font:900 36px Montserrat;white-space:nowrap;color:#1a1208;box-shadow:0 14px 40px rgba(0,0,0,.5)">{b["cta"][0]}</span></div>')
     js = (f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("cnt")}"); tl.fromTo(o, {{v: 0}}, {{v: {rate * cx.dur:.1f}, duration: {cx.dur:.2f}, ease: "none", '
           f'onUpdate: () => {{ const v = o.v; el.textContent = v >= 100 ? "\\u00a3" + (v / 100).toFixed(2) : Math.floor(v) + "p"; }} }}, 0); }})();'
           f'tl.fromTo("#{P("cnt")}", {{scale: 1}}, {{scale: 1.06, duration: .5, yoyo: true, repeat: {int(cx.dur / .5)}, ease: "sine.inOut"}}, 0);'
           f'tl.fromTo("#{P("bar")}", {{width: 0}}, {{width: {BW * min(1, cx.dur / t_done):.0f}, duration: {min(cx.dur, t_done):.2f}, ease: "none"}}, 0);'
-          f'tl.fromTo("#{P("h")}", {{y: 0, rotation: 5}}, {{y: -34, rotation: 9, duration: .18, ease: "sine.inOut", yoyo: true, repeat: {int(cx.dur / .18)}}}, 0);'
+          f'tl.fromTo("#{P("h")}", {{y: 0, rotation: 5}}, {{y: -12, rotation: 9, duration: .18, ease: "sine.inOut", yoyo: true, repeat: {int(cx.dur / .18)}}}, 0);'
           + "".join(f'tl.fromTo("#{P(f"sl{k}")}", {{x: 420}}, {{x: -300, duration: {_rnd(k, .3, .5):.2f}, ease: "none", repeat: {int(cx.dur / .3) + 1}}}, {_rnd(k + 2, 0, .2):.2f});' for k in range(6))
           + f'tl.set("#{P("done")}", {{opacity: 0}}, 0);')
     cues = [(0.0, "riser")]

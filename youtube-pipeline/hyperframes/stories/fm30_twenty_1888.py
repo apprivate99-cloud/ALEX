@@ -17,8 +17,8 @@ STORY = dict(
                  "seventy two years": "72 years", "four pounds": "£4", "five weeks": "5 weeks", "twenty pounds": "£20"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.35, "pop": 0.35, "coin": 0.5, "riser": 0.45},
     beats=[
-        dict(scene="art", cut=None, art="pc_fall", hook="You land in 1888<br>with £20", brand_t=99, no_pill=True, start_falling=True, note=True,
-             say="You fall into eighteen eighty eight with a twenty pound note. And you're rich. For about ten seconds."),
+        dict(scene="art", cut=None, art="pc_fall", hook="1888 football match.<br>You've got £20.", brand_t=99, no_pill=True, start_falling=True, note=True,
+             say="You fall through the pitch into an eighteen eighty eight football match, with a twenty pound note. And you're rich. For about ten seconds."),
         dict(scene="art", art="pc_contract", no_pill=True, w_weeks="five", w_sign="five",
              say="The very best players got up to four pounds a week. You could pay a star for five weeks."),
         dict(scene="art", art="pc_tickets", no_pill=True, w_price=0.1, w_count="eight", w_years="every", years=72, yr_mode="years",
