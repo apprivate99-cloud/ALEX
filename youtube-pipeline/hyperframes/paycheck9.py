@@ -504,5 +504,101 @@ def art_v_pintflow(cx, b, P):
     return _scene2(cx, b, P, bg(P, b.get("theme", "red")), _stage(P, out), js, cues)
 
 
+
+def art_v_pintdrain(cx, b, P):
+    """#32 v3, ONE continuous shot on the night stadium. Full pint at frame 0 under a standing question ("WHO TAKES THE MOST?").
+    Each slice physically flies out of the glass into its card (level + LEFT counter drop on the same beat); twist swaps the
+    question for the answer; the pint refills at the end so the last frame loops into the first.
+    parts=[(name, sub, value_text, colour, pence, word)], twist=(text, word), refill=word."""
+    from paycheck import world
+    parts = b["parts"]
+    full = sum(p_[4] for p_ in parts)
+    jl, jt, jw, jh = 110, 520, 380, 640
+    lvl = lambda p_: max(p_, 0) / full * (jh - 30)
+    clip = "clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)"
+    CL, CT, CH, CG = 520, 530, 92, 104
+    bubbles = "".join(f'<div id="{P(f"bb{k}")}" style="position:absolute;left:{_rnd(k, 40, jw - 60):.0f}px;bottom:10px;width:{_rnd(k, 10, 18):.0f}px;height:{_rnd(k, 10, 18):.0f}px;border-radius:50%;background:rgba(255,255,255,.65)"></div>' for k in range(8))
+    glass = (f'<div id="{P("gw")}" style="position:absolute;inset:0;transform-origin:{jl + jw / 2:.0f}px {jt + jh:.0f}px">'
+             f'<div style="position:absolute;left:{jl}px;top:{jt}px;width:{jw}px;height:{jh}px;{clip};background:rgba(255,255,255,.10);overflow:hidden">'
+             f'<div id="{P("liq")}" style="position:absolute;left:0;right:0;bottom:0;height:{lvl(full):.0f}px;background:linear-gradient(180deg,#ffd76a,#e8a92a 55%,#c98612);overflow:hidden">'
+             f'<div id="{P("foam")}" style="position:absolute;left:-10px;right:-10px;top:0;height:30px;background:#fff8e8;border-radius:0 0 14px 14px;transform-origin:50% 0"></div>'
+             + "".join(f'<div style="position:absolute;left:{x}px;bottom:{y}px;font:900 {sz}px Montserrat;color:rgba(150,90,0,.3)">£</div>' for x, y, sz in ((60, 40, 70), (200, 120, 60), (110, 260, 80), (230, 360, 64), (80, 470, 58)))
+             + bubbles + '</div>'
+             f'<div style="position:absolute;left:34px;top:0;width:26px;height:100%;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,0))"></div></div>'
+             f'<svg style="position:absolute;left:{jl - 8}px;top:{jt - 8}px;overflow:visible" width="{jw + 16}" height="{jh + 16}">'
+             f'<path d="M8 8 L{jw + 8} 8 L{jw * .86 + 8:.0f} {jh + 8} L{jw * .14 + 8:.0f} {jh + 8} Z" fill="none" stroke="rgba(220,235,255,.92)" stroke-width="10" stroke-linejoin="round"/>'
+             f'<path d="M{jw * .14 + 8:.0f} {jh + 8} L{jw * .86 + 8:.0f} {jh + 8}" stroke="rgba(220,235,255,.92)" stroke-width="22" stroke-linecap="round"/></svg></div>'
+             f'<div id="{P("pour")}" style="position:absolute;left:{jl + jw / 2 - 14:.0f}px;top:{jt - 40}px;width:28px;height:{jh - 40}px;border-radius:14px;background:linear-gradient(180deg,#ffd76a,#e8a92a);transform-origin:50% 0"></div>')
+    hook = (f'<div id="{P("hk")}" style="position:absolute;left:0;right:0;top:250px;text-align:center;font:900 64px Montserrat;color:#fff;{SH}">{b.get("hook", "WHO TAKES THE MOST?")}</div>'
+            f'<div id="{P("ans")}" style="position:absolute;left:0;right:0;top:236px;text-align:center"><span style="display:inline-block;padding:8px 28px;border-radius:18px;background:#c8102e;'
+            f'font:900 62px Montserrat;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.5)">{b["twist"][0]}</span></div>'
+            f'<div style="position:absolute;left:0;right:0;top:340px;text-align:center;font:800 24px Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.7)">ROUGH FIGURES</div>')
+    pill = (f'<div style="position:absolute;left:{jl}px;width:{jw}px;top:412px;text-align:center"><span id="{P("pill")}" style="display:inline-block;padding:10px 30px;border-radius:18px;background:{GOLD};'
+            f'color:#1a1208;font:900 50px Montserrat;box-shadow:0 14px 40px rgba(0,0,0,.5);white-space:nowrap"><span id="{P("lp")}">YOUR PINT:</span> <span id="{P("lt")}">£6.80</span></span></div>')
+    cards, flies = "", ""
+    for i, (nm, sub, val, col, pen, w) in enumerate(parts):
+        cards += (f'<div id="{P(f"c{i}")}" style="position:absolute;left:{CL}px;width:450px;top:{CT + i * CG}px;height:{CH}px;border-radius:18px;background:{col};box-shadow:0 10px 30px rgba(0,0,0,.45);'
+                  f'display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box;color:#fff;transform-origin:0 50%">'
+                  f'<div><div style="font:900 36px Montserrat;line-height:1.05">{nm}</div><div style="font:800 22px Montserrat;letter-spacing:.06em;opacity:.9">{sub}</div></div>'
+                  f'<div style="font:900 52px Montserrat">{val}</div></div>')
+        flies += f'<div id="{P(f"f{i}")}" style="position:absolute;left:{jl + 40}px;width:{jw - 80}px;border-radius:12px;background:linear-gradient(180deg,#ffd76a,#e8a92a);box-shadow:0 0 0 4px {col}"></div>'
+    fmt = 'const f = (v) => { v = Math.round(v); return v >= 100 ? "\\u00a3" + (v / 100).toFixed(2) : v + "p"; };'
+
+    def counter(t, a, z, d):
+        return (f'(function(){{ const o = {{v: {a}}}, el = document.querySelector("#{P("lt")}"); {fmt} tl.fromTo(o, {{v: {a}}}, {{v: {z}, duration: {d}, ease: "power2.out", immediateRender: false, '
+                f'onUpdate: () => {{ el.textContent = f(o.v); }}, onComplete: () => {{ el.textContent = f({z}); }} }}, {t:.2f}); }})();')
+    js = (f'tl.fromTo("#{P("liq")}", {{height: {lvl(full * .82):.0f}}}, {{height: {lvl(full):.0f}, duration: .7, ease: "power1.out"}}, 0);'
+          f'tl.fromTo("#{P("pour")}", {{scaleY: 1}}, {{scaleY: 0, duration: .25, ease: "power2.in"}}, .7);'
+          + counter(0, int(full * .82), full, .7)
+          + f'tl.fromTo("#{P("gw")}", {{rotation: -1.2}}, {{rotation: 1.2, duration: 1.5, yoyo: true, repeat: {int(cx.dur / 1.5)}, ease: "sine.inOut"}}, 0);'
+          f'tl.fromTo("#{P("foam")}", {{scaleY: 1}}, {{scaleY: 1.35, duration: .45, yoyo: true, repeat: {int(cx.dur / .45)}, ease: "sine.inOut"}}, 0);'
+          + "".join(f'tl.fromTo("#{P(f"bb{k}")}", {{y: 0, opacity: .9}}, {{y: -560, opacity: 0, duration: {_rnd(k, 1.2, 1.9):.2f}, ease: "sine.in", repeat: {int(cx.dur / 1.2)}}}, {k * .2:.2f});' for k in range(8))
+          + f'tl.fromTo("#{P("hk")}", {{scale: 1.15}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, 0);'
+          f'tl.to("#{P("hk")}", {{scale: 1.04, duration: .6, yoyo: true, repeat: __HKREP__, ease: "sine.inOut"}}, .3);'
+          f'tl.set("#{P("ans")}", {{opacity: 0}}, 0);')
+    cues = [(0.0, "whoosh"), (.05, "stamp")]
+    cur = full
+    for i, (nm, sub, val, col, pen, w) in enumerate(parts):
+        t = T(cx, {"w": w}, "w", 2 + i * 1.5)
+        a, z = cur, cur - pen
+        ytop, hgt = jt + jh - 15 - lvl(a), lvl(a) - lvl(z)
+        fx, fy = CL - (jl + 40), (CT + i * CG + CH / 2) - (ytop + hgt / 2)
+        if i == 0:
+            js += f'tl.set("#{P("lp")}", {{textContent: "LEFT:"}}, {t:.2f});'
+        js += (f'tl.set("#{P(f"f{i}")}", {{top: {ytop:.0f}, height: {max(hgt, 14):.0f}, opacity: 0}}, 0);'
+               f'tl.set("#{P(f"c{i}")}", {{opacity: 0}}, 0);'
+               f'tl.to("#{P(f"f{i}")}", {{opacity: 1, duration: .05}}, {t:.2f});'
+               f'tl.to("#{P(f"f{i}")}", {{x: {fx:.0f}, y: {fy:.0f}, scaleX: 1.5, scaleY: {CH / max(hgt, 14):.2f}, rotation: 6, duration: .45, ease: "power3.in"}}, {t + .05:.2f});'
+               f'tl.to("#{P(f"f{i}")}", {{opacity: 0, duration: .08}}, {t + .5:.2f});'
+               f'tl.to("#{P("liq")}", {{height: {lvl(z):.0f}, duration: .35, ease: "power2.out"}}, {t + .05:.2f});'
+               + counter(t + .05, a, z, .45)
+               + f'tl.fromTo("#{P(f"c{i}")}", {{opacity: 0, scaleX: .2}}, {{opacity: 1, scaleX: 1, duration: .32, ease: "back.out(2.2)"}}, {t + .48:.2f});'
+               f'tl.fromTo("#{P("pill")}", {{scale: 1.2}}, {{scale: 1, duration: .3, ease: "back.out(2)"}}, {t + .5:.2f});'
+               + shake(cx, t + .5, 6))
+        cues += [(t, "whoosh"), (t + .5, "pop" if i % 2 else "coin")]
+        cur = z
+    tw = T(cx, {"w": b["twist"][1]}, "w", cx.dur - 4)
+    js = js.replace("__HKREP__", str(max(1, int((tw - .5) / .6) - 1)))
+    tax_ids = [f'"#{P(f"c{i}")}"' for i, p_ in enumerate(parts) if p_[0] in ("VAT", "BEER DUTY")]
+    rest_ids = [f'"#{P(f"c{i}")}"' for i, p_ in enumerate(parts) if p_[0] not in ("VAT", "BEER DUTY")]
+    js += (f'tl.to("#{P("hk")}", {{opacity: 0, scale: .6, duration: .2}}, {tw - .1:.2f});'
+           f'tl.fromTo("#{P("ans")}", {{opacity: 0, scale: 2.2, rotation: -6}}, {{opacity: 1, scale: 1, rotation: -2, duration: .3, ease: "back.out(2)"}}, {tw:.2f});'
+           f'tl.to([{",".join(rest_ids)}], {{opacity: .35, duration: .3}}, {tw:.2f});'
+           f'tl.fromTo([{",".join(tax_ids)}], {{x: 0}}, {{x: -14, duration: .12, yoyo: true, repeat: 5}}, {tw:.2f});'
+           + shake(cx, tw + .05, 14))
+    cues.append((tw, "stamp"))
+    if b.get("refill"):
+        tr = T(cx, {"w": b["refill"]}, "w", cx.dur - 1.6)
+        js += (f'tl.set("#{P("lp")}", {{textContent: "YOUR PINT:"}}, {tr:.2f});'
+               f'tl.fromTo("#{P("pour")}", {{scaleY: 0}}, {{scaleY: 1, duration: .2, immediateRender: false}}, {tr:.2f});'
+               f'tl.to("#{P("pour")}", {{scaleY: 0, duration: .25}}, {tr + 1.4:.2f});'
+               f'tl.to("#{P("liq")}", {{height: {lvl(full):.0f}, duration: 1.3, ease: "power1.inOut"}}, {tr + .1:.2f});'
+               + counter(tr + .1, 0, full, 1.3)
+               + f'tl.to([{",".join(rest_ids)}], {{opacity: 1, duration: .3}}, {tr:.2f});')
+        cues.append((tr, "riser"))
+    out = glass + flies + hook + pill + cards
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, out), js, cues)
+
+
 for _n in [n for n in list(globals()) if n.startswith("art_v_")]:
     globals()[_n] = _kit_wrap(globals()[_n])
