@@ -206,11 +206,12 @@ def art_dl_drain(cx, b, P):
     frm, to = b["frm"], b.get("to", b["frm"])
     tw = T(cx, b, "w", .4)
     top, hgt, left, wid = 560, 600, 130, 340
-    lvl = lambda p: max(p, 0) / 100 * (hgt - 40)
+    full = b.get("full", 100)
+    lvl = lambda p: max(p, 0) / full * (hgt - 40)
     jar = (f'<div id="{P("jar")}" style="position:absolute;left:{left}px;top:{top}px;width:{wid}px;height:{hgt}px;border:10px solid rgba(220,235,255,.85);border-top:none;'
            f'border-radius:0 0 46px 46px;box-sizing:border-box;overflow:hidden;background:rgba(255,255,255,.06)">'
            f'<div id="{P("liq")}" style="position:absolute;left:0;right:0;bottom:0;height:{lvl(frm):.0f}px;background:linear-gradient(180deg,#ffd76a,#e8a92a 60%,#c98612);'
-           f'box-shadow:inset 0 14px 0 rgba(255,255,255,.35);overflow:hidden">'
+           f'box-shadow:inset 0 {28 if b.get("foam") else 14}px 0 {"#fff8e8" if b.get("foam") else "rgba(255,255,255,.35)"};overflow:hidden">'
            + "".join(f'<div style="position:absolute;left:{x}px;bottom:{y}px;font:900 {s}px Montserrat;color:rgba(150,90,0,.35)">£</div>'
                      for x, y, s in ((30, 30, 70), (170, 90, 60), (90, 200, 80), (220, 280, 64), (40, 380, 58), (180, 460, 70)))
            + '</div>'
@@ -226,12 +227,13 @@ def art_dl_drain(cx, b, P):
              f'<path d="M20 20 L90 90 L70 140 L140 200 L120 260" stroke="#fff" stroke-width="6" fill="none"/><path d="M90 90 L150 80 L200 130" stroke="#fff" stroke-width="5" fill="none"/></svg>')
     lcol = RED if to < 0 else (GREEN if to <= 10 else GOLD)
     pill = (f'<div style="position:absolute;left:0;right:0;top:420px;text-align:center"><span id="{P("pill")}" style="display:inline-block;padding:12px 36px;border-radius:20px;'
-            f'background:{RED if frm < 0 else GOLD};color:{"#fff" if frm < 0 else "#1a1208"};font:900 56px Montserrat;box-shadow:0 14px 40px rgba(0,0,0,.55)">LEFT: <span id="{P("lt")}">{_left_txt(frm)}</span></span></div>')
+            f'background:{RED if frm < 0 else GOLD};color:{"#fff" if frm < 0 else "#1a1208"};font:900 56px Montserrat;box-shadow:0 14px 40px rgba(0,0,0,.55)"><span id="{P("lp")}">LEFT:</span> <span id="{P("lt")}">{_left_txt(frm)}</span></span></div>')
     costs = b.get("costs", [])
     rows = []
     for i, (lab, sub, val, col) in enumerate(costs):
         rid = P(f"c{i}")
-        rows.append(f'<div id="{rid}" style="position:absolute;left:520px;width:450px;top:{top + 10 + i * 128}px;height:108px;border-radius:18px;background:{col};'
+        ch, cg = b.get("card_h", 108), b.get("card_gap", 128)
+        rows.append(f'<div id="{rid}" style="position:absolute;left:520px;width:450px;top:{top + 10 + i * cg}px;height:{ch}px;border-radius:18px;background:{col};'
                     f'box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:space-between;padding:0 26px;box-sizing:border-box;color:#fff">'
                     f'<div><div style="font:900 34px Montserrat;line-height:1.05">{lab}</div><div style="font:800 20px Montserrat;letter-spacing:.06em;opacity:.85">{sub}</div></div>'
                     f'<div style="font:900 52px Montserrat">{val}</div></div>')
@@ -260,8 +262,19 @@ def art_dl_drain(cx, b, P):
         # one continuous jar: optional fill, then each step adds a cost card and drains - nothing re-enters
         if b.get("fill"):
             tf = T(cx, {"w": b["fill"]}, "w", .3)
-            js.append(f'tl.set("#{P("liq")}", {{height: 0}}, 0);tl.to("#{P("liq")}", {{height: {lvl(frm):.0f}, duration: .9, ease: "power2.out"}}, {tf:.2f});'
-                      f'tl.set("#{P("pill")}", {{opacity: 0}}, 0);tl.fromTo("#{P("pill")}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tf + .6:.2f});')
+            if b.get("fill_from") is not None:  # frame-0 hook: already pouring, pill counts up with the level
+                f0, fd = b["fill_from"], b.get("fill_dur", 1.6)
+                js.append(f'tl.fromTo("#{P("liq")}", {{height: {lvl(f0):.0f}}}, {{height: {lvl(frm):.0f}, duration: {fd}, ease: "power1.out"}}, 0);'
+                          f'(function(){{ const o = {{v: {f0}}}, el = document.querySelector("#{P("lt")}"); tl.fromTo(o, {{v: {f0}}}, {{v: {frm}, duration: {fd}, ease: "power1.out", '
+                          f'onUpdate: () => {{ el.textContent = "\u00a3" + (o.v / 100).toFixed(2); }} }}, 0); }})();'
+                          f'tl.set("#{P("lp")}", {{textContent: "{b.get("fill_word", "YOUR PINT:")}"}}, 0);tl.set("#{P("lp")}", {{textContent: "LEFT:"}}, {T(cx, b, "left_at", fd + .4):.2f});'
+                          f'tl.fromTo("#{P("pill")}", {{scale: 1}}, {{scale: 1.15, duration: .2, yoyo: true, repeat: 1}}, {fd:.2f});'
+                          f'tl.fromTo("#{P("pour")}", {{scaleY: 1, opacity: 1}}, {{scaleY: 0, opacity: 0, duration: .3}}, {fd:.2f});')
+                jar += (f'<div id="{P("pour")}" style="position:absolute;left:{left + wid // 2 - 14}px;top:{top - 30}px;width:28px;height:{hgt - 60}px;border-radius:14px;'
+                        f'background:linear-gradient(180deg,#ffd76a,#e8a92a);transform-origin:50% 100%"></div>')
+            else:
+                js.append(f'tl.set("#{P("liq")}", {{height: 0}}, 0);tl.to("#{P("liq")}", {{height: {lvl(frm):.0f}, duration: .9, ease: "power2.out"}}, {tf:.2f});'
+                          f'tl.set("#{P("pill")}", {{opacity: 0}}, 0);tl.fromTo("#{P("pill")}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {tf + .6:.2f});')
             cues += [(tf, "coin"), (tf + .6, "pop")]
         cur = frm
         for i, (w, z) in enumerate(b["steps"]):
