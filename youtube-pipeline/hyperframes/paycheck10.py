@@ -11,7 +11,7 @@ RED, CLARET, AMBER, GRASS, ROYAL, SKY = "#c8102e", "#7a263a", "#c98a14", "#2a9d4
 def _card(P, cid, x, y, w, h, big, sub, col, size=52):
     return (f'<div id="{P(cid)}" style="position:absolute;left:{x}px;width:{w}px;top:{y}px;height:{h}px;border-radius:18px;background:{col};box-shadow:0 10px 30px rgba(0,0,0,.45);'
             f'display:flex;align-items:center;gap:20px;padding:0 24px;box-sizing:border-box;color:#fff;transform-origin:0 50%">'
-            f'<div style="font:900 {size}px Montserrat;white-space:nowrap">{big}</div><div style="font:800 23px Montserrat;letter-spacing:.04em;line-height:1.15">{sub}</div></div>')
+            f'<div style="font:900 {size}px Montserrat;white-space:nowrap">{big}</div><div style="font:800 26px Montserrat;letter-spacing:.03em;line-height:1.1">{sub}</div></div>')
 
 
 def _pop(P, cid, t, sx=True):
@@ -147,6 +147,181 @@ def art_v_table(cx, b, P):
         cues.append((tc, "pop"))
     out = head + rows + top_lab + bot_lab + you + coin + cta
     return _scene2(cx, b, P, world(P, "night", stadium=False, pitch=False), _stage(P, out), js, cues)
+
+
+
+def _bg_goal(P, dur):
+    """Night stadium seen from behind the penalty spot: sky, floodlights, a dotted crowd band y 500-900, pitch from the goal line (y 900)."""
+    lights = "".join(f'<div id="{P(f"fl{k}")}" style="position:absolute;left:{x}px;top:470px;width:220px;height:220px;border-radius:50%;'
+                     f'background:radial-gradient(circle,rgba(255,250,235,.95) 0 7%,rgba(255,230,190,.35) 16%,rgba(255,220,170,0) 60%)"></div>' for k, x in enumerate((-60, 920)))
+    return ('<div style="position:absolute;inset:-60px;background:linear-gradient(180deg,#05070f 0%,#141b33 45%,#1b2340 60%)"></div>' + lights
+            + '<div style="position:absolute;left:-40px;right:-40px;top:520px;height:380px;background:radial-gradient(circle,rgba(255,255,255,.2) 0 2px,rgba(0,0,0,0) 3px) 0 0/24px 20px,#1b2032"></div>'
+            + '<div style="position:absolute;left:-40px;right:-40px;top:500px;height:24px;background:#0d1019"></div>'
+            + '<div style="position:absolute;left:-60px;right:-60px;top:900px;bottom:-60px;background:repeating-linear-gradient(90deg,#2f6b3a 0 140px,#2a6234 140px 280px)"></div>'
+            + '<div style="position:absolute;left:-60px;right:-60px;top:900px;height:8px;background:rgba(255,255,255,.8)"></div>'
+            + '<div style="position:absolute;left:-60px;right:-60px;top:900px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6))"></div>')
+
+
+def art_v_goal2(cx, b, P):
+    """#33 v2 ONE shot. 0-0.35 ball drops onto the striker's foot, 0.4 volley, 0.7 top corner: net bulges + flash + shake, keeper's dive
+    lands on the grass, score flips, the worth counter rolls to £205,000,000. Then he knee-slides and fist-pumps on a loop while the
+    money cards hang INSIDE the goal mouth one by one (ball + keeper clear first). Clock ticks in real time from clock_from seconds."""
+    GL, GT, GW, GH = 120, 560, 840, 340
+    tk, tn = .4, .7
+    sb = (f'<div style="position:absolute;left:150px;width:780px;top:130px;height:120px;border-radius:22px;background:#0b0f1c;border:5px solid #2b3550;'
+          f'box-shadow:0 14px 40px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:space-between;padding:0 36px;box-sizing:border-box;font:900 62px Montserrat;color:#fff">'
+          f'<span>HULL</span><span style="display:inline-block;perspective:400px"><span id="{P("s1")}" style="display:inline-block;color:{GOLD}">0</span> – 0</span><span>BORO</span></div>'
+          f'<div style="position:absolute;left:0;right:0;top:262px;text-align:center"><span id="{P("clk")}" style="display:inline-block;padding:2px 22px;border-radius:12px;background:#c8102e;'
+          f'font:900 44px Montserrat;color:#fff">90+5\'</span></div>')
+    worth = (f'<div style="position:absolute;left:0;right:0;top:332px;text-align:center;font:900 38px Montserrat;letter-spacing:.12em;color:#fff">THIS GOAL WAS WORTH</div>'
+             f'<div style="position:absolute;left:0;right:0;top:372px;text-align:center"><span id="{P("cnt")}" style="display:inline-block;font:900 118px Montserrat;color:{GOLD};{SH}">£0</span></div>')
+    net = (f'<svg id="{P("net")}" viewBox="0 0 {GW} {GH}" width="{GW}" height="{GH}" style="position:absolute;left:{GL}px;top:{GT}px;overflow:visible">'
+           f'<defs><pattern id="{P("np")}" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0 L34 34 M34 0 L0 34" stroke="rgba(255,255,255,.32)" stroke-width="2"/></pattern></defs>'
+           f'<rect width="{GW}" height="{GH}" fill="rgba(10,14,28,.55)"/><rect id="{P("npat")}" width="{GW}" height="{GH}" fill="url(#{P("np")})" style="transform-origin:{GW - 140}px 80px"/></svg>'
+           f'<div style="position:absolute;left:{GL - 16}px;top:{GT - 16}px;width:{GW + 32}px;height:{GH + 16}px;border:16px solid #f4f4f4;border-bottom:none;border-radius:6px 6px 0 0;box-sizing:border-box;box-shadow:0 0 30px rgba(255,255,255,.15)"></div>'
+           f'<div id="{P("flash")}" style="position:absolute;left:{GL}px;top:{GT}px;width:{GW}px;height:{GH}px;background:#fff;opacity:0"></div>')
+    keeper = (f'<div id="{P("gk")}" style="position:absolute;left:{GL + 360}px;top:{GT + 120}px;width:96px;height:220px;transform-origin:50% 100%">'
+              '<div style="position:absolute;left:22px;top:0;width:52px;height:52px;border-radius:50%;background:#d9a77f"></div>'
+              '<div style="position:absolute;left:6px;top:54px;width:84px;height:96px;border-radius:20px;background:#1a1a1a"></div>'
+              '<div style="position:absolute;left:-26px;top:60px;width:30px;height:80px;border-radius:15px;background:#1a1a1a;transform:rotate(30deg)"></div>'
+              '<div style="position:absolute;left:92px;top:60px;width:30px;height:80px;border-radius:15px;background:#1a1a1a;transform:rotate(-30deg)"></div>'
+              '<div style="position:absolute;left:16px;top:150px;width:64px;height:70px;border-radius:10px;background:#e43a3a"></div></div>')
+    body = striker(P, 0, 0, .65)
+    i0, i1 = body.index('<rect x="116" y="250"'), body.index('<rect x="66" y="236"')
+    body = body[:i0] + f'<g id="{P("kl")}">' + body[i0:i1] + '</g>' + body[i1:]
+    up = striker(P, 0, 0, .65, arms_up=True, sid="ku")
+    HX, HT = 90, 905
+    hero = (f'<div id="{P("hs")}" style="position:absolute;left:{HX - 10}px;top:{HT + 360}px;width:240px;height:36px;border-radius:50%;background:rgba(0,0,0,.45)"></div>'
+            f'<div id="{P("h")}" style="position:absolute;left:{HX}px;top:{HT}px;transform-origin:50% 100%">{body}</div>'
+            f'<div id="{P("hu")}" style="position:absolute;left:{HX}px;top:{HT}px;transform-origin:50% 100%">{up}</div>')
+    ballsvg = ('<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>'
+               '<polygon points="32,20 43,28 39,41 25,41 21,28" fill="#1a1a1a"/>'
+               '<path d="M32 20 L32 3 M43 28 L59 23 M39 41 L49 56 M25 41 L15 56 M21 28 L5 23" stroke="#1a1a1a" stroke-width="3"/></svg>')
+    ghosts = "".join(f'<div id="{P(f"bg{k}")}" style="position:absolute;left:0;top:0;width:64px;height:64px;opacity:0">{ballsvg}</div>' for k in range(3))
+    ball = ghosts + f'<div id="{P("ball")}" style="position:absolute;left:0;top:0;width:64px;height:64px">{ballsvg}</div>'
+    bits = "".join(f'<div id="{P(f"cf{k}")}" style="position:absolute;left:{GL + GW - 160}px;top:{GT + 80}px;opacity:0;width:{_rnd(k, 18, 30):.0f}px;height:{_rnd(k + 5, 10, 16):.0f}px;'
+                   f'border-radius:3px;background:{(GOLD, "#ffffff", "#f5a12c", "#2a9d4b")[k % 4]}"></div>' for k in range(22))
+    CW, CH, CG = GW - 60, 70, 80
+    cards = "".join(_card(P, f"c{i}", GL + 30, GT + 12 + i * CG, CW, CH, big, sub, col, 46) for i, (big, sub, col, w) in enumerate(b["cards"]))
+    # foot at (HX + 0.65*1.364*~132, HT + 0.65*1.364*~411)
+    fx, fy = HX + 120, HT + 330
+    tx, ty = GL + GW - 170, GT + 40
+    kx, ky = GL + 380, GT + 70          # keeper's hands
+    tx, ty = GL + 470, GT + 170          # into the empty net
+    tk, tn = .75, .95
+    run = 300
+    sx, sy = fx + run - 20, fy - 50      # spilled ball lands at his feet
+    fx0 = fx + run
+    js = (f'tl.set("#{P("hu")}", {{opacity: 0}}, 0);'
+          f'tl.fromTo("#{P("h")}", {{x: 0}}, {{x: {run}, duration: {tk:.2f}, ease: "power1.in"}}, 0);'
+          f'tl.fromTo("#{P("hs")}", {{x: 0}}, {{x: {run}, duration: {tk:.2f}, ease: "power1.in"}}, 0);'
+          f'tl.fromTo("#{P("h")}", {{y: 0, rotation: 6}}, {{y: -14, rotation: 10, duration: .12, yoyo: true, repeat: 5, ease: "sine.inOut"}}, 0);'
+          # the cross arrives, keeper jumps and spills it
+          f'tl.fromTo("#{P("ball")}", {{x: -70, y: 600, rotation: 0, scale: .9}}, {{x: {kx}, y: {ky}, rotation: 360, duration: .32, ease: "power1.out"}}, 0);'
+          f'tl.fromTo("#{P("gk")}", {{y: 0, rotation: 0}}, {{y: -46, rotation: -8, duration: .3, ease: "power2.out"}}, 0);'
+          f'tl.to("#{P("ball")}", {{x: {sx}, y: {sy}, rotation: 560, scale: 1, duration: .3, ease: "bounce.out"}}, .32);'
+          f'tl.to("#{P("gk")}", {{y: 0, rotation: -80, x: -250, duration: .35, ease: "power2.in"}}, .34);'
+          f'tl.fromTo("#{P("oops")}", {{opacity: 0, scale: .4}}, {{opacity: 1, scale: 1, duration: .15, ease: "back.out(3)"}}, .36);'
+          f'tl.to("#{P("oops")}", {{opacity: 0, duration: .15}}, .9);'
+          # tap-in into the empty net
+          f'tl.fromTo("#{P("kl")}", {{rotation: 0, transformOrigin: "50% 0%"}}, {{rotation: -50, transformOrigin: "50% 0%", duration: .1, ease: "back.out(3)"}}, {tk - .04:.2f});'
+          f'tl.to("#{P("kl")}", {{rotation: 0, duration: .25}}, {tk + .2:.2f});'
+          f'tl.to("#{P("ball")}", {{x: {tx}, y: {ty}, scale: .75, rotation: 900, duration: {tn - tk:.2f}, ease: "power2.out"}}, {tk:.2f});'
+          + "".join(f'tl.fromTo("#{P(f"bg{k}")}", {{x: {sx}, y: {sy}, opacity: {(.4, .2, .1)[k]}}}, {{x: {tx}, y: {ty}, scale: .75, duration: {tn - tk:.2f}, ease: "power2.out", immediateRender: false}}, {tk + .03 * (k + 1):.2f});'
+                    f'tl.to("#{P(f"bg{k}")}", {{opacity: 0, duration: .05}}, {tn + .03 * (k + 1):.2f});' for k in range(3))
+          + f'tl.to("#{P("ball")}", {{y: {GT + GH - 66}, duration: .45, ease: "bounce.out"}}, {tn + .05:.2f});'
+          f'tl.fromTo("#{P("npat")}", {{scale: 1}}, {{scale: 1.14, duration: .1, ease: "power2.out"}}, {tn:.2f});'
+          f'tl.to("#{P("npat")}", {{scale: 1, duration: .6, ease: "elastic.out(1,0.4)"}}, {tn + .1:.2f});'
+          f'tl.fromTo("#{P("flash")}", {{opacity: 0}}, {{opacity: .3, duration: .04, yoyo: true, repeat: 1}}, {tn:.2f});'
+          f'tl.fromTo("#{P("s1")}", {{rotationX: 90}}, {{rotationX: 0, duration: .3, ease: "back.out(2)", immediateRender: false}}, {tn + .05:.2f});'
+          f'tl.set("#{P("s1")}", {{textContent: "1"}}, {tn + .05:.2f});'
+          + "".join(f'tl.fromTo("#{P(f"cf{k}")}", {{x: 0, y: 0, rotation: 0, opacity: 0}}, {{x: {_rnd(k, -560, 140):.0f}, y: {_rnd(k + 9, -200, 420):.0f}, rotation: {_rnd(k + 3, -400, 400):.0f}, opacity: 1, duration: .9, ease: "power2.out", immediateRender: false}}, {tn:.2f});'
+                    f'tl.to("#{P(f"cf{k}")}", {{opacity: 0, duration: .3}}, {tn + .95:.2f});' for k in range(22))
+          + shake(cx, tn, 16)
+          + f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("cnt")}"); const f = () => {{ el.textContent = "\\u00a3" + Math.round(o.v).toLocaleString("en-GB"); }};'
+            f'tl.fromTo(o, {{v: 0}}, {{v: {b.get("worth", 205000000)}, duration: .85, ease: "expo.out", immediateRender: false, onUpdate: f}}, {tn + .05:.2f}); }})();'
+          + f'tl.fromTo("#{P("cnt")}", {{scale: 1.15}}, {{scale: 1, duration: .4, ease: "back.out(2)", immediateRender: false}}, {tn + .9:.2f});'
+          # celebration: knee slide then fist-pump loop
+          f'tl.set("#{P("h")}", {{opacity: 0}}, {tn + .25:.2f});tl.set("#{P("hu")}", {{opacity: 1}}, {tn + .25:.2f});'
+          f'tl.fromTo(["#{P("hu")}", "#{P("hs")}"], {{x: {run}}}, {{x: 600, duration: .8, ease: "power2.out", immediateRender: false}}, {tn + .25:.2f});'
+          f'tl.fromTo("#{P("hu")}", {{y: 0}}, {{y: -26, duration: .3, ease: "sine.inOut", yoyo: true, repeat: {max(1, int((cx.dur - tn - 1.1) / .3) - 1)}}}, {tn + 1.05:.2f});'
+          + "".join(f'tl.fromTo("#{P(f"fl{k}")}", {{opacity: .85}}, {{opacity: 1, duration: 1.5, yoyo: true, repeat: {int(cx.dur / 1.5)}, ease: "sine.inOut"}}, {k * .7:.2f});' for k in range(2)))
+    js += f'tl.fromTo("#{P("clk")}", {{scale: 1}}, {{scale: 1.1, duration: .5, yoyo: true, repeat: {int(cx.dur / .5)}, ease: "sine.inOut"}}, 0);'
+    cues = [(0.0, "whoosh"), (.34, "thud"), (tk, "thud"), (tn, "boom"), (tn + .05, "stamp")]
+    first = None
+    for i, (big, sub, col, w) in enumerate(b["cards"]):
+        t = T(cx, {"w": w}, "w", 3 + i * 2)
+        first = t if first is None else first
+        js += (f'tl.set("#{P(f"c{i}")}", {{opacity: 0}}, 0);'
+               f'tl.fromTo("#{P(f"c{i}")}", {{opacity: 0, x: -120, scaleX: .4}}, {{opacity: 1, x: 0, scaleX: 1, duration: .4, ease: "back.out(1.8)"}}, {t:.2f});'
+               f'tl.to("#{P(f"c{i}")}", {{y: -4, duration: 1, yoyo: true, repeat: {max(1, int((cx.dur - t - .5) / 1) - 1)}, ease: "sine.inOut"}}, {t + .5:.2f});')
+        cues.append((t, "pop" if i % 2 else "coin"))
+    js += f'tl.to(["#{P("ball")}", "#{P("gk")}"], {{opacity: 0, duration: .3}}, {max(tn + 1.2, first - .35):.2f});'
+    oops = (f'<div id="{P("oops")}" style="position:absolute;left:{GL + 470}px;top:{GT + 20}px;opacity:0"><span style="display:inline-block;padding:4px 18px;border-radius:12px;background:#c8102e;'
+            f'font:900 40px Montserrat;color:#fff;transform:rotate(-6deg)">DROPPED IT!</span></div>')
+    out = net + keeper + ball + bits + cards + hero + oops + sb + worth
+    return _scene2(cx, b, P, _bg_goal(P, cx.dur), _stage(P, out), js, cues)
+
+
+
+def art_v_table2(cx, b, P):
+    """#34 v2 ONE shot: a floodlit league-table board (20 rows: numeral, kit badge, pitch-green prize bar = merit shares).
+    Two highlighted clubs level on points; their labels change on cue (swap list), a £ bag flies from the lower row to the
+    higher one, and the 1st/20th prize callouts pop. labels={pos: [(text, colour, word|time), ...]}, bag=(from, to, word)."""
+    share = b.get("share", 3.76)
+    RT, RH, RG, BL, BW = 440, 32, 40, 200, 520
+    kits = ["#c8102e", "#6cabdd", "#1f4fbf", "#7a263a", "#ffffff", "#2a9d4b", "#f5a12c", "#111111", "#d71920", "#0057b8"]
+    hl = b.get("hl", {})
+    rows = ('<div style="position:absolute;left:48px;right:48px;top:410px;height:870px;border-radius:24px;background:rgba(8,11,22,.82);'
+            'border:4px solid #2b3550;box-shadow:0 24px 60px rgba(0,0,0,.6)"></div>')
+    for p_ in range(1, 21):
+        y = RT + (p_ - 1) * RG
+        w = (21 - p_) / 20 * BW
+        k1, k2 = hl.get(p_, (kits[p_ % 10], kits[(p_ * 3 + 1) % 10]))
+        bar = GOLD if p_ == 1 else ("#c8102e" if p_ >= 18 else ("#35c065" if p_ in hl else "#2a9d4b"))
+        rows += (f'<div id="{P(f"rw{p_}")}" style="position:absolute;left:0;top:{y}px;width:1080px;height:{RH}px;transform-origin:50% 50%">'
+                 f'<div style="position:absolute;left:70px;width:56px;top:0;height:{RH}px;text-align:right;font:900 28px Montserrat;color:{"#fff" if p_ in hl else "rgba(255,255,255,.75)"};line-height:{RH}px">{p_}</div>'
+                 f'<div style="position:absolute;left:142px;top:1px;width:30px;height:30px;border-radius:50%;background:linear-gradient(90deg,{k1} 50%,{k2} 50%);border:2px solid rgba(255,255,255,.6);box-sizing:border-box"></div>'
+                 f'<div id="{P(f"r{p_}")}" style="position:absolute;left:{BL}px;top:3px;width:{w:.0f}px;height:{RH - 6}px;border-radius:7px;background:{bar};transform-origin:0 50%;'
+                 f'{"box-shadow:0 0 18px rgba(53,192,101,.7);" if p_ in hl else ""}"></div></div>')
+    labs, js, cues = "", "", [(0.0, "whoosh")]
+    for p_, seq in b.get("labels", {}).items():
+        x = BL + (21 - p_) / 20 * BW + 16
+        for j, (txt, col, w) in enumerate(seq):
+            cid = f"lb{p_}_{j}"
+            labs += (f'<div id="{P(cid)}" style="position:absolute;left:{x:.0f}px;top:{RT + (p_ - 1) * RG - 8}px;height:48px;display:flex;align-items:center">'
+                     f'<span style="padding:3px 16px;border-radius:12px;background:{col};font:900 30px Montserrat;color:{"#1a1208" if col == GOLD else "#fff"};white-space:nowrap">{txt}</span></div>')
+            t = T(cx, {"w": w}, "w", 1 + j * 3) if not isinstance(w, (int, float)) else w
+            js += (f'tl.set("#{P(cid)}", {{opacity: 0}}, 0);tl.fromTo("#{P(cid)}", {{opacity: 0, x: -30}}, {{opacity: 1, x: 0, duration: .3, ease: "back.out(2)"}}, {t:.2f});'
+                   + shake(cx, t + .05, 5))
+            cues.append((t, "pop"))
+            if j + 1 < len(seq):
+                w2 = seq[j + 1][2]
+                t2 = T(cx, {"w": w2}, "w", t + 3) if not isinstance(w2, (int, float)) else w2
+                js += f'tl.to("#{P(cid)}", {{opacity: 0, x: 30, duration: .2}}, {t2 - .2:.2f});'
+    head = (f'<div style="position:absolute;left:0;right:0;top:140px;text-align:center;font:900 36px Montserrat;letter-spacing:.12em;color:#fff">{b.get("label", "ONE PLACE HIGHER =")}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:182px;text-align:center"><span id="{P("cnt")}" style="display:inline-block;font:900 140px Montserrat;color:{GOLD};{SH}">£{share:.2f}M</span></div>'
+            f'<div style="position:absolute;left:0;right:0;top:350px;text-align:center;font:800 28px Montserrat;letter-spacing:.1em;color:rgba(255,255,255,.8)">PREMIER LEAGUE MERIT MONEY · 2025/26</div>')
+    js += "".join(f'tl.fromTo("#{P(f"r{p_}")}", {{scaleX: .3}}, {{scaleX: 1, duration: .6, ease: "power3.out"}}, {(20 - p_) * .025:.2f});' for p_ in range(1, 21))
+    for p_ in hl:
+        js += f'tl.fromTo("#{P(f"rw{p_}")}", {{scale: 1}}, {{scale: 1.03, duration: .45, yoyo: true, repeat: {int(cx.dur / .45)}, ease: "sine.inOut"}}, .7);'
+    js += f'tl.fromTo("#{P("cnt")}", {{scale: 1}}, {{scale: 1.05, duration: .5, yoyo: true, repeat: {int(cx.dur / .5)}, ease: "sine.inOut"}}, 0);'
+    # a shimmer sweeping down the board every 2.5 s
+    shim = f'<div id="{P("sh")}" style="position:absolute;left:52px;right:52px;top:414px;height:60px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.08),rgba(255,255,255,0))"></div>'
+    js += f'tl.fromTo("#{P("sh")}", {{y: 0}}, {{y: 800, duration: 2.5, ease: "none", repeat: {int(cx.dur / 2.5)}}}, 0);'
+    bag = ""
+    if b.get("bag"):
+        pf, pt, w = b["bag"]
+        t = T(cx, {"w": w}, "w", cx.dur * .5)
+        x0, y0 = BL + 110, RT + (pf - 1) * RG - 40
+        bag = (f'<div id="{P("bag")}" style="position:absolute;left:{x0:.0f}px;top:{y0}px;width:110px;height:110px;border-radius:50% 50% 44% 44%;background:radial-gradient(#ffe39a,#e8b25a 60%,#b07a1e);'
+               f'border:5px solid #fff4;font:900 26px Montserrat;color:#1a1208;display:flex;align-items:center;justify-content:center;opacity:0">£{share:.2f}M</div>')
+        js += (f'tl.fromTo("#{P("bag")}", {{opacity: 0, scale: .3, x: 0, y: 0}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});'
+               f'tl.to("#{P("bag")}", {{x: 0, y: {(pt - pf) * RG - 70}, duration: .5, ease: "power2.inOut"}}, {t + .3:.2f});'
+               f'tl.to("#{P("bag")}", {{y: {(pt - pf) * RG}, opacity: 0, scale: .5, duration: .25, ease: "power2.in"}}, {t + .8:.2f});'
+               f'tl.fromTo("#{P(f"r{pt}")}", {{scaleY: 1}}, {{scaleY: 1.6, duration: .12, yoyo: true, repeat: 3}}, {t + 1.0:.2f});' + shake(cx, t + 1.0, 10))
+        cues += [(t, "whoosh"), (t + 1.0, "coin")]
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, rows + shim + labs + bag + head), js, cues)
 
 
 for _n in [n for n in list(globals()) if n.startswith("art_v_")]:

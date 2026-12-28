@@ -578,4 +578,4 @@ from musk import art_rm_vs, art_rm_pay, art_rm_race
 from bold import art_bd_shirt, art_bd_tower, art_bd_rate, art_bd_end, art_bd_rank, art_bd_cash, art_bd_cta, art_bd_chart, art_bd_shred, art_bd_paid, art_bd_sold, art_bd_cards, art_bd_ledger, art_bd_collapse, art_bd_years, art_bd_meter
 from ml import art_ml_hook, art_ml_rank  # noqa: E402,F401
 from paycheck9 import art_v_storm, art_v_atm, art_v_sky, art_v_pages, art_v_phone, art_v_pour, art_v_pie, art_v_spin, art_v_quarter, art_v_pintx, art_v_pintflow, art_v_pintdrain, art_v_race  # noqa: E402,F401
-from paycheck10 import art_v_goal, art_v_table  # noqa: E402,F401
+from paycheck10 import art_v_goal, art_v_table, art_v_goal2, art_v_table2  # noqa: E402,F401
