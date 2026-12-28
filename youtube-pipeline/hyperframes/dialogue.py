@@ -208,8 +208,13 @@ def art_dl_drain(cx, b, P):
     top, hgt, left, wid = 560, 600, 130, 340
     full = b.get("full", 100)
     lvl = lambda p: max(p, 0) / full * (hgt - 40)
-    jar = (f'<div id="{P("jar")}" style="position:absolute;left:{left}px;top:{top}px;width:{wid}px;height:{hgt}px;border:10px solid rgba(220,235,255,.85);border-top:none;'
-           f'border-radius:0 0 46px 46px;box-sizing:border-box;overflow:hidden;background:rgba(255,255,255,.06)">'
+    pint = b.get("pint")
+    if pint:
+        left, wid = 110, 380
+    shape = ("border:none;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:rgba(255,255,255,.10)" if pint else
+             "border:10px solid rgba(220,235,255,.85);border-top:none;border-radius:0 0 46px 46px;background:rgba(255,255,255,.06)")
+    jar = (f'<div id="{P("jar")}" style="position:absolute;left:{left}px;top:{top}px;width:{wid}px;height:{hgt}px;{shape};'
+           f'box-sizing:border-box;overflow:hidden">'
            f'<div id="{P("liq")}" style="position:absolute;left:0;right:0;bottom:0;height:{lvl(frm):.0f}px;background:linear-gradient(180deg,#ffd76a,#e8a92a 60%,#c98612);'
            f'box-shadow:inset 0 {28 if b.get("foam") else 14}px 0 {"#fff8e8" if b.get("foam") else "rgba(255,255,255,.35)"};overflow:hidden">'
            + "".join(f'<div style="position:absolute;left:{x}px;bottom:{y}px;font:900 {s}px Montserrat;color:rgba(150,90,0,.35)">£</div>'
@@ -217,9 +222,12 @@ def art_dl_drain(cx, b, P):
            + '</div>'
            f'<div id="{P("red")}" style="position:absolute;inset:0;background:rgba(232,52,58,.35);opacity:{1 if frm < 0 else 0}"></div>'
            f'<div style="position:absolute;left:30px;top:0;width:26px;height:100%;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,0))"></div></div>'
-           f'<div style="position:absolute;left:{left - 16}px;top:{top - 14}px;width:{wid + 32}px;height:18px;border-radius:9px;background:rgba(220,235,255,.85)"></div>'
-           f'<div style="position:absolute;left:{left + wid // 2 - 22}px;top:{top + hgt - 4}px;width:44px;height:40px;background:#8a96a8;border:5px solid #1b1b22;border-radius:6px"></div>'
-           f'<div id="{P("drip")}" style="position:absolute;left:{left + wid // 2 - 8}px;top:{top + hgt + 36}px;width:16px;height:70px;border-radius:8px;background:#e8a92a;opacity:0;transform-origin:50% 0"></div>')
+           + (f'<svg style="position:absolute;left:{left - 8}px;top:{top - 8}px;overflow:visible" width="{wid + 16}" height="{hgt + 16}">'
+              f'<path d="M8 8 L{wid + 8} 8 L{wid * .86 + 8:.0f} {hgt + 8} L{wid * .14 + 8:.0f} {hgt + 8} Z" fill="none" stroke="rgba(220,235,255,.9)" stroke-width="10" stroke-linejoin="round"/>'
+              f'<path d="M{wid * .14 + 8:.0f} {hgt + 8} L{wid * .86 + 8:.0f} {hgt + 8}" stroke="rgba(220,235,255,.9)" stroke-width="22" stroke-linecap="round"/></svg>' if pint else
+              f'<div style="position:absolute;left:{left - 16}px;top:{top - 14}px;width:{wid + 32}px;height:18px;border-radius:9px;background:rgba(220,235,255,.85)"></div>')
+           + f'<div style="position:absolute;left:{left + wid // 2 - 22}px;top:{top + hgt - 4}px;width:44px;height:40px;background:#8a96a8;border:5px solid #1b1b22;border-radius:6px"></div>'
+           + f'<div id="{P("drip")}" style="position:absolute;left:{left + wid // 2 - 8}px;top:{top + hgt + 36}px;width:16px;height:70px;border-radius:8px;background:#e8a92a;opacity:0;transform-origin:50% 0"></div>')
     if b.get("title"):
         jar += (f'<div style="position:absolute;left:{left - 40}px;width:{wid + 80}px;top:{top + hgt + 120}px;text-align:center;font:900 26px Montserrat;letter-spacing:.1em;'
                 f'color:rgba(255,255,255,.7)">{b["title"]}</div>')
@@ -294,7 +302,8 @@ def art_dl_drain(cx, b, P):
                     f'background:{RED};color:#fff;font:900 {b.get("stamp_size", 58)}px Montserrat;line-height:1.05;transform:rotate(-4deg);box-shadow:0 14px 40px rgba(0,0,0,.6);white-space:nowrap">{txt}</span></div>')
         js.append(f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .26, ease: "back.out(2)"}}, {ts:.2f});' + shake(cx, ts + .06, 14))
         cues.append((ts, "stamp"))
-    return _scene2(cx, b, P, spot(P), jar + crack + pill + "".join(rows), "".join(js), cues)
+    back = world(P, b["world"], stadium=True, pitch=True) if b.get("world") else spot(P)
+    return _scene2(cx, b, P, back, jar + crack + pill + "".join(rows), "".join(js), cues)
 
 
 def art_dl_stat(cx, b, P):

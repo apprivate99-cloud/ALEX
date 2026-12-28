@@ -4,11 +4,10 @@
 - Beer/brewery ~£1.30 (CAMRA cost of sales £1.30 per pint). Bar staff ~£1 (CAMRA wages £0.98; 15-20% of a pint).
 - Caterer ~£1.40 and club the last ~£1.47: OUR ESTIMATE of how the remaining £2.87 splits (concession deals
   aren't published). Labelled 'ROUGH FIGURES' on screen."""
-from dialogue import RED, GREEN, BLUE, PURPLE
 GOLD = "#e8b25a"
-ORANGE, TEAL = "#e8742a", "#2a9d8f"
-COSTS = [("VAT", "TAX", "£1.13", RED), ("BEER DUTY", "TAX", "~50p", ORANGE), ("BREWERY", "THE BEER ITSELF", "~£1.30", GOLD),
-         ("BAR STAFF", "WAGES", "~£1.00", TEAL), ("CATERER", "CUPS · KIT · PROFIT", "~£1.40", BLUE), ("THE CLUB", "ITS CUT", "~£1.47", PURPLE)]
+RED, CLARET, AMBER, GRASS, ROYAL, SKY = "#c8102e", "#7a263a", "#c98a14", "#2a9d4b", "#1f4fbf", "#4f9fd8"
+COSTS = [("VAT", "TAX", "£1.13", RED), ("BEER DUTY", "TAX", "~50p", CLARET), ("BREWERY", "THE BEER ITSELF", "~£1.30", AMBER),
+         ("BAR STAFF", "WAGES", "~£1.00", GRASS), ("CATERER", "KIT & PROFIT", "~£1.40", ROYAL), ("THE CLUB", "ITS CUT", "~£1.47", SKY)]
 STORY = dict(
     series="FOOTBALL MONEY #32", title="Where does your pint at the footy go?",
     brand_late=True,
@@ -19,7 +18,7 @@ STORY = dict(
                  "a pound": "£1", "one pound forty": "£1.40", "one pound forty seven": "£1.47"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.35, "pop": 0.35, "coin": 0.5, "riser": 0.45},
     beats=[
-        dict(scene="art", cut=None, art="dl_drain", frm=680, full=680, fill=0.01, fill_from=240, fill_dur=1.6, left_at="vat", foam=True, brand_t=99, no_pill=True,
+        dict(scene="art", cut=None, art="dl_drain", frm=680, full=680, fill=0.01, fill_from=240, fill_dur=1.6, left_at="vat", foam=True, pint=True, world="night", brand_t=99, no_pill=True,
              label="YOUR PINT · ROUGH FIGURES", title="ONE £6.80 PINT",
              steps=[("vat", 567), ("duty", 517), ("brewery", 387), ("staff", 287), ("caterer", 147), ("last", 0)],
              costs=COSTS, card_h=88, card_gap=100,
