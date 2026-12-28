@@ -258,7 +258,9 @@ def art_pc_fall(cx, b, P):
     splats = "".join(f'<div id="{P(f"sp{k}")}" style="position:absolute;left:{530 + dx}px;top:{1240 + dy}px;width:{w}px;height:{w * .7:.0f}px;border-radius:50%;background:#4a3a24"></div>'
                      for k, (dx, dy, w) in enumerate([(-200, -30, 70), (-140, -80, 46), (140, -60, 60), (200, -20, 40), (-40, -110, 36), (60, -100, 50)]))
     old = (f'<div id="{P("old")}" style="position:absolute;inset:0;{SEPIA}">{mud(P)}{victorian(P, 60, 780, .78, sid="v1")}{victorian(P, 790, 780, .78, sid="v2")}{splats}</div>')
-    hero = f'<div id="{P("h")}" style="position:absolute;left:412px;top:760px;transform-origin:50% 100%">{striker(P, 0, 0, .85)}</div>'
+    note = (f'<div style="position:absolute;left:190px;top:200px;width:120px;height:64px;border-radius:8px;background:#8e5bb5;border:4px solid #2a1840;'
+            f'transform:rotate(-14deg);font:900 34px Montserrat;color:#fff;text-align:center;line-height:56px">£20</div>') if b.get("note") else ""
+    hero = f'<div id="{P("h")}" style="position:absolute;left:412px;top:760px;transform-origin:50% 100%">{striker(P, 0, 0, .85)}{note}</div>'
     q = (f'<div style="position:absolute;left:30px;right:30px;top:270px;text-align:center;font:900 72px Montserrat;line-height:1.08;text-transform:uppercase;'
          f'color:#fff;text-shadow:0 0 8px #000,0 6px 24px rgba(0,0,0,.8)">{b.get("hook", "")}</div>')
     if early:
@@ -296,4 +298,85 @@ def _kit_wrap(fn):
 
 
 for _n in [k for k in list(globals()) if k.startswith("art_pc_")]:
+    globals()[_n] = _kit_wrap(globals()[_n])
+
+
+def _sep(inner):
+    return f'<div style="position:absolute;inset:0;{SEPIA}">{inner}</div>'
+
+
+def art_pc_tickets(cx, b, P):
+    """Sepia turnstile ticket: '6d' price, then a ticket counter races 0 -> n while tickets fly onto a pile; on w_years a
+    year counter runs 1888 -> 1888+years (every home game until then)."""
+    n, yrs = b.get("n", 800), b.get("years", 72)
+    tp, tc, ty = T(cx, b, "w_price", .2), T(cx, b, "w_count", 1.2), T(cx, b, "w_years", cx.dur * .65)
+    tk = ('<div style="width:300px;height:150px;border-radius:12px;background:#efe3c4;border:5px dashed #6b4a26;box-shadow:0 10px 30px rgba(0,0,0,.5);'
+          'text-align:center;font-family:Georgia,serif;color:#3a2414"><div style="font:900 22px Montserrat;letter-spacing:.2em;padding-top:14px">ADMIT ONE</div>'
+          '<div style="font:900 74px Georgia,serif;line-height:1">6d</div><div style="font:800 18px Montserrat;letter-spacing:.14em">FOOTBALL LEAGUE · 1888</div></div>')
+    flying = "".join(f'<div id="{P(f"f{k}")}" style="position:absolute;left:{60 + (k % 4) * 230}px;top:1140px;transform:scale(.45)">{tk}</div>' for k in range(8))
+    out = (_sep(mud(P)) + flying
+           + f'<div id="{P("tk")}" style="position:absolute;left:390px;top:520px">{tk}</div>'
+           + f'<div id="{P("cnt")}" style="position:absolute;left:0;right:0;top:720px;text-align:center;font:900 150px Montserrat;color:{GOLD};text-shadow:0 8px 30px rgba(0,0,0,.7)">0</div>'
+           + f'<div id="{P("cl")}" style="position:absolute;left:0;right:0;top:890px;text-align:center;font:900 44px Montserrat;letter-spacing:.12em;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.7)">TICKETS FOR £20</div>'
+           + f'<div id="{P("yr")}" style="position:absolute;left:0;right:0;top:1000px;text-align:center"><span style="display:inline-block;padding:10px 30px;border-radius:18px;background:#2a1c0c;border:4px solid #c9a46a;'
+             f'font:900 54px Montserrat;color:#f2e6c8">EVERY HOME GAME TO <span id="{P("yn")}">1888</span></span></div>')
+    js = (f'tl.fromTo("#{P("tk")}", {{scale: 1.6, rotation: -8}}, {{scale: 1, rotation: -3, duration: .3, ease: "back.out(2)"}}, {tp:.2f});'
+          f'tl.to("#{P("tk")}", {{rotation: 3, y: -10, duration: .7, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .7))}}}, {tp + .3:.2f});'
+          f'tl.set("#{P("cnt")}", {{opacity: 0}}, 0);tl.set("#{P("cl")}", {{opacity: 0}}, 0);tl.to(["#{P("cnt")}", "#{P("cl")}"], {{opacity: 1, duration: .2}}, {tc:.2f});'
+          f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("cnt")}"); tl.to(o, {{v: {n}, duration: 1.3, ease: "power2.out", onUpdate: () => {{ el.textContent = Math.round(o.v); }} }}, {tc:.2f}); }})();'
+          + "".join(f'tl.fromTo("#{P(f"f{k}")}", {{y: -1300, rotation: {(-1) ** k * 40}, opacity: 1}}, {{y: {-(k % 3) * 30}, rotation: {(-1) ** k * 12}, duration: .5, ease: "power2.in"}}, {tc + k * .14:.2f});' for k in range(8))
+          + f'tl.set("#{P("yr")}", {{opacity: 0}}, 0);tl.fromTo("#{P("yr")}", {{opacity: 0, scale: .7}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {ty:.2f});'
+          f'(function(){{ const o = {{v: 1888}}, el = document.querySelector("#{P("yn")}"); tl.to(o, {{v: {1888 + yrs}, duration: 1.2, ease: "power2.out", onUpdate: () => {{ el.textContent = Math.round(o.v); }} }}, {ty:.2f}); }})();'
+          + shake(cx, tc + 1.3, 10) + shake(cx, ty + 1.2, 10))
+    return _scene2(cx, b, P, "", out, js, [(tp, "stamp"), (tc, "riser"), (tc + 1.3, "boom"), (ty + 1.2, "coin")])
+
+
+def art_pc_contract(cx, b, P):
+    """Sepia contract: PLAYER CONTRACT / £4 a week / 5 WEEKS / PAID BY: YOU; the signature draws itself and SIGNED lands."""
+    tw, ts = T(cx, b, "w_weeks", cx.dur * .4), T(cx, b, "w_sign", cx.dur * .7)
+    out = (_sep(mud(P) + victorian(P, 740, 800, .74, sid="vc"))
+           + f'<div id="{P("doc")}" style="position:absolute;left:90px;top:500px;width:620px;height:720px;background:#f2e8cf;border:3px solid #b89a6a;box-shadow:0 30px 70px rgba(0,0,0,.6);'
+             f'font-family:Georgia,serif;color:#3a2414;padding:46px 50px;box-sizing:border-box;transform:rotate(-2deg)">'
+             f'<div style="font:900 30px Montserrat;letter-spacing:.2em;color:#7a2b22;text-align:center">PLAYER CONTRACT</div>'
+             f'<div style="font:italic 700 30px Georgia,serif;text-align:center;margin-top:6px">Season 1888–89</div>'
+             f'<div style="margin-top:40px;font:700 44px Georgia,serif">Wages: <b>£4 a week</b></div>'
+             f'<div id="{P("wk")}" style="margin-top:22px;font:700 44px Georgia,serif">Term: <b style="color:#7a2b22">5 weeks</b></div>'
+             f'<div style="margin-top:22px;font:700 44px Georgia,serif">Paid by: <b>YOU</b></div>'
+             f'<div style="margin-top:70px;border-bottom:3px solid #3a2414;height:90px;position:relative">'
+             f'<svg viewBox="0 0 500 90" style="position:absolute;left:0;bottom:4px;width:100%;height:90px"><path id="{P("sig")}" d="M10 70 C40 10 70 90 100 40 S160 20 180 60 S240 80 270 30 S330 60 360 50 S430 30 480 55" '
+             f'fill="none" stroke="#1c2a6b" stroke-width="6" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900"/></svg></div>'
+             f'<div style="font:800 20px Montserrat;letter-spacing:.14em;margin-top:8px">SIGNATURE</div></div>'
+           + f'<div id="{P("st")}" style="position:absolute;left:150px;width:500px;top:1060px;text-align:center"><span style="display:inline-block;padding:8px 26px;border:7px solid #c8102e;border-radius:14px;'
+             f'font:900 60px Montserrat;color:#c8102e;transform:rotate(-10deg);background:rgba(242,232,207,.7)">SIGNED</span></div>')
+    js = (f'tl.fromTo("#{P("doc")}", {{y: 900, rotation: 6}}, {{y: 0, rotation: -2, duration: .45, ease: "power3.out"}}, .05);'
+          f'tl.to("#{P("doc")}", {{y: -8, duration: .8, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .8))}}}, .5);'
+          f'tl.fromTo("#{P("wk")}", {{scale: 1}}, {{scale: 1.12, duration: .2, yoyo: true, repeat: 1, transformOrigin: "0 50%"}}, {tw:.2f});'
+          f'tl.fromTo("#{P("sig")}", {{strokeDashoffset: 900}}, {{strokeDashoffset: 0, duration: .8, ease: "power1.inOut"}}, {ts - .8:.2f});'
+          f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 2}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {ts:.2f});'
+          + shake(cx, ts + .05, 12))
+    return _scene2(cx, b, P, "", out, js, [(.05, "whoosh"), (tw, "pop"), (ts, "stamp")])
+
+
+def art_pc_denied(cx, b, P):
+    """Modern turnstile at night: price board 'CHEAPEST TICKET' rolls up past £20, the £20 note slides in and gets a red ✗."""
+    tb, tx = T(cx, b, "w_board", .3), T(cx, b, "w_x", cx.dur * .6)
+    out = (f'<div id="{P("bd")}" style="position:absolute;left:190px;top:520px;width:700px;height:300px;border-radius:24px;background:#0b0d12;border:8px solid #2a2f3d;'
+           f'box-shadow:0 0 60px rgba(255,80,80,.25);text-align:center">'
+           f'<div style="font:900 32px Montserrat;letter-spacing:.2em;color:#ff6b6b;margin-top:34px">{b.get("board", "MOST PREM GROUNDS")}</div>'
+           f'<div id="{P("pr")}" style="font:900 140px Montserrat;color:#ff3b4e;text-shadow:0 0 24px rgba(255,59,78,.6)">£0</div></div>'
+           f'<div id="{P("nt")}" style="position:absolute;left:340px;top:900px;width:400px;height:210px;border-radius:18px;background:#8e5bb5;border:6px solid #2a1840;'
+           f'box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:center;font:900 120px Montserrat;color:#fff;line-height:200px">£20</div>'
+           f'<div id="{P("x")}" style="position:absolute;left:300px;top:880px;width:480px;height:250px">'
+           f'<div style="position:absolute;left:-10px;right:-10px;top:110px;height:30px;border-radius:15px;background:#ff3b4e;transform:rotate(24deg);box-shadow:0 6px 20px rgba(0,0,0,.5)"></div>'
+           f'<div style="position:absolute;left:-10px;right:-10px;top:110px;height:30px;border-radius:15px;background:#ff3b4e;transform:rotate(-24deg);box-shadow:0 6px 20px rgba(0,0,0,.5)"></div></div>')
+    js = (f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("pr")}"); tl.to(o, {{v: {b.get("price", 30)}, duration: 1.0, ease: "power2.out", '
+          f'onUpdate: () => {{ el.textContent = "£" + Math.round(o.v) + "+"; }} }}, {tb:.2f}); }})();'
+          f'tl.fromTo("#{P("nt")}", {{x: -900, rotation: -12}}, {{x: 0, rotation: -4, duration: .45, ease: "power3.out"}}, {tb + .4:.2f});'
+          f'tl.set("#{P("x")}", {{opacity: 0}}, 0);tl.fromTo("#{P("x")}", {{opacity: 0, scale: 2.4}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {tx:.2f});'
+          f'tl.to("#{P("nt")}", {{x: 10, duration: .06, yoyo: true, repeat: 7}}, {tx:.2f});' + shake(cx, tx + .05, 14)
+          + f'tl.fromTo("#{P("bd")}", {{boxShadow: "0 0 30px rgba(255,80,80,.15)"}}, {{boxShadow: "0 0 80px rgba(255,80,80,.45)", duration: .5, yoyo: true, repeat: {max(1, int(cx.dur / .5))}}}, 0);')
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=False), out, js, [(tb, "riser"), (tb + .4, "whoosh"), (tx, "thud")])
+
+
+for _n in ("art_pc_tickets", "art_pc_contract", "art_pc_denied"):
     globals()[_n] = _kit_wrap(globals()[_n])
