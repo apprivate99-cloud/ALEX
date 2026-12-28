@@ -1,5 +1,4 @@
-  0.00-  5.84  art        Imagine you fell through time into an eighteen eighty eight football match, with a twenty pound note in your pocket.
-  5.84- 14.82  art        A ticket costs sixpence. So your twenty quid buys eight hundred tickets. That's every home game for seventy two years.
- 14.82- 20.78  art        Or the best players earn about four pounds a week. You could pay a star's wages for five weeks.
- 20.78- 25.18  art        Today, twenty pounds won't even get you into most Premier League grounds.
- 25.18- 27.70  art        So, would you go back?
+  0.00-  6.70  art        You fall into eighteen eighty eight with a twenty pound note. And you're rich. For about ten seconds.
+  6.70- 12.18  art        The very best players got up to four pounds a week. You could pay a star for five weeks.
+ 12.18- 19.86  art        A ticket's about sixpence. That's eight hundred tickets. Every home game for seventy two years.
+ 19.86- 30.36  art        Then they look at your note. It's plastic, with a King on it. Victoria's on the throne. Fake. You're broke. In eighteen eighty eight.

@@ -8,6 +8,7 @@ from paycheck import GOLD, world, crowd, crowd_js
 from paycheck2 import T, _scene2, person
 
 RED9 = "#dc052d"
+SHD = "text-shadow:0 6px 0 rgba(0,0,0,.35),0 12px 34px rgba(0,0,0,.6)"
 SEPIA = "filter:sepia(.85) saturate(1.1) contrast(1.05)"
 
 
@@ -319,14 +320,14 @@ def art_pc_tickets(cx, b, P):
            + f'<div id="{P("cnt")}" style="position:absolute;left:0;right:0;top:720px;text-align:center;font:900 150px Montserrat;color:{GOLD};text-shadow:0 8px 30px rgba(0,0,0,.7)">0</div>'
            + f'<div id="{P("cl")}" style="position:absolute;left:0;right:0;top:890px;text-align:center;font:900 44px Montserrat;letter-spacing:.12em;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.7)">TICKETS FOR £20</div>'
            + f'<div id="{P("yr")}" style="position:absolute;left:0;right:0;top:1000px;text-align:center"><span style="display:inline-block;padding:10px 30px;border-radius:18px;background:#2a1c0c;border:4px solid #c9a46a;'
-             f'font:900 54px Montserrat;color:#f2e6c8">EVERY HOME GAME TO <span id="{P("yn")}">1888</span></span></div>')
+             f'font:900 54px Montserrat;color:#f2e6c8">' + (f'<span id="{P("yn")}">0</span> YEARS OF HOME GAMES' if b.get("yr_mode") == "years" else f'EVERY HOME GAME TO <span id="{P("yn")}">1888</span>') + '</span></div>')
     js = (f'tl.fromTo("#{P("tk")}", {{scale: 1.6, rotation: -8}}, {{scale: 1, rotation: -3, duration: .3, ease: "back.out(2)"}}, {tp:.2f});'
           f'tl.to("#{P("tk")}", {{rotation: 3, y: -10, duration: .7, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .7))}}}, {tp + .3:.2f});'
           f'tl.set("#{P("cnt")}", {{opacity: 0}}, 0);tl.set("#{P("cl")}", {{opacity: 0}}, 0);tl.to(["#{P("cnt")}", "#{P("cl")}"], {{opacity: 1, duration: .2}}, {tc:.2f});'
           f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("cnt")}"); tl.to(o, {{v: {n}, duration: 1.3, ease: "power2.out", onUpdate: () => {{ el.textContent = Math.round(o.v); }} }}, {tc:.2f}); }})();'
           + "".join(f'tl.fromTo("#{P(f"f{k}")}", {{y: -1300, rotation: {(-1) ** k * 40}, opacity: 1}}, {{y: {-(k % 3) * 30}, rotation: {(-1) ** k * 12}, duration: .5, ease: "power2.in"}}, {tc + k * .14:.2f});' for k in range(8))
           + f'tl.set("#{P("yr")}", {{opacity: 0}}, 0);tl.fromTo("#{P("yr")}", {{opacity: 0, scale: .7}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {ty:.2f});'
-          f'(function(){{ const o = {{v: 1888}}, el = document.querySelector("#{P("yn")}"); tl.to(o, {{v: {1888 + yrs}, duration: 1.2, ease: "power2.out", onUpdate: () => {{ el.textContent = Math.round(o.v); }} }}, {ty:.2f}); }})();'
+          f'(function(){{ const o = {{v: {0 if b.get("yr_mode") == "years" else 1888}}}, el = document.querySelector("#{P("yn")}"); tl.to(o, {{v: {yrs if b.get("yr_mode") == "years" else 1888 + yrs}, duration: 1.2, ease: "power2.out", onUpdate: () => {{ el.textContent = Math.round(o.v); }} }}, {ty:.2f}); }})();'
           + shake(cx, tc + 1.3, 10) + shake(cx, ty + 1.2, 10))
     return _scene2(cx, b, P, "", out, js, [(tp, "stamp"), (tc, "riser"), (tc + 1.3, "boom"), (ty + 1.2, "coin")])
 
@@ -380,3 +381,39 @@ def art_pc_denied(cx, b, P):
 
 for _n in ("art_pc_tickets", "art_pc_contract", "art_pc_denied"):
     globals()[_n] = _kit_wrap(globals()[_n])
+
+
+def art_pc_fake(cx, b, P):
+    """Sepia 1888: a Victorian inspects YOUR modern polymer £20 (purple, a King's portrait). Chips 'PLASTIC?' / 'A KING?' pop on cue,
+    then '1888: PAPER NOTES · QUEEN VICTORIA'; a red FAKE stamp slams onto the portrait, everything clears to YOU'RE BROKE."""
+    tp, tk, tv, tf, tb = (T(cx, b, k, d) for k, d in (("w_plastic", 1), ("w_king", 1.6), ("w_vic", 2.4), ("w_fake", 3.2), ("w_broke", 3.8)))
+    note = (f'<div id="{P("nt")}" style="position:absolute;left:100px;top:500px;width:540px;height:290px;border-radius:22px;background:linear-gradient(135deg,#8e5bb5,#5a3380);'
+            f'border:6px solid #2a1840;box-shadow:0 24px 60px rgba(0,0,0,.55);transform:rotate(-4deg)">'
+            f'<div style="position:absolute;left:34px;top:30px;font:900 130px Montserrat;color:#fff">£20</div>'
+            f'<div style="position:absolute;left:40px;bottom:26px;font:800 22px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.8)">BANK OF ENGLAND · POLYMER</div>'
+            f'<div style="position:absolute;right:30px;top:34px;width:170px;height:200px;border-radius:50% 50% 46% 46%;background:rgba(255,255,255,.18);overflow:hidden">'
+            f'<div style="position:absolute;left:45px;top:26px;width:80px;height:92px;border-radius:50%;background:rgba(255,255,255,.55)"></div>'
+            f'<div style="position:absolute;left:20px;top:112px;width:130px;height:110px;border-radius:60px 60px 0 0;background:rgba(255,255,255,.55)"></div>'
+            f'<div style="position:absolute;left:52px;top:4px;width:66px;height:34px;background:#e8b25a;clip-path:polygon(0 100%,0 30%,20% 70%,35% 10%,50% 70%,65% 10%,80% 70%,100% 30%,100% 100%)"></div></div></div>')
+    chip = lambda cid, txt, x: (f'<div id="{P(cid)}" style="position:absolute;left:{x}px;top:850px"><span style="display:inline-block;padding:8px 22px;border-radius:16px;background:#2a1c0c;'
+                                 f'border:4px solid #c9a46a;font:900 44px Montserrat;color:#f2e6c8">{txt}</span></div>')
+    out = (_sep(mud(P) + victorian(P, 720, 780, .74, sid="vf")) + note
+           + chip("cp", "PLASTIC?", 100) + chip("ck", "A KING?", 400)
+           + f'<div id="{P("vc")}" style="position:absolute;left:100px;width:560px;top:980px;font:900 40px Montserrat;line-height:1.25;color:#fff;{SHD}">1888: PAPER NOTES.<br>QUEEN VICTORIA.</div>'
+           + f'<div id="{P("st")}" style="position:absolute;left:410px;top:570px;width:300px;text-align:center"><span style="display:inline-block;padding:6px 24px;border:8px solid #c8102e;border-radius:14px;'
+             f'font:900 76px Montserrat;color:#c8102e;background:rgba(242,232,207,.85);transform:rotate(-14deg)">FAKE</span></div>'
+           + f'<div id="{P("br")}" style="position:absolute;left:100px;width:600px;top:860px;font:900 118px Montserrat;line-height:1;color:#ff3b4e;{SHD}">YOU\'RE<br>BROKE.</div>')
+    js = (f'tl.fromTo("#{P("nt")}", {{y: -700, rotation: -30}}, {{y: 0, rotation: -4, duration: .4, ease: "power3.out"}}, .02);'
+          f'tl.to("#{P("nt")}", {{rotation: -1, y: -10, duration: .7, ease: "sine.inOut", yoyo: true, repeat: {max(1, int(cx.dur / .7))}}}, .45);'
+          + "".join(f'tl.set("#{P(c)}", {{opacity: 0}}, 0);' for c in ("cp", "ck", "vc", "st", "br"))
+          + f'tl.fromTo("#{P("cp")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {tp:.2f});'
+          f'tl.fromTo("#{P("ck")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {tk:.2f});'
+          f'tl.fromTo("#{P("vc")}", {{opacity: 0, x: -60}}, {{opacity: 1, x: 0, duration: .3, ease: "power3.out"}}, {tv:.2f});'
+          f'tl.fromTo("#{P("st")}", {{opacity: 0, scale: 2.6}}, {{opacity: 1, scale: 1, duration: .22, ease: "back.out(2)"}}, {tf:.2f});' + shake(cx, tf + .03, 16)
+          + f'tl.to(["#{P("cp")}", "#{P("ck")}", "#{P("vc")}"], {{opacity: 0, y: 40, duration: .2}}, {tb - .15:.2f});'
+          f'tl.fromTo("#{P("br")}", {{opacity: 0, scale: .5}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2.4)"}}, {tb:.2f});' + shake(cx, tb + .05, 10)
+          + f'tl.fromTo("#{P("vf")}", {{rotation: 0}}, {{rotation: 6, duration: .15, yoyo: true, repeat: 5, transformOrigin: "50% 100%"}}, {tf:.2f});')
+    return _scene2(cx, b, P, "", out, js, [(.02, "whoosh"), (tp, "pop"), (tk, "pop"), (tv, "whoosh"), (tf, "stamp"), (tb, "thud")])
+
+
+globals()["art_pc_fake"] = _kit_wrap(art_pc_fake)

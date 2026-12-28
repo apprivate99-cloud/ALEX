@@ -600,5 +600,66 @@ def art_v_pintdrain(cx, b, P):
     return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, out), js, cues)
 
 
+
+def art_v_race(cx, b, P):
+    """#31 v3, ONE continuous shot on the night stadium. A REAL-TIME counter 'HAALAND SINCE YOU HIT PLAY' ticks at his pay rate
+    (rate pence/sec) from frame 0 and a bar 'YOUR HOUR AT WORK' fills at the same rate (hour_p pence) -> stamps DONE when he passes it.
+    Haaland sprints on the left; on each cue a £ note flies from him into a stat card stacking on the right.
+    cards=[(big, sub, colour, word)], cta=(text, word)."""
+    from paycheck import world
+    rate, hour = b.get("rate", 86.8), b.get("hour_p", 1795)
+    t_done = hour / rate
+    BL, BT, BW = 100, 430, 880
+    top = (f'<div style="position:absolute;left:0;right:0;top:150px;text-align:center;font:900 30px Montserrat;letter-spacing:.16em;color:rgba(255,255,255,.85)">HAALAND SINCE YOU HIT PLAY</div>'
+           f'<div style="position:absolute;left:0;right:0;top:192px;text-align:center"><span id="{P("cnt")}" style="display:inline-block;font:900 132px Montserrat;color:{GOLD};{SH}">£0.00</span></div>'
+           f'<div style="position:absolute;left:{BL}px;width:{BW}px;top:{BT - 46}px;display:flex;justify-content:space-between;font:900 30px Montserrat;color:#fff">'
+           f'<span>YOUR HOUR AT WORK</span><span style="color:rgba(255,255,255,.75)">£{hour / 100:.0f} · £35K JOB</span></div>'
+           f'<div style="position:absolute;left:{BL}px;width:{BW}px;top:{BT}px;height:54px;border-radius:27px;background:rgba(255,255,255,.12);border:4px solid rgba(255,255,255,.5);overflow:hidden">'
+           f'<div id="{P("bar")}" style="height:100%;width:0;background:linear-gradient(90deg,#4f9fd8,#6cabdd)"></div></div>'
+           f'<div id="{P("done")}" style="position:absolute;left:{BL + BW / 2 - 200:.0f}px;width:400px;top:{BT - 2}px;text-align:center"><span style="display:inline-block;padding:2px 24px;border-radius:14px;'
+           f'background:#2a9d4b;border:4px solid #fff;font:900 40px Montserrat;color:#fff;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-2deg)">HE PASSED IT ✓</span></div>')
+    lines = "".join(f'<div id="{P(f"sl{k}")}" style="position:absolute;left:0;top:{_rnd(k + 70, 600, 1000):.0f}px;width:{_rnd(k, 120, 260):.0f}px;height:7px;border-radius:4px;background:rgba(255,255,255,.3)"></div>' for k in range(6))
+    hero = f'<div id="{P("h")}" style="position:absolute;left:70px;top:560px;transform-origin:50% 100%">{striker(P, 0, 0, .8)}</div>'
+    CL, CT, CH, CG, CW = 450, 560, 104, 122, 560
+    cards, flies = "", ""
+    for i, (big, sub, col, w) in enumerate(b["cards"]):
+        cards += (f'<div id="{P(f"c{i}")}" style="position:absolute;left:{CL}px;width:{CW}px;top:{CT + i * CG}px;height:{CH}px;border-radius:18px;background:{col};box-shadow:0 10px 30px rgba(0,0,0,.45);'
+                  f'display:flex;align-items:center;gap:22px;padding:0 26px;box-sizing:border-box;color:#fff;transform-origin:0 50%">'
+                  f'<div style="font:900 56px Montserrat;white-space:nowrap">{big}</div><div style="font:800 24px Montserrat;letter-spacing:.04em;line-height:1.15">{sub}</div></div>')
+        flies += f'<div id="{P(f"f{i}")}" style="position:absolute;left:200px;top:700px;transform:scale(.6)">{_note("£52", "#4f9fd8", 200)}</div>'
+    cta = ""
+    if b.get("cta"):
+        cta = (f'<div id="{P("cta")}" style="position:absolute;left:0;right:0;top:1090px;text-align:center"><span style="display:inline-block;padding:12px 34px;border-radius:20px;background:{GOLD};'
+               f'font:900 54px Montserrat;color:#1a1208;box-shadow:0 14px 40px rgba(0,0,0,.5)">{b["cta"][0]}</span></div>')
+    js = (f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("cnt")}"); tl.fromTo(o, {{v: 0}}, {{v: {rate * cx.dur:.1f}, duration: {cx.dur:.2f}, ease: "none", '
+          f'onUpdate: () => {{ const v = o.v; el.textContent = v >= 100 ? "\\u00a3" + (v / 100).toFixed(2) : Math.floor(v) + "p"; }} }}, 0); }})();'
+          f'tl.fromTo("#{P("cnt")}", {{scale: 1}}, {{scale: 1.06, duration: .5, yoyo: true, repeat: {int(cx.dur / .5)}, ease: "sine.inOut"}}, 0);'
+          f'tl.fromTo("#{P("bar")}", {{width: 0}}, {{width: {BW * min(1, cx.dur / t_done):.0f}, duration: {min(cx.dur, t_done):.2f}, ease: "none"}}, 0);'
+          f'tl.fromTo("#{P("h")}", {{y: 0, rotation: 5}}, {{y: -34, rotation: 9, duration: .18, ease: "sine.inOut", yoyo: true, repeat: {int(cx.dur / .18)}}}, 0);'
+          + "".join(f'tl.fromTo("#{P(f"sl{k}")}", {{x: 420}}, {{x: -300, duration: {_rnd(k, .3, .5):.2f}, ease: "none", repeat: {int(cx.dur / .3) + 1}}}, {_rnd(k + 2, 0, .2):.2f});' for k in range(6))
+          + f'tl.set("#{P("done")}", {{opacity: 0}}, 0);')
+    cues = [(0.0, "riser")]
+    if t_done < cx.dur:
+        js += (f'tl.fromTo("#{P("done")}", {{opacity: 0, scale: 2.2}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {t_done:.2f});'
+               f'tl.to("#{P("bar")}", {{background: "linear-gradient(90deg,#2a9d4b,#35c065)", duration: .2}}, {t_done:.2f});' + shake(cx, t_done + .05, 12))
+        cues.append((t_done, "stamp"))
+    for i, (big, sub, col, w) in enumerate(b["cards"]):
+        t = T(cx, {"w": w}, "w", 2 + i * 2)
+        fx, fy = CL + 120 - 200, CT + i * CG + 10 - 700
+        js += (f'tl.set("#{P(f"f{i}")}", {{opacity: 0}}, 0);tl.set("#{P(f"c{i}")}", {{opacity: 0}}, 0);'
+               f'tl.fromTo("#{P(f"f{i}")}", {{opacity: 1, x: 0, y: 0, rotation: -20, scale: .6}}, {{x: {fx}, y: {fy}, rotation: 340, scale: 1, duration: .45, ease: "power2.in", immediateRender: false}}, {t:.2f});'
+               f'tl.to("#{P(f"f{i}")}", {{opacity: 0, duration: .06}}, {t + .45:.2f});'
+               f'tl.fromTo("#{P(f"c{i}")}", {{opacity: 0, scaleX: .2}}, {{opacity: 1, scaleX: 1, duration: .32, ease: "back.out(2.2)"}}, {t + .42:.2f});'
+               + shake(cx, t + .45, 6))
+        cues += [(t, "whoosh"), (t + .45, "coin")]
+    if cta:
+        tc = T(cx, {"w": b["cta"][1]}, "w", cx.dur - 3)
+        js += (f'tl.set("#{P("cta")}", {{opacity: 0}}, 0);tl.fromTo("#{P("cta")}", {{opacity: 0, y: 60, scale: .8}}, {{opacity: 1, y: 0, scale: 1, duration: .35, ease: "back.out(2)"}}, {tc:.2f});'
+               f'tl.to("#{P("cta")}", {{scale: 1.05, duration: .4, yoyo: true, repeat: {max(1, int((cx.dur - tc) / .4) - 1)}, ease: "sine.inOut"}}, {tc + .35:.2f});')
+        cues.append((tc, "pop"))
+    out = lines + hero + flies + top + cards + cta
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, out), js, cues)
+
+
 for _n in [n for n in list(globals()) if n.startswith("art_v_")]:
     globals()[_n] = _kit_wrap(globals()[_n])

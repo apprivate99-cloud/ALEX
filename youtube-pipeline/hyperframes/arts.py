@@ -567,7 +567,7 @@ from paycheck2 import art_pc_split, art_pc_amount, art_pc_worker, art_pc_clock, 
 from paycheck3 import art_pc_wake, art_pc_sleep, art_pc_week, art_pc_choose  # noqa: E402,F401
 from paycheck4 import art_pc_slip, art_pc_climb, art_pc_trophy, art_pc_payout, art_pc_cashout, art_pc_missed, art_pc_table, art_pc_manager, art_pc_odds, art_pc_number  # noqa: E402,F401
 from paycheck5 import art_pc_years, art_pc_star, art_pc_office, art_pc_life, art_pc_year  # noqa: E402,F401
-from paycheck6 import art_pc_paypacket, art_pc_era, art_pc_stopwatch, art_pc_mill, art_pc_power, art_pc_ballon, art_pc_mudpitch, art_pc_fall, art_pc_tickets, art_pc_contract, art_pc_denied  # noqa: E402,F401
+from paycheck6 import art_pc_paypacket, art_pc_era, art_pc_stopwatch, art_pc_mill, art_pc_power, art_pc_ballon, art_pc_mudpitch, art_pc_fall, art_pc_tickets, art_pc_contract, art_pc_denied, art_pc_fake  # noqa: E402,F401
 from paycheck8 import art_pc_ticker, art_pc_timeline, art_pc_career, art_pc_comment, art_pc_pint  # noqa: E402,F401
 from paycheck7 import art_pc_richhook, art_pc_owner, art_pc_subcta, art_pc_fund  # noqa: E402,F401
 from ucl import art_ucl_grid, art_ucl_rows, art_ucl_card, art_ucl_odds  # noqa: E402,F401
@@ -577,4 +577,4 @@ from dialogue import art_dl_talk, art_dl_drain, art_dl_stat, art_dl_grid, art_dl
 from musk import art_rm_vs, art_rm_pay, art_rm_race
 from bold import art_bd_shirt, art_bd_tower, art_bd_rate, art_bd_end, art_bd_rank, art_bd_cash, art_bd_cta, art_bd_chart, art_bd_shred, art_bd_paid, art_bd_sold, art_bd_cards, art_bd_ledger, art_bd_collapse, art_bd_years, art_bd_meter
 from ml import art_ml_hook, art_ml_rank  # noqa: E402,F401
-from paycheck9 import art_v_storm, art_v_atm, art_v_sky, art_v_pages, art_v_phone, art_v_pour, art_v_pie, art_v_spin, art_v_quarter, art_v_pintx, art_v_pintflow, art_v_pintdrain  # noqa: E402,F401
+from paycheck9 import art_v_storm, art_v_atm, art_v_sky, art_v_pages, art_v_phone, art_v_pour, art_v_pie, art_v_spin, art_v_quarter, art_v_pintx, art_v_pintflow, art_v_pintdrain, art_v_race  # noqa: E402,F401
