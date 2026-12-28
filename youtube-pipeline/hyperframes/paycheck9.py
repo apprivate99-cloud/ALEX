@@ -427,5 +427,82 @@ def art_v_pintx(cx, b, P):
     return _scene(cx, b, P, b.get("theme", "red"), out, js, cues, soft=True)
 
 
+
+def art_v_pintflow(cx, b, P):
+    """ONE continuous shot: the pint pours from frame 0, then each slice of it lights up in its colour on its word and its
+    label slides in on the right with a leader line and a counting price. parts=[(name, value, pence, colour, word)]."""
+    parts = b["parts"]
+    tot = sum(p[2] for p in parts)
+    gx, gy, gw, gh, foam = 110, 600, 460, 690, 60
+    liq = gh - foam
+    clip = "clip-path:polygon(0 0,100% 0,87% 100%,13% 100%)"
+    ys, y = [], foam
+    for p_ in parts:
+        h = liq * p_[2] / tot
+        ys.append((y, h)); y += h
+    bands = "".join(f'<div style="position:absolute;left:0;right:0;top:{y0:.1f}px;height:{h + 1:.1f}px;background:linear-gradient(180deg,#f6b23a,#d98418)">'
+                    f'<div id="{P(f"t{k}")}" style="position:absolute;inset:0;background:{parts[k][3]};border-top:3px solid rgba(255,255,255,.55)"></div></div>'
+                    for k, (y0, h) in enumerate(ys))
+    glass = (f'<div id="{P("gl")}" style="position:absolute;left:{gx}px;top:{gy}px;width:{gw}px;height:{gh}px">'
+             f'<div style="position:absolute;inset:0;{clip};background:rgba(255,255,255,.2)"></div>'
+             f'<div style="position:absolute;inset:0;{clip};overflow:hidden"><div id="{P("liq")}" style="position:absolute;inset:0;transform-origin:50% 100%">{bands}'
+             f'<div style="position:absolute;left:0;right:0;top:0;height:{foam + 4}px;background:#fff8e8"></div>'
+             + "".join(f'<div id="{P(f"bb{k}")}" style="position:absolute;left:{_rnd(k, 80, 360):.0f}px;top:{gh - 30}px;width:{_rnd(k, 10, 18):.0f}px;height:{_rnd(k, 10, 18):.0f}px;border-radius:50%;background:rgba(255,255,255,.7)"></div>' for k in range(7))
+             + f'</div></div><div style="position:absolute;inset:0;{clip};background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 28%,transparent 72%,rgba(255,255,255,.18))"></div>'
+             f'<div id="{P("cap")}" style="position:absolute;left:-16px;right:-16px;top:-34px;height:70px;border-radius:35px;background:#fff8e8"></div></div>'
+             f'<div id="{P("tap")}" style="position:absolute;left:{gx + 150}px;top:{gy - 250}px;width:160px;height:100px;border-radius:24px;background:linear-gradient(180deg,#c9ced8,#7a8294);border:6px solid {INK}"></div>'
+             f'<div id="{P("str")}" style="position:absolute;left:{gx + 215}px;top:{gy - 160}px;width:30px;height:420px;border-radius:15px;background:linear-gradient(180deg,#f6b23a,#e09422);transform-origin:50% 0"></div>')
+    # right column: price sticker first, then the labels in fixed slots with leader lines to their band
+    LX, slot0, sh = 615, 610, 112
+    price = (f'<div id="{P("pr")}" style="position:absolute;left:{LX - 35}px;width:440px;top:680px;text-align:center"><div style="font:900 130px Montserrat;color:{GOLD};{SH}">£6.80</div>'
+             f'<div style="font:900 54px Montserrat;line-height:1.05;color:#fff;{SH}">WHERE DOES<br>IT GO?</div></div>')
+    note = f'<div id="{P("note")}" style="position:absolute;left:{LX}px;top:{slot0 - 44}px;font:800 24px Montserrat;letter-spacing:.14em;color:rgba(255,255,255,.75)">ROUGH FIGURES</div>'
+    labs, lines = "", ""
+    for k, (name, val, pen, col, w) in enumerate(parts):
+        sy = slot0 + k * sh
+        by = gy + ys[k][0] + ys[k][1] / 2
+        bx = gx + gw * (1 - .13 * (ys[k][0] + ys[k][1] / 2) / gh) - 30
+        lines += (f'<svg style="position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible"><path id="{P(f"ln{k}")}" d="M{bx:.0f} {by:.0f} L{LX - 14} {sy + 46}" '
+                  f'stroke="{col}" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="400" stroke-dashoffset="400"/>'
+                  f'<circle id="{P(f"dt{k}")}" cx="{bx:.0f}" cy="{by:.0f}" r="9" fill="#fff" stroke="{col}" stroke-width="4"/></svg>')
+        labs += (f'<div id="{P(f"l{k}")}" style="position:absolute;left:{LX}px;width:370px;top:{sy}px;height:{sh - 10}px;border-radius:20px;background:rgba(0,0,0,.28);border-left:10px solid {col};padding:8px 18px;box-sizing:border-box">'
+                 f'<div style="font:900 30px Montserrat;color:#fff;letter-spacing:.06em">{name}</div>'
+                 f'<div id="{P(f"v{k}")}" style="font:900 52px Montserrat;color:{col};line-height:1.05;{SH}">{val}</div></div>')
+    out = glass + lines + labs + price + note
+    pr = b.get("pour", 1.8)
+    js = (f'tl.fromTo("#{P("liq")}", {{scaleY: .22}}, {{scaleY: 1, duration: {pr}, ease: "power1.out"}}, 0);'
+          f'tl.fromTo("#{P("cap")}", {{y: {gh * .78 - foam:.0f}}}, {{y: 0, duration: {pr}, ease: "power1.out"}}, 0);'
+          f'tl.fromTo("#{P("str")}", {{scaleY: 1}}, {{scaleY: 0, duration: .25}}, {pr:.2f});'
+          f'tl.to(["#{P("tap")}", "#{P("str")}"], {{y: -320, opacity: 0, duration: .4, ease: "power2.in"}}, {pr + .2:.2f});'
+          f'tl.fromTo("#{P("cap")}", {{scaleX: 1, scaleY: 1}}, {{scaleX: 1.06, scaleY: 1.2, duration: .3, yoyo: true, repeat: {int(cx.dur / .3)}, ease: "sine.inOut"}}, {pr:.2f});'
+          f'tl.to("#{P("gl")}", {{rotation: 1.2, y: -6, duration: 1.2, yoyo: true, repeat: {int(cx.dur / 1.2)}, ease: "sine.inOut"}}, 0);'
+          + "".join(f'tl.fromTo("#{P(f"bb{k}")}", {{y: 0, opacity: .9}}, {{y: -{gh - 120}, opacity: 0, duration: {_rnd(k, 1.0, 1.6):.2f}, ease: "sine.in", repeat: {int(cx.dur / 1.0)}}}, {k * .2:.2f});' for k in range(7))
+          + f'tl.fromTo("#{P("pr")}", {{scale: 1.2, rotation: -8}}, {{scale: 1, rotation: -3, duration: .35, ease: "back.out(2)"}}, 0);'
+          f'tl.to("#{P("pr")}", {{rotation: 3, duration: .55, yoyo: true, repeat: 3, ease: "sine.inOut"}}, .35);'
+          + f'tl.set("#{P("note")}", {{opacity: 0}}, 0);')
+    cues = [(0.0, "whoosh"), (.3, "stamp")]
+    t_first = None
+    for k, (name, val, pen, col, w) in enumerate(parts):
+        t = T(cx, {"w": w}, "w", 1.5 + k * 1.2)
+        if t_first is None:
+            t_first = t
+            js += (f'tl.to("#{P("pr")}", {{opacity: 0, scale: .5, x: 200, duration: .3, ease: "power2.in"}}, {t - .3:.2f});'
+                   f'tl.to("#{P("note")}", {{opacity: 1, duration: .3}}, {t:.2f});')
+        js += (f'tl.set("#{P(f"t{k}")}", {{opacity: 0}}, 0);tl.set("#{P(f"l{k}")}", {{opacity: 0}}, 0);tl.set("#{P(f"dt{k}")}", {{opacity: 0}}, 0);'
+               f'tl.to("#{P(f"t{k}")}", {{opacity: 1, duration: .25}}, {t:.2f});'
+               f'tl.fromTo("#{P(f"t{k}")}", {{filter: "brightness(1.8)"}}, {{filter: "brightness(1)", duration: .5}}, {t:.2f});'
+               f'tl.to("#{P(f"dt{k}")}", {{opacity: 1, duration: .1}}, {t:.2f});'
+               f'tl.to("#{P(f"ln{k}")}", {{strokeDashoffset: 0, duration: .25, ease: "power2.out"}}, {t:.2f});'
+               f'tl.fromTo("#{P(f"l{k}")}", {{opacity: 0, x: 260}}, {{opacity: 1, x: 0, duration: .32, ease: "back.out(1.8)"}}, {t + .12:.2f});'
+               f'tl.fromTo("#{P(f"v{k}")}", {{scale: 1.5}}, {{scale: 1, duration: .3, ease: "back.out(2.5)", transformOrigin: "0 50%"}}, {t + .2:.2f});'
+               f'tl.fromTo("#{P("gl")}", {{x: 0}}, {{x: 8, duration: .05, yoyo: true, repeat: 3}}, {t:.2f});')
+        cues.append((t, "pop" if k % 2 else "coin"))
+    te = T(cx, b, "w_end", cx.dur - 2)
+    js += (f'tl.to([' + ",".join(f'"#{P(f"l{k}")}"' for k in range(len(parts))) + f'], {{scale: 1.04, duration: .18, yoyo: true, repeat: 1, stagger: .07}}, {te:.2f});'
+           + shake(cx, te, 8))
+    cues.append((te, "boom"))
+    return _scene2(cx, b, P, bg(P, b.get("theme", "red")), _stage(P, out), js, cues)
+
+
 for _n in [n for n in list(globals()) if n.startswith("art_v_")]:
     globals()[_n] = _kit_wrap(globals()[_n])

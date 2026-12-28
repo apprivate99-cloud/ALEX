@@ -1,7 +1,1 @@
-  0.00-  4.22  art        Ever wondered where your six pound eighty pint at the footy actually goes?
-  4.22-  8.90  art        First, the taxman. VAT takes one pound thirteen.
-  8.90- 11.82  art        Beer duty takes about another fifty p.
- 11.82- 16.06  art        That's around one pound sixty gone, before you've had a sip.
- 16.06- 22.38  art        The other five pounds twenty is split between the brewery, the bar staff, the caterer and the club.
- 22.38- 31.42  art        And how much does the club get? Often, it's secret. West Ham's stadium catering split was kept hidden as commercially sensitive.
- 31.42- 35.29  art        So, how much is a pint at your ground?
+  0.00- 27.92  art        Ever wondered where your six pound eighty pint at the footy actually goes? VAT takes one pound thirteen. Beer duty, about fifty p. The brewery gets roughly one pound thirty for the beer. The bar staff, about a pound. The caterer, around one pound thirty five for the cups, the kit and their profit. And the club takes a cut, roughly one pound fifty. What's a pint at your ground?
