@@ -618,9 +618,17 @@ def art_v_race(cx, b, P):
            f'<div id="{P("bar")}" style="height:100%;width:0;background:linear-gradient(90deg,#4f9fd8,#6cabdd)"></div></div>'
            f'<div id="{P("done")}" style="position:absolute;left:{BL + BW / 2 - 200:.0f}px;width:400px;top:{BT - 2}px;text-align:center"><span style="display:inline-block;padding:2px 24px;border-radius:14px;'
            f'background:#2a9d4b;border:4px solid #fff;font:900 40px Montserrat;color:#fff;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-2deg)">HE PASSED IT ✓</span></div>')
-    lines = "".join(f'<div id="{P(f"sl{k}")}" style="position:absolute;left:0;top:{_rnd(k + 70, 900, 1220):.0f}px;width:{_rnd(k, 120, 260):.0f}px;height:7px;border-radius:4px;background:rgba(255,255,255,.3)"></div>' for k in range(6))
-    hero = (f'<div style="position:absolute;left:60px;top:1196px;width:260px;height:44px;border-radius:50%;background:rgba(0,0,0,.45)"></div>'
-            f'<div id="{P("h")}" style="position:absolute;left:70px;top:740px;transform-origin:50% 100%">{striker(P, 0, 0, .8)}</div>')
+    lines = "" and "".join(f'<div id="{P(f"sl{k}")}" style="position:absolute;left:0;top:{_rnd(k + 70, 900, 1220):.0f}px;width:{_rnd(k, 120, 260):.0f}px;height:7px;border-radius:4px;background:rgba(255,255,255,.3)"></div>' for k in range(6))
+    body = striker(P, 0, 0, .8)
+    i0, i1 = body.index('<rect x="116" y="250"'), body.index('<rect x="66" y="236"')
+    body = body[:i0] + f'<g id="{P("kl")}" style="transform-origin:131px 256px">' + body[i0:i1] + '</g>' + body[i1:]
+    ball = (f'<div id="{P("ball")}" style="position:absolute;left:292px;top:1080px;width:64px;height:64px">'
+            '<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>'
+            '<polygon points="32,20 43,28 39,41 25,41 21,28" fill="#1a1a1a"/>'
+            '<path d="M32 20 L32 3 M43 28 L59 23 M39 41 L49 56 M25 41 L15 56 M21 28 L5 23" stroke="#1a1a1a" stroke-width="3"/></svg></div>')
+    hero = (f'<div style="position:absolute;left:60px;top:1196px;width:300px;height:44px;border-radius:50%;background:rgba(0,0,0,.45)"></div>'
+            f'<div id="{P("bs")}" style="position:absolute;left:290px;top:1150px;width:70px;height:18px;border-radius:50%;background:rgba(0,0,0,.4)"></div>'
+            f'<div id="{P("h")}" style="position:absolute;left:70px;top:740px;transform-origin:50% 100%">{body}</div>' + ball)
     CL, CT, CH, CG, CW = 450, 560, 104, 122, 560
     cards, flies = "", ""
     for i, (big, sub, col, w) in enumerate(b["cards"]):
@@ -636,8 +644,11 @@ def art_v_race(cx, b, P):
           f'onUpdate: () => {{ const v = o.v; el.textContent = v >= 100 ? "\\u00a3" + (v / 100).toFixed(2) : Math.floor(v) + "p"; }} }}, 0); }})();'
           f'tl.fromTo("#{P("cnt")}", {{scale: 1}}, {{scale: 1.06, duration: .5, yoyo: true, repeat: {int(cx.dur / .5)}, ease: "sine.inOut"}}, 0);'
           f'tl.fromTo("#{P("bar")}", {{width: 0}}, {{width: {BW * min(1, cx.dur / t_done):.0f}, duration: {min(cx.dur, t_done):.2f}, ease: "none"}}, 0);'
-          f'tl.fromTo("#{P("h")}", {{y: 0, rotation: 5}}, {{y: -12, rotation: 9, duration: .18, ease: "sine.inOut", yoyo: true, repeat: {int(cx.dur / .18)}}}, 0);'
-          + "".join(f'tl.fromTo("#{P(f"sl{k}")}", {{x: 420}}, {{x: -300, duration: {_rnd(k, .3, .5):.2f}, ease: "none", repeat: {int(cx.dur / .3) + 1}}}, {_rnd(k + 2, 0, .2):.2f});' for k in range(6))
+          f'tl.fromTo("#{P("kl")}", {{rotation: -38, transformOrigin: "50% 0%"}}, {{rotation: 0, transformOrigin: "50% 0%", duration: .35, ease: "power2.out", yoyo: true, repeat: {int(cx.dur / .35)}}}, 0);'
+          f'tl.fromTo("#{P("ball")}", {{y: 0}}, {{y: -230, duration: .35, ease: "power2.out", yoyo: true, repeat: {int(cx.dur / .35)}}}, 0);'
+          f'tl.fromTo("#{P("ball")}", {{rotation: 0}}, {{rotation: {int(cx.dur / .7) * 360}, duration: {cx.dur:.2f}, ease: "none"}}, 0);'
+          f'tl.fromTo("#{P("bs")}", {{scale: 1, opacity: .9}}, {{scale: .5, opacity: .3, duration: .35, ease: "power2.out", yoyo: true, repeat: {int(cx.dur / .35)}}}, 0);'
+          f'tl.fromTo("#{P("h")}", {{y: 0, rotation: -2}}, {{y: -6, rotation: 2, duration: .35, ease: "sine.inOut", yoyo: true, repeat: {int(cx.dur / .35)}}}, 0);'
           + f'tl.set("#{P("done")}", {{opacity: 0}}, 0);')
     cues = [(0.0, "riser")]
     if t_done < cx.dur:
@@ -658,7 +669,7 @@ def art_v_race(cx, b, P):
         js += (f'tl.set("#{P("cta")}", {{opacity: 0}}, 0);tl.fromTo("#{P("cta")}", {{opacity: 0, y: 60, scale: .8}}, {{opacity: 1, y: 0, scale: 1, duration: .35, ease: "back.out(2)"}}, {tc:.2f});'
                f'tl.to("#{P("cta")}", {{scale: 1.05, duration: .4, yoyo: true, repeat: {max(1, int((cx.dur - tc) / .4) - 1)}, ease: "sine.inOut"}}, {tc + .35:.2f});')
         cues.append((tc, "pop"))
-    out = lines + hero + flies + top + cards + cta
+    out = hero + flies + top + cards + cta
     return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, out), js, cues)
 
 
