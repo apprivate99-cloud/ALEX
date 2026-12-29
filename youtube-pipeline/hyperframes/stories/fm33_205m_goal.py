@@ -17,15 +17,24 @@ STORY = dict(
                  "ninety fifth": "95th", "two million": "£2 million", "forty year": "40 year", "one minute": "1 minute"},
     sfx_gain={"boom": 0.7, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.45, "riser": 0.45},
     beats=[
-        dict(scene="art", cut=None, art="v_goal2", brand_t=99, no_pill=True, worth=205000000,
-             cards=[("£205M", "PROMOTION<br>(DELOITTE)", "#1f4fbf", "deloitte"),
-                    ("£2M+", "EVERY<br>MINUTE", "#4f9fd8", ("minute", 2)),
-                    ("< 1 MIN", "YOUR 40-YR<br>CAREER", "#2a9d4b", "career"),
-                    ("SPYGATE", "SOTON KICKED OUT.<br>BORO GOT IN.", "#c8102e", "kicked")],
-             say="Your whole working life is worth less than one minute of this game. Play-off final. Nil nil, ninety fifth minute. "
-                 "The keeper drops it, and Hull score. Deloitte say promotion is worth at least two hundred and five million pounds. "
-                 "That's over two million a minute. Your forty year career? About one point six million. Not even one minute. "
-                 "And Middlesbrough? They weren't even meant to be there. Southampton got kicked out for spying. "
-                 "Which goal changed your club forever?"),
+        dict(scene="art", cut=None, art="v_goal2", brand_t=99, no_pill=True, cards=[], worth=200000000, worth_suffix="+", worth_label="THIS GOAL IS WORTH",
+             say="This goal is worth over two hundred million pounds."),
+        dict(scene="art", brand_t=99, art="v_board", no_pill=True, teams=("HULL", "BORO"), score=(0, 0), clock="90+5'", kicker="PLAY-OFF FINAL · WEMBLEY",
+             say="Play-off final, Wembley. Hull against Middlesbrough. Nil nil, ninety fifth minute."),
+        dict(scene="art", brand_t=99, art="v_goal2", no_pill=True, cards=[], no_worth=True, worth_label="REPLAY: THE KEEPER DROPS IT",
+             say="The keeper drops it, and Hull score."),
+        dict(scene="art", brand_t=99, art="v_stack", no_pill=True, total=205, w_go="promotion", kicker="PROMOTION",
+             sub="AT LEAST · OVER 3 SEASONS · DELOITTE",
+             say="That's promotion to the Premier League. Deloitte say it's worth at least two hundred and five million pounds."),
+        dict(scene="art", brand_t=99, art="v_versus", no_pill=True, kicker="WHICH IS BIGGER?",
+             rows=[("1 MINUTE OF THIS GAME", "£2.2M", 1.0, "#e8b25a", "minute"), ("YOUR WHOLE 40-YEAR CAREER", "£1.6M", .74, "#4f9fd8", "career")],
+             stamp=("LOSES", "#c8102e", 1, "loses"),
+             say="That's over two million for every minute. Your whole forty year career? About one point six million. It loses."),
+        dict(scene="art", brand_t=99, art="v_bracket", no_pill=True, kicker="AND MIDDLESBROUGH?",
+             teams=(("SOUTHAMPTON", "#d71920", "#ffffff"), ("MIDDLESBROUGH", "#e21b23", "#ffffff"), ("HULL CITY", "#f5a12c", "#111111")),
+             w_out="kicked", w_in="final", w_res="lost",
+             say="Middlesbrough weren't even meant to be there. Southampton beat them, then got kicked out for spying. Boro got the final, and lost."),
+        dict(scene="art", brand_t=99, art="v_board", no_pill=True, teams=("HULL", "BORO"), score=(1, 0), clock="FULL TIME", kicker="£200M+ FROM ONE GOAL",
+             heads=[("Which goal changed your club forever?", 0.05, "#e8b25a")], head_size=50, say="Which goal changed your club forever?"),
     ],
 )

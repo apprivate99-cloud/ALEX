@@ -170,11 +170,11 @@ def art_v_goal2(cx, b, P):
     tk, tn = .4, .7
     sb = (f'<div style="position:absolute;left:150px;width:780px;top:130px;height:120px;border-radius:22px;background:#0b0f1c;border:5px solid #2b3550;'
           f'box-shadow:0 14px 40px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:space-between;padding:0 36px;box-sizing:border-box;font:900 62px Montserrat;color:#fff">'
-          f'<span>HULL</span><span style="display:inline-block;perspective:400px"><span id="{P("s1")}" style="display:inline-block;color:{GOLD}">0</span> – 0</span><span>BORO</span></div>'
+          f'<span>HULL</span><span style="display:inline-block;white-space:nowrap"><span style="position:relative;display:inline-block;color:{GOLD}"><span id="{P("s0")}">0</span><span id="{P("s1")}" style="position:absolute;left:0;top:0;opacity:0">1</span></span> – 0</span><span>BORO</span></div>'
           f'<div style="position:absolute;left:0;right:0;top:262px;text-align:center"><span id="{P("clk")}" style="display:inline-block;padding:2px 22px;border-radius:12px;background:#c8102e;'
           f'font:900 44px Montserrat;color:#fff">90+5\'</span></div>')
-    worth = (f'<div style="position:absolute;left:0;right:0;top:332px;text-align:center;font:900 38px Montserrat;letter-spacing:.12em;color:#fff">THIS GOAL WAS WORTH</div>'
-             f'<div style="position:absolute;left:0;right:0;top:372px;text-align:center"><span id="{P("cnt")}" style="display:inline-block;font:900 118px Montserrat;color:{GOLD};{SH}">£0</span></div>')
+    worth = (f'<div style="position:absolute;left:0;right:0;top:332px;text-align:center;font:900 38px Montserrat;letter-spacing:.12em;color:#fff">{b.get("worth_label", "THIS GOAL WAS WORTH")}</div>'
+             f'<div style="position:absolute;left:0;right:0;top:372px;text-align:center;{"display:none" if b.get("no_worth") else ""}"><span id="{P("cnt")}" style="display:inline-block;font:900 118px Montserrat;color:{GOLD};{SH}">£0</span></div>')
     net = (f'<svg id="{P("net")}" viewBox="0 0 {GW} {GH}" width="{GW}" height="{GH}" style="position:absolute;left:{GL}px;top:{GT}px;overflow:visible">'
            f'<defs><pattern id="{P("np")}" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0 L34 34 M34 0 L0 34" stroke="rgba(255,255,255,.32)" stroke-width="2"/></pattern></defs>'
            f'<rect width="{GW}" height="{GH}" fill="rgba(10,14,28,.55)"/><rect id="{P("npat")}" width="{GW}" height="{GH}" fill="url(#{P("np")})" style="transform-origin:{GW - 140}px 80px"/></svg>'
@@ -233,12 +233,12 @@ def art_v_goal2(cx, b, P):
           f'tl.fromTo("#{P("npat")}", {{scale: 1}}, {{scale: 1.14, duration: .1, ease: "power2.out"}}, {tn:.2f});'
           f'tl.to("#{P("npat")}", {{scale: 1, duration: .6, ease: "elastic.out(1,0.4)"}}, {tn + .1:.2f});'
           f'tl.fromTo("#{P("flash")}", {{opacity: 0}}, {{opacity: .3, duration: .04, yoyo: true, repeat: 1}}, {tn:.2f});'
-          f'tl.fromTo("#{P("s1")}", {{rotationX: 90}}, {{rotationX: 0, duration: .3, ease: "back.out(2)", immediateRender: false}}, {tn + .05:.2f});'
-          f'tl.set("#{P("s1")}", {{textContent: "1"}}, {tn + .05:.2f});'
+          f'tl.fromTo("#{P("s1")}", {{scale: 2.2}}, {{scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false}}, {tn + .05:.2f});'
+          f'tl.set("#{P("s0")}", {{opacity: 0}}, {tn + .05:.2f});tl.set("#{P("s1")}", {{opacity: 1}}, {tn + .05:.2f});'
           + "".join(f'tl.fromTo("#{P(f"cf{k}")}", {{x: 0, y: 0, rotation: 0, opacity: 0}}, {{x: {_rnd(k, -560, 140):.0f}, y: {_rnd(k + 9, -200, 420):.0f}, rotation: {_rnd(k + 3, -400, 400):.0f}, opacity: 1, duration: .9, ease: "power2.out", immediateRender: false}}, {tn:.2f});'
                     f'tl.to("#{P(f"cf{k}")}", {{opacity: 0, duration: .3}}, {tn + .95:.2f});' for k in range(22))
           + shake(cx, tn, 16)
-          + f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("cnt")}"); const f = () => {{ el.textContent = "\\u00a3" + Math.round(o.v).toLocaleString("en-GB"); }};'
+          + f'(function(){{ const o = {{v: 0}}, el = document.querySelector("#{P("cnt")}"); const f = () => {{ el.textContent = "\\u00a3" + Math.round(o.v).toLocaleString("en-GB") + (o.v >= {b.get("worth", 205000000) * .999:.0f} ? "{b.get("worth_suffix", "")}" : ""); }};'
             f'tl.fromTo(o, {{v: 0}}, {{v: {b.get("worth", 205000000)}, duration: .85, ease: "expo.out", immediateRender: false, onUpdate: f}}, {tn + .05:.2f}); }})();'
           + f'tl.fromTo("#{P("cnt")}", {{scale: 1.15}}, {{scale: 1, duration: .4, ease: "back.out(2)", immediateRender: false}}, {tn + .9:.2f});'
           # celebration: knee slide then fist-pump loop
@@ -256,7 +256,8 @@ def art_v_goal2(cx, b, P):
                f'tl.fromTo("#{P(f"c{i}")}", {{opacity: 0, x: -120, scaleX: .4}}, {{opacity: 1, x: 0, scaleX: 1, duration: .4, ease: "back.out(1.8)"}}, {t:.2f});'
                f'tl.to("#{P(f"c{i}")}", {{y: -4, duration: 1, yoyo: true, repeat: {max(1, int((cx.dur - t - .5) / 1) - 1)}, ease: "sine.inOut"}}, {t + .5:.2f});')
         cues.append((t, "pop" if i % 2 else "coin"))
-    js += f'tl.to(["#{P("ball")}", "#{P("gk")}"], {{opacity: 0, duration: .3}}, {max(tn + 1.2, first - .35):.2f});'
+    if first is not None:
+        js += f'tl.to(["#{P("ball")}", "#{P("gk")}"], {{opacity: 0, duration: .3}}, {max(tn + 1.2, first - .35):.2f});'
     oops = (f'<div id="{P("oops")}" style="position:absolute;left:{GL + 470}px;top:{GT + 20}px;opacity:0"><span style="display:inline-block;padding:4px 18px;border-radius:12px;background:#c8102e;'
             f'font:900 40px Montserrat;color:#fff;transform:rotate(-6deg)">DROPPED IT!</span></div>')
     out = net + keeper + ball + bits + cards + hero + oops + sb + worth
@@ -322,6 +323,176 @@ def art_v_table2(cx, b, P):
                f'tl.fromTo("#{P(f"r{pt}")}", {{scaleY: 1}}, {{scaleY: 1.6, duration: .12, yoyo: true, repeat: 3}}, {t + 1.0:.2f});' + shake(cx, t + 1.0, 10))
         cues += [(t, "whoosh"), (t + 1.0, "coin")]
     return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, rows + shim + labs + bag + head), js, cues)
+
+
+
+# ------------------------------------------------------------------ multi-scene kit (#33 v3, #34 v3)
+def _kick(P, txt, top=160, size=40, col="#fff"):
+    """Small kicker line at the top of a scene (y 150-230): never collides with the heads system (y 410)."""
+    return (f'<div id="{P("kick")}" style="position:absolute;left:40px;right:40px;top:{top}px;text-align:center;font:900 {size}px Montserrat;letter-spacing:.1em;'
+            f'color:{col};text-shadow:0 6px 24px rgba(0,0,0,.6)">{txt}</div>')
+
+
+def _kick_js(P):
+    return f'tl.fromTo("#{P("kick")}", {{opacity: 0, y: -20}}, {{opacity: 1, y: 0, duration: .3, ease: "power3.out"}}, .05);'
+
+
+def _whip(P):
+    return f'tl.fromTo("#{P("stage")}", {{scale: 1.25, rotation: -3}}, {{scale: 1, rotation: 0, duration: .32, ease: "power3.out"}}, 0);'
+
+
+def _num(P, cid, end, t, dur=.9, fmt="m", start=0):
+    f = {"m": '"\\u00a3" + (o.v < 10 ? o.v.toFixed(2) : Math.round(o.v)) + "M"', "gbp": '"\\u00a3" + Math.round(o.v).toLocaleString("en-GB")', "int": 'String(Math.round(o.v))'}[fmt]
+    return (f'(function(){{ const o = {{v: {start}}}, el = document.querySelector("#{P(cid)}"); tl.fromTo(o, {{v: {start}}}, {{v: {end}, duration: {dur:.2f}, ease: "expo.out", immediateRender: false, '
+            f'onUpdate: () => {{ el.textContent = {f}; }} }}, {t:.2f}); }})();')
+
+
+def art_v_board(cx, b, P):
+    """Stadium big screen: kicker line, HOME score-score AWAY, a clock/FT chip; score flips on cue (flip=[(side, val, word)]);
+    an optional big stamp/coin under the screen on w_stamp (stamp=(text, colour)). Screen LEDs shimmer, camera pushes in."""
+    home, away = b["teams"]
+    hs, as_ = b.get("score", (0, 0))
+    chip = b.get("clock", "FULL TIME")
+    scr = (f'<div id="{P("scr")}" style="position:absolute;left:70px;width:940px;top:540px;height:400px;border-radius:26px;background:#05070d;border:10px solid #232a3d;'
+           f'box-shadow:0 0 80px rgba(120,160,255,.18),0 30px 70px rgba(0,0,0,.7);overflow:hidden">'
+           f'<div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.06) 0 2px,rgba(0,0,0,0) 3px) 0 0/12px 12px"></div>'
+           f'<div id="{P("led")}" style="position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.07),rgba(255,255,255,0))"></div>'
+           f'<div style="position:absolute;left:0;right:0;top:36px;text-align:center"><span id="{P("chip")}" style="display:inline-block;padding:4px 24px;border-radius:12px;background:#c8102e;font:900 42px Montserrat;color:#fff">{chip}</span></div>'
+           f'<div style="position:absolute;left:20px;width:440px;top:292px;text-align:center;font:900 {b.get("name_size", 54)}px Montserrat;color:#fff;white-space:nowrap">{home}</div>'
+           f'<div style="position:absolute;left:460px;width:440px;top:292px;text-align:center;font:900 {b.get("name_size", 54)}px Montserrat;color:#fff;white-space:nowrap">{away}</div>'
+           f'<div style="position:absolute;left:0;right:0;top:100px;text-align:center;font:900 170px Montserrat;line-height:1;color:{GOLD};perspective:400px">'
+           f'<span id="{P("hs")}" style="display:inline-block">{hs}</span>-<span id="{P("as")}" style="display:inline-block">{as_}</span></div></div>')
+    js = _whip(P) + _kick_js(P) + (f'tl.fromTo("#{P("led")}", {{y: -80}}, {{y: 420, duration: 1.6, repeat: {int(cx.dur / 1.6)}, ease: "none"}}, 0);'
+                                   f'tl.fromTo("#{P("chip")}", {{opacity: 1}}, {{opacity: .55, duration: .5, yoyo: true, repeat: {int(cx.dur / .5)}, ease: "sine.inOut"}}, .2);'
+                                   f'tl.fromTo("#{P("scr")}", {{scale: .97}}, {{scale: 1.02, duration: {cx.dur:.2f}, ease: "none"}}, 0);')
+    cues = [(0.0, "whoosh")]
+    for side, val, w in b.get("flip", []):
+        t = T(cx, {"w": w}, "w", .6)
+        sid = "hs" if side == 0 else "as"
+        js += (f'tl.set("#{P(sid)}", {{textContent: "{val}"}}, {t:.2f});tl.fromTo("#{P(sid)}", {{rotationX: 90, scale: 1.4}}, {{rotationX: 0, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false}}, {t:.2f});'
+               + shake(cx, t + .05, 10))
+        cues.append((t, "boom"))
+    st = ""
+    if b.get("stamp"):
+        txt, col = b["stamp"]
+        t = T(cx, b, "w_stamp", .8)
+        st = (f'<div id="{P("st")}" style="position:absolute;left:0;right:0;top:1000px;text-align:center"><span style="display:inline-block;padding:10px 34px;border-radius:22px;background:{col};'
+              f'border:5px solid rgba(255,255,255,.5);font:900 {b.get("stamp_size", 84)}px Montserrat;color:{"#1a1208" if col == GOLD else "#fff"};box-shadow:0 20px 50px rgba(0,0,0,.6);transform:rotate(-3deg)">{txt}</span></div>')
+        js += (f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 2.4}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, {t:.2f});'
+               f'tl.to("#{P("st")}", {{scale: 1.05, duration: .45, yoyo: true, repeat: {max(1, int((cx.dur - t) / .45) - 1)}, ease: "sine.inOut"}}, {t + .3:.2f});' + shake(cx, t + .05, 14))
+        cues.append((t, "stamp"))
+        coins = "".join(f'<div id="{P(f"co{k}")}" style="position:absolute;left:520px;top:1060px;width:46px;height:46px;border-radius:50%;background:radial-gradient(#ffe39a,#e8b25a 60%,#b07a1e);opacity:0"></div>' for k in range(12))
+        st += coins
+        js += "".join(f'tl.fromTo("#{P(f"co{k}")}", {{x: 0, y: 0, opacity: 1}}, {{x: {_rnd(k, -480, 480):.0f}, y: {_rnd(k + 4, -560, 160):.0f}, opacity: 0, rotation: {_rnd(k, -300, 300):.0f}, duration: 1.0, ease: "power2.out", immediateRender: false}}, {t + .05:.2f});' for k in range(12))
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, _kick(P, b.get("kicker", "")) + scr + st), js, cues)
+
+
+def art_v_versus(cx, b, P):
+    """Two fat bars race: rows=[(label, value_text, frac, colour, word)]; each fills on its cue with its number counting up;
+    stamp=(text, colour, row_index, word) slams on a row at the end (e.g. 'BEATEN' / '+£3.76M')."""
+    rows = b["rows"]
+    out, js, cues = _kick(P, b.get("kicker", "")), _whip(P) + _kick_js(P), [(0.0, "whoosh")]
+    for i, (lab, val, frac, col, w) in enumerate(rows):
+        y = 560 + i * 300
+        out += (f'<div style="position:absolute;left:80px;right:80px;top:{y}px;font:900 44px Montserrat;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.7)">{lab}</div>'
+                f'<div style="position:absolute;left:80px;width:920px;top:{y + 66}px;height:130px;border-radius:24px;background:rgba(255,255,255,.1);border:4px solid rgba(255,255,255,.35);overflow:hidden">'
+                f'<div id="{P(f"b{i}")}" style="height:100%;width:{frac * 100:.0f}%;background:linear-gradient(90deg,{col},{col}cc);transform-origin:0 50%"></div></div>'
+                f'<div id="{P(f"v{i}")}" style="position:absolute;left:110px;top:{y + 84}px;font:900 84px Montserrat;color:#fff;text-shadow:0 6px 20px rgba(0,0,0,.5)">{val}</div>')
+        t = T(cx, {"w": w}, "w", .3 + i * 1.5) if not isinstance(w, (int, float)) else w
+        js += (f'tl.fromTo("#{P(f"b{i}")}", {{scaleX: 0}}, {{scaleX: 1, duration: .9, ease: "power3.out"}}, {t:.2f});'
+               f'tl.set("#{P(f"v{i}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"v{i}")}", {{opacity: 0, x: -40}}, {{opacity: 1, x: 0, duration: .3, ease: "back.out(2)"}}, {t + .4:.2f});')
+        cues += [(t, "whoosh"), (t + .5, "coin")]
+    if b.get("stamp"):
+        txt, col, ri, w = b["stamp"]
+        t = T(cx, {"w": w}, "w", cx.dur - 1.5)
+        y = 560 + ri * 300 + 80
+        out += (f'<div id="{P("st")}" style="position:absolute;right:100px;top:{y}px"><span style="display:inline-block;padding:8px 26px;border-radius:16px;background:{col};border:5px solid #fff;'
+                f'font:900 60px Montserrat;color:{"#1a1208" if col == GOLD else "#fff"};transform:rotate(-6deg);box-shadow:0 14px 40px rgba(0,0,0,.6)">{txt}</span></div>')
+        js += f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 2.6}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {t:.2f});' + shake(cx, t + .05, 14)
+        cues.append((t, "stamp"))
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, out), js, cues)
+
+
+def _crest(k1, k2, size=170):
+    return (f'<div style="width:{size}px;height:{size * 1.15:.0f}px;border-radius:24px 24px 50% 50%;background:linear-gradient(90deg,{k1} 50%,{k2} 50%);'
+            f'border:7px solid rgba(255,255,255,.85);box-shadow:0 16px 40px rgba(0,0,0,.55);box-sizing:border-box"></div>')
+
+
+def art_v_level(cx, b, P):
+    """Two club cards side by side (crest in kit colours, name, big stat), a middle sign ('=' / 'vs'); each card has a list
+    of chips that replace each other on cue: clubs=[(name, k1, k2, stat, [(chip, colour, word|time)])]."""
+    out, js, cues = _kick(P, b.get("kicker", "")), _whip(P) + _kick_js(P), [(0.0, "whoosh")]
+    for i, (name, k1, k2, stat, chips) in enumerate(b["clubs"]):
+        x = 70 + i * 500
+        out += (f'<div id="{P(f"cd{i}")}" style="position:absolute;left:{x}px;width:440px;top:540px;height:560px;border-radius:30px;background:rgba(8,11,22,.85);'
+                f'border:5px solid {k1};box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:center">'
+                f'<div style="display:flex;justify-content:center;margin-top:40px">{_crest(k1, k2)}</div>'
+                f'<div style="font:900 52px Montserrat;color:#fff;margin-top:26px">{name}</div>'
+                f'<div id="{P(f"sv{i}")}" style="font:900 80px Montserrat;color:{GOLD};margin-top:6px">{stat}</div></div>')
+        js += (f'tl.fromTo("#{P(f"cd{i}")}", {{x: {-700 if i == 0 else 700}}}, {{x: 0, duration: .45, ease: "power3.out"}}, {.05 + i * .12:.2f});'
+               f'tl.to("#{P(f"cd{i}")}", {{y: -10, duration: {.9 + i * .15:.2f}, yoyo: true, repeat: {int(cx.dur / .9)}, ease: "sine.inOut"}}, .6);')
+        for j, (txt, col, w) in enumerate(chips):
+            cid = f"ch{i}_{j}"
+            out += (f'<div id="{P(cid)}" style="position:absolute;left:{x}px;width:440px;top:1130px;text-align:center"><span style="display:inline-block;padding:6px 20px;border-radius:14px;'
+                    f'background:{col};font:900 {b.get("chip_size", 38)}px Montserrat;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)">{txt}</span></div>')
+            t = T(cx, {"w": w}, "w", .5 + j * 2) if not isinstance(w, (int, float)) else w
+            js += f'tl.set("#{P(cid)}", {{opacity: 0}}, 0);tl.fromTo("#{P(cid)}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t:.2f});' + shake(cx, t + .04, 6)
+            cues.append((t, "pop"))
+            if j + 1 < len(chips):
+                w2 = chips[j + 1][2]
+                t2 = T(cx, {"w": w2}, "w", t + 2) if not isinstance(w2, (int, float)) else w2
+                js += f'tl.to("#{P(cid)}", {{opacity: 0, duration: .15}}, {t2 - .15:.2f});'
+    if b.get("sign"):
+        out += (f'<div id="{P("sg")}" style="position:absolute;left:490px;width:100px;top:770px;height:100px;border-radius:50%;background:{GOLD};font:900 56px Montserrat;color:#1a1208;'
+                f'display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.6)">{b["sign"]}</div>')
+        js += f'tl.fromTo("#{P("sg")}", {{scale: 0, rotation: -180}}, {{scale: 1, rotation: 0, duration: .4, ease: "back.out(2)"}}, .5);'
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, out), js, cues)
+
+
+def art_v_bracket(cx, b, P):
+    """Play-off path: SEMI-FINAL box (A beat B), a red EXPELLED stamp lands on A (w_out), B slides along the arrow into the FINAL box
+    (w_in), then the final result chip (w_res). Kit crests on every team."""
+    (an, ak1, ak2), (bn, bk1, bk2), (cn, ck1, ck2) = b["teams"]
+    row = lambda cid, n, k1, k2: (f'<div id="{P(cid)}" style="display:flex;align-items:center;gap:22px">{_crest(k1, k2, 70)}'
+                                   f'<span style="font:900 48px Montserrat;color:#fff">{n}</span></div>')
+    box = lambda cid, y, title, inner: (f'<div id="{P(cid)}" style="position:absolute;left:90px;width:900px;top:{y}px;height:290px;border-radius:26px;background:rgba(8,11,22,.88);'
+                                        f'border:5px solid #2b3550;box-shadow:0 24px 60px rgba(0,0,0,.6);padding:26px 40px;box-sizing:border-box">'
+                                        f'<div style="font:900 30px Montserrat;letter-spacing:.16em;color:{GOLD}">{title}</div>'
+                                        f'<div style="display:flex;flex-direction:column;gap:14px;margin-top:18px">{inner}</div></div>')
+    out = (_kick(P, b.get("kicker", "")) + box("bx1", 520, b.get("t1", "SEMI-FINAL"), row("ra", an + " ✓", ak1, ak2) + row("rb", bn, bk1, bk2))
+           + f'<div id="{P("ar")}" style="position:absolute;left:520px;top:820px;width:40px;height:90px;background:{GOLD};clip-path:polygon(30% 0,70% 0,70% 60%,100% 60%,50% 100%,0 60%,30% 60%)"></div>'
+           + box("bx2", 930, b.get("t2", "WEMBLEY FINAL"), row("rc", cn, ck1, ck2) + f'<div id="{P("slot")}" style="height:70px"></div>')
+           + f'<div id="{P("ex")}" style="position:absolute;left:400px;top:610px"><span style="display:inline-block;padding:6px 20px;border:7px solid #c8102e;border-radius:14px;background:rgba(242,232,207,.92);'
+             f'font:900 46px Montserrat;color:#c8102e;transform:rotate(-8deg)">{b.get("out_txt", "EXPELLED: SPYING")}</span></div>'
+           + f'<div id="{P("mv")}" style="position:absolute;left:130px;top:{520 + 26 + 36 + 18 + 70 + 14}px">{row("rb2", bn, bk1, bk2)}</div>'
+           + f'<div id="{P("res")}" style="position:absolute;right:130px;top:1110px"><span style="display:inline-block;padding:6px 22px;border-radius:14px;background:#c8102e;font:900 44px Montserrat;color:#fff">{b.get("res_txt", "LOST 1-0")}</span></div>')
+    to, ti, tr = T(cx, b, "w_out", 1.2), T(cx, b, "w_in", 2.4), T(cx, b, "w_res", cx.dur - 1.2)
+    js = (_whip(P) + _kick_js(P)
+          + f'tl.fromTo("#{P("bx1")}", {{y: -60, opacity: 0}}, {{y: 0, opacity: 1, duration: .35, ease: "power3.out"}}, .05);'
+          f'tl.fromTo("#{P("bx2")}", {{y: 60, opacity: 0}}, {{y: 0, opacity: 1, duration: .35, ease: "power3.out"}}, .2);'
+          f'tl.fromTo("#{P("ar")}", {{y: -10}}, {{y: 10, duration: .5, yoyo: true, repeat: {int(cx.dur / .5)}, ease: "sine.inOut"}}, 0);'
+          f'tl.set("#{P("ex")}", {{opacity: 0}}, 0);tl.fromTo("#{P("ex")}", {{opacity: 0, scale: 2.6}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {to:.2f});'
+          f'tl.to("#{P("ra")}", {{opacity: .3, duration: .3}}, {to + .1:.2f});' + shake(cx, to + .05, 14)
+          + f'tl.set("#{P("mv")}", {{opacity: 0}}, 0);tl.set("#{P("mv")}", {{opacity: 1}}, {ti:.2f});tl.set("#{P("rb")}", {{opacity: .3}}, {ti:.2f});'
+          f'tl.fromTo("#{P("mv")}", {{y: 0}}, {{y: {930 - 520:.0f}, duration: .6, ease: "power3.inOut", immediateRender: false}}, {ti:.2f});'
+          f'tl.set("#{P("res")}", {{opacity: 0}}, 0);tl.fromTo("#{P("res")}", {{opacity: 0, scale: 2}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {tr:.2f});' + shake(cx, tr + .05, 8))
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, out), js, [(0.0, "whoosh"), (to, "stamp"), (ti, "whoosh"), (tr, "thud")])
+
+
+def art_v_stack(cx, b, P):
+    """A tower of £ notes builds up the screen while the counter climbs to `total` (£m); kicker + sub line ('AT LEAST · 3 SEASONS · DELOITTE')."""
+    n = b.get("n", 16)
+    notes = "".join(f'<div id="{P(f"n{k}")}" style="position:absolute;left:{300 + _rnd(k, -30, 30):.0f}px;top:{1200 - k * 40}px;width:480px;height:70px;border-radius:12px;'
+                    f'background:linear-gradient(135deg,#2a9d4b,#146b31);border:4px solid #ffffff44;box-shadow:0 8px 20px rgba(0,0,0,.4);transform:rotate({_rnd(k + 2, -4, 4):.1f}deg);'
+                    f'font:900 40px Montserrat;color:#ffffffcc;display:flex;align-items:center;padding-left:24px;box-sizing:border-box">£</div>' for k in range(n))
+    head = (_kick(P, b.get("kicker", "")) +
+            f'<div style="position:absolute;left:0;right:0;top:240px;text-align:center"><span id="{P("cnt")}" style="display:inline-block;font:900 150px Montserrat;color:{GOLD};{SH}">£0M</span></div>'
+            f'<div style="position:absolute;left:0;right:0;top:420px;text-align:center;font:900 34px Montserrat;letter-spacing:.08em;color:#fff">{b.get("sub", "")}</div>')
+    tg = T(cx, b, "w_go", .2)
+    js = (_whip(P) + _kick_js(P) + _num(P, "cnt", b["total"], tg, dur=max(.8, min(2.2, cx.dur - tg - .5)), fmt="m")
+          + "".join(f'tl.fromTo("#{P(f"n{k}")}", {{y: -1400, opacity: 1}}, {{y: 0, duration: .35, ease: "power2.in"}}, {tg + k * .1:.2f});' for k in range(n))
+          + shake(cx, tg + n * .1 + .3, 10))
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, notes + head), js, [(tg, "riser"), (tg + n * .1 + .3, "boom")])
 
 
 for _n in [n for n in list(globals()) if n.startswith("art_v_")]:

@@ -1,1 +1,7 @@
-  0.00- 33.08  art        Your whole working life is worth less than one minute of this game. Play-off final. Nil nil, ninety fifth minute. The keeper drops it, and Hull score. Deloitte say promotion is worth at least two hundred and five million pounds. That's over two million a minute. Your forty year career? About one point six million. Not even one minute. And Middlesbrough? They weren't even meant to be there. Southampton got kicked out for spying. Which goal changed your club forever?
+  0.00-  2.92  art        This goal is worth over two hundred million pounds.
+  2.92-  9.18  art        Play-off final, Wembley. Hull against Middlesbrough. Nil nil, ninety fifth minute.
+  9.18- 11.82  art        The keeper drops it, and Hull score.
+ 11.82- 18.06  art        That's promotion to the Premier League. Deloitte say it's worth at least two hundred and five million pounds.
+ 18.06- 26.77  art        That's over two million for every minute. Your whole forty year career? About one point six million. It loses.
+ 26.77- 35.01  art        Middlesbrough weren't even meant to be there. Southampton beat them, then got kicked out for spying. Boro got the final, and lost.
+ 35.01- 38.47  art        Which goal changed your club forever?
