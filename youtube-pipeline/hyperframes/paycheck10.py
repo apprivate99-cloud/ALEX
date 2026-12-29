@@ -170,7 +170,7 @@ def art_v_goal2(cx, b, P):
     tk, tn = .4, .7
     sb = (f'<div style="position:absolute;left:150px;width:780px;top:130px;height:120px;border-radius:22px;background:#0b0f1c;border:5px solid #2b3550;'
           f'box-shadow:0 14px 40px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:space-between;padding:0 36px;box-sizing:border-box;font:900 62px Montserrat;color:#fff">'
-          f'<span>HULL</span><span style="display:inline-block;white-space:nowrap"><span style="position:relative;display:inline-block;color:{GOLD}"><span id="{P("s0")}">0</span><span id="{P("s1")}" style="position:absolute;left:0;top:0;opacity:0">1</span></span> – 0</span><span>BORO</span></div>'
+          f'<span>{b.get("bug_teams", ("HULL", "BORO"))[0]}</span><span style="display:inline-block;white-space:nowrap"><span style="position:relative;display:inline-block;color:{GOLD}"><span id="{P("s0")}">0</span><span id="{P("s1")}" style="position:absolute;left:0;top:0;opacity:0">1</span></span> – 0</span><span>{b.get("bug_teams", ("HULL", "BORO"))[1]}</span></div>'
           f'<div style="position:absolute;left:0;right:0;top:262px;text-align:center"><span id="{P("clk")}" style="display:inline-block;padding:2px 22px;border-radius:12px;background:#c8102e;'
           f'font:900 44px Montserrat;color:#fff">90+5\'</span></div>')
     worth = (f'<div style="position:absolute;left:0;right:0;top:332px;text-align:center;font:900 38px Montserrat;letter-spacing:.12em;color:#fff">{b.get("worth_label", "THIS GOAL WAS WORTH")}</div>'

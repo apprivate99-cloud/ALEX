@@ -17,7 +17,7 @@ STORY = dict(
                  "ninety fifth": "95th", "two million": "£2 million", "forty year": "40 year", "one minute": "1 minute"},
     sfx_gain={"boom": 0.7, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.45, "riser": 0.45},
     beats=[
-        dict(scene="art", cut=None, art="v_goal2", brand_t=99, no_pill=True, cards=[], worth=200000000, worth_suffix="+", worth_label="THIS GOAL IS WORTH",
+        dict(scene="art", cut=None, art="v_goal2", brand_t=99, no_pill=True, cards=[], worth=200000000, worth_suffix="+", worth_label="THIS GOAL IS WORTH", bug_teams=("???", "???"),
              say="This goal is worth over two hundred million pounds."),
         dict(scene="art", brand_t=99, art="v_board", no_pill=True, teams=("HULL", "BORO"), score=(0, 0), clock="90+5'", kicker="PLAY-OFF FINAL · WEMBLEY", date="23 MAY 2026",
              say="Play-off final, Wembley. Hull against Middlesbrough. Nil nil, ninety fifth minute."),
