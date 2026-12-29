@@ -30,7 +30,7 @@ STORY = dict(
              teams=(("SOUTHAMPTON", "#d71920", "#ffffff"), ("MIDDLESBROUGH", "#e21b23", "#ffffff"), ("HULL CITY", "#f5a12c", "#111111")),
              w_out="kicked", w_in="final", w_res="lost",
              say="Middlesbrough weren't even meant to be there. Southampton beat them, then got kicked out for spying. Boro got the final, and lost."),
-        dict(scene="art", brand_t=99, art="v_board", no_pill=True, teams=("HULL", "BORO"), score=(1, 0), clock="FULL TIME", kicker="£200M+ FROM ONE GOAL", date="23 MAY 2026",
+        dict(scene="art", brand_t=99, art="v_board", no_pill=True, teams=("HULL", "BORO"), score=(1, 0), clock="FULL TIME", kicker="£200M+ FROM ONE GOAL",
              heads=[("Which goal changed your club forever?", 0.05, "#e8b25a")], head_size=50, say="Which goal changed your club forever?"),
     ],
 )

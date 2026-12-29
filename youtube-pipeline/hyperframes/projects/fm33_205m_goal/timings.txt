@@ -1,6 +1,6 @@
-  0.00-  2.90  art        This goal is worth over two hundred million pounds.
-  2.90-  9.18  art        Play-off final, Wembley. Hull against Middlesbrough. Nil nil, ninety fifth minute.
-  9.18- 11.82  art        The keeper drops it, and Hull score.
- 11.82- 20.96  art        That's promotion to the Premier League. Deloitte say it's worth at least two hundred and five million pounds. Over two million for every minute of the game.
- 20.96- 29.22  art        Middlesbrough weren't even meant to be there. Southampton beat them, then got kicked out for spying. Boro got the final, and lost.
- 29.22- 32.66  art        Which goal changed your club forever?
+  0.00-  3.02  art        This goal is worth over two hundred million pounds.
+  3.02-  9.30  art        Play-off final, Wembley. Hull against Middlesbrough. Nil nil, ninety fifth minute.
+  9.30- 11.66  art        The keeper drops it, and Hull score.
+ 11.66- 20.64  art        That's promotion to the Premier League. Deloitte say it's worth at least two hundred and five million pounds. Over two million for every minute of the game.
+ 20.64- 27.94  art        Middlesbrough weren't even meant to be there. Southampton beat them, then got kicked out for spying. Boro got the final, and lost.
+ 27.94- 30.79  art        Which goal changed your club forever?
