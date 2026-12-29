@@ -16,7 +16,7 @@ STORY = dict(
                  "three nil": "3-0", "eighth": "8th", "ninth": "9th"},
     sfx_gain={"boom": 0.6, "stamp": 0.6, "thud": 0.5, "whoosh": 0.3, "pop": 0.35, "coin": 0.5, "riser": 0.4},
     beats=[
-        dict(scene="art", cut=None, art="v_board", brand_t=99, no_pill=True, teams=("BRIGHTON", "MAN UTD"), score=(0, 3), clock="FULL TIME",
+        dict(scene="art", cut=None, art="v_board", brand_t=99, no_pill=True, teams=("???", "???"), score=(0, 3), clock="FULL TIME",
              kicker="FINAL DAY · 2025/26", stamp=("+£3.76M", "#e8b25a"), w_stamp="still", name_size=50,
              say="This team lost three nil on the final day, and still banked an extra three point seven six million pounds."),
         dict(scene="art", brand_t=99, art="v_level", no_pill=True, kicker="LEVEL ON POINTS", sign="=",

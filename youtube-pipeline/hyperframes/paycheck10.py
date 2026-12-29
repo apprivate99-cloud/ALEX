@@ -384,7 +384,12 @@ def art_v_board(cx, b, P):
         coins = "".join(f'<div id="{P(f"co{k}")}" style="position:absolute;left:520px;top:1060px;width:46px;height:46px;border-radius:50%;background:radial-gradient(#ffe39a,#e8b25a 60%,#b07a1e);opacity:0"></div>' for k in range(12))
         st += coins
         js += "".join(f'tl.fromTo("#{P(f"co{k}")}", {{x: 0, y: 0, opacity: 1}}, {{x: {_rnd(k, -480, 480):.0f}, y: {_rnd(k + 4, -560, 160):.0f}, opacity: 0, rotation: {_rnd(k, -300, 300):.0f}, duration: 1.0, ease: "power2.out", immediateRender: false}}, {t + .05:.2f});' for k in range(12))
-    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, _kick(P, b.get("kicker", "")) + scr + st), js, cues)
+    dt = ""
+    if b.get("date"):
+        dt = (f'<div id="{P("dt")}" style="position:absolute;left:0;right:0;top:440px;text-align:center"><span style="display:inline-block;padding:6px 26px;border-radius:14px;background:rgba(8,11,22,.85);'
+              f'border:3px solid {GOLD};font:900 40px Montserrat;letter-spacing:.08em;color:{GOLD}">{b["date"]}</span></div>')
+        js += f'tl.fromTo("#{P("dt")}", {{opacity: 0, y: -20}}, {{opacity: 1, y: 0, duration: .3, ease: "power3.out"}}, .15);'
+    return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, _kick(P, b.get("kicker", "")) + dt + scr + st), js, cues)
 
 
 def art_v_versus(cx, b, P):
