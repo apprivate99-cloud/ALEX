@@ -500,5 +500,151 @@ def art_v_stack(cx, b, P):
     return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, notes + head), js, [(tg, "riser"), (tg + n * .1 + .3, "boom")])
 
 
+
+# ------------------------------------------------------------------ #35: a football game goes from flat to real, one effect at a time
+def art_v_fx(cx, b, P):
+    """Numbered list builds at the top (2 columns); below, a night-match viewport starts flat and gains one effect per cue:
+    steps=[(name, word)] in this order: noise, normal, roughness, AO, HDRI sky, soft shadows, reflection, SSS, particles,
+    volumetric, motion blur, colour grade. w_cta flips BEFORE/AFTER then shows the question."""
+    steps = b["steps"]
+    VT, VH, W = 600, 720, 1080
+    PT = 330  # pitch top inside the viewport
+    fid = lambda n: P("f" + n)
+    # ---------- list
+    lst = ""
+    for i, (name, w) in enumerate(steps):
+        col, row = i // 6, i % 6
+        lst += (f'<div id="{P(f"li{i}")}" style="position:absolute;left:{34 + col * 496}px;top:{200 + row * 64}px;white-space:nowrap;font:900 39px Montserrat;color:#fff;'
+                f'text-shadow:0 4px 14px rgba(0,0,0,.6);transform-origin:0 50%"><span style="display:inline-block;width:{56 if i < 6 else 66}px;color:{GOLD}">{i + 1}</span>{name}</div>')
+    # ---------- hero (player doing kick-ups), built in the #31 coordinates then scaled
+    body = striker(P, 0, 0, .8)
+    i0, i1 = body.index('<rect x="116" y="250"'), body.index('<rect x="66" y="236"')
+    body = body[:i0] + f'<g id="{P("kl")}" style="transform-origin:131px 256px">' + body[i0:i1] + '</g>' + body[i1:]
+    ballsvg = ('<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>'
+               '<polygon points="32,20 43,28 39,41 25,41 21,28" fill="#1a1a1a"/>'
+               '<path d="M32 20 L32 3 M43 28 L59 23 M39 41 L49 56 M25 41 L15 56 M21 28 L5 23" stroke="#1a1a1a" stroke-width="3"/></svg>')
+    HX, HY, HS = 400, 270, .74   # hero wrapper position + scale inside the viewport; feet line ~ HY + 456*HS
+    feet = HY + 456 * HS
+    def hero(inner, hid):
+        return f'<div id="{P(hid)}" style="position:absolute;left:{HX}px;top:{HY}px;width:400px;height:520px;transform:scale({HS});transform-origin:0 0">{inner}</div>'
+    # soft shadows (step 6) + AO contact (step 4) live in hero space
+    ao_hero = f'<div style="position:absolute;left:40px;top:446px;width:200px;height:26px;border-radius:50%;background:rgba(0,0,0,.75);filter:blur(3px)"></div>'
+    soft = "".join(f'<div style="position:absolute;left:{120 - 130}px;top:440px;width:260px;height:38px;border-radius:50%;background:rgba(0,0,0,.42);filter:blur(9px);'
+                   f'transform:rotate({a}deg) translateX({dx}px);transform-origin:50% 50%"></div>' for a, dx in ((-14, -90), (14, 90), (-4, -40), (6, 50)))
+    soft += f'<div id="{P("bs")}" style="position:absolute;left:218px;top:440px;width:70px;height:18px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(4px)"></div>'
+    sss = (f'<div style="position:absolute;left:62px;top:2px;width:120px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,110,70,0) 40%,rgba(255,110,70,.55) 62%,rgba(255,110,70,0) 76%);'
+           f'mix-blend-mode:screen;filter:blur(4px)"></div>')
+    trail = (f'<div id="{P("trail")}" style="position:absolute;left:226px;top:300px;width:52px;height:150px;border-radius:26px;'
+             f'background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.55));filter:blur(5px)"></div>')
+    player = f'<div id="{P("h")}" style="position:absolute;left:0;top:0;transform-origin:50% 100%">{body}</div>'
+    ball = f'<div id="{P("ball")}" style="position:absolute;left:222px;top:340px;width:64px;height:64px">{ballsvg}</div>'
+    # ---------- SVG filters
+    defs = (f'<svg width="0" height="0" style="position:absolute"><defs>'
+            f'<filter id="{fid("gr")}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .35" numOctaves="2" seed="3"/>'
+            f'<feColorMatrix values="0 0 0 0 .1  0 0 0 0 .35  0 0 0 0 .08  0 0 0 1.4 -.35"/></filter>'
+            f'<filter id="{fid("cr")}" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".42" numOctaves="1" seed="9"/>'
+            f'<feColorMatrix type="saturate" values="2.2"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept=".9"/></feComponentTransfer></filter>'
+            f'<filter id="{fid("nm")}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".06 .35" numOctaves="2" seed="5" result="n"/>'
+            f'<feDiffuseLighting in="n" surfaceScale="3" lighting-color="#ffffff"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting></filter>'
+            f'<filter id="{fid("rg")}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .06" numOctaves="2" seed="7" result="n"/>'
+            f'<feSpecularLighting in="n" surfaceScale="4" specularConstant="1.3" specularExponent="16" lighting-color="#d8ecff"><fePointLight x="540" y="-120" z="260"/></feSpecularLighting></filter>'
+            f'</defs></svg>')
+    pitch_rect = lambda f, op, blend: (f'<svg style="position:absolute;left:0;top:{PT}px;mix-blend-mode:{blend};opacity:{op}" width="{W}" height="{VH - PT}">'
+                                       f'<rect width="{W}" height="{VH - PT}" filter="url(#{f})"/></svg>')
+    # ---------- base (flat) world
+    sky0 = f'<div style="position:absolute;left:0;top:0;width:{W}px;height:260px;background:#1d2742"></div>'
+    stars = "".join(f'<div style="position:absolute;left:{_rnd(k, 10, 1070):.0f}px;top:{_rnd(k + 3, 8, 150):.0f}px;width:3px;height:3px;border-radius:50%;background:#fff;opacity:{_rnd(k + 5, .3, .9):.2f}"></div>' for k in range(40))
+    clouds = "".join(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:50%;background:rgba(160,170,210,.18);filter:blur(18px)"></div>'
+                     for x, y, w, h in ((80, 40, 360, 70), (560, 20, 420, 80), (330, 110, 300, 50)))
+    sky1 = (f'<div id="{P("x4")}" style="position:absolute;left:0;top:0;width:{W}px;height:270px;opacity:0;background:linear-gradient(180deg,#050a1d 0%,#13224a 55%,#41406a 85%,#6b5470 100%)">'
+            f'{stars}<div style="position:absolute;left:820px;top:40px;width:70px;height:70px;border-radius:50%;background:#f4efe0;box-shadow:0 0 60px 20px rgba(244,239,224,.35)"></div>{clouds}</div>')
+    stand = (f'<div style="position:absolute;left:0;top:160px;width:{W}px;height:{PT - 160}px;background:#2c3345"></div>'
+             f'<div style="position:absolute;left:0;top:150px;width:{W}px;height:16px;background:#3b4459"></div>')
+    crowd = f'<svg id="{P("x0b")}" style="position:absolute;left:0;top:172px;opacity:0" width="{W}" height="{PT - 182}"><rect width="{W}" height="{PT - 182}" filter="url(#{fid("cr")})"/></svg>'
+    pylons = "".join(f'<div style="position:absolute;left:{x - 6}px;top:40px;width:12px;height:130px;background:#4a5268"></div>'
+                     f'<div style="position:absolute;left:{x - 44}px;top:22px;width:88px;height:30px;border-radius:5px;background:#f1f1e6"></div>' for x in (120, 960))
+    pitch = (f'<div style="position:absolute;left:0;top:{PT}px;width:{W}px;height:{VH - PT}px;background:#3a8a3a"></div>'
+             f'<div style="position:absolute;left:0;top:{PT + 14}px;width:{W}px;height:5px;background:#e9efe6"></div>'
+             f'<div style="position:absolute;left:330px;top:{PT + 14}px;width:420px;height:150px;border:5px solid #e9efe6;border-top:0;box-sizing:border-box"></div>')
+    goal = (f'<div style="position:absolute;left:380px;top:{PT - 110}px;width:320px;height:128px;border:9px solid #f7f7f7;border-bottom:0;box-sizing:border-box;'
+            f'background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 2px,transparent 2px 18px),repeating-linear-gradient(0deg,rgba(255,255,255,.25) 0 2px,transparent 2px 18px)"></div>')
+    # ---------- effect layers
+    x0 = f'<div id="{P("x0")}" style="position:absolute;inset:0;opacity:0">' + pitch_rect(fid("gr"), .9, "normal") + "".join(
+        f'<div style="position:absolute;left:0;top:{PT + 20 + k * 70}px;width:{W}px;height:35px;background:rgba(255,255,255,.05)"></div>' for k in range(6)) + '</div>'
+    x1 = f'<div id="{P("x1")}" style="position:absolute;inset:0;opacity:0">' + pitch_rect(fid("nm"), .6, "multiply") + '</div>'
+    x2 = f'<div id="{P("x2")}" style="position:absolute;inset:0;opacity:0">' + pitch_rect(fid("rg"), .6, "screen") + '</div>'
+    x3 = (f'<div id="{P("x3")}" style="position:absolute;inset:0;opacity:0">'
+          f'<div style="position:absolute;left:0;top:{PT}px;width:{W}px;height:60px;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))"></div>'
+          f'<div style="position:absolute;left:0;top:166px;width:{W}px;height:40px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0))"></div>'
+          f'<div style="position:absolute;left:370px;top:{PT - 6}px;width:340px;height:22px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(5px)"></div></div>')
+    x5h = hero(f'<div id="{P("x5")}" style="position:absolute;inset:0;opacity:0">{soft}</div>', "hw5")
+    x3h = hero(f'<div id="{P("x3b")}" style="position:absolute;inset:0;opacity:0">{ao_hero}</div>', "hw3")
+    refl = (f'<div id="{P("x6")}" style="position:absolute;inset:0;opacity:0">'
+            + "".join(f'<div style="position:absolute;left:{x - 30}px;top:{PT + 20}px;width:60px;height:{VH - PT - 40}px;background:linear-gradient(180deg,rgba(255,250,225,.5),rgba(255,250,225,0));'
+                      f'filter:blur(10px);mix-blend-mode:screen"></div>' for x in (120, 960))
+            + f'<div style="position:absolute;left:{HX}px;top:{feet:.0f}px;width:400px;height:0;transform:scaleY(-1);transform-origin:0 0;opacity:.22;filter:blur(2px)">'
+              f'<div style="position:absolute;left:0;top:{-456 * HS:.0f}px;width:400px;height:520px;transform:scale({HS});transform-origin:0 0">{body.replace(P("kl"), P("klr")).replace(P("ks"), P("ksr"))}</div></div>'
+            + '</div>')
+    x7h = hero(f'<div id="{P("x7")}" style="position:absolute;inset:0;opacity:0">{sss}</div>', "hw7")
+    rain = "".join(f'<div id="{P(f"r{k}")}" style="position:absolute;left:{_rnd(k, -40, 1080):.0f}px;top:-60px;width:3px;height:{_rnd(k + 2, 30, 56):.0f}px;'
+                   f'background:rgba(220,235,255,.55);transform:rotate(12deg)"></div>' for k in range(55))
+    x8 = f'<div id="{P("x8")}" style="position:absolute;inset:0;opacity:0">{rain}</div>'
+    cone = lambda pts: (f'<div style="position:absolute;inset:0;filter:blur(9px);mix-blend-mode:screen"><div style="position:absolute;inset:0;clip-path:polygon({pts});'
+                        f'background:linear-gradient(180deg,rgba(255,248,215,.5),rgba(255,248,215,.04))"></div></div>')
+    x9 = (f'<div id="{P("x9")}" style="position:absolute;inset:0;opacity:0">'
+          f'<div id="{P("vl")}" style="position:absolute;inset:0">{cone("80px 30px,160px 30px,760px 700px,260px 700px")}{cone("920px 30px,1000px 30px,820px 700px,320px 700px")}</div>'
+          + "".join(f'<div style="position:absolute;left:{x - 90}px;top:-50px;width:180px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,225,.9),rgba(255,250,225,0) 65%)"></div>' for x in (120, 960))
+          + '</div>')
+    x10h = hero(f'<div id="{P("x10")}" style="position:absolute;inset:0;opacity:0">{trail}</div>', "hw10")
+    x11 = (f'<div id="{P("x11")}" style="position:absolute;inset:0;opacity:0">'
+           f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,90,130,.22),rgba(0,0,0,0) 50%,rgba(255,140,60,.14));mix-blend-mode:soft-light"></div>'
+           f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6))"></div></div>')
+    heroes = x3h + x5h + hero(player + ball, "hw") + x7h + x10h
+    vp = (f'<div id="{P("vp")}" style="position:absolute;left:0;top:{VT}px;width:{W}px;height:{VH}px;overflow:hidden;border-top:4px solid rgba(255,255,255,.15);border-bottom:4px solid rgba(255,255,255,.15)">'
+          f'<div id="{P("cam")}" style="position:absolute;inset:0;transform-origin:50% 60%">'
+          + sky0 + sky1 + stand + crowd + pylons + pitch + x0 + x1 + x2 + x3 + goal + refl + heroes + x8 + x9 + x11
+          + f'</div><div id="{P("wipe")}" style="position:absolute;left:-260px;top:0;width:200px;height:{VH}px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0))"></div>'
+          f'<div id="{P("tag")}" style="position:absolute;left:24px;top:22px;padding:4px 18px;border-radius:12px;background:rgba(0,0,0,.6);font:900 34px Montserrat;color:#fff;opacity:0"><span id="{P("tg0")}">BEFORE</span></div>'
+          f'<div id="{P("tag2")}" style="position:absolute;left:24px;top:22px;padding:4px 18px;border-radius:12px;background:{GOLD};font:900 34px Montserrat;color:#1a1208;opacity:0">AFTER</div></div>')
+    cta = (f'<div id="{P("cta")}" style="position:absolute;left:0;right:0;top:250px;text-align:center;font:900 66px Montserrat;line-height:1.15;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.7)">'
+           f'{b.get("title", "12 STEPS TO A<br><span style=color:" + GOLD + ">REAL</span> FOOTBALL GAME")}</div>')
+    # ---------- motion
+    d = cx.dur
+    js = (f'tl.fromTo("#{P("cam")}", {{scale: 1}}, {{scale: 1.08, duration: {d:.2f}, ease: "none"}}, 0);'
+          f'tl.fromTo("#{P("kl")}", {{rotation: -38, transformOrigin: "50% 0%"}}, {{rotation: 0, transformOrigin: "50% 0%", duration: .35, ease: "power2.out", yoyo: true, repeat: {int(d / .35)}}}, 0);'
+          f'tl.fromTo("#{P("klr")}", {{rotation: -38, transformOrigin: "50% 0%"}}, {{rotation: 0, transformOrigin: "50% 0%", duration: .35, ease: "power2.out", yoyo: true, repeat: {int(d / .35)}}}, 0);'
+          f'tl.fromTo(["#{P("ball")}", "#{P("trail")}"], {{y: 0}}, {{y: -230, duration: .35, ease: "power2.out", yoyo: true, repeat: {int(d / .35)}}}, 0);'
+          f'tl.fromTo("#{P("ball")}", {{rotation: 0}}, {{rotation: {int(d / .7) * 360}, duration: {d:.2f}, ease: "none"}}, 0);'
+          f'tl.fromTo("#{P("bs")}", {{scale: 1, opacity: .9}}, {{scale: .5, opacity: .3, duration: .35, ease: "power2.out", yoyo: true, repeat: {int(d / .35)}}}, 0);'
+          f'tl.fromTo("#{P("h")}", {{y: 0, rotation: -2}}, {{y: -6, rotation: 2, duration: .35, ease: "sine.inOut", yoyo: true, repeat: {int(d / .35)}}}, 0);'
+          f'tl.fromTo("#{P("vl")}", {{opacity: 1}}, {{opacity: .75, duration: .23, yoyo: true, repeat: {int(d / .23)}, ease: "sine.inOut"}}, 0);')
+    js += "".join(f'tl.fromTo("#{P(f"r{k}")}", {{y: 0}}, {{y: {VH + 120}, duration: {_rnd(k + 9, .45, .75):.2f}, ease: "none", repeat: {int(d / .45) + 2}}}, {_rnd(k + 1, 0, .6):.2f});' for k in range(55))
+    ids = [["x0", "x0b"], ["x1"], ["x2"], ["x3", "x3b"], ["x4"], ["x5"], ["x6"], ["x7"], ["x8"], ["x9"], ["x10"], ["x11"]]
+    cues, times = [(0.0, "whoosh")], []
+    for i, (name, w) in enumerate(steps):
+        t = T(cx, {"w": w}, "w", 1.5 + i * 1.6) if not isinstance(w, (int, float)) else w
+        times.append(t)
+        sel = ", ".join(f'"#{P(x)}"' for x in ids[i])
+        js += (f'tl.set("#{P(f"li{i}")}", {{opacity: 0}}, 0);'
+               f'tl.fromTo("#{P(f"li{i}")}", {{opacity: 0, x: -40, scale: 1.25, color: "{GOLD}"}}, {{opacity: 1, x: 0, scale: 1, duration: .3, ease: "back.out(2)"}}, {t:.2f});'
+               f'tl.to("#{P(f"li{i}")}", {{color: "#ffffff", duration: .3}}, {t + 1.2:.2f});'
+               f'tl.fromTo([{sel}], {{opacity: 0}}, {{opacity: 1, duration: .45, ease: "power2.out", immediateRender: false}}, {t:.2f});'
+               f'tl.fromTo("#{P("wipe")}", {{x: 0}}, {{x: 1400, duration: .4, ease: "power2.inOut", immediateRender: false}}, {t:.2f});')
+        cues.append((t, "whoosh" if i % 2 == 0 else "pop"))
+    js += f'tl.set("#{P("vp")}", {{filter: "contrast(1.12) saturate(1.25)"}}, {times[-1]:.2f});'
+    tc = T(cx, b, "w_cta", d - 1.6)
+    allsel = ", ".join(f'"#{P(x)}"' for g in ids for x in g)
+    tb = max(times[-1] + .6, tc - .9)
+    js += (f'tl.set([{allsel}], {{opacity: 0}}, {tb:.2f});tl.set("#{P("vp")}", {{filter: "none"}}, {tb:.2f});tl.set("#{P("tag")}", {{opacity: 1}}, {tb:.2f});'
+           f'tl.set([{allsel}], {{opacity: 1}}, {tb + .7:.2f});tl.set("#{P("vp")}", {{filter: "contrast(1.12) saturate(1.25)"}}, {tb + .7:.2f});'
+           f'tl.set("#{P("tag")}", {{opacity: 0}}, {tb + .7:.2f});tl.set("#{P("tag2")}", {{opacity: 1}}, {tb + .7:.2f});'
+           f'tl.fromTo("#{P("cta")}", {{opacity: 0, scale: 1.3}}, {{opacity: 1, scale: 1, duration: .3, ease: "back.out(2)"}}, 0);'
+           f'tl.to("#{P("cta")}", {{opacity: 0, y: -30, duration: .25}}, {times[0] - .25:.2f});'
+           + shake(cx, tb + .72, 10))
+    cues += [(tb, "thud"), (tb + .7, "boom")]
+    bg = f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0f22,#05070f)"></div>'
+    return _scene2(cx, b, P, bg, defs + lst + vp + cta, js, cues)
+
+
 for _n in [n for n in list(globals()) if n.startswith("art_v_")]:
     globals()[_n] = _kit_wrap(globals()[_n])

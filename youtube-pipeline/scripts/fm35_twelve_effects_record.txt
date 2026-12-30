@@ -1,0 +1,5 @@
+Your favourite football game starts like this. 12 tricks make it look real.
+Procedural noise for the grass. Normal maps for the bumps. A roughness map, so the pitch looks wet.
+Ambient occlusion. An HDRI sky. Soft shadows. Planar reflection. Subsurface scattering on the skin.
+Rain particles. Volumetric light. Motion blur. And a colour grade.
+Which one changed it the most?
