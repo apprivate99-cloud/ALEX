@@ -27,7 +27,7 @@ STORY = dict(
              say="Sunderland, just promoted, are in Europe for the first time since nineteen seventy three. Chelsea? No Europe at all."),
         dict(scene="art", art="v_versus", brand_t=99, no_pill=True, kicker="PREMIER LEAGUE MERIT MONEY",
              rows=[("1ST · ARSENAL", "£75.2M", 1.0, "#c8102e", "champions"), ("10TH · CHELSEA", "£41.4M", .55, "#034694", "tenth")],
-             stamp=("< 1/20 OF THE SPEND", "#c8102e", 1, "twentieth"),
+             stamp=("< 1/20 OF THE SPEND", "#c8102e", 1, "twentieth"), stamp_below=True,
              say="The champions got seventy five million in merit money. Tenth got forty one. Not even a twentieth of what they spent."),
         dict(scene="art", art="v_stack", brand_t=99, no_pill=True, total=1, fmt="bn", suf="+", w_go=.1, kicker="CHELSEA · 10TH · NO EUROPE",
              sub="", n=16, heads=[("Was it worth it?", 0.05, "#e8b25a")], head_size=56,

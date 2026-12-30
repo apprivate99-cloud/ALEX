@@ -415,7 +415,8 @@ def art_v_versus(cx, b, P):
         txt, col, ri, w = b["stamp"]
         t = T(cx, {"w": w}, "w", cx.dur - 1.5)
         y = 560 + ri * b.get("gap", 300) + 80
-        out += (f'<div id="{P("st")}" style="position:absolute;right:100px;top:{y}px"><span style="display:inline-block;padding:8px 26px;border-radius:16px;background:{col};border:5px solid #fff;'
+        pos = f"left:0;right:0;text-align:center;top:{y + 150}px" if b.get("stamp_below") else f"right:100px;top:{y}px"
+        out += (f'<div id="{P("st")}" style="position:absolute;{pos}"><span style="display:inline-block;padding:8px 26px;border-radius:16px;background:{col};border:5px solid #fff;'
                 f'font:900 60px Montserrat;color:{"#1a1208" if col == GOLD else "#fff"};transform:rotate(-6deg);box-shadow:0 14px 40px rgba(0,0,0,.6)">{txt}</span></div>')
         js += f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 2.6}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {t:.2f});' + shake(cx, t + .05, 14)
         cues.append((t, "stamp"))
