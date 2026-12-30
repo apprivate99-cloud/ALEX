@@ -338,11 +338,15 @@ def _kick_js(P):
 
 
 def _whip(P):
-    return f'tl.fromTo("#{P("stage")}", {{scale: 1.25, rotation: -3}}, {{scale: 1, rotation: 0, duration: .32, ease: "power3.out"}}, 0);'
+    import paycheck as _pc
+    blur = (f'tl.fromTo("#{P("stage")}", {{filter: "blur(14px)"}}, {{filter: "blur(0px)", duration: .3, ease: "power2.out"}}, 0);'
+            f'tl.set("#{P("stage")}", {{filter: "none"}}, .31);') if _pc.FX[0] else ""
+    return f'tl.fromTo("#{P("stage")}", {{scale: 1.25, rotation: -3}}, {{scale: 1, rotation: 0, duration: .32, ease: "power3.out"}}, 0);' + blur
 
 
-def _num(P, cid, end, t, dur=.9, fmt="m", start=0):
-    f = {"m": '"\\u00a3" + (o.v < 10 ? o.v.toFixed(2) : Math.round(o.v)) + "M"', "gbp": '"\\u00a3" + Math.round(o.v).toLocaleString("en-GB")', "int": 'String(Math.round(o.v))'}[fmt]
+def _num(P, cid, end, t, dur=.9, fmt="m", start=0, cur="\\u00a3", suf=""):
+    f = {"m": f'"{cur}" + (o.v < 10 ? o.v.toFixed(o.v >= {end} - .001 && {end} == Math.round({end}) ? 0 : 2) : Math.round(o.v)) + "M" + (o.v >= {end} - .001 ? "{suf}" : "")',
+         "bn": f'"{cur}" + o.v.toFixed(o.v >= {end} - .001 && {end} == Math.round({end}) ? 0 : 1) + "BN" + (o.v >= {end} - .001 ? "{suf}" : "")', "gbp": '"\\u00a3" + Math.round(o.v).toLocaleString("en-GB")', "int": 'String(Math.round(o.v))'}[fmt]
     return (f'(function(){{ const o = {{v: {start}}}, el = document.querySelector("#{P(cid)}"); tl.fromTo(o, {{v: {start}}}, {{v: {end}, duration: {dur:.2f}, ease: "expo.out", immediateRender: false, '
             f'onUpdate: () => {{ el.textContent = {f}; }} }}, {t:.2f}); }})();')
 
@@ -398,7 +402,7 @@ def art_v_versus(cx, b, P):
     rows = b["rows"]
     out, js, cues = _kick(P, b.get("kicker", "")), _whip(P) + _kick_js(P), [(0.0, "whoosh")]
     for i, (lab, val, frac, col, w) in enumerate(rows):
-        y = 560 + i * 300
+        y = 560 + i * b.get("gap", 300)
         out += (f'<div style="position:absolute;left:80px;right:80px;top:{y}px;font:900 44px Montserrat;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.7)">{lab}</div>'
                 f'<div style="position:absolute;left:80px;width:920px;top:{y + 66}px;height:130px;border-radius:24px;background:rgba(255,255,255,.1);border:4px solid rgba(255,255,255,.35);overflow:hidden">'
                 f'<div id="{P(f"b{i}")}" style="height:100%;width:{frac * 100:.0f}%;background:linear-gradient(90deg,{col},{col}cc);transform-origin:0 50%"></div></div>'
@@ -410,7 +414,7 @@ def art_v_versus(cx, b, P):
     if b.get("stamp"):
         txt, col, ri, w = b["stamp"]
         t = T(cx, {"w": w}, "w", cx.dur - 1.5)
-        y = 560 + ri * 300 + 80
+        y = 560 + ri * b.get("gap", 300) + 80
         out += (f'<div id="{P("st")}" style="position:absolute;right:100px;top:{y}px"><span style="display:inline-block;padding:8px 26px;border-radius:16px;background:{col};border:5px solid #fff;'
                 f'font:900 60px Montserrat;color:{"#1a1208" if col == GOLD else "#fff"};transform:rotate(-6deg);box-shadow:0 14px 40px rgba(0,0,0,.6)">{txt}</span></div>')
         js += f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 2.6}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {t:.2f});' + shake(cx, t + .05, 14)
@@ -432,7 +436,7 @@ def art_v_level(cx, b, P):
         out += (f'<div id="{P(f"cd{i}")}" style="position:absolute;left:{x}px;width:440px;top:540px;height:560px;border-radius:30px;background:rgba(8,11,22,.85);'
                 f'border:5px solid {k1};box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:center">'
                 f'<div style="display:flex;justify-content:center;margin-top:40px">{_crest(k1, k2)}</div>'
-                f'<div style="font:900 52px Montserrat;color:#fff;margin-top:26px">{name}</div>'
+                f'<div style="font:900 {52 if len(name) <= 9 else 42}px Montserrat;color:#fff;margin-top:26px;white-space:nowrap">{name}</div>'
                 f'<div id="{P(f"sv{i}")}" style="font:900 80px Montserrat;color:{GOLD};margin-top:6px">{stat}</div></div>')
         js += (f'tl.fromTo("#{P(f"cd{i}")}", {{x: {-700 if i == 0 else 700}}}, {{x: 0, duration: .45, ease: "power3.out"}}, {.05 + i * .12:.2f});'
                f'tl.to("#{P(f"cd{i}")}", {{y: -10, duration: {.9 + i * .15:.2f}, yoyo: true, repeat: {int(cx.dur / .9)}, ease: "sine.inOut"}}, .6);')
@@ -489,13 +493,13 @@ def art_v_stack(cx, b, P):
     n = b.get("n", 16)
     notes = "".join(f'<div id="{P(f"n{k}")}" style="position:absolute;left:{300 + _rnd(k, -30, 30):.0f}px;top:{1200 - k * 40}px;width:480px;height:70px;border-radius:12px;'
                     f'background:linear-gradient(135deg,#2a9d4b,#146b31);border:4px solid #ffffff44;box-shadow:0 8px 20px rgba(0,0,0,.4);transform:rotate({_rnd(k + 2, -4, 4):.1f}deg);'
-                    f'font:900 40px Montserrat;color:#ffffffcc;display:flex;align-items:center;padding-left:24px;box-sizing:border-box">£</div>' for k in range(n))
+                    f'font:900 40px Montserrat;color:#ffffffcc;display:flex;align-items:center;padding-left:24px;box-sizing:border-box">{b.get("cur", "£")}</div>' for k in range(n))
     head = (_kick(P, b.get("kicker", "")) +
-            f'<div style="position:absolute;left:0;right:0;top:240px;text-align:center"><span id="{P("cnt")}" style="display:inline-block;font:900 150px Montserrat;color:{GOLD};{SH}">£0M</span></div>'
+            f'<div style="position:absolute;left:0;right:0;top:240px;text-align:center"><span id="{P("cnt")}" style="display:inline-block;font:900 150px Montserrat;color:{GOLD};{SH}">{b.get("cur", "£")}0</span></div>'
             f'<div style="position:absolute;left:0;right:0;top:420px;text-align:center;font:900 34px Montserrat;letter-spacing:.08em;color:#fff">{b.get("sub", "")}</div>')
     tg = T(cx, b, "w_go", .2)
-    js = (_whip(P) + _kick_js(P) + _num(P, "cnt", b["total"], tg, dur=max(.8, min(2.2, cx.dur - tg - .5)), fmt="m")
-          + "".join(f'tl.fromTo("#{P(f"n{k}")}", {{y: -1400, opacity: 1}}, {{y: 0, duration: .35, ease: "power2.in"}}, {tg + k * .1:.2f});' for k in range(n))
+    js = (_whip(P) + _kick_js(P) + _num(P, "cnt", b["total"], tg, dur=max(.8, min(2.2, cx.dur - tg - .5)), fmt=b.get("fmt", "m"), cur=b.get("cur", "\\u00a3"), suf=b.get("suf", ""))
+          + "".join(f'tl.fromTo("#{P(f"n{k}")}", {{y: -200, opacity: 0}}, {{y: 0, opacity: 1, duration: .3, ease: "power2.in"}}, {tg + k * .1:.2f});' for k in range(n))
           + shake(cx, tg + n * .1 + .3, 10))
     return _scene2(cx, b, P, world(P, "night", stadium=True, pitch=True), _stage(P, notes + head), js, [(tg, "riser"), (tg + n * .1 + .3, "boom")])
 

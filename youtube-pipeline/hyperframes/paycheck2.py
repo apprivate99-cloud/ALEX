@@ -11,9 +11,11 @@ def T(cx, b, key, default):
     if isinstance(v, (list, tuple)): return cx.t(v[0], v[1])
     return v if isinstance(v, (int, float)) else cx.t(v)
 from scenes import shake
-from paycheck import GOLD, world, crowd, crowd_js, header
+from paycheck import GOLD, world, crowd, crowd_js, header, FX
+import paycheck as _pc
 
 SKIN, HAIR = "#d8a27c", "#1e140d"
+_SSS = "filter:drop-shadow(0 0 4px rgba(255,130,90,.45)) drop-shadow(-4px -3px 0 rgba(190,215,255,.32))"
 SKIN_D = SKIN
 
 
@@ -37,7 +39,7 @@ def person(P, x, y, scale=1.0, shirt="#f2f2f2", shorts="#1b2b52", socks="#f2f2f2
                     '<circle cx="110" cy="226" r="4" fill="rgba(255,255,255,.35)"/>')
         sleeve, shorts, socks = suit, suit, suit
     return (f'<svg id="{P(sid)}" width="{300 * scale:.0f}" height="{600 * scale:.0f}" viewBox="0 0 220 440" '
-            f'style="position:absolute;left:{x}px;top:{y}px;overflow:visible">'
+            f'style="position:absolute;left:{x}px;top:{y}px;overflow:visible;{_SSS if FX[0] else ""}">'
             f'<ellipse cx="110" cy="432" rx="80" ry="12" fill="rgba(0,0,0,.35)"/>'
             f'<rect x="74" y="250" width="30" height="150" rx="12" fill="{SKIN if not (coat or suit) else (suit or "#2b3445")}"/>'
             f'<rect x="72" y="330" width="34" height="80" rx="10" fill="{socks if not coat else "#2b3445"}"/><rect x="66" y="400" width="44" height="22" rx="9" fill="#0a0a0a"/>'
@@ -107,9 +109,15 @@ def live(cx, P):
 
 def _scene2(cx, b, P, world_html, body_html, body_js, cues):
     h, hj = header(cx, b, P)
-    html = f'<div id="{P("all")}" style="position:absolute;inset:0">{world_html}{body_html}</div>{h}'
+    rain, rjs = "", ""
+    if FX[0] and cx.story.get("fx_rain", True) and "fxvl" in world_html:
+        n = 46
+        rain = "".join(f'<div id="{P(f"rn{k}")}" style="position:absolute;left:{_pc._r(k, -80, 1100):.0f}px;top:-80px;width:3px;height:{_pc._r(k + 2, 34, 64):.0f}px;'
+                       f'background:linear-gradient(180deg,rgba(220,235,255,0),rgba(220,235,255,.5));transform:rotate(10deg)"></div>' for k in range(n))
+        rjs = "".join(f'tl.fromTo("#{P(f"rn{k}")}", {{y: 0}}, {{y: 2100, duration: {_pc._r(k + 9, .55, .9):.2f}, ease: "none", repeat: {int(cx.dur / .55) + 2}}}, {_pc._r(k + 1, 0, .7):.2f});' for k in range(n))
+    html = f'<div id="{P("all")}" style="position:absolute;inset:0">{world_html}{rain}{body_html}</div>{h}'
     js = (f'tl.fromTo("#{P("all")}", {{scale: {b.get("z0", 1.0)}}}, {{scale: {b.get("z1", 1.06)}, duration: {cx.dur + .3:.2f}, ease: "none"}}, 0);'
-          + body_js + hj)
+          + body_js + hj + rjs)
     return html, js, cues
 
 

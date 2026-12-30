@@ -19,9 +19,64 @@ MOODS = {
 
 
 # ------------------------------------------------------------------ world
+FX = [False]   # story key fx=True: premium render layers on the night stadium (set per scene by paycheck6._kit_wrap)
+
+
+def _r(k, a, b):
+    return a + (b - a) * (((k * 9301 + 49297) % 233280) / 233280.0)
+
+
+def fx_sky(P):
+    """HDRI-style night sky: deep gradient, stars, soft cloud banks, warm light spill over the stands."""
+    stars = "".join(f'<div style="position:absolute;left:{_r(k, 0, 1080):.0f}px;top:{_r(k + 7, 0, 760):.0f}px;width:{2 + k % 3}px;height:{2 + k % 3}px;border-radius:50%;'
+                    f'background:#fff;opacity:{_r(k + 3, .15, .7):.2f}"></div>' for k in range(70))
+    clouds = "".join(f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:50%;background:rgba(120,135,190,.16);filter:blur(30px)"></div>'
+                     for x, y, w, h in ((-120, 120, 640, 140), (520, 60, 700, 160), (180, 380, 760, 120), (-80, 620, 520, 110), (640, 560, 560, 130)))
+    return (f'<div style="position:absolute;left:-60px;right:-60px;top:-60px;height:1000px;background:linear-gradient(180deg,#02040c 0%,#091230 38%,#17234d 66%,#3a3866 84%,#5a4568 100%)">'
+            f'<div style="position:absolute;inset:0;left:60px">{stars}{clouds}</div></div>'
+            f'<div style="position:absolute;left:-60px;right:-60px;top:640px;height:300px;background:radial-gradient(ellipse at 50% 100%,rgba(255,214,160,.28),rgba(255,214,160,0) 70%)"></div>')
+
+
+def fx_layers(P):
+    """Over the stands + pitch: procedural crowd/grass noise, normal-map relief, wet roughness sheen, ambient occlusion,
+    floodlight volumetric cones + bloom, planar reflections of the lamps in the wet pitch, then a vignette."""
+    f = lambda n: P("fx" + n)
+    defs = (f'<svg width="0" height="0" style="position:absolute"><defs>'
+            f'<filter id="{f("cr")}" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".38" numOctaves="1" seed="11"/>'
+            f'<feColorMatrix type="saturate" values="2"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter>'
+            f'<filter id="{f("gr")}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85 .3" numOctaves="2" seed="3"/>'
+            f'<feColorMatrix values="0 0 0 0 .12  0 0 0 0 .42  0 0 0 0 .1  0 0 0 1.5 -.4"/></filter>'
+            f'<filter id="{f("nm")}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".12 .6" numOctaves="2" seed="5" result="n"/>'
+            f'<feDiffuseLighting in="n" surfaceScale="2.5" lighting-color="#fff"><feDistantLight azimuth="250" elevation="55"/></feDiffuseLighting></filter>'
+            f'<filter id="{f("rg")}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03 .12" numOctaves="2" seed="7" result="n"/>'
+            f'<feSpecularLighting in="n" surfaceScale="4" specularConstant="1.1" specularExponent="18" lighting-color="#d8ecff"><fePointLight x="540" y="-300" z="420"/></feSpecularLighting></filter>'
+            f'</defs></svg>')
+    rect = lambda top, h, fl, op, bl="normal": (f'<svg style="position:absolute;left:-60px;top:{top}px;mix-blend-mode:{bl};opacity:{op}" width="1200" height="{h}">'
+                                                f'<rect width="1200" height="{h}" filter="url(#{fl})"/></svg>')
+    crowd = rect(906, 274, f("cr"), .28)
+    flashes = "".join(f'<div style="position:absolute;left:{_r(k, 0, 1080):.0f}px;top:{_r(k + 5, 915, 1170):.0f}px;width:5px;height:5px;border-radius:50%;background:#fff;'
+                      f'box-shadow:0 0 10px 3px rgba(255,255,255,.6);opacity:{_r(k + 1, .4, .95):.2f}"></div>' for k in range(16))
+    ao = ('<div style="position:absolute;left:-60px;right:-60px;top:900px;height:70px;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0))"></div>'
+          '<div style="position:absolute;left:-60px;right:-60px;top:1150px;height:50px;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0))"></div>'
+          '<div style="position:absolute;left:-60px;right:-60px;top:1200px;height:110px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0))"></div>')
+    pitch = (rect(1200, 780, f("gr"), .5) + rect(1200, 780, f("nm"), .22, "multiply") + rect(1200, 780, f("rg"), .2, "screen"))
+    refl = "".join(f'<div style="position:absolute;left:{x - 40}px;top:1215px;width:80px;height:560px;background:linear-gradient(180deg,rgba(255,246,220,.55),rgba(255,246,220,0));'
+                   f'filter:blur(14px);mix-blend-mode:screen"></div>' for x in (70, 1010))
+    cone = lambda pts: (f'<div style="position:absolute;inset:0;filter:blur(16px);mix-blend-mode:screen;opacity:.75"><div style="position:absolute;inset:0;clip-path:polygon({pts});'
+                        f'background:linear-gradient(180deg,rgba(255,246,215,.42),rgba(255,246,215,.02))"></div></div>')
+    vol = (f'<div id="{P("fxvl")}" style="position:absolute;inset:0">' + cone("30px 575px,110px 575px,700px 1920px,170px 1920px") + cone("970px 575px,1050px 575px,910px 1920px,380px 1920px") + '</div>'
+           + "".join(f'<div style="position:absolute;left:{x - 170}px;top:{410}px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,232,.75),rgba(255,236,200,.18) 30%,rgba(255,236,200,0) 64%);mix-blend-mode:screen"></div>' for x in (70, 1010)))
+    grade = ('<div style="position:absolute;inset:-60px;background:linear-gradient(180deg,rgba(0,80,130,.18),rgba(0,0,0,0) 45%,rgba(255,140,60,.10));mix-blend-mode:soft-light"></div>'
+             '<div style="position:absolute;inset:-60px;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 50%,rgba(0,0,0,.55))"></div>')
+    return defs + crowd + flashes + ao + pitch + refl + vol + grade
+
+
 def world(P, mood="dusk", stadium=True, pitch=True):
     top, mid, low = MOODS[mood]
     out = [f'<div id="{P("sky")}" style="position:absolute;inset:-60px;background:linear-gradient(180deg,{top} 0%,{mid} 55%,{low} 75%)"></div>']
+    fx = FX[0] and mood == "night"
+    if fx:
+        out.append(fx_sky(P))
     if stadium:
         lights = "".join(f'<div style="position:absolute;left:{x}px;top:{y}px;width:220px;height:220px;border-radius:50%;'
                          f'background:radial-gradient(circle,rgba(255,250,235,.95) 0 7%,rgba(255,230,190,.35) 16%,rgba(255,220,170,0) 60%)"></div>'
@@ -38,6 +93,8 @@ def world(P, mood="dusk", stadium=True, pitch=True):
                    'background:repeating-linear-gradient(90deg,#2f6b3a 0 140px,#2a6234 140px 280px)"></div>'
                    '<div style="position:absolute;left:-60px;right:-60px;top:1190px;height:10px;background:rgba(255,255,255,.75)"></div>'
                    '<div style="position:absolute;left:-60px;right:-60px;top:1190px;bottom:-60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))"></div>')
+    if fx and stadium and pitch:
+        return '<div style="position:absolute;inset:0;filter:contrast(1.08) saturate(1.18)">' + "".join(out) + fx_layers(P) + '</div>'
     return "".join(out)
 
 

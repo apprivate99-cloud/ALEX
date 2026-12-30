@@ -294,6 +294,8 @@ def _kit_wrap(fn):
     def run(cx, b, P):
         if cx.story.get("striker"):
             _K[0] = {**_K[0], **cx.story["striker"]}
+        import paycheck as _pc
+        _pc.FX[0] = bool(b.get("fx", cx.story.get("fx", False)))
         return fn(cx, b, P)
     run.__name__, run.__doc__ = fn.__name__, fn.__doc__
     return run
