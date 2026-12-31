@@ -97,10 +97,10 @@ function pitchTex(stripes = 12) {
     c.strokeRect(W / 2 - 55, 24, 110, 40); c.strokeRect(W / 2 - 55, H - 64, 110, 40);
   });
 }
-function seatTex(a, b, cols = 64, rows = 18) {
+function seatTex(a, b, cols = 64, rows = 18, people = .18) {
   const t = tex(512, 256, (c, W, H) => { c.fillStyle = a; c.fillRect(0, 0, W, H);
     for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
-      c.fillStyle = (rnd() < .82) ? (rnd() < .5 ? a : b) : ["#e8c9a8", "#c58f6a", "#f4f4f4"][Math.floor(rnd() * 3)];
+      c.fillStyle = (rnd() < 1 - people) ? (rnd() < .5 ? a : b) : ["#e8c9a8", "#c58f6a", "#f4f4f4"][Math.floor(rnd() * 3)];
       c.fillRect(k * W / cols + 1, r * H / rows + 2, W / cols - 2, H / rows - 4); } });
   return t;
 }
