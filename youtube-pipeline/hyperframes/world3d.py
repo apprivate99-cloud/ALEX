@@ -174,7 +174,7 @@ def art_w3d_brighton(cx, b, P):
     shots = b["shots"]
     st = _times(cx, b, shots)
     ev = {k: float(v if isinstance(v, (int, float)) else T(cx, {"w": v}, "w", 0)) for k, v in b["ev"].items()}
-    SH = [dict(t=t, p0=s["p0"], p1=s["p1"], l0=s["l0"], l1=s.get("l1", s["l0"]), night=s.get("night", 0), bus=s.get("bus", 0), loc=s.get("loc", [0, 0, 0])) for t, s in zip(st, shots)]
+    SH = [dict(t=t, p0=s["p0"], p1=s["p1"], l0=s["l0"], l1=s.get("l1", s["l0"]), night=s.get("night", 0), bus=s.get("bus", 0), loc=s.get("loc", [0, 0, 0]), fog=s.get("fog")) for t, s in zip(st, shots)]
     cv = P("cv")
     # ---------- HTML overlays
     tags = "".join(f'<div id="{P(f"tg{i}")}" style="position:absolute;right:44px;top:150px;padding:6px 18px;border-radius:12px;background:{GOLD};font:900 38px Montserrat;'
@@ -299,10 +299,28 @@ bb.position.y = .45; bs.position.y = .95; bw.position.y = 2.45;
 bus.traverse(o => o.castShadow = true); sc.add(bus);
 road(sc, 0, 560, 9, 760);
 const gate = new T3.Mesh(new T3.PlaneGeometry(40, 20), mat(0x4b4e55, {{roughness: .95}})); gate.rotation.x = -Math.PI / 2; gate.position.set(0, .04, 948); gate.receiveShadow = true; sc.add(gate);
-board(sc, -11, 7.5, 360, 12, 6, tex(512, 256, (c, W, H) => {{ c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H); c.fillStyle = "#0b5a2e"; c.fillRect(12, 12, W - 24, H - 24);
-  c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "900 78px Montserrat, Arial"; c.fillText("GILLINGHAM", W / 2, 100); c.font = "900 58px Montserrat, Arial"; c.fillText("70 MILES", W / 2, 180); }}), Math.PI);
-for (const px of [-16.5, -5.5]) {{ const post = new T3.Mesh(BOX, mat(0x9aa3b2)); post.scale.set(.5, 4.5, .5); post.position.set(px, 0, 360.2); sc.add(post); }}
-for (let k = 0; k < 70; k++) tree((k % 2 ? -1 : 1) * (12 + rnd() * 40), 200 + k * 11, .9 + rnd() * .8, "_");
+// English roadside: green primary-route sign (white text, yellow road number), on posts, on the left verge
+const SIGN = tex(1024, 512, (c, W, H) => {{ c.fillStyle = "#ffffff"; c.beginPath(); c.roundRect(0, 0, W, H, 40); c.fill();
+  c.fillStyle = "#00703c"; c.beginPath(); c.roundRect(14, 14, W - 28, H - 28, 30); c.fill();
+  c.fillStyle = "#ffd200"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "800 92px Arial";
+  c.fillText("(M2)", W / 2, 88);
+  c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(150, 330); c.lineTo(150, 230); c.lineTo(115, 230); c.lineTo(175, 170); c.lineTo(235, 230); c.lineTo(200, 230); c.lineTo(200, 330); c.fill();
+  let f = 150; c.font = `700 ${{f}}px Arial`; const mw = c.measureText("Gillingham").width; if (mw > 560) {{ f = f * 560 / mw; c.font = `700 ${{f}}px Arial`; }}
+  c.textAlign = "left"; c.fillText("Gillingham", 260, 270); c.font = "700 120px Arial"; c.textAlign = "right"; c.fillText("70", W - 50, 270);
+  c.fillStyle = "#ffffff"; c.fillRect(60, 360, W - 120, 6); c.font = "700 80px Arial"; c.textAlign = "center"; c.fillText("Kent", W / 2, 430); }});
+board(sc, 17, 9.5, 430, 20, 10, SIGN, Math.PI + .3);
+for (const px of [10.5, 23.5]) {{ const post = new T3.Mesh(BOX, mat(0x9aa3b2)); post.scale.set(.5, 4.6, .5); post.position.set(px, 0, 430.25); sc.add(post); }}
+const back2 = new T3.Mesh(new T3.PlaneGeometry(20.2, 10.2), mat(0x8a929e)); back2.position.set(17, 9.5, 430.05); sc.add(back2);
+for (const ex of [-4.1, 4.1]) {{ const e = new T3.Mesh(new T3.PlaneGeometry(.22, 760), new T3.MeshBasicMaterial({{color: 0xf4f4f4}})); e.rotation.x = -Math.PI / 2; e.position.set(ex, .05, 560); sc.add(e); }}
+for (const sd of [-1, 1]) for (let k = 0; k < 38; k++) {{ if (k % 9 === 4) continue; const z = 190 + k * 20;
+  put("hg", BOX, WM, sd * 9.5, 0, z, 2.6, 2.4 + rnd() * .8, 19, 0, [0x2f5f2a, 0x356b2e, 0x2a5626][k % 3], "_"); }}
+for (let k = 0; k < 18; k++) {{ const z = 200 + k * 40; put("tp", CYL, WM, -12, 0, z, .45, 10, .45, 0, 0x6b4a2e, "_"); put("tx", BOX, WM, -12, 9, z, 2.6, .3, .3, 0, 0x6b4a2e, "_"); }}
+const FIELDS = [0x7fa65a, 0x9bb86a, 0x6f9a55, 0xb9b56a, 0x88ad5e];
+for (let k = 0; k < 16; k++) for (const sd of [-1, 1]) {{ const f = new T3.Mesh(new T3.PlaneGeometry(70, 46), mat(FIELDS[(k + (sd > 0 ? 2 : 0)) % 5], {{roughness: 1}}));
+  f.rotation.x = -Math.PI / 2; f.position.set(sd * 46, .02, 200 + k * 48); f.receiveShadow = true; sc.add(f); }}
+for (let k = 0; k < 60; k++) {{ const sd = k % 2 ? 1 : -1, x = sd * (20 + rnd() * 50), z = 200 + rnd() * 700;
+  put("sh", BALL, WM, x, .9, z, 1.6, 1.1, 2.2, rnd() * 3, 0xf2f0ea, "_"); put("shh", BOX, WM, x, .9, z + 1.2, .6, .7, .7, 0, 0x2a2a2a, "_"); }}
+for (let k = 0; k < 70; k++) tree((k % 2 ? -1 : 1) * (14 + rnd() * 40), 200 + k * 11, .9 + rnd() * .8, "_");
 pitch(G.gill, 0, 1010, 52, 80);
 stand(G.gill, 0, 1051, 64, 10, 7, Math.PI, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6); stand(G.gill, -27, 1010, 76, 8, 5, Math.PI / 2, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6, false);
 stand(G.gill, 27, 1010, 76, 8, 5, -Math.PI / 2, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6, false);
@@ -315,28 +333,62 @@ trk.rotation.x = -Math.PI / 2; trk.position.set(-420, .07, 0); trk.receiveShadow
 stand(G.with, -420, -67, 50, 7, 5, 0, seatTex("#0057b8", "#ffffff"), 0x8d97a6);
 stand(G.with, -464, 0, 40, 5, 3, Math.PI / 2, seatTex("#5a6070", "#7a8090"), 0, false);
 for (let k = 0; k < 90; k++) {{ const a = rnd() * 6.28, rr = 80 + rnd() * 60; tree(-420 + Math.cos(a) * rr, Math.sin(a) * rr * 1.2, 1 + rnd(), "with"); }}
-// ===== AMEX (z -420): modern bowl with white arched roof, the Downs behind, cranes while building
+// ===== AMEX (z -420), modelled on the real Falmer stadium: a rounded bowl of blue seats, a roofline that sweeps up
+// over the tall West Stand (and the East), dips over the ends, white tubular trusses on the roof edge, a silver-white
+// ribbed facade, and the South Downs behind. It is BUILT on screen in stages (no scaling, so nothing flickers).
 const amex = new T3.Group(); amex.position.set(0, 0, -420); G.amex.add(amex);
-pitch(amex, 0, 0, 54, 84);
-const bowl = [];
-const ST = seatTex("#0057b8", "#0a63c9");
-for (let k = 0; k < 4; k++) {{ const rot = k * Math.PI / 2, d = k % 2 ? 28 : 43, w = k % 2 ? 96 : 64, hh = k === 0 ? 22 : 15;
-  const g = stand(amex, Math.sin(rot) * -d, Math.cos(rot) * -d, w, k === 0 ? 20 : 15, hh, rot, ST, 0xf4f6f8, true); bowl.push(g); }}
-for (const [x, z] of [[-36, -52], [36, -52], [-36, 52], [36, 52]]) {{ const c = new T3.Mesh(BOX, mat(0x0a4fa8)); c.scale.set(18, 15, 18); c.position.set(x, 0, z);
-  c.rotation.y = Math.PI / 4; c.castShadow = c.receiveShadow = true; amex.add(c); bowl.push(c); }}
+const amexPitch = pitch(amex, 0, 0, 54, 84);
+const amexGoals = amex.children.slice(-2);
+const SE = 5, NSEG = 160, TH0 = Math.PI;
+const sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / SE);
+const ring = (a, b, th) => [a * sp(Math.cos(th)), b * sp(Math.sin(th))];
+const HT = (th) => {{ const c = Math.cos(th); return 17 + (c < 0 ? 15 : 9) * Math.pow(Math.abs(c), 1.6); }};
+function strip(inner, outer, material, uRep, flipV) {{
+  const pos = [], uv = [], idx = [];
+  for (let k = 0; k <= NSEG; k++) {{ const th = TH0 + k / NSEG * Math.PI * 2, A = inner(th), B = outer(th);
+    pos.push(A[0], A[1], A[2], B[0], B[1], B[2]); const u = k / NSEG * uRep; uv.push(u, flipV ? 1 : 0, u, flipV ? 0 : 1); }}
+  for (let k = 0; k < NSEG; k++) {{ const a = k * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }}
+  const g = new T3.BufferGeometry(); g.setAttribute("position", new T3.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new T3.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); const m = new T3.Mesh(g, material); m.castShadow = m.receiveShadow = true; amex.add(m); m.userData.n = idx.length; return m;
+}}
+const at = (a, b, yf) => (th) => {{ const [x, z] = ring(a, b, th); return [x, yf(th), z]; }};
+const AS = seatTex("#0057b8", "#0a63c9", 96, 22); AS.wrapS = T3.RepeatWrapping;
+const site = new T3.Mesh(new T3.PlaneGeometry(150, 180), mat(0x8a6a4a, {{roughness: 1}})); site.rotation.x = -Math.PI / 2; site.position.y = .025; site.receiveShadow = true; amex.add(site);
+const slab = strip(at(30, 45, () => .04), at(64, 78, () => .04), mat(0x9a9ea6, {{roughness: 1, side: T3.DoubleSide}}), 1);
+const conc = strip(at(31, 46, () => 1.0), at(58, 72, HT), mat(0xb4b8bf, {{roughness: 1, side: T3.DoubleSide}}), 1);
+const seats = strip(at(31.2, 46.2, () => 1.25), at(58.2, 72.2, (th) => HT(th) + .25), new T3.MeshStandardMaterial({{map: AS, roughness: .8, side: T3.DoubleSide}}), 22);
+const back = strip(at(58, 72, HT), at(58, 72, () => 0), mat(0x2a2d36, {{side: T3.DoubleSide}}), 1);
+const CL = tex(64, 256, (c, W, H) => {{ const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#f4f6f8"); g.addColorStop(1, "#c9d2dc"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = "rgba(255,255,255,.9)"; c.fillRect(0, 0, 6, H); c.fillStyle = "rgba(120,140,165,.35)"; for (let y = 20; y < H; y += 40) c.fillRect(0, y, W, 3); }});
+CL.wrapS = T3.RepeatWrapping;
+const facade = strip(at(61, 75, () => 0), at(61, 75, (th) => HT(th) + 4.5), new T3.MeshStandardMaterial({{map: CL, roughness: .35, metalness: .25, side: T3.DoubleSide}}), 70, true);
+const roofT = strip(at(40, 55, (th) => HT(th) + 3.2), at(61.5, 75.5, (th) => HT(th) + 5.2), mat(0xf6f7f9, {{roughness: .5, side: T3.DoubleSide}}), 1);
+function tube(a, b, yf, r) {{ const pts = []; for (let k = 0; k < NSEG; k++) {{ const th = TH0 + k / NSEG * Math.PI * 2, [x, z] = ring(a, b, th); pts.push(new T3.Vector3(x, yf(th), z)); }}
+  const m = new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts, true), NSEG * 2, r, 8, true),
+    new T3.MeshStandardMaterial({{color: 0xffffff, roughness: .3, metalness: .4, emissive: 0xfff2d8, emissiveIntensity: 0}}));
+  m.castShadow = true; amex.add(m); m.userData.n = m.geometry.index.count; return m; }}
+const truss1 = tube(40, 55, (th) => HT(th) + 3.0, 1.1), truss2 = tube(61.5, 75.5, (th) => HT(th) + 5.2, .9);
+const cols = []; for (let k = 0; k < 48; k++) {{ const th = TH0 + k / 48 * Math.PI * 2, [x, z] = ring(61, 75, th), h = HT(th) + 5;
+  const c = new T3.Mesh(BOX, mat(0xe6e9ee, {{metalness: .3, roughness: .4}})); c.scale.set(1.1, h, 1.1); c.position.set(x, -h - 1, z); c.userData = {{h, k}}; c.castShadow = true; amex.add(c); cols.push(c); }}
+const BUILD = [slab, conc, seats, back, facade, roofT, truss1, truss2];
 const ah = [];
 const amexLamp = new T3.PointLight(0xfff2d8, 0, 260, 1.2); amexLamp.position.set(0, 60, -420); sc.add(amexLamp);
 for (let k = 0; k < 7; k++) {{ const hill = new T3.Mesh(new T3.IcosahedronGeometry(1, 1), mat(0x5f8f4c)); hill.scale.set(120 + rnd() * 80, 40 + rnd() * 30, 80);
   hill.position.set(-360 + k * 120, -8, -620 - rnd() * 60); hill.receiveShadow = true; sc.add(hill); }}
-const cranes = []; for (const [x, z] of [[-60, -30], [64, 20]]) {{ const c = new T3.Group(); c.position.set(x, 0, z - 420);
-  const m1 = new T3.Mesh(BOX, mat(0xf2c94c)); m1.scale.set(1.6, 52, 1.6); c.add(m1); const m2 = new T3.Mesh(BOX, mat(0xf2c94c)); m2.scale.set(44, 1.4, 1.4); m2.position.set(12, 52, 0); c.add(m2);
-  sc.add(c); cranes.push(c); }}
+const cranes = []; for (const [x, z] of [[-78, -20], [80, 30], [0, 98]]) {{ const c = new T3.Group(); c.position.set(x, 0, z - 420);
+  const m1 = new T3.Mesh(BOX, mat(0xf2c94c)); m1.scale.set(1.8, 58, 1.8); c.add(m1);
+  const jib = new T3.Group(); jib.position.y = 58; c.add(jib);
+  const m2 = new T3.Mesh(BOX, mat(0xf2c94c)); m2.scale.set(50, 1.5, 1.5); m2.position.set(14, 0, 0); jib.add(m2);
+  const cw = new T3.Mesh(BOX, mat(0x5a5f69)); cw.scale.set(5, 3, 3); cw.position.set(-9, -1.5, 0); jib.add(cw);
+  const cab = new T3.Mesh(BOX, mat(0xffffff)); cab.scale.set(3, 3, 3); cab.position.set(2, -3, 0); jib.add(cab);
+  const cable = new T3.Mesh(BOX, mat(0x222222)); cable.scale.set(.15, 22, .15); cable.position.set(30, -22, 0); jib.add(cable);
+  const load = new T3.Mesh(BOX, mat(0xe6e9ee)); load.scale.set(6, 1, 1.4); load.position.set(30, -23, 0); jib.add(load);
+  c.traverse(o => o.castShadow = true); c.userData.jib = jib; sc.add(c); cranes.push(c); }}
 // fans for the pitch invasion (Goldstone) and the Amex crowd glow
 const inv = crowdMesh(sc, 320, [BL, 0xffffff, BL, 0x2b2f38, 0xd0202c]);
 const invA = [], invB = []; for (let i = 0; i < inv.n; i++) {{ const side = i % 2 ? 1 : -1;
   invA.push([-30 + rnd() * 60, 4 + rnd() * 3, side * (44 + rnd() * 5)]); invB.push([-24 + rnd() * 48, 0, side * (2 + rnd() * 34)]); }}
 bake(PAR);
-const amexBase = bowl.map(g => g.scale.y);
 // ============ render(t)
 const pv = new T3.Vector3(), lv = new T3.Vector3();
 function shotAt(t) {{ let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].t) i++; return i; }}
@@ -373,15 +425,21 @@ function render(t) {{
   // the coach drives to Gillingham
   bus.visible = !!S.bus; bus.position.set(2.2, .2, Math.min(pv.z + 30 + 4 * Math.sin(t * .7), 930));
   // the Amex rises; cranes go once it is built
-  const ap = ramp(t, EV.amex, EV.amex + 2.6); bowl.forEach((g, k) => {{ g.scale.y = Math.max(.001, amexBase[k] * (k < 4 ? ap : ss((ap - .7) / .3))); }});
-  cranes.forEach(c => c.visible = ap < .98); ah.forEach(g => g.visible = ap > .9);
+  const ap = clamp((t - EV.amex) / 4.2), stage = (a, b) => clamp((ap - a) / (b - a));
+  const SW = [[0, .08], [.14, .42], [.34, .62], [.14, .42], [.5, .76], [.66, .9], [.72, .95], [.74, .97]];
+  BUILD.forEach((m, k) => {{ const f = stage(SW[k][0], SW[k][1]), n = m.userData.n; m.visible = f > 0;
+    m.geometry.setDrawRange(0, f >= 1 ? n : Math.floor(f * n / 6) * 6); }});
+  cols.forEach(c => {{ const f = ss(stage(.04 + c.userData.k / 48 * .3, .1 + c.userData.k / 48 * .3)); c.position.y = -c.userData.h - 1 + f * (c.userData.h + 1); c.visible = f > 0; }});
+  site.visible = ap < .7; amexPitch.visible = ap > .55; amexPitch.scale.set(1, Math.max(.02, ss(stage(.55, .75))), 1); amexGoals.forEach(g => g.visible = ap > .75);
+  cranes.forEach((c, k) => {{ c.visible = ap < .985; c.userData.jib.rotation.y = k * 2 + t * .35 * (k % 2 ? -1 : 1); }});
   // night for Europe
   const nt = ramp(t, EV.night, EV.night + .5) * (S.night ? 1 : 0);
   sc.background.copy(DAY).lerp(DUSK, nt); sc.fog.color.copy(sc.background);
-  hemi.intensity = lerp(1.1, .75, nt); sun.intensity = lerp(2.4, .9, nt); r.toneMappingExposure = lerp(1.0, 1.3, nt); amexLamp.intensity = nt * 320;
+  hemi.intensity = lerp(1.1, .75, nt); sun.intensity = lerp(2.4, .9, nt); r.toneMappingExposure = lerp(1.0, 1.3, nt); amexLamp.intensity = nt * 320; truss1.material.emissiveIntensity = nt * 1.4;
   LIGHTS.forEach(g => {{ g.userData.head.material.emissiveIntensity = nt * 2.5; g.userData.glow.material.opacity = nt * .95; }});
   // shadows follow the shot
   const loc = S.loc; sun.position.set(loc[0] + 90, 160, loc[2] + 70); sun.target.position.set(loc[0], 0, loc[2]); sun.target.updateMatrixWorld();
+  sc.fog.near = S.fog ? S.fog[0] : 140; sc.fog.far = S.fog ? S.fog[1] : 520;
   cam.position.copy(pv); cam.lookAt(lv); r.render(sc, cam);
 }}
 const o = {{t: 0}};
