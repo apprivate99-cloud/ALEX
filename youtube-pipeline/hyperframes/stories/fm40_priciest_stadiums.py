@@ -24,33 +24,33 @@ STORY = dict(
     sfx_gain={"boom": 0.5, "thud": 0.5, "whoosh": 0.25},
     beats=[
         dict(scene="art", cut=None, art="w3d_tour", brand_t=99, no_pill=True, sites=SITES,
-             title=("THIS COST £1 BILLION", "AND IT'S NOT NUMBER 1"),
-             acts=[dict(site=2, kind="roof", w="renovation", dur=2.4, to=1)],
+             title=("THIS COST £1 BILLION", "BUT IT'S NOT #1"),
+             acts=[dict(site=1, kind="build", w=("number", 0), dur=4.2),
+                   dict(site=0, kind="build", w=("number", 1), dur=6.0),
+                   dict(site=2, kind="build", w=("number", 2), dur=5.0, **{"from": .45}),
+                   dict(site=2, kind="roof", w="renovation", dur=2.4, to=1),
+                   dict(site=3, kind="build", w=("number", 3), dur=6.0)],
              shots=[
                  dict(w=0.0, site=0, p0=[220, 165, 255], p1=[170, 135, 210], l0=[0, 8, 0]),
-                 dict(w=("number", 1), site=1, rank=4, name="WEMBLEY", sub="London · 2007", p0=[230, 150, 290], p1=[180, 125, 240], l0=[0, 34, 0]),
-                 dict(w=("number", 2), site=0, rank=3, name="TOTTENHAM HOTSPUR STADIUM", sub="London · 2019", **AER),
-                 dict(w="ended", site=0, p0=[-210, 150, -240], p1=[-170, 130, -200], l0=[0, 6, 10]),
-                 dict(w=("number", 3), site=2, rank=2, name="SANTIAGO BERNABÉU", sub="Madrid · renovation", **AER),
-                 dict(w="renovation", site=2, p0=[80, 230, 200], p1=[60, 215, 175], l0=[0, 10, 0]),
-                 dict(w=("number", 4), site=3, rank=1, name="CAMP NOU", sub="Barcelona · rebuild", p0=[250, 190, 270], p1=[195, 160, 225], l0=[0, 10, 0]),
-                 dict(w="interest", site=3, clear=1, p0=[170, 90, 190], p1=[140, 80, 160], l0=[0, 28, 0]),
-                 dict(w=("is", 0), site=3, night=1, p0=[0, 190, 230], p1=[0, 175, 200], l0=[0, 0, 0]),
+                 dict(w=("number", 0), site=1, rank=4, name="WEMBLEY", sub="London · 2007", p0=[250, 165, 300], p1=[190, 135, 250], l0=[0, 30, 0]),
+                 dict(w=("number", 1), site=0, rank=3, name="TOTTENHAM HOTSPUR STADIUM", sub="London · 2019", **AER),
+                 dict(w=("number", 2), site=2, rank=2, name="SANTIAGO BERNABÉU", sub="Madrid · renovation", **AER),
+                 dict(w=("number", 3), site=3, rank=1, name="CAMP NOU", sub="Barcelona · rebuild", p0=[250, 190, 270], p1=[195, 160, 225], l0=[0, 10, 0]),
+                 dict(w=("is", 1), site=3, night=1, clear=1, p0=[0, 190, 230], p1=[0, 175, 200], l0=[0, 0, 0]),
              ],
-             chips=[dict(w="seven", until=("number", 2), html="£{n}M", count=(0, 798, 1.3)),
-                    dict(w="first", until="ended", html="PLANNED: £{n}M", count=(0, 400, 1.0), size=56),
-                    dict(w="ended", until=("number", 3), html="ACTUAL: ~£{n}BN", count=(0, 1, .6), stamp=True),
-                    dict(w="renovation", until=("number", 4), html="~€{n}BN", count=(0, 1.35, 1.2, "2")),
-                    dict(w="budgeted", until="interest", html="BUDGET: €{n}BN", count=(0, 1.5, 1.0, "1"), size=56),
-                    dict(w="interest", until=("is", 0), html="WITH INTEREST: ~€{n}BN", count=(1.5, 3, 1.2, "1"), stamp=True, size=52),
-                    dict(w=("is", 0), html="WORTH IT? 👇", size=60)],
-             say="This stadium cost a billion pounds. And it's not even number one. "
-                 "Number four. Wembley. Seven hundred and ninety eight million pounds, when it opened in twenty oh seven. "
-                 "Number three. Tottenham Hotspur Stadium. It was first planned at around four hundred million. "
-                 "It ended up costing around one billion pounds. "
-                 "Number two. The Bernabeu. Not even a new stadium. Real Madrid's renovation cost about one point three five billion euros. "
-                 "And number one. Barcelona's Camp Nou rebuild. It was budgeted at one point five billion euros. "
-                 "With interest, one estimate puts it near three billion. "
-                 "Is any stadium worth that much? Comment below."),
+             chips=[dict(w=("number", 0), until=("number", 1), html="£{n}M", count=(0, 798, 4.0)),
+                    dict(w=("number", 1), until="ended", html="PLANNED: £{n}M", count=(0, 400, 2.0), size=56),
+                    dict(w="ended", until=("number", 2), html="ACTUAL: ~£1BN", stamp=True),
+                    dict(w=("number", 2), until=("number", 3), html="~€{n}BN", count=(0, 1.35, 4.8, "2")),
+                    dict(w=("number", 3), until="interest", html="BUDGET: €{n}BN", count=(0, 1.5, 3.0, "1"), size=56),
+                    dict(w="interest", until=("is", 1), html="WITH INTEREST: ~€{n}BN", count=(1.5, 3, 1.4, "1"), stamp=True, size=52),
+                    dict(w=("is", 1), html="WORTH IT? 👇", size=60)],
+             say="This stadium cost a billion pounds. But it isn't the most expensive. "
+                 "Number four. Wembley. Opened in twenty oh seven, for seven hundred and ninety eight million pounds. "
+                 "Number three. Tottenham Hotspur Stadium. Planned at four hundred million. It ended up at around one billion pounds. "
+                 "Number two. The Bernabeu. Not even new. Real Madrid's renovation cost about one point three five billion euros. "
+                 "Number one. Barcelona's Camp Nou rebuild. Budgeted at one point five billion euros. "
+                 "And with interest, one estimate says close to three billion. "
+                 "Is any stadium worth that? Comment below."),
     ],
 )

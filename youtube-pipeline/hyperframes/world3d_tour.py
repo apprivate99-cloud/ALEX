@@ -220,7 +220,8 @@ bake({_: sc});
 function actsAt(t, i) {
   const S = SITES[i]; let bp = S.base === undefined ? 1 : S.base, fill = S.fill === undefined ? 1 : S.fill, up = S.upper ? S.upper.frac : 1, lid = S.lidStart || 0;
   for (const A of ACTS) { if (A.site !== i) continue; const p = ss((t - A.t) / (A.dur || 3));
-    if (A.kind === "build") bp = lerp(A.from === undefined ? 0 : A.from, A.to === undefined ? 1 : A.to, p) * (t >= A.t ? 1 : 0) + (t < A.t ? (A.from === undefined ? 0 : A.from) : 0);
+    if (A.kind === "build" && t >= A.t) bp = lerp(A.from === undefined ? 0 : A.from, A.to === undefined ? 1 : A.to, p);
+    if (A.kind === "build" && t < A.t && A.pre !== undefined) bp = A.pre;
     if (A.kind === "fill") fill = t < A.t ? fill : lerp(A.from === undefined ? fill : A.from, A.to, p);
     if (A.kind === "up") up = t < A.t ? up : lerp(up, A.to, p);
     if (A.kind === "roof") lid = t < A.t ? lid : lerp(A.from === undefined ? 0 : A.from, A.to === undefined ? 1 : A.to, p); }
