@@ -146,7 +146,9 @@ function pitch(scene, x, z, w, l, rot) {
 }
 function signTex(lines, bg, fg, w = 512, h = 256, font = 92) {
   return tex(w, h, (c, W, H) => { c.fillStyle = bg; c.fillRect(0, 0, W, H); c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle";
-    lines.forEach((ln, i) => { c.font = `900 ${i === 0 ? font : font * .6}px Montserrat, Arial`; c.fillText(ln, W / 2, H / 2 + (i - (lines.length - 1) / 2) * font * .95); }); });
+    lines.forEach((ln, i) => { let f = i === 0 ? font : font * .6; c.font = `900 ${f}px Montserrat, Arial`;
+      const mw = c.measureText(ln).width; if (mw > W * .86) { f = f * W * .86 / mw; c.font = `900 ${f}px Montserrat, Arial`; }
+      c.fillText(ln, W / 2, H / 2 + (i - (lines.length - 1) / 2) * font * .95); }); });
 }
 function board(scene, x, y, z, w, h, t, rot, group) {
   const m = new T3.Mesh(new T3.PlaneGeometry(w, h), new T3.MeshStandardMaterial({map: t, roughness: .7, side: T3.DoubleSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25}));
@@ -178,17 +180,20 @@ def art_w3d_brighton(cx, b, P):
     tags = "".join(f'<div id="{P(f"tg{i}")}" style="position:absolute;right:44px;top:150px;padding:6px 18px;border-radius:12px;background:{GOLD};font:900 38px Montserrat;'
                    f'color:#1a1208;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0">{s["tag"]}</div>' for i, s in enumerate(shots) if s.get("tag"))
     t1, t2 = b.get("title", ("THEY SOLD", "THEIR OWN STADIUM"))
-    title = (f'<div id="{P("ttl")}" style="position:absolute;left:0;right:0;top:170px;text-align:center;font:900 92px Montserrat;line-height:1.02;letter-spacing:-.01em;'
+    title = (f'<div id="{P("ttl")}" style="position:absolute;left:40px;right:40px;top:170px;text-align:center;font:900 76px Montserrat;line-height:1.05;letter-spacing:-.01em;'
              f'text-shadow:0 6px 0 rgba(0,0,0,.35),0 14px 40px rgba(0,0,0,.6)"><div style="color:#f6ecd6">{t1}</div><div style="color:#e2333f">{t2}</div></div>')
     chips = ""
     for i, c in enumerate(b.get("chips", [])):
-        chips += (f'<div id="{P(f"ch{i}")}" style="position:absolute;left:0;right:0;top:{c.get("top", 300)}px;text-align:center;opacity:0">'
-                  f'<span style="display:inline-block;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid {c.get("col", GOLD)};'
-                  f'font:900 {c.get("size", 64)}px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)">{c["html"]}</span></div>')
+        inner = c["html"].replace("{n}", f'<span id="{P(f"cn{i}")}">{c["count"][0] if c.get("count") else ""}</span>')
+        sty = (f'background:#c8102e;border:5px solid #fff;transform:rotate(-4deg);' if c.get("stamp") else f'background:rgba(8,11,22,.82);border:4px solid {c.get("col", GOLD)};')
+        chips += (f'<div id="{P(f"ch{i}")}" style="position:absolute;left:60px;right:60px;top:{c.get("top", 300)}px;text-align:center;opacity:0">'
+                  f'<span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;{sty}white-space:nowrap;'
+                  f'font:900 {c.get("size", 60)}px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)">{inner}</span></div>')
     shade = (f'<div style="position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0))"></div>'
              f'<div style="position:absolute;left:0;right:0;bottom:0;height:700px;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0))"></div>'
              f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))"></div>')
-    flash = f'<div id="{P("fl")}" style="position:absolute;inset:0;background:#fff;opacity:0"></div>'
+    flash = (f'<div id="{P("fl")}" style="position:absolute;inset:0;background:#fff;opacity:0"></div>'
+             f'<div id="{P("rf")}" style="position:absolute;inset:0;background:#c8102e;mix-blend-mode:multiply;opacity:0"></div>')
     html = (f'<canvas id="{cv}" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px"></canvas>'
             + shade + title + tags + chips + flash)
     # ---------- overlay timing
@@ -205,8 +210,16 @@ def art_w3d_brighton(cx, b, P):
         a = float(c["w"]) if isinstance(c["w"], (int, float)) else T(cx, {"w": c["w"]}, "w", 1)
         z = c.get("until")
         z = cx.dur + 1 if z is None else (float(z) if isinstance(z, (int, float)) else T(cx, {"w": z}, "w", a + 2))
-        js += (f'tl.set("#{P(f"ch{i}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"ch{i}")}", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {a:.2f});'
+        js += (f'tl.set("#{P(f"ch{i}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"ch{i}")}", {{opacity: 0, scale: {2.4 if c.get("stamp") else 1.6}}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {a:.2f});'
                f'tl.to("#{P(f"ch{i}")}", {{opacity: 0, duration: .15}}, {z - .15:.2f});')
+        if c.get("count"):
+            c0, c1, dur = c["count"]
+            js += (f'(function(){{ const o = {{v: {c0}}}, el = document.getElementById("{P(f"cn{i}")}"); tl.fromTo(o, {{v: {c0}}}, {{v: {c1}, duration: {dur}, ease: "power2.out", immediateRender: false, '
+                   f'onUpdate: () => {{ el.textContent = Math.round(o.v); }} }}, {a + .1:.2f}); }})();')
+    for w in b.get("red", []):
+        t = T(cx, {"w": w}, "w", 1)
+        js += (f'tl.fromTo("#{P("rf")}", {{opacity: .75}}, {{opacity: 0, duration: .6, ease: "power2.out", immediateRender: false}}, {t:.2f});'
+               f'tl.fromTo("#{P("cv")}", {{x: -14}}, {{x: 0, duration: .4, ease: "elastic.out(1, .3)", immediateRender: false}}, {t:.2f});')
     for t in st[1:]:
         js += f'tl.fromTo("#{P("fl")}", {{opacity: .35}}, {{opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}}, {t:.2f});'
     # ---------- 3D
@@ -227,8 +240,8 @@ const SC = sun.shadow.camera; SC.left = -110; SC.right = 110; SC.top = 110; SC.b
 sc.add(sun); sc.add(sun.target);
 const ground = new T3.Mesh(new T3.PlaneGeometry(3000, 3000), mat(0x6f9a55, {{roughness: 1}})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sc.add(ground);
 // clouds
-for (let k = 0; k < 26; k++) {{ const c = new T3.Mesh(new T3.IcosahedronGeometry(1, 0), mat(0xffffff, {{transparent: true, opacity: .92}}));
-  c.scale.set(18 + rnd() * 26, 6 + rnd() * 5, 12 + rnd() * 14); c.position.set(-700 + rnd() * 1400, 120 + rnd() * 60, -700 + rnd() * 1400); sc.add(c); }}
+for (let k = 0; k < 14; k++) {{ const c = new T3.Mesh(new T3.IcosahedronGeometry(1, 0), mat(0xffffff, {{transparent: true, opacity: .92}}));
+  c.scale.set(18 + rnd() * 26, 6 + rnd() * 5, 12 + rnd() * 14); c.position.set(-700 + rnd() * 1400, 170 + rnd() * 60, -900 + rnd() * 500); sc.add(c); }}
 const G = {{}}; ["gold", "retail", "here", "gill", "with", "amex", "crane", "_"].forEach(k => {{ G[k] = new T3.Group(); sc.add(G[k]); }});
 const PAR = Object.assign({{}}, G); PAR._ = sc;
 // ===== GOLDSTONE (origin): old ground in tight terraced streets
@@ -239,6 +252,15 @@ const gs = [stand(G.gold, 0, -41, 64, 12, 9, 0, seatTex("#0057b8", "#ffffff"), 0
             stand(G.gold, -27, 0, 76, 9, 7, Math.PI / 2, seatTex("#0057b8", "#ffffff"), 0x6c7686),
             stand(G.gold, 27, 0, 76, 9, 7, -Math.PI / 2, seatTex("#4a4f5a", "#6b717d"), 0x6c7686, false)];
 const gl = [floodlight(G.gold, -40, -52, 30), floodlight(G.gold, 40, -52, 30), floodlight(G.gold, -40, 52, 30), floodlight(G.gold, 40, 52, 30)];
+// bulldozer + dust for the demolition
+const dozer = new T3.Group(); {{ const b1 = new T3.Mesh(BOX, mat(0xf2c94c)); b1.scale.set(5, 3, 7); dozer.add(b1);
+  const cab = new T3.Mesh(BOX, mat(0xf2c94c)); cab.scale.set(3.4, 2.4, 3.2); cab.position.set(0, 3, -1); dozer.add(cab);
+  const win = new T3.Mesh(BOX, mat(0x1b2430, {{roughness: .2}})); win.scale.set(3.5, 1.4, 3.3); win.position.set(0, 3.6, -1); dozer.add(win);
+  const blade = new T3.Mesh(BOX, mat(0x5a5f69)); blade.scale.set(7, 2.6, .5); blade.position.set(0, 0, 4.6); dozer.add(blade);
+  for (const s of [-1, 1]) {{ const tr = new T3.Mesh(BOX, mat(0x222222)); tr.scale.set(1.2, 1.4, 7.6); tr.position.set(s * 2.8, 0, 0); dozer.add(tr); }} }}
+dozer.traverse(o => o.castShadow = true); dozer.rotation.y = Math.PI; G.gold.add(dozer);
+const dust = []; for (let k = 0; k < 40; k++) {{ const d = new T3.Mesh(new T3.IcosahedronGeometry(1, 0), new T3.MeshStandardMaterial({{color: 0xc9b9a0, transparent: true, opacity: 0, flatShading: true}}));
+  d.userData = {{x: -30 + rnd() * 60, z: (k % 2 ? -1 : 1) * (40 + rnd() * 10), s: 2 + rnd() * 3, v: .5 + rnd()}}; G.gold.add(d); dust.push(d); }}
 const sold = board(G.gold, 0, 17, -50, 22, 9, signTex(["SOLD", "TO DEVELOPERS"], "#ffffff", "#d0202c"), 0);
 for (let k = 0; k < 6; k++) {{ terrace(0, -70 - k * 18, 26, 0, "_"); terrace(0, 70 + k * 18, 26, 0, "_"); }}
 for (let k = 0; k < 4; k++) {{ terrace(-62 - k * 16, 0, 22, Math.PI / 2, "_"); terrace(62 + k * 16, 0, 22, Math.PI / 2, "_"); }}
@@ -248,11 +270,11 @@ const rp = new T3.Group(); G.retail.add(rp);
 const park = new T3.Mesh(new T3.PlaneGeometry(110, 80), new T3.MeshStandardMaterial({{map: tex(512, 384, (c, W, H) => {{ c.fillStyle = "#4b4e55"; c.fillRect(0, 0, W, H);
   c.strokeStyle = "#e9e9e9"; c.lineWidth = 3; for (let r0 = 0; r0 < 4; r0++) for (let k = 0; k < 30; k++) {{ c.beginPath(); c.moveTo(k * W / 30, 120 + r0 * 66); c.lineTo(k * W / 30, 150 + r0 * 66); c.stroke(); }} }}), roughness: .95}}));
 park.rotation.x = -Math.PI / 2; park.position.set(0, .08, 14); park.receiveShadow = true; rp.add(park);
-const SHOPS = [["HOMESTORE", "#e2333f"], ["SPORTS", "#1f4fbf"], ["FOOD", "#2a9d4b"], ["BIG SALE", "#f2a516"]];
-SHOPS.forEach(([n, c], i) => {{ const x = -42 + i * 28;
-  const shed = new T3.Mesh(BOX, mat(0xe9e6df)); shed.scale.set(26, 11, 22); shed.position.set(x, 0, -34); shed.castShadow = shed.receiveShadow = true; rp.add(shed);
-  const band = new T3.Mesh(BOX, mat(c)); band.scale.set(26.2, 2.2, 22.2); band.position.set(x, 9, -34); rp.add(band);
-  board(rp, x, 6, -22.8, 18, 4.5, signTex([n], "#ffffff", c, 512, 128, 80), 0); }});
+const SHOPS = [["HOMESTORE", "#e2333f"], ["SPORTS", "#1f4fbf"], ["FOOD", "#2a9d4b"]];
+SHOPS.forEach(([n, c], i) => {{ const x = -23 + i * 23;
+  const shed = new T3.Mesh(BOX, mat(0xe9e6df)); shed.scale.set(21, 11, 22); shed.position.set(x, 0, -34); shed.castShadow = shed.receiveShadow = true; rp.add(shed);
+  const band = new T3.Mesh(BOX, mat(c)); band.scale.set(21.2, 2.2, 22.2); band.position.set(x, 9, -34); rp.add(band);
+  board(rp, x, 6, -22.8, 16, 4, signTex([n], "#ffffff", c, 512, 128, 80), 0); }});
 for (let k = 0; k < 40; k++) {{ const car = new T3.Mesh(BOX, mat([0xd0202c, 0xf4f4f4, 0x2b2f38, 0x1f4fbf, 0x9aa3b2][k % 5], {{roughness: .5}}));
   car.scale.set(2, 1.4, 4.2); car.position.set(-50 + (k % 20) * 5.2, .1, (k < 20 ? 0 : 26) + 2 * (k % 3 === 0)); car.castShadow = true; rp.add(car); }}
 // ===== HEREFORD (x 420): small away ground, a ball and a goal
@@ -262,17 +284,27 @@ stand(G.here, 420, 39, 60, 9, 6, Math.PI, seatTex("#0057b8", "#ffffff"), 0x6c768
 stand(G.here, 394, 0, 72, 8, 5, Math.PI / 2, seatTex("#ffffff", "#111111"), 0x6c7686, false);
 stand(G.here, 446, 0, 72, 8, 5, -Math.PI / 2, seatTex("#ffffff", "#111111"), 0x6c7686, false);
 const ball = new T3.Mesh(new T3.IcosahedronGeometry(.36, 1), mat(0xffffff)); ball.castShadow = true; G.here.add(ball);
+const hnet = new T3.Mesh(new T3.PlaneGeometry(7.4, 2.4, 8, 4), new T3.MeshStandardMaterial({{color: 0xffffff, transparent: true, opacity: .45, side: T3.DoubleSide, wireframe: true}}));
+hnet.position.set(420, 1.2, -38.6); G.here.add(hnet);
+const conf = []; for (let k = 0; k < 90; k++) {{ const c = new T3.Mesh(new T3.PlaneGeometry(.5, .3), new T3.MeshBasicMaterial({{color: [0x0057b8, 0xffffff, 0xf2c94c][k % 3], side: T3.DoubleSide}}));
+  c.userData = {{x: 412 + rnd() * 16, z: -40 + rnd() * 18, d: rnd() * .8, s: 3 + rnd() * 4}}; G.here.add(c); conf.push(c); }}
 const kicker = crowdMesh(G.here, 12, [BL, BL, BL, BL, BL, BL, 0xffffff, 0xffffff, 0xffffff, 0xffffff, 0xffffff, 0x2a2a2a]);
 // ===== ROAD TO GILLINGHAM (x 0, z 80..980) with a coach + sign
 const bus = new T3.Group(); const bb = new T3.Mesh(BOX, mat(0xffffff, {{roughness: .4}})); bb.scale.set(3.2, 3.6, 12); bus.add(bb);
 const bs = new T3.Mesh(BOX, mat(BL)); bs.scale.set(3.25, 1.0, 12.05); bs.position.y = .5; bus.add(bs);
 const bw = new T3.Mesh(BOX, mat(0x1b2430, {{roughness: .2, metalness: .3}})); bw.scale.set(3.3, 1.3, 10); bw.position.set(0, 2.0, -.6); bus.add(bw);
+for (const [wx, wz] of [[-1.7, -4], [1.7, -4], [-1.7, 4], [1.7, 4]]) {{ const wh = new T3.Mesh(new T3.CylinderGeometry(.75, .75, .5, 12), mat(0x1a1a1a));
+  wh.rotation.z = Math.PI / 2; wh.position.set(wx, .55, wz); bus.add(wh); }}
+bb.position.y = .45; bs.position.y = .95; bw.position.y = 2.45;
 bus.traverse(o => o.castShadow = true); sc.add(bus);
-road(sc, 0, 580, 9, 800);
-board(sc, -9, 7, 360, 12, 6, signTex(["GILLINGHAM", "70 MILES"], "#0b5a2e", "#ffffff"), Math.PI);
+road(sc, 0, 560, 9, 760);
+const gate = new T3.Mesh(new T3.PlaneGeometry(40, 20), mat(0x4b4e55, {{roughness: .95}})); gate.rotation.x = -Math.PI / 2; gate.position.set(0, .04, 948); gate.receiveShadow = true; sc.add(gate);
+board(sc, -11, 7.5, 360, 12, 6, tex(512, 256, (c, W, H) => {{ c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H); c.fillStyle = "#0b5a2e"; c.fillRect(12, 12, W - 24, H - 24);
+  c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "900 78px Montserrat, Arial"; c.fillText("GILLINGHAM", W / 2, 100); c.font = "900 58px Montserrat, Arial"; c.fillText("70 MILES", W / 2, 180); }}), Math.PI);
+for (const px of [-16.5, -5.5]) {{ const post = new T3.Mesh(BOX, mat(0x9aa3b2)); post.scale.set(.5, 4.5, .5); post.position.set(px, 0, 360.2); sc.add(post); }}
 for (let k = 0; k < 70; k++) tree((k % 2 ? -1 : 1) * (12 + rnd() * 40), 200 + k * 11, .9 + rnd() * .8, "_");
 pitch(G.gill, 0, 1010, 52, 80);
-stand(G.gill, 0, 969, 64, 10, 7, 0, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6); stand(G.gill, -27, 1010, 76, 8, 5, Math.PI / 2, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6, false);
+stand(G.gill, 0, 1051, 64, 10, 7, Math.PI, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6); stand(G.gill, -27, 1010, 76, 8, 5, Math.PI / 2, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6, false);
 stand(G.gill, 27, 1010, 76, 8, 5, -Math.PI / 2, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6, false);
 // ===== WITHDEAN (x -420): athletics track, one small stand, open temporary seats, trees
 const trk = new T3.Mesh(new T3.PlaneGeometry(86, 130), new T3.MeshStandardMaterial({{map: tex(512, 768, (c, W, H) => {{ c.fillStyle = "#6f9a55"; c.fillRect(0, 0, W, H);
@@ -289,19 +321,20 @@ pitch(amex, 0, 0, 54, 84);
 const bowl = [];
 const ST = seatTex("#0057b8", "#0a63c9");
 for (let k = 0; k < 4; k++) {{ const rot = k * Math.PI / 2, d = k % 2 ? 28 : 43, w = k % 2 ? 96 : 64, hh = k === 0 ? 22 : 15;
-  const g = stand(amex, Math.sin(rot) * -d, Math.cos(rot) * -d, w, k === 0 ? 20 : 15, hh, rot, ST, 0xf4f6f8, false); bowl.push(g); }}
-for (const s of [-1, 1]) {{ const arc = new T3.Mesh(new T3.TorusGeometry(46, .9, 6, 40, Math.PI), mat(0xffffff, {{roughness: .4}})); arc.position.set(0, 2, s * 52);
-  arc.scale.set(1, .52, 1); amex.add(arc); bowl.push(arc); }}
-const ah = []; for (const [x, z] of [[-48, -62], [48, -62], [-48, 62], [48, 62]]) ah.push(floodlight(amex, x, z, 34));
+  const g = stand(amex, Math.sin(rot) * -d, Math.cos(rot) * -d, w, k === 0 ? 20 : 15, hh, rot, ST, 0xf4f6f8, true); bowl.push(g); }}
+for (const [x, z] of [[-36, -52], [36, -52], [-36, 52], [36, 52]]) {{ const c = new T3.Mesh(BOX, mat(0x0a4fa8)); c.scale.set(18, 15, 18); c.position.set(x, 0, z);
+  c.rotation.y = Math.PI / 4; c.castShadow = c.receiveShadow = true; amex.add(c); bowl.push(c); }}
+const ah = [];
+const amexLamp = new T3.PointLight(0xfff2d8, 0, 260, 1.2); amexLamp.position.set(0, 60, -420); sc.add(amexLamp);
 for (let k = 0; k < 7; k++) {{ const hill = new T3.Mesh(new T3.IcosahedronGeometry(1, 1), mat(0x5f8f4c)); hill.scale.set(120 + rnd() * 80, 40 + rnd() * 30, 80);
   hill.position.set(-360 + k * 120, -8, -620 - rnd() * 60); hill.receiveShadow = true; sc.add(hill); }}
 const cranes = []; for (const [x, z] of [[-60, -30], [64, 20]]) {{ const c = new T3.Group(); c.position.set(x, 0, z - 420);
   const m1 = new T3.Mesh(BOX, mat(0xf2c94c)); m1.scale.set(1.6, 52, 1.6); c.add(m1); const m2 = new T3.Mesh(BOX, mat(0xf2c94c)); m2.scale.set(44, 1.4, 1.4); m2.position.set(12, 52, 0); c.add(m2);
   sc.add(c); cranes.push(c); }}
 // fans for the pitch invasion (Goldstone) and the Amex crowd glow
-const inv = crowdMesh(sc, 160, [BL, 0xffffff, BL, 0x2b2f38, 0xd0202c]);
+const inv = crowdMesh(sc, 320, [BL, 0xffffff, BL, 0x2b2f38, 0xd0202c]);
 const invA = [], invB = []; for (let i = 0; i < inv.n; i++) {{ const side = i % 2 ? 1 : -1;
-  invA.push([-30 + rnd() * 60, 3 + rnd() * 3, side * (43 + rnd() * 5)]); invB.push([-22 + rnd() * 44, 0, side * (4 + rnd() * 26)]); }}
+  invA.push([-30 + rnd() * 60, 4 + rnd() * 3, side * (44 + rnd() * 5)]); invB.push([-24 + rnd() * 48, 0, side * (2 + rnd() * 34)]); }}
 bake(PAR);
 const amexBase = bowl.map(g => g.scale.y);
 // ============ render(t)
@@ -312,10 +345,15 @@ function render(t) {{
   pv.set(lerp(S.p0[0], S.p1[0], p), lerp(S.p0[1], S.p1[1], p), lerp(S.p0[2], S.p1[2], p));
   lv.set(lerp(S.l0[0], S.l1[0], p), lerp(S.l0[1], S.l1[1], p), lerp(S.l0[2], S.l1[2], p));
   // --- events
-  const hook = i === 0, sink = hook ? ramp(t, EV.h0, EV.h1) : ramp(t, EV.demolish + .2, EV.demolish + 1.2);
+  const hook = i === 0, sink = hook ? ramp(t, EV.h0, EV.h1) : ramp(t, EV.demolish + .5, EV.demolish + 2.0);
   gs.forEach((g, k) => {{ g.scale.y = Math.max(.001, 1 - sink); g.visible = sink < .999; }});
-  gl.forEach(g => {{ g.visible = sink < .5; }});
-  sold.visible = !hook && t >= EV.sold && t < EV.demolish;
+  gl.forEach(g => {{ g.visible = !hook && sink < .5; }});
+  sold.visible = !hook && t >= EV.sold && t < EV.demolish + .5;
+  sold.position.y = lerp(46, 17, ss((t - EV.sold) / .35));
+  const dz = ramp(t, EV.demolish - .2, EV.demolish + 1.6); dozer.visible = !hook && t > EV.demolish - .3 && t < EV.retail - 1;
+  dozer.position.set(lerp(-6, 6, dz), 0, lerp(30, 16, dz));
+  dust.forEach(d => {{ const u = d.userData, a = clamp((t - EV.demolish - .5) / 2.2); const on = !hook && a > 0 && a < 1;
+    d.visible = on; if (on) {{ d.position.set(u.x, 2 + a * 14 * u.v, u.z); const sc2 = u.s * (0.6 + a * 1.8); d.scale.set(sc2, sc2 * .8, sc2); d.material.opacity = .5 * Math.sin(a * Math.PI); }} }});
   const rise = hook ? ramp(t, EV.h0 + .3, EV.h1 + .4) : ramp(t, EV.retail, EV.retail + .9);
   G.retail.visible = rise > .001; rp.scale.set(1, Math.max(.001, rise), 1); G.gold.visible = rise < .6;
   // pitch invasion
@@ -324,20 +362,23 @@ function render(t) {{
   if (showInv) {{ for (let k = 0; k < inv.n; k++) {{ const a = invA[k], bq = invB[k], pk = clamp(ip * 1.3 - (k % 7) * .05);
       const hop = Math.abs(Math.sin((t * 9 + k) * 1.3)) * .35 * pk; inv.set(k, lerp(a[0], bq[0], pk), lerp(a[1], 0, pk) + hop, lerp(a[2], bq[2], pk), 1.5); }} inv.done(); }}
   // Hereford: ball goes in at EV.goal
-  const gp = clamp((t - EV.goal + .6) / .6);
-  ball.position.set(420 + lerp(-6, 1.5, gp), .36 + Math.sin(gp * Math.PI) * 1.8, lerp(-20, -37.6, gp));
+  const gp = clamp((t - EV.goal + .7) / .7);
+  ball.position.set(420 + lerp(-6, 1.8, gp), .36 + Math.sin(gp * Math.PI) * 1.6 + gp * .6, lerp(-20, -37.9, gp));
+  const bulge = Math.max(0, Math.sin(clamp((t - EV.goal) / .5) * Math.PI)); hnet.position.z = -38.6 - bulge * 1.6; hnet.scale.set(1, 1 + bulge * .15, 1);
+  conf.forEach((c, k) => {{ const u = c.userData, a = t - EV.goal - u.d; c.visible = a > 0 && a < 4;
+    if (c.visible) {{ c.position.set(u.x + Math.sin(a * 3 + k) * 1.2, Math.max(.1, 16 - a * u.s), u.z); c.rotation.set(a * 5 + k, a * 3, k); }} }});
   for (let k = 0; k < kicker.n; k++) {{ const ang = k / kicker.n * 6.28, cel = clamp((t - EV.goal) / .8);
     kicker.set(k, 420 + (k < 6 ? -8 + k * 2.6 : -10 + (k - 6) * 3.4) + (k < 6 ? Math.sin(t * 6 + k) * .3 * cel : 0), (k < 6 ? Math.abs(Math.sin(t * 8 + k)) * .6 * cel : 0), k < 6 ? -22 - k % 3 : -30 - (k - 6) % 3); }}
   kicker.done();
   // the coach drives to Gillingham
-  bus.visible = !!S.bus; bus.position.set(2.2, .2, pv.z + 34 + 6 * Math.sin(t * .7));
+  bus.visible = !!S.bus; bus.position.set(2.2, .2, Math.min(pv.z + 30 + 4 * Math.sin(t * .7), 930));
   // the Amex rises; cranes go once it is built
   const ap = ramp(t, EV.amex, EV.amex + 2.6); bowl.forEach((g, k) => {{ g.scale.y = Math.max(.001, amexBase[k] * (k < 4 ? ap : ss((ap - .7) / .3))); }});
   cranes.forEach(c => c.visible = ap < .98); ah.forEach(g => g.visible = ap > .9);
   // night for Europe
   const nt = ramp(t, EV.night, EV.night + .5) * (S.night ? 1 : 0);
   sc.background.copy(DAY).lerp(DUSK, nt); sc.fog.color.copy(sc.background);
-  hemi.intensity = lerp(1.1, .35, nt); sun.intensity = lerp(2.4, .5, nt); r.toneMappingExposure = lerp(1.0, 1.25, nt);
+  hemi.intensity = lerp(1.1, .75, nt); sun.intensity = lerp(2.4, .9, nt); r.toneMappingExposure = lerp(1.0, 1.3, nt); amexLamp.intensity = nt * 320;
   LIGHTS.forEach(g => {{ g.userData.head.material.emissiveIntensity = nt * 2.5; g.userData.glow.material.opacity = nt * .95; }});
   // shadows follow the shot
   const loc = S.loc; sun.position.set(loc[0] + 90, 160, loc[2] + 70); sun.target.position.set(loc[0], 0, loc[2]); sun.target.updateMatrixWorld();

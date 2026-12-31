@@ -16,40 +16,52 @@ STORY = dict(
     sfx_gain={"boom": 0.5, "thud": 0.5, "whoosh": 0.25},
     beats=[
         dict(scene="art", cut=None, art="w3d_brighton", brand_t=99, no_pill=True,
-             title=("THEY SOLD", "THEIR OWN STADIUM"),
-             ev=dict(h0=1.0, h1=2.3, sold=("sold", 1), invade="invaded", last="april", demolish="bulldozers", goal="scored",
-                     bus0="home", bus1="gillingham", amex=("new", 1), retail="retail", night="today"),
+             title=("BRIGHTON'S OLD GROUND", "IS NOW A RETAIL PARK"),
+             ev=dict(h0=1.0, h1=2.3, sold=("sold", 1), invade="fans", last="last", demolish=("then", 1), goal="reinelt",
+                     bus0=("home", 1), bus1="gillingham", amex=("new", 1), retail="retail", night="today"),
+             red=[("scored", 0)],
              shots=[
-                 dict(w=0.0, p0=[95, 105, 130], p1=[70, 80, 100], l0=[0, 0, 0], loc=[0, 0, 0]),
+                 dict(w=0.0, p0=[36, 118, 158], p1=[26, 96, 128], l0=[0, 0, -6], loc=[0, 0, 0]),
                  dict(w=("this", 1), tag="1990s", p0=[-80, 46, -118], p1=[62, 40, -104], l0=[0, 4, 0], loc=[0, 0, 0]),
-                 dict(w="board", tag="1995", p0=[0, 15, 12], p1=[0, 15, -6], l0=[0, 13, -50], loc=[0, 0, -20]),
-                 dict(w="fans", tag="1996", p0=[34, 11, 34], p1=[24, 8, 24], l0=[0, 2, 0], loc=[0, 0, 0]),
-                 dict(w="april", tag="APRIL 1997", p0=[0, 95, 150], p1=[0, 72, 116], l0=[0, 0, 0], loc=[0, 0, 0]),
-                 dict(w="days", tag="3 MAY 1997", p0=[421, 10, 4], p1=[420.5, 8, -6], l0=[420, 1, -36], loc=[420, 0, -20]),
-                 dict(w="but", tag="1997–99", bus=1, p0=[10, 8, 150], p1=[10, 8, 925], l0=[0, 2, 205], l1=[0, 2, 985], loc=[0, 0, 600]),
-                 dict(w="twelve", tag="1999–2011", p0=[-330, 62, 95], p1=[-362, 46, 64], l0=[-420, 0, 0], loc=[-420, 0, 0]),
-                 dict(w="finally", tag="2011", p0=[95, 72, -300], p1=[72, 56, -330], l0=[0, 6, -420], loc=[0, 0, -420]),
-                 dict(w=("goldstone", 1), tag="TODAY", p0=[75, 52, 95], p1=[52, 40, 72], l0=[0, 4, -10], loc=[0, 0, 0]),
-                 dict(w="today", tag="TODAY", night=1, p0=[0, 42, -300], p1=[0, 30, -342], l0=[0, 8, -420], loc=[0, 0, -420]),
-                 dict(w="would", night=1, p0=[0, 30, -342], p1=[0, 125, -290], l0=[0, 0, -420], loc=[0, 0, -420]),
+                 dict(w="then", tag="1995", p0=[0, 17, 30], p1=[0, 16, 16], l0=[0, 15, -50], loc=[0, 0, -20]),
+                 dict(w="fans", tag="1996", p0=[70, 34, 70], p1=[54, 26, 54], l0=[0, 2, 0], loc=[0, 0, 0]),
+                 dict(w="last", tag="APRIL 1997", p0=[0, 95, 150], p1=[0, 72, 116], l0=[0, 0, 0], loc=[0, 0, 0]),
+                 dict(w="days", tag="3 MAY 1997", p0=[500, 62, 70], p1=[478, 48, 48], l0=[420, 0, -4], loc=[420, 0, 0]),
+                 dict(w=("hereford", 1), p0=[420, 3.5, 30], p1=[420, 4, 22], l0=[420, 2, 0], loc=[420, 0, 0]),
+                 dict(w=("then", 2), p0=[428, 9, -28], p1=[425, 7, -25], l0=[419, 1.2, -37], loc=[420, 0, -20]),
+                 dict(w=("home", 1), tag="1997–99", bus=1, p0=[6, 9, 150], p1=[6, 11, 880], l0=[2, 2, 200], l1=[2, 3, 990], loc=[0, 0, 600]),
+                 dict(w="twelve", tag="1999–2011", p0=[-310, 75, 115], p1=[-345, 58, 85], l0=[-420, 0, 0], loc=[-420, 0, 0]),
+                 dict(w="twenty", tag="2011", p0=[125, 95, -270], p1=[105, 80, -295], l0=[0, 4, -420], loc=[0, 0, -420]),
+                 dict(w=("goldstone", 1), tag="TODAY", p0=[22, 100, 160], p1=[16, 88, 140], l0=[0, 2, -14], loc=[0, 0, 0]),
+                 dict(w="today", tag="TODAY", night=1, p0=[0, 100, -250], p1=[0, 84, -282], l0=[0, 4, -420], loc=[0, 0, -420]),
+                 dict(w="would", night=1, p0=[0, 84, -282], p1=[0, 120, -270], l0=[0, 0, -420], loc=[0, 0, -420]),
+                 dict(w="comment", p0=[30, 100, 130], p1=[26, 96, 128], l0=[0, 0, -6], loc=[0, 0, 0]),
              ],
-             chips=[dict(w="ahead", until="scored", html="HEREFORD 1-0 BRIGHTON", top=330),
-                    dict(w="scored", until="but", html="HEREFORD 1-1 BRIGHTON", top=330),
-                    dict(w="seventy", until="twelve", html="70 MILES", top=330),
-                    dict(w=("ninety", 2), until=("goldstone", 1), html="£93 MILLION", top=330),
-                    dict(w="would", html="Would YOUR club survive?", top=330, size=56)],
-             say="This club sold its own stadium, and nearly stopped existing. "
+             chips=[dict(w="new", until="fans", html="NO NEW STADIUM", stamp=True, top=330),
+                    dict(w="worse", until="days", html="BUT IT GOT WORSE…", top=330),
+                    dict(w="point", until=("hereford", 1), html="LOSE = OUT OF THE LEAGUE", top=330, size=50),
+                    dict(w="scored", until="reinelt", html="HEREFORD 1-0 BRIGHTON", top=330),
+                    dict(w="reinelt", until="down", html="HEREFORD 1-1 BRIGHTON", top=330),
+                    dict(w="down", until=("home", 1), html="HEREFORD RELEGATED", stamp=True, top=330),
+                    dict(w="seventy", until="twelve", html="{n} MILES", count=(0, 70, 1.2), top=330),
+                    dict(w="track", until="twenty", html="{n} YEARS WITHOUT A HOME", count=(0, 14, 1.0), top=330, size=48),
+                    dict(w=("ninety", 2), until=("goldstone", 1), html="£{n} MILLION", count=(0, 93, 1.2), top=330),
+                    dict(w=("premier", 1), until="europe", html="PREMIER LEAGUE ✓", top=330),
+                    dict(w="europe", until="would", html="EUROPE ✓", top=330),
+                    dict(w="would", until="comment", html="WOULD YOUR CLUB SURVIVE?", top=330, size=54),
+                    dict(w="comment", html="COMMENT YOUR CLUB 👇", top=330, size=54)],
+             say="This Premier League club sold its own stadium, with nowhere to go. "
                  "This is the Goldstone Ground. Brighton's home for ninety five years. "
-                 "Then the board sold it to developers, with no new stadium to go to. "
+                 "Then the board sold it, with no new stadium to go to. "
                  "Fans were so angry, they invaded the pitch. "
-                 "In April nineteen ninety seven, they played their last game there. Then the bulldozers came. "
-                 "Days later, they needed a point at Hereford, or drop out of the Football League. Hereford went ahead. "
-                 "Then Robbie Reinelt scored. One one. Brighton stayed up. Hereford went down. "
-                 "But they had no home. So for two years, they played seventy miles away, at Gillingham. "
-                 "Then twelve years, at an athletics track. "
-                 "Finally, in twenty eleven, a new stadium. It cost ninety three million pounds. "
+                 "Last game, April nineteen ninety seven. Then the bulldozers came. But it got worse. "
+                 "Days later, they needed a point at Hereford, or drop out of the Football League. "
+                 "Hereford scored. Then, Robbie Reinelt. One one. Brighton survived. Hereford went down. "
+                 "No home. Two years, seventy miles away, at Gillingham. "
+                 "Then twelve years on an athletics track. "
+                 "Twenty eleven, a new stadium. Ninety three million pounds. "
                  "And the Goldstone? It's now a retail park. "
                  "Today, Brighton are in the Premier League, and they've played in Europe. "
-                 "Would your club survive losing its ground?"),
+                 "Would your club survive losing its ground? Comment your club."),
     ],
 )
