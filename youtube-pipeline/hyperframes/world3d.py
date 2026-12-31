@@ -431,7 +431,7 @@ function render(t) {{
     m.geometry.setDrawRange(0, f >= 1 ? n : Math.floor(f * n / 6) * 6); }});
   cols.forEach(c => {{ const f = ss(stage(.04 + c.userData.k / 48 * .3, .1 + c.userData.k / 48 * .3)); c.position.y = -c.userData.h - 1 + f * (c.userData.h + 1); c.visible = f > 0; }});
   site.visible = ap < .7; amexPitch.visible = ap > .55; amexPitch.scale.set(1, Math.max(.02, ss(stage(.55, .75))), 1); amexGoals.forEach(g => g.visible = ap > .75);
-  cranes.forEach((c, k) => {{ c.visible = ap < .985; c.userData.jib.rotation.y = k * 2 + t * .35 * (k % 2 ? -1 : 1); }});
+  cranes.forEach((c, k) => {{ c.visible = ap > 0 && ap < .985; c.userData.jib.rotation.y = k * 2 + t * .35 * (k % 2 ? -1 : 1); }});
   // night for Europe
   const nt = ramp(t, EV.night, EV.night + .5) * (S.night ? 1 : 0);
   sc.background.copy(DAY).lerp(DUSK, nt); sc.fog.color.copy(sc.background);
