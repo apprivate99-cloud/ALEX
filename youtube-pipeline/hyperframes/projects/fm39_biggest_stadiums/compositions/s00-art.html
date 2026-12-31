@@ -1,0 +1,344 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #fff6ea; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #141b33 0%, #05070f 72%); }
+    .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 380px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(232,178,90,.25) 0%, rgba(0,0,0,0) 62%); opacity: .55; }
+    .cam { position: absolute; left: 0; right: 0; top: 110px; bottom: -110px; transform-origin: 540px 800px; }
+    .lbl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .chip { display: inline-block; padding: 14px 30px; border-radius: 999px; font: 900 34px 'Montserrat'; letter-spacing: .12em;
+             background: #e8b25a; color: #1a1208; }
+    .head { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900;
+             line-height: 1.02; color: #fff6ea; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+    .hl { color: #e8b25a; }
+    .card { position: absolute; background: #f4f1ea; color: #1d1a16; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+    .stamp { position: absolute; font: 900 120px 'Archivo Black', sans-serif; padding: 6px 44px 12px; border: 12px solid #ff3b4e;
+              color: #ff3b4e; border-radius: 22px; letter-spacing: .04em; background: rgba(255,255,255,.04); white-space: nowrap; }
+    .big { font-family: 'League Gothic', 'Oswald', sans-serif; letter-spacing: .01em; }
+    svg { overflow: visible; }
+    
+    .cam { top: 0 !important; bottom: 0 !important; }</style>
+  <div id="root" data-composition-id="s00-art" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="bg"></div>
+    <div class="glow" id="s00-art-glow"></div>
+    <div class="cam" id="s00-art-cam">
+<div id="s00-art-art" style="position:absolute;inset:0"><canvas id="s00-art-a-cv" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px"></canvas><div style="position:absolute;left:0;right:0;top:0;height:620px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0))"></div><div style="position:absolute;left:0;right:0;bottom:0;height:700px;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0))"></div><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))"></div><div id="s00-art-a-ttl" style="position:absolute;left:40px;right:40px;top:170px;text-align:center;font:900 76px Montserrat;line-height:1.05;letter-spacing:-.01em;text-shadow:0 6px 0 rgba(0,0,0,.35),0 14px 40px rgba(0,0,0,.6)"><div style="color:#f6ecd6">EUROPE'S BIGGEST STADIUM</div><div style="color:#e2333f">IS A BUILDING SITE</div></div><div id="s00-art-a-rk1" style="position:absolute;left:44px;top:120px;font:900 150px Montserrat;line-height:1;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.6);opacity:0"><span style="color:#e8b25a;font-size:96px;vertical-align:top">#</span>5</div><div id="s00-art-a-rk3" style="position:absolute;left:44px;top:120px;font:900 150px Montserrat;line-height:1;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.6);opacity:0"><span style="color:#e8b25a;font-size:96px;vertical-align:top">#</span>4</div><div id="s00-art-a-rk5" style="position:absolute;left:44px;top:120px;font:900 150px Montserrat;line-height:1;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.6);opacity:0"><span style="color:#e8b25a;font-size:96px;vertical-align:top">#</span>3</div><div id="s00-art-a-rk7" style="position:absolute;left:44px;top:120px;font:900 150px Montserrat;line-height:1;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.6);opacity:0"><span style="color:#e8b25a;font-size:96px;vertical-align:top">#</span>2</div><div id="s00-art-a-rk9" style="position:absolute;left:44px;top:120px;font:900 150px Montserrat;line-height:1;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.6);opacity:0"><span style="color:#e8b25a;font-size:96px;vertical-align:top">#</span>1</div><div id="s00-art-a-nm1" style="position:absolute;left:44px;right:44px;top:290px;font:900 58px Montserrat;color:#fff;letter-spacing:-.01em;text-shadow:0 5px 0 rgba(0,0,0,.35),0 12px 34px rgba(0,0,0,.6);opacity:0;white-space:nowrap;overflow:hidden">LUZHNIKI<div style="font:800 34px Montserrat;color:#e9dcc2;margin-top:6px">Moscow</div></div><div id="s00-art-a-nm3" style="position:absolute;left:44px;right:44px;top:290px;font:900 58px Montserrat;color:#fff;letter-spacing:-.01em;text-shadow:0 5px 0 rgba(0,0,0,.35),0 12px 34px rgba(0,0,0,.6);opacity:0;white-space:nowrap;overflow:hidden">SIGNAL IDUNA PARK<div style="font:800 34px Montserrat;color:#e9dcc2;margin-top:6px">Dortmund</div></div><div id="s00-art-a-nm5" style="position:absolute;left:44px;right:44px;top:290px;font:900 58px Montserrat;color:#fff;letter-spacing:-.01em;text-shadow:0 5px 0 rgba(0,0,0,.35),0 12px 34px rgba(0,0,0,.6);opacity:0;white-space:nowrap;overflow:hidden">SANTIAGO BERNABÉU<div style="font:800 34px Montserrat;color:#e9dcc2;margin-top:6px">Madrid</div></div><div id="s00-art-a-nm7" style="position:absolute;left:44px;right:44px;top:290px;font:900 58px Montserrat;color:#fff;letter-spacing:-.01em;text-shadow:0 5px 0 rgba(0,0,0,.35),0 12px 34px rgba(0,0,0,.6);opacity:0;white-space:nowrap;overflow:hidden">WEMBLEY<div style="font:800 34px Montserrat;color:#e9dcc2;margin-top:6px">London</div></div><div id="s00-art-a-nm9" style="position:absolute;left:44px;right:44px;top:290px;font:900 58px Montserrat;color:#fff;letter-spacing:-.01em;text-shadow:0 5px 0 rgba(0,0,0,.35),0 12px 34px rgba(0,0,0,.6);opacity:0;white-space:nowrap;overflow:hidden">CAMP NOU<div style="font:800 34px Montserrat;color:#e9dcc2;margin-top:6px">Barcelona</div></div><div id="s00-art-a-ch0" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 60px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)"><span id="s00-art-a-cn0">0</span> SEATS</span></div><div id="s00-art-a-ch1" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 52px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)">2018 WORLD CUP FINAL</span></div><div id="s00-art-a-ch2" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 60px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)"><span id="s00-art-a-cn2">0</span></span></div><div id="s00-art-a-ch3" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #ffd200;white-space:nowrap;font:900 60px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)"><span id="s00-art-a-cn3">0</span> STANDING</span></div><div id="s00-art-a-ch4" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 60px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)">~<span id="s00-art-a-cn4">0</span></span></div><div id="s00-art-a-ch5" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 56px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)">ROOF CLOSES ✓</span></div><div id="s00-art-a-ch6" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 60px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)"><span id="s00-art-a-cn6">0</span> SEATS</span></div><div id="s00-art-a-ch7" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 60px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)"><span id="s00-art-a-cn7">0</span>M ARCH</span></div><div id="s00-art-a-ch8" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 60px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)"><span id="s00-art-a-cn8">0</span> SEATS</span></div><div id="s00-art-a-ch9" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:#c8102e;border:5px solid #fff;transform:rotate(-4deg);white-space:nowrap;font:900 54px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)">ONLY ~<span id="s00-art-a-cn9">105000</span> NOW</span></div><div id="s00-art-a-ch10" style="position:absolute;left:60px;right:60px;top:460px;text-align:center;opacity:0"><span style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid #e8b25a;white-space:nowrap;font:900 56px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)">BEST ATMOSPHERE? 👇</span></div><div id="s00-art-a-fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div><div id="s00-art-a-rf" style="position:absolute;inset:0;background:#c8102e;mix-blend-mode:multiply;opacity:0"></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      
+tl.set("#s00-art-a-rk1", {opacity: 0}, 0);tl.fromTo("#s00-art-a-rk1", {opacity: 0, scale: 2.2}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 5.01);tl.set("#s00-art-a-rk1", {opacity: 0}, 13.08);tl.set("#s00-art-a-rk3", {opacity: 0}, 0);tl.fromTo("#s00-art-a-rk3", {opacity: 0, scale: 2.2}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 13.13);tl.set("#s00-art-a-rk3", {opacity: 0}, 23.70);tl.set("#s00-art-a-rk5", {opacity: 0}, 0);tl.fromTo("#s00-art-a-rk5", {opacity: 0, scale: 2.2}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 23.75);tl.set("#s00-art-a-rk5", {opacity: 0}, 30.18);tl.set("#s00-art-a-rk7", {opacity: 0}, 0);tl.fromTo("#s00-art-a-rk7", {opacity: 0, scale: 2.2}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 30.23);tl.set("#s00-art-a-rk7", {opacity: 0}, 36.50);tl.set("#s00-art-a-rk9", {opacity: 0}, 0);tl.fromTo("#s00-art-a-rk9", {opacity: 0, scale: 2.2}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 36.55);tl.set("#s00-art-a-rk9", {opacity: 0}, 42.82);tl.set("#s00-art-a-nm1", {opacity: 0}, 0);tl.fromTo("#s00-art-a-nm1", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: .3, ease: "power3.out"}, 5.08);tl.to("#s00-art-a-nm1", {opacity: 0, duration: .15}, 12.93);tl.set("#s00-art-a-nm3", {opacity: 0}, 0);tl.fromTo("#s00-art-a-nm3", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: .3, ease: "power3.out"}, 13.20);tl.to("#s00-art-a-nm3", {opacity: 0, duration: .15}, 23.55);tl.set("#s00-art-a-nm5", {opacity: 0}, 0);tl.fromTo("#s00-art-a-nm5", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: .3, ease: "power3.out"}, 23.82);tl.to("#s00-art-a-nm5", {opacity: 0, duration: .15}, 30.03);tl.set("#s00-art-a-nm7", {opacity: 0}, 0);tl.fromTo("#s00-art-a-nm7", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: .3, ease: "power3.out"}, 30.30);tl.to("#s00-art-a-nm7", {opacity: 0, duration: .15}, 36.35);tl.set("#s00-art-a-nm9", {opacity: 0}, 0);tl.fromTo("#s00-art-a-nm9", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: .3, ease: "power3.out"}, 36.62);tl.to("#s00-art-a-nm9", {opacity: 0, duration: .15}, 42.67);tl.fromTo("#s00-art-a-ttl", {scale: 1.25, opacity: 0}, {scale: 1, opacity: 1, duration: .3, ease: "back.out(2)"}, 0);tl.to("#s00-art-a-ttl", {opacity: 0, y: -40, duration: .25}, 4.76);tl.set("#s00-art-a-ch0", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch0", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 7.52);tl.to("#s00-art-a-ch0", {opacity: 0, duration: .15}, 9.93);(function(){ const o = {v: 0}, el = document.getElementById("s00-art-a-cn0"); tl.fromTo(o, {v: 0}, {v: 81000, duration: 1.2, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-GB'); } }, 7.62); })();tl.set("#s00-art-a-ch1", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch1", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 10.08);tl.to("#s00-art-a-ch1", {opacity: 0, duration: .15}, 12.93);tl.set("#s00-art-a-ch2", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch2", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 16.60);tl.to("#s00-art-a-ch2", {opacity: 0, duration: .15}, 19.69);(function(){ const o = {v: 0}, el = document.getElementById("s00-art-a-cn2"); tl.fromTo(o, {v: 0}, {v: 81365, duration: 1.4, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-GB'); } }, 16.70); })();tl.set("#s00-art-a-ch3", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch3", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 19.84);tl.to("#s00-art-a-ch3", {opacity: 0, duration: .15}, 23.55);(function(){ const o = {v: 0}, el = document.getElementById("s00-art-a-cn3"); tl.fromTo(o, {v: 0}, {v: 25000, duration: 1.2, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-GB'); } }, 19.94); })();tl.set("#s00-art-a-ch4", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch4", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 26.90);tl.to("#s00-art-a-ch4", {opacity: 0, duration: .15}, 28.35);(function(){ const o = {v: 0}, el = document.getElementById("s00-art-a-cn4"); tl.fromTo(o, {v: 0}, {v: 83000, duration: 1.2, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-GB'); } }, 27.00); })();tl.set("#s00-art-a-ch5", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch5", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 28.50);tl.to("#s00-art-a-ch5", {opacity: 0, duration: .15}, 30.03);tl.set("#s00-art-a-ch6", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch6", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 32.06);tl.to("#s00-art-a-ch6", {opacity: 0, duration: .15}, 35.15);(function(){ const o = {v: 0}, el = document.getElementById("s00-art-a-cn6"); tl.fromTo(o, {v: 0}, {v: 90000, duration: 1.2, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-GB'); } }, 32.16); })();tl.set("#s00-art-a-ch7", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch7", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 35.30);tl.to("#s00-art-a-ch7", {opacity: 0, duration: .15}, 36.35);(function(){ const o = {v: 0}, el = document.getElementById("s00-art-a-cn7"); tl.fromTo(o, {v: 0}, {v: 133, duration: 1.0, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-GB'); } }, 35.40); })();tl.set("#s00-art-a-ch8", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch8", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 40.14);tl.to("#s00-art-a-ch8", {opacity: 0, duration: .15}, 42.67);(function(){ const o = {v: 0}, el = document.getElementById("s00-art-a-cn8"); tl.fromTo(o, {v: 0}, {v: 105000, duration: 1.4, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-GB'); } }, 40.24); })();tl.set("#s00-art-a-ch9", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch9", {opacity: 0, scale: 2.4}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 42.82);tl.to("#s00-art-a-ch9", {opacity: 0, duration: .15}, 46.91);(function(){ const o = {v: 105000}, el = document.getElementById("s00-art-a-cn9"); tl.fromTo(o, {v: 105000}, {v: 62000, duration: 1.4, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-GB'); } }, 42.92); })();tl.set("#s00-art-a-ch10", {opacity: 0}, 0);tl.fromTo("#s00-art-a-ch10", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}, 47.06);tl.to("#s00-art-a-ch10", {opacity: 0, duration: .15}, 52.97);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 4.96);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 10.08);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 13.08);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 19.84);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 23.70);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 28.50);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 30.18);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 35.30);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 36.50);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 42.82);tl.fromTo("#s00-art-a-fl", {opacity: .35}, {opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}, 47.06);(function () {
+if (!window.THREE) return;
+
+const T3 = window.THREE;
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const clamp = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const ss = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const ramp = (t, a, b) => ss((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const col = (h) => new T3.Color(h);
+const mat = (c, o = {}) => new T3.MeshStandardMaterial(Object.assign({color: c, flatShading: true, roughness: .85, metalness: 0}, o));
+function tex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t; }
+// --- instancing helper: collect (geometry key) -> list of {matrix, colour}, build one InstancedMesh each
+const BAG = {};
+const _m = new T3.Matrix4(), _q = new T3.Quaternion(), _e = new T3.Euler(), _v = new T3.Vector3(), _s = new T3.Vector3();
+function put(key, geo, material, x, y, z, sx, sy, sz, ry, c, group) {
+  const k = key + (group ? "@" + group : "");
+  if (!BAG[k]) BAG[k] = {geo, material, items: [], group};
+  BAG[k].items.push([x, y, z, sx, sy, sz, ry || 0, c]);
+}
+function bake(parents) {
+  for (const k in BAG) {
+    const b = BAG[k], n = b.items.length, im = new T3.InstancedMesh(b.geo, b.material, n);
+    b.items.forEach((it, i) => { _e.set(0, it[6], 0); _q.setFromEuler(_e); _m.compose(_v.set(it[0], it[1], it[2]), _q, _s.set(it[3], it[4], it[5]));
+      im.setMatrixAt(i, _m); im.setColorAt(i, col(it[7] || 0xffffff)); });
+    im.castShadow = true; im.receiveShadow = true; im.instanceMatrix.needsUpdate = true;
+    (parents[b.group] || parents._).add(im);
+  }
+}
+const BOX = new T3.BoxGeometry(1, 1, 1); BOX.translate(0, .5, 0);
+const ROOF = (() => { const s = new T3.Shape(); s.moveTo(-.5, 0); s.lineTo(.5, 0); s.lineTo(0, .5); s.closePath();
+  const g = new T3.ExtrudeGeometry(s, {depth: 1, bevelEnabled: false}); g.translate(0, 0, -.5); return g; })();
+const CYL = new T3.CylinderGeometry(.5, .5, 1, 8); CYL.translate(0, .5, 0);
+const CONE = new T3.ConeGeometry(.5, 1, 7); CONE.translate(0, .5, 0);
+const BALL = new T3.IcosahedronGeometry(.5, 0);
+const WHITE = mat(0xffffff), WM = mat(0xffffff, {roughness: .6});
+const BRICKS = [0x9c4a32, 0xa8553a, 0x8a3f2c, 0xb06a4a, 0x93503a, 0xc0b4a0];
+const DOORS = [0x1f6f43, 0x23408e, 0xb21f2c, 0xf2c94c, 0x1e1e1e];
+// terraced row along x (rot 0) or z (rot PI/2): n houses, each w wide
+function terrace(x0, z0, n, rot, group, w = 4.4, d = 7, h = 6) {
+  const cx = Math.cos(rot), sz = Math.sin(rot);
+  for (let i = 0; i < n; i++) {
+    const u = (i - (n - 1) / 2) * w, x = x0 + u * cx, z = z0 - u * sz, c = BRICKS[(i * 7 + n) % BRICKS.length];
+    put("hb", BOX, WM, x, 0, z, w * .98, h, d, rot, c, group);
+    put("hr", ROOF, WM, x, h, z, d * 1.05, 2.6 / .5 * .5, w, rot + Math.PI / 2, 0x4a4f5a, group);
+    if (i % 2 === 0) put("hc", BOX, WM, x + (w / 2) * cx, h + .6, z - (w / 2) * sz, .9, 2.0, 1.4, rot, 0x7a3a2a, group);
+    for (const side of [-1, 1]) {   // windows + door on both faces
+      const fx = x + side * (d / 2 + .02) * sz, fz = z + side * (d / 2 + .02) * cx;
+      put("hw", BOX, WM, fx - (w * .22) * cx, h * .55, fz + (w * .22) * sz, 1.2, 1.4, .12, rot, 0xdfe7ef, group);
+      put("hw", BOX, WM, fx + (w * .22) * cx, h * .55, fz - (w * .22) * sz, 1.2, 1.4, .12, rot, 0xdfe7ef, group);
+      put("hw", BOX, WM, fx - (w * .22) * cx, h * .12, fz + (w * .22) * sz, 1.2, 1.2, .12, rot, 0xdfe7ef, group);
+      put("hd", BOX, WM, fx + (w * .22) * cx, 0, fz - (w * .22) * sz, 1.0, 2.1, .14, rot, DOORS[(i + (side > 0 ? 2 : 0)) % DOORS.length], group);
+    }
+  }
+}
+function tree(x, z, s, group) { put("tt", CYL, WM, x, 0, z, .5 * s, 2 * s, .5 * s, 0, 0x6b4a2e, group);
+  put("tc", BALL, WM, x, 2.8 * s, z, 3 * s, 3.2 * s, 3 * s, rnd() * 3, [0x3f7d3a, 0x4d8f3f, 0x35703a][Math.floor(rnd() * 3)], group); }
+function road(scene, x, z, w, l, rot) {
+  const g = new T3.Mesh(new T3.PlaneGeometry(w, l), mat(0x3a3d44, {roughness: .95})); g.rotation.x = -Math.PI / 2; g.rotation.z = rot || 0;
+  g.position.set(x, .03, z); g.receiveShadow = true; scene.add(g);
+  const dash = new T3.Mesh(new T3.PlaneGeometry(.3, l), new T3.MeshBasicMaterial({map: tex(8, 256, (c, W, H) => { for (let y = 0; y < H; y += 32) { c.fillStyle = "#f4f4f4"; c.fillRect(0, y, W, 16); } }), transparent: true}));
+  dash.material.map.wrapT = T3.RepeatWrapping; dash.material.map.repeat.set(1, l / 12);
+  dash.rotation.x = -Math.PI / 2; dash.rotation.z = rot || 0; dash.position.set(x, .05, z); scene.add(dash);
+}
+function pitchTex(stripes = 12) {
+  return tex(512, 768, (c, W, H) => {
+    for (let i = 0; i < stripes; i++) { c.fillStyle = i % 2 ? "#3f8f3f" : "#4a9c46"; c.fillRect(0, i * H / stripes, W, H / stripes + 1); }
+    c.strokeStyle = "rgba(255,255,255,.92)"; c.lineWidth = 5;
+    c.strokeRect(24, 24, W - 48, H - 48); c.beginPath(); c.moveTo(24, H / 2); c.lineTo(W - 24, H / 2); c.stroke();
+    c.beginPath(); c.arc(W / 2, H / 2, 62, 0, 7); c.stroke();
+    c.strokeRect(W / 2 - 130, 24, 260, 110); c.strokeRect(W / 2 - 130, H - 134, 260, 110);
+    c.strokeRect(W / 2 - 55, 24, 110, 40); c.strokeRect(W / 2 - 55, H - 64, 110, 40);
+  });
+}
+function seatTex(a, b, cols = 64, rows = 18, people = .18) {
+  const t = tex(512, 256, (c, W, H) => { c.fillStyle = a; c.fillRect(0, 0, W, H);
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+      c.fillStyle = (rnd() < 1 - people) ? (rnd() < .5 ? a : b) : ["#e8c9a8", "#c58f6a", "#f4f4f4"][Math.floor(rnd() * 3)];
+      c.fillRect(k * W / cols + 1, r * H / rows + 2, W / cols - 2, H / rows - 4); } });
+  return t;
+}
+// a stand: sloped block of seats facing +z (before rotation), with a roof slab; returns the group
+function stand(scene, x, z, w, depth, h, rot, seat, roofCol, roof = true) {
+  const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = rot;
+  // profile: low edge at the front (local z = 0, facing +z), rising to h at the back (local z = -depth)
+  const shape = new T3.Shape(); shape.moveTo(0, 0); shape.lineTo(depth, 0); shape.lineTo(depth, h * .12); shape.lineTo(0, h); shape.closePath();
+  const geo = new T3.ExtrudeGeometry(shape, {depth: w, bevelEnabled: false}); geo.rotateY(-Math.PI / 2); geo.translate(w / 2, 0, -depth);
+  const side = mat(0x2a2d36), top = new T3.MeshStandardMaterial({map: seat, roughness: .8});
+  top.map.wrapS = top.map.wrapT = T3.RepeatWrapping; top.map.repeat.set(w / 40, 1);
+  const m = new T3.Mesh(geo, [side, top]); m.castShadow = m.receiveShadow = true;
+  // ExtrudeGeometry groups: 0 = caps (ends), 1 = sides (incl. the sloped seating face)
+  g.add(m);
+  if (roof) { const r = new T3.Mesh(new T3.BoxGeometry(w, .6, depth * .9), mat(roofCol)); r.position.set(0, h + 2.6, -depth * .5 + depth * .05);
+    r.rotation.x = .06; r.castShadow = true; g.add(r);
+    for (let k = -1; k <= 1; k++) { const p = new T3.Mesh(new T3.BoxGeometry(.5, h + 2.6, .5), mat(0x2a2d36)); p.position.set(k * w * .42, (h + 2.6) / 2, -depth + .6); g.add(p); } }
+  scene.add(g); return g;
+}
+function floodlight(scene, x, z, h, group) {
+  const g = new T3.Group(); g.position.set(x, 0, z);
+  const pole = new T3.Mesh(new T3.CylinderGeometry(.35, .6, h, 6), mat(0x4a4f5a)); pole.position.y = h / 2; g.add(pole);
+  const head = new T3.Mesh(new T3.BoxGeometry(4, 2.4, .6), new T3.MeshStandardMaterial({color: 0xffffff, emissive: 0xfff3d0, emissiveIntensity: 0}));
+  head.position.y = h + 1; g.add(head); g.userData.head = head;
+  const glow = new T3.Sprite(new T3.SpriteMaterial({map: GLOW, color: 0xfff1cc, transparent: true, opacity: 0, depthWrite: false, blending: T3.AdditiveBlending}));
+  glow.scale.set(26, 26, 1); glow.position.y = h + 1; g.add(glow); g.userData.glow = glow;
+  (group || scene).add(g); LIGHTS.push(g); return g;
+}
+const GLOW = tex(128, 128, (c, W, H) => { const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)");
+  gr.addColorStop(.25, "rgba(255,240,200,.55)"); gr.addColorStop(1, "rgba(255,240,200,0)"); c.fillStyle = gr; c.fillRect(0, 0, W, H); });
+const LIGHTS = [];
+function pitch(scene, x, z, w, l, rot) {
+  const p = new T3.Mesh(new T3.PlaneGeometry(w, l), new T3.MeshStandardMaterial({map: pitchTex(), roughness: .9}));
+  p.rotation.x = -Math.PI / 2; p.rotation.z = rot || 0; p.position.set(x, .06, z); p.receiveShadow = true; scene.add(p);
+  for (const s of [-1, 1]) { // goals
+    const gg = new T3.Group(); gg.position.set(x, 0, z + s * (l / 2 - 1.2)); gg.rotation.y = rot || 0;
+    for (const px of [-3.7, 3.7]) { const post = new T3.Mesh(new T3.BoxGeometry(.24, 2.44, .24), WHITE); post.position.set(px, 1.22, 0); gg.add(post); }
+    const bar = new T3.Mesh(new T3.BoxGeometry(7.6, .24, .24), WHITE); bar.position.y = 2.44; gg.add(bar);
+    const net = new T3.Mesh(new T3.PlaneGeometry(7.4, 2.4), new T3.MeshStandardMaterial({color: 0xffffff, transparent: true, opacity: .25, side: T3.DoubleSide}));
+    net.position.set(0, 1.2, s * 1.6); gg.add(net); scene.add(gg);
+  }
+  return p;
+}
+function signTex(lines, bg, fg, w = 512, h = 256, font = 92) {
+  return tex(w, h, (c, W, H) => { c.fillStyle = bg; c.fillRect(0, 0, W, H); c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle";
+    lines.forEach((ln, i) => { let f = i === 0 ? font : font * .6; c.font = `900 ${f}px Montserrat, Arial`;
+      const mw = c.measureText(ln).width; if (mw > W * .86) { f = f * W * .86 / mw; c.font = `900 ${f}px Montserrat, Arial`; }
+      c.fillText(ln, W / 2, H / 2 + (i - (lines.length - 1) / 2) * font * .95); }); });
+}
+function board(scene, x, y, z, w, h, t, rot, group) {
+  const m = new T3.Mesh(new T3.PlaneGeometry(w, h), new T3.MeshStandardMaterial({map: t, roughness: .7, side: T3.DoubleSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25}));
+  m.position.set(x, y, z); m.rotation.y = rot || 0; m.castShadow = true; (group || scene).add(m); return m;
+}
+// people: instanced capsule-ish bodies + heads, matrices updated every frame by the caller
+function crowdMesh(scene, n, colours) {
+  const body = new T3.InstancedMesh(new T3.CylinderGeometry(.32, .4, 1.3, 6), mat(0xffffff), n);
+  const head = new T3.InstancedMesh(new T3.IcosahedronGeometry(.3, 1), mat(0xe2b48c), n);
+  for (let i = 0; i < n; i++) body.setColorAt(i, col(colours[i % colours.length]));
+  body.castShadow = head.castShadow = true; scene.add(body); scene.add(head);
+  return {n, body, head, set(i, x, y, z, s = 1) { _m.compose(_v.set(x, y + .65 * s, z), _q.identity(), _s.set(s, s, s)); body.setMatrixAt(i, _m);
+      _m.compose(_v.set(x, y + 1.6 * s, z), _q.identity(), _s.set(s, s, s)); head.setMatrixAt(i, _m); },
+    done() { body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true; if (body.instanceColor) body.instanceColor.needsUpdate = true; }};
+}
+
+const SHOTS = [{"t": 0.0, "site": 0, "p0": [260, 210, 280], "p1": [200, 170, 230], "l0": [0, 14, 0], "l1": [0, 14, 0], "night": 0}, {"t": 4.96, "site": 4, "p0": [230, 185, 255], "p1": [175, 150, 215], "l0": [0, 6, 0], "l1": [0, 6, 0], "night": 0}, {"t": 10.08, "site": 4, "p0": [-190, 80, 220], "p1": [-150, 70, 180], "l0": [0, 10, 0], "l1": [0, 10, 0], "night": 1}, {"t": 13.08, "site": 3, "p0": [230, 185, 255], "p1": [175, 150, 215], "l0": [0, 6, 0], "l1": [0, 6, 0], "night": 0}, {"t": 19.84, "site": 3, "p0": [0, 120, -270], "p1": [0, 105, -230], "l0": [0, 10, 50], "l1": [0, 10, 50], "night": 0}, {"t": 23.698, "site": 2, "p0": [230, 185, 255], "p1": [175, 150, 215], "l0": [0, 6, 0], "l1": [0, 6, 0], "night": 0}, {"t": 28.498, "site": 2, "p0": [80, 230, 200], "p1": [60, 215, 175], "l0": [0, 10, 0], "l1": [0, 10, 0], "night": 0}, {"t": 30.178, "site": 1, "p0": [230, 150, 290], "p1": [180, 125, 240], "l0": [0, 34, 0], "l1": [0, 34, 0], "night": 0}, {"t": 35.298, "site": 1, "p0": [-60, 40, 330], "p1": [-30, 45, 290], "l0": [0, 52, -40], "l1": [0, 52, -40], "night": 1}, {"t": 36.498, "site": 0, "p0": [250, 190, 270], "p1": [195, 160, 225], "l0": [0, 10, 0], "l1": [0, 10, 0], "night": 0}, {"t": 42.818, "site": 0, "p0": [170, 90, 190], "p1": [140, 80, 160], "l0": [0, 28, 0], "l1": [0, 28, 0], "night": 0}, {"t": 47.058, "site": 0, "p0": [0, 190, 230], "p1": [0, 175, 200], "l0": [0, 0, 0], "l1": [0, 0, 0], "night": 1}], ACTS = [{"site": 2, "kind": "roof", "dur": 2.2, "to": 1, "t": 28.498}], SITES = [{"name": "camp nou", "se": 2.6, "a": 66, "b": 82, "h": 22, "seat": ["#a50044", "#004d98"], "upper": {"h": 16, "frac": 0.55}, "roof": false, "facade": "concrete", "cranes": [[-112, -30], [104, 50], [10, -120]], "craneAlways": true, "tall": true}, {"name": "wembley", "se": 4, "a": 60, "b": 74, "h": 26, "seat": ["#c8102e", "#a00d24"], "arch": 100, "facade": "glass"}, {"name": "bernabeu", "se": 7, "a": 58, "b": 72, "h": 32, "seat": ["#e9ecf1", "#9aa3b2"], "facade": "steel", "lid": true, "roofCol": 14673130, "tall": true}, {"name": "dortmund", "se": 10, "a": 58, "b": 74, "h": 22, "seat": ["#2b2f38", "#ffd200"], "pylons": 16765440, "roofCol": 15263976, "wall": {"th": [4.092, 5.332], "col": ["#ffd200", "#ffe14d"], "extra": 10}}, {"name": "luzhniki", "se": 2.2, "a": 60, "b": 78, "h": 20, "seat": ["#c8102e", "#f4f4f4"], "facade": "colonnade", "roofIn": 6, "roofCol": 15922422}], DUR = 52.120, GAP = 1000;
+const canvas = document.getElementById("s00-art-a-cv");
+const r = new T3.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+r.setPixelRatio(1); r.setSize(1080, 1920, false);
+r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
+r.toneMapping = T3.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = T3.SRGBColorSpace;
+const sc = new T3.Scene();
+const DAY = col(0x9cc4e8), DUSK = col(0x0b1330);
+sc.background = DAY.clone(); sc.fog = new T3.Fog(DAY.clone(), 300, 820);
+const cam = new T3.PerspectiveCamera(38, 1080 / 1920, .5, 2000);
+const hemi = new T3.HemisphereLight(0xd8e8ff, 0x4a5a3a, 1.1); sc.add(hemi);
+const sun = new T3.DirectionalLight(0xffe2b8, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+const SC = sun.shadow.camera; SC.left = -160; SC.right = 160; SC.top = 160; SC.bottom = -160; SC.near = 1; SC.far = 600; sun.shadow.bias = -.0004; sun.shadow.radius = 4;
+sc.add(sun); sc.add(sun.target);
+const ground = new T3.Mesh(new T3.PlaneGeometry(GAP * SITES.length + 3000, 3000), mat(0x6f9a55, {roughness: 1})); ground.rotation.x = -Math.PI / 2;
+ground.position.x = GAP * (SITES.length - 1) / 2; ground.receiveShadow = true; sc.add(ground);
+const SKY = new T3.Group(); sc.add(SKY);
+const LAMPS = [];
+
+// ---------- one stadium, built from a preset. Everything is a strip around a superellipse, triangles ordered by angle,
+// so a build can sweep round the bowl with drawRange (no scaling, no flicker).
+const NSEG = 160;
+function stadium(S, x0) {
+  const g = new T3.Group(); g.position.set(x0, 0, 0); if (S.rot) g.rotation.y = S.rot; sc.add(g);
+  const E = S.se || 5, TH0 = Math.PI, sp = (v) => Math.sign(v) * Math.pow(Math.abs(v), 2 / E);
+  const ring = (a, b, th) => [a * sp(Math.cos(th)), b * sp(Math.sin(th))];
+  const k = S.k || 1, A0 = 31 * k + 0, B0 = 46 * k, A1 = (S.a || 58) , B1 = (S.b || 72);
+  const HT = (th) => { const c = Math.cos(th), s = Math.sin(th); let h = S.h || 22;
+    if (S.crescent) h += (c < 0 ? S.crescent[0] : S.crescent[1]) * Math.pow(Math.abs(c), 1.6);
+    if (S.ends) h += S.ends * Math.pow(Math.abs(s), 3);
+    return h; };
+  function strip(inner, outer, material, uRep, flipV, th0 = 0, th1 = Math.PI * 2) {
+    const pos = [], uv = [], idx = [], n = Math.max(4, Math.round(NSEG * (th1 - th0) / (Math.PI * 2)));
+    for (let i = 0; i <= n; i++) { const th = TH0 + th0 + i / n * (th1 - th0), P = inner(th), Q = outer(th);
+      pos.push(P[0], P[1], P[2], Q[0], Q[1], Q[2]); const u = i / n * uRep; uv.push(u, flipV ? 1 : 0, u, flipV ? 0 : 1); }
+    for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    const geo = new T3.BufferGeometry(); geo.setAttribute("position", new T3.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new T3.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx); geo.computeVertexNormals(); const m = new T3.Mesh(geo, material); m.castShadow = m.receiveShadow = true; g.add(m); m.userData.n = idx.length; return m;
+  }
+  const at = (a, b, yf) => (th) => { const [x, z] = ring(a, b, th); return [x, typeof yf === "number" ? yf : yf(th), z]; };
+  const parts = {g, S, HT, ring};
+  parts.pitch = pitch(g, 0, 0, 54, 84); parts.goals = g.children.slice(-2);
+  const seatT = seatTex(S.seat[0], S.seat[1], 96, 22, S.people === undefined ? .18 : S.people); seatT.wrapS = T3.RepeatWrapping;
+  parts.slab = strip(at(A0 - 1, B0 - 1, .04), at(A1 + 6, B1 + 6, .04), mat(0x9a9ea6, {roughness: 1, side: T3.DoubleSide}), 1);
+  parts.conc = strip(at(A0, B0, 1.0), at(A1, B1, HT), mat(S.concrete || 0xb4b8bf, {roughness: 1, side: T3.DoubleSide}), 1);
+  parts.seats = strip(at(A0 + .2, B0 + .2, 1.25), at(A1 + .2, B1 + .2, (th) => HT(th) + .25), new T3.MeshStandardMaterial({map: seatT, roughness: .8, side: T3.DoubleSide}), 22);
+  parts.back = strip(at(A1, B1, HT), at(A1, B1, 0), mat(S.backCol || 0x2a2d36, {side: T3.DoubleSide}), 1);
+  parts.dirt = new T3.Mesh(new T3.PlaneGeometry((A1 + 8) * 2, (B1 + 8) * 2), mat(0x6e5a44, {roughness: 1})); parts.dirt.rotation.x = -Math.PI / 2; parts.dirt.position.y = .03; g.add(parts.dirt);
+  // a crowd layer that can sweep in (fill) or sit as a small block (an empty stadium)
+  const CT = tex(512, 128, (c, W, H) => { for (let y = 0; y < H; y += 6) for (let x = 0; x < W; x += 5) { if (rnd() < .82) {
+      c.fillStyle = S.crowd ? S.crowd[Math.floor(rnd() * S.crowd.length)] : ["#e8c9a8", "#c58f6a", "#f4f4f4", "#2b2f38"][Math.floor(rnd() * 4)]; c.fillRect(x, y, 4, 4); } } });
+  CT.wrapS = T3.RepeatWrapping;
+  parts.crowd = strip(at(A0 + .4, B0 + .4, 1.45), at(A1 - .2, B1 - .2, (th) => HT(th) + .45), new T3.MeshStandardMaterial({map: CT, transparent: true, alphaTest: .3, roughness: .9, side: T3.DoubleSide}), 22);
+  // facade
+  const FT = tex(64, 256, (c, W, H) => { const f = S.facade || "clad";
+    if (f === "steel") { const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#e9edf2"); gr.addColorStop(1, "#9aa4b0"); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(255,255,255,.95)"; for (let y = 8; y < H; y += 26) c.fillRect(0, y, W, 9); c.fillStyle = "rgba(40,50,64,.5)"; for (let y = 18; y < H; y += 26) c.fillRect(0, y, W, 4); }
+    else if (f === "colonnade") { c.fillStyle = "#e3d3b0"; c.fillRect(0, 0, W, H); c.fillStyle = "#f7f1e3"; c.fillRect(8, 40, 18, H - 60); c.fillRect(38, 40, 18, H - 60);
+      c.fillStyle = "#b9a682"; c.fillRect(0, 0, W, 34); c.fillRect(0, H - 22, W, 22); }
+    else if (f === "glass") { c.fillStyle = "#6f8293"; c.fillRect(0, 0, W, H); c.fillStyle = "rgba(220,235,250,.55)"; for (let y = 6; y < H; y += 32) c.fillRect(4, y, W - 8, 24); c.fillStyle = "#e6e9ee"; c.fillRect(0, 0, 5, H); }
+    else if (f === "concrete") { c.fillStyle = "#a9a49a"; c.fillRect(0, 0, W, H); c.fillStyle = "rgba(60,55,50,.35)"; for (let y = 0; y < H; y += 64) c.fillRect(0, y, W, 4); c.fillRect(0, 0, 4, H); }
+    else { const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#f4f6f8"); gr.addColorStop(1, "#c9d2dc"); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+      c.fillStyle = "rgba(255,255,255,.9)"; c.fillRect(0, 0, 6, H); c.fillStyle = "rgba(120,140,165,.35)"; for (let y = 20; y < H; y += 40) c.fillRect(0, y, W, 3); } });
+  FT.wrapS = T3.RepeatWrapping;
+  parts.facade = strip(at(A1 + 3, B1 + 3, 0), at(A1 + 3, B1 + 3, (th) => HT(th) + 4.5), new T3.MeshStandardMaterial({map: FT, roughness: .4, metalness: S.facade === "steel" ? .55 : .15, side: T3.DoubleSide}), S.fRep || 70, true);
+  // roof ring + front truss
+  const RC = S.roofCol || 0xf6f7f9, rIn = S.roofIn || 12;
+  parts.roof = S.roof === false ? null : strip(at(A0 + rIn, B0 + rIn, (th) => HT(th) + 3.2), at(A1 + 3.5, B1 + 3.5, (th) => HT(th) + 5.2), mat(RC, {roughness: .5, side: T3.DoubleSide}), 1);
+  function tube(a, b, yf, rad, colr) { const pts = []; for (let i = 0; i < NSEG; i++) { const th = TH0 + i / NSEG * Math.PI * 2, [x, z] = ring(a, b, th); pts.push(new T3.Vector3(x, yf(th), z)); }
+    const m = new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts, true), NSEG * 2, rad, 8, true),
+      new T3.MeshStandardMaterial({color: colr || 0xffffff, roughness: .3, metalness: .4, emissive: 0xfff2d8, emissiveIntensity: 0}));
+    m.castShadow = true; g.add(m); m.userData.n = m.geometry.index.count; return m; }
+  parts.truss = S.roof === false ? null : tube(A0 + rIn, B0 + rIn, (th) => HT(th) + 3.0, 1.0, S.trussCol);
+  LAMPS.push(parts.truss);
+  // a second (upper) tier - Camp Nou's unfinished third tier sweeps only part of the way round
+  if (S.upper) { const U = S.upper, h2 = (th) => HT(th) + U.h;
+    parts.upC = strip(at(A1 - 2, B1 - 2, HT), at(A1 + 14, B1 + 14, h2), mat(0xb4b8bf, {roughness: 1, side: T3.DoubleSide}), 1);
+    parts.upS = strip(at(A1 - 1.8, B1 - 1.8, (th) => HT(th) + .25), at(A1 + 14.2, B1 + 14.2, (th) => h2(th) + .25), new T3.MeshStandardMaterial({map: seatT, roughness: .8, side: T3.DoubleSide}), 22);
+    parts.upB = strip(at(A1 + 14, B1 + 14, h2), at(A1 + 14, B1 + 14, 0), mat(0x6e7178, {side: T3.DoubleSide}), 1); }
+  // a "wall" stand on one end (Dortmund's Yellow Wall): steeper, taller, one colour
+  if (S.wall) { const Wl = S.wall, WT = seatTex(Wl.col[0], Wl.col[1], 96, 26, .05); WT.wrapS = T3.RepeatWrapping;
+    parts.wall = strip(at(A0 + .3, B0 + .3, 1.5), at(A1 + .3, B1 + .3, (th) => HT(th) + Wl.extra), new T3.MeshStandardMaterial({map: WT, roughness: .8, side: T3.DoubleSide}), 8, false, Wl.th[0], Wl.th[1]); }
+  // pylons (Dortmund's yellow towers), cranes, an arch (Wembley), city blocks around
+  parts.pyl = [];
+  if (S.pylons) for (let i = 0; i < 8; i++) { const th = TH0 + (i + .5) / 8 * Math.PI * 2, [x, z] = ring(A1 + 9, B1 + 9, th);
+    const p = new T3.Mesh(BOX, mat(S.pylons, {roughness: .5})); p.scale.set(2.2, HT(th) + 16, 2.2); p.position.set(x, 0, z); p.castShadow = true; g.add(p); parts.pyl.push(p); }
+  if (S.arch) { const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40 * 2 - 1; pts.push(new T3.Vector3(u * (A1 + 12), (1 - u * u) * S.arch, -B1 * .42 - (1 - u * u) * 26)); }
+    const m = new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts), 80, 1.6, 10), new T3.MeshStandardMaterial({color: 0xffffff, roughness: .25, metalness: .3, emissive: 0xffffff, emissiveIntensity: 0}));
+    m.castShadow = true; g.add(m); parts.arch = m; m.userData.n = m.geometry.index.count; LAMPS.push(m); }
+  if (S.lid) { const lid = strip(at(0, 0, (th) => HT(th) + 5.6), at(A0 + rIn + .5, B0 + rIn + .5, (th) => HT(th) + 3.4), mat(0xdfe4ea, {roughness: .4, metalness: .3, side: T3.DoubleSide}), 1);
+    parts.lid = lid; }
+  parts.cranes = [];
+  if (S.cranes) for (const [cx2, cz2] of S.cranes) { const c = new T3.Group(); c.position.set(cx2, 0, cz2);
+    const m1 = new T3.Mesh(BOX, mat(S.craneCol || 0xf2c94c)); m1.scale.set(1.8, 70, 1.8); c.add(m1);
+    const jib = new T3.Group(); jib.position.y = 70; c.add(jib);
+    const m2 = new T3.Mesh(BOX, mat(S.craneCol || 0xf2c94c)); m2.scale.set(56, 1.5, 1.5); m2.position.set(16, 0, 0); jib.add(m2);
+    const cw = new T3.Mesh(BOX, mat(0x5a5f69)); cw.scale.set(5, 3, 3); cw.position.set(-9, -1.5, 0); jib.add(cw);
+    const cable = new T3.Mesh(BOX, mat(0x222222)); cable.scale.set(.15, 26, .15); cable.position.set(34, -26, 0); jib.add(cable);
+    const load = new T3.Mesh(BOX, mat(0xe6e9ee)); load.scale.set(6, 1, 1.4); load.position.set(34, -27, 0); jib.add(load);
+    c.traverse(o => o.castShadow = true); c.userData.jib = jib; g.add(c); parts.cranes.push(c); }
+  if (S.weeds) for (let i = 0; i < 90; i++) { const th = rnd() * 6.28, rr = .3 + rnd() * .7, [x, z] = ring(A0 + rr * (A1 - A0), B0 + rr * (B1 - B0), th);
+    put("wd" + x0, BALL, WM, x, rr * 18 + .8, z, 1.4 + rnd() * 2, 1 + rnd(), 1.4 + rnd() * 2, rnd() * 3, [0x5c7a3a, 0x6b8a40, 0x4d6b33][i % 3], "_"); }
+  if (S.annex) { const an = new T3.Mesh(BOX, mat(S.annex.col || 0xd9dde2, {roughness: .5})); an.scale.set(S.annex.w, S.annex.h, S.annex.d); an.position.set(S.annex.x, 0, S.annex.z);
+    an.castShadow = an.receiveShadow = true; g.add(an); parts.annex = an; }
+  // the city around it
+  const city = S.city === undefined ? 1 : S.city;
+  for (let i = 0; i < 160 * city; i++) { const a = rnd() * 6.28, rr = 1.45 + rnd() * 1.9, x = Math.cos(a) * (A1 + 30) * rr, z = Math.sin(a) * (B1 + 30) * rr;
+    const h = S.tall ? 8 + rnd() * 34 : 6 + rnd() * 10;
+    put("cb", BOX, WM, x0 + x, 0, z, 10 + rnd() * 12, h, 10 + rnd() * 12, Math.round(rnd() * 3) * .3, [0xd8d0c2, 0xc9bfae, 0xb7b0a6, 0xe4ded2, 0x9aa0a8, 0xc77b5a][i % 6], "_"); }
+  for (let i = 0; i < 70; i++) { const a = rnd() * 6.28, rr = 1.3 + rnd() * 1.6; tree(x0 + Math.cos(a) * (A1 + 24) * rr, Math.sin(a) * (B1 + 24) * rr, 1 + rnd(), "_"); }
+  if (S.hills) for (let i = 0; i < 6; i++) { const h = new T3.Mesh(new T3.IcosahedronGeometry(1, 1), mat(0x5f8f4c)); h.scale.set(140 + rnd() * 80, 40 + rnd() * 30, 90);
+    h.position.set(x0 - 330 + i * 130, -8, -300 - rnd() * 60); sc.add(h); }
+  parts.BUILD = [["slab", 0, .06], ["conc", .1, .4], ["back", .1, .4], ["seats", .45, .7], ["crowd", .5, .75], ["facade", .5, .78], ["roof", .66, .9], ["truss", .72, .97],
+                 ["upC", .3, .55], ["upS", .55, .75], ["upB", .3, .55], ["wall", .5, .72]];
+  parts.cols = [];
+  for (let i = 0; i < 48; i++) { const th = TH0 + i / 48 * Math.PI * 2, [x, z] = ring(A1 + 3, B1 + 3, th), h = HT(th) + 5;
+    const c = new T3.Mesh(BOX, mat(0xe6e9ee, {metalness: .3, roughness: .4})); c.scale.set(1.1, h, 1.1); c.position.set(x, -h - 1, z); c.userData = {h, i}; c.castShadow = true; g.add(c); parts.cols.push(c); }
+  return parts;
+}
+function setBuild(P, bp, fill, upFrac, lidP) {
+  const stage = (a, b) => clamp((bp - a) / (b - a));
+  for (const [k, a, b] of P.BUILD) { const m = P[k]; if (!m) continue; let f = stage(a, b);
+    if (k === "crowd") f = Math.min(f, fill); if (k === "upS") f = Math.min(f, upFrac);
+    const n = m.userData.n; m.visible = f > 0; m.geometry.setDrawRange(0, f >= 1 ? n : Math.floor(f * n / 6) * 6); }
+  P.cols.forEach(c => { const f = ss(stage(.04 + c.userData.i / 48 * .28, .1 + c.userData.i / 48 * .28)); c.position.y = -c.userData.h - 1 + f * (c.userData.h + 1); c.visible = f > 0 && f < 1 || (bp < .8 && f >= 1); });
+  P.pitch.visible = bp > .55; P.dirt.visible = bp < .75; P.goals.forEach(q => q.visible = bp > .7); P.pitch.scale.set(1, Math.max(.02, ss(stage(.55, .75))), 1);
+  P.pyl.forEach((p, i) => p.visible = bp > .6 + i * .03);
+  if (P.arch) { const f = stage(.8, 1), n = P.arch.userData.n; P.arch.visible = f > 0; P.arch.geometry.setDrawRange(0, f >= 1 ? n : Math.floor(f * n / 6) * 6); }
+  if (P.lid) { P.lid.visible = lidP > 0; P.lid.scale.set(Math.max(.01, lidP), 1, Math.max(.01, lidP)); }
+  if (P.annex) P.annex.visible = bp > .5;
+}
+const ST = SITES.map((S, i) => stadium(S, i * GAP));
+bake({_: sc});
+// ---------- state over time
+function actsAt(t, i) {
+  const S = SITES[i]; let bp = S.base === undefined ? 1 : S.base, fill = S.fill === undefined ? 1 : S.fill, up = S.upper ? S.upper.frac : 1, lid = S.lidStart || 0;
+  for (const A of ACTS) { if (A.site !== i) continue; const p = ss((t - A.t) / (A.dur || 3));
+    if (A.kind === "build") bp = lerp(A.from === undefined ? 0 : A.from, A.to === undefined ? 1 : A.to, p) * (t >= A.t ? 1 : 0) + (t < A.t ? (A.from === undefined ? 0 : A.from) : 0);
+    if (A.kind === "fill") fill = t < A.t ? fill : lerp(A.from === undefined ? fill : A.from, A.to, p);
+    if (A.kind === "up") up = t < A.t ? up : lerp(up, A.to, p);
+    if (A.kind === "roof") lid = t < A.t ? lid : lerp(A.from === undefined ? 0 : A.from, A.to === undefined ? 1 : A.to, p); }
+  return [bp, fill, up, lid];
+}
+const pv = new T3.Vector3(), lv = new T3.Vector3();
+function shotAt(t) { let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].t) i++; return i; }
+function render(t) {
+  const i = shotAt(t), S = SHOTS[i], tEnd = i + 1 < SHOTS.length ? SHOTS[i + 1].t : DUR + .4, span = Math.max(.5, tEnd - S.t);
+  const p = ss((t - S.t) / span) * .9 + .1 * (t - S.t) / span, ox = S.site * GAP;
+  pv.set(ox + lerp(S.p0[0], S.p1[0], p), lerp(S.p0[1], S.p1[1], p), lerp(S.p0[2], S.p1[2], p));
+  lv.set(ox + lerp(S.l0[0], S.l1[0], p), lerp(S.l0[1], S.l1[1], p), lerp(S.l0[2], S.l1[2], p));
+  ST.forEach((P, k) => { const [bp, fill, up, lid] = actsAt(t, k); setBuild(P, bp, fill, up, lid);
+    P.cranes.forEach((c, j) => { c.visible = (SITES[k].craneAlways || bp < .985); c.userData.jib.rotation.y = j * 2 + t * .35 * (j % 2 ? -1 : 1); }); });
+  const nt = S.night ? 1 : 0;
+  sc.background.copy(DAY).lerp(DUSK, nt); sc.fog.color.copy(sc.background);
+  hemi.intensity = lerp(1.1, .8, nt); sun.intensity = lerp(2.4, .9, nt); r.toneMappingExposure = lerp(1.0, 1.3, nt);
+  LAMPS.forEach(m => { if (m) m.material.emissiveIntensity = nt * 1.2; });
+  sun.position.set(ox + 120, 220, 90); sun.target.position.set(ox, 0, 0); sun.target.updateMatrixWorld();
+  cam.position.copy(pv); cam.lookAt(lv); r.render(sc, cam);
+}
+const o = {t: 0};
+tl.fromTo(o, {t: 0}, {t: DUR + .4, duration: DUR + .4, ease: "none", onUpdate: () => render(o.t)}, 0);
+render(0);
+
+})();
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s00-art"] = tl;
+    })();
+  </script>
+</template>
