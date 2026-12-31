@@ -1,0 +1,352 @@
+"""Low-poly 3D world kit (Three.js) for long-form football documentary shorts.
+
+One continuous WebGL world rendered from the scene timeline (a GSAP proxy tween), so every frame is a pure
+function of time. A story is ONE beat with art="w3d_brighton" (or another builder): a list of camera shots,
+each starting on a spoken word, flying between two camera positions; world events (demolition, fans on the
+pitch, a bus trip, a stadium rising, night falling) are also keyed to words. HTML overlays on top:
+two-tone hook title, a year tag top-right, and small chips/counters, all kept above the caption band.
+"""
+import json
+from paycheck2 import T
+from paycheck import GOLD
+
+
+def _times(cx, b, items, default_step=3.0):
+    out = []
+    for i, it in enumerate(items):
+        w = it.get("w")
+        if isinstance(w, (int, float)):
+            out.append(float(w))
+        elif w is None:
+            out.append(0.0 if i == 0 else out[-1] + default_step)
+        else:
+            out.append(float(T(cx, {"w": w}, "w", (out[-1] + default_step) if out else 0.0)))
+    return out
+
+
+JS_KIT = r"""
+const T3 = window.THREE;
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const clamp = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const ss = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const ramp = (t, a, b) => ss((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const col = (h) => new T3.Color(h);
+const mat = (c, o = {}) => new T3.MeshStandardMaterial(Object.assign({color: c, flatShading: true, roughness: .85, metalness: 0}, o));
+function tex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t; }
+// --- instancing helper: collect (geometry key) -> list of {matrix, colour}, build one InstancedMesh each
+const BAG = {};
+const _m = new T3.Matrix4(), _q = new T3.Quaternion(), _e = new T3.Euler(), _v = new T3.Vector3(), _s = new T3.Vector3();
+function put(key, geo, material, x, y, z, sx, sy, sz, ry, c, group) {
+  const k = key + (group ? "@" + group : "");
+  if (!BAG[k]) BAG[k] = {geo, material, items: [], group};
+  BAG[k].items.push([x, y, z, sx, sy, sz, ry || 0, c]);
+}
+function bake(parents) {
+  for (const k in BAG) {
+    const b = BAG[k], n = b.items.length, im = new T3.InstancedMesh(b.geo, b.material, n);
+    b.items.forEach((it, i) => { _e.set(0, it[6], 0); _q.setFromEuler(_e); _m.compose(_v.set(it[0], it[1], it[2]), _q, _s.set(it[3], it[4], it[5]));
+      im.setMatrixAt(i, _m); im.setColorAt(i, col(it[7] || 0xffffff)); });
+    im.castShadow = true; im.receiveShadow = true; im.instanceMatrix.needsUpdate = true;
+    (parents[b.group] || parents._).add(im);
+  }
+}
+const BOX = new T3.BoxGeometry(1, 1, 1); BOX.translate(0, .5, 0);
+const ROOF = (() => { const s = new T3.Shape(); s.moveTo(-.5, 0); s.lineTo(.5, 0); s.lineTo(0, .5); s.closePath();
+  const g = new T3.ExtrudeGeometry(s, {depth: 1, bevelEnabled: false}); g.translate(0, 0, -.5); return g; })();
+const CYL = new T3.CylinderGeometry(.5, .5, 1, 8); CYL.translate(0, .5, 0);
+const CONE = new T3.ConeGeometry(.5, 1, 7); CONE.translate(0, .5, 0);
+const BALL = new T3.IcosahedronGeometry(.5, 0);
+const WHITE = mat(0xffffff), WM = mat(0xffffff, {roughness: .6});
+const BRICKS = [0x9c4a32, 0xa8553a, 0x8a3f2c, 0xb06a4a, 0x93503a, 0xc0b4a0];
+const DOORS = [0x1f6f43, 0x23408e, 0xb21f2c, 0xf2c94c, 0x1e1e1e];
+// terraced row along x (rot 0) or z (rot PI/2): n houses, each w wide
+function terrace(x0, z0, n, rot, group, w = 4.4, d = 7, h = 6) {
+  const cx = Math.cos(rot), sz = Math.sin(rot);
+  for (let i = 0; i < n; i++) {
+    const u = (i - (n - 1) / 2) * w, x = x0 + u * cx, z = z0 - u * sz, c = BRICKS[(i * 7 + n) % BRICKS.length];
+    put("hb", BOX, WM, x, 0, z, w * .98, h, d, rot, c, group);
+    put("hr", ROOF, WM, x, h, z, d * 1.05, 2.6 / .5 * .5, w, rot + Math.PI / 2, 0x4a4f5a, group);
+    if (i % 2 === 0) put("hc", BOX, WM, x + (w / 2) * cx, h + .6, z - (w / 2) * sz, .9, 2.0, 1.4, rot, 0x7a3a2a, group);
+    for (const side of [-1, 1]) {   // windows + door on both faces
+      const fx = x + side * (d / 2 + .02) * sz, fz = z + side * (d / 2 + .02) * cx;
+      put("hw", BOX, WM, fx - (w * .22) * cx, h * .55, fz + (w * .22) * sz, 1.2, 1.4, .12, rot, 0xdfe7ef, group);
+      put("hw", BOX, WM, fx + (w * .22) * cx, h * .55, fz - (w * .22) * sz, 1.2, 1.4, .12, rot, 0xdfe7ef, group);
+      put("hw", BOX, WM, fx - (w * .22) * cx, h * .12, fz + (w * .22) * sz, 1.2, 1.2, .12, rot, 0xdfe7ef, group);
+      put("hd", BOX, WM, fx + (w * .22) * cx, 0, fz - (w * .22) * sz, 1.0, 2.1, .14, rot, DOORS[(i + (side > 0 ? 2 : 0)) % DOORS.length], group);
+    }
+  }
+}
+function tree(x, z, s, group) { put("tt", CYL, WM, x, 0, z, .5 * s, 2 * s, .5 * s, 0, 0x6b4a2e, group);
+  put("tc", BALL, WM, x, 2.8 * s, z, 3 * s, 3.2 * s, 3 * s, rnd() * 3, [0x3f7d3a, 0x4d8f3f, 0x35703a][Math.floor(rnd() * 3)], group); }
+function road(scene, x, z, w, l, rot) {
+  const g = new T3.Mesh(new T3.PlaneGeometry(w, l), mat(0x3a3d44, {roughness: .95})); g.rotation.x = -Math.PI / 2; g.rotation.z = rot || 0;
+  g.position.set(x, .03, z); g.receiveShadow = true; scene.add(g);
+  const dash = new T3.Mesh(new T3.PlaneGeometry(.3, l), new T3.MeshBasicMaterial({map: tex(8, 256, (c, W, H) => { for (let y = 0; y < H; y += 32) { c.fillStyle = "#f4f4f4"; c.fillRect(0, y, W, 16); } }), transparent: true}));
+  dash.material.map.wrapT = T3.RepeatWrapping; dash.material.map.repeat.set(1, l / 12);
+  dash.rotation.x = -Math.PI / 2; dash.rotation.z = rot || 0; dash.position.set(x, .05, z); scene.add(dash);
+}
+function pitchTex(stripes = 12) {
+  return tex(512, 768, (c, W, H) => {
+    for (let i = 0; i < stripes; i++) { c.fillStyle = i % 2 ? "#3f8f3f" : "#4a9c46"; c.fillRect(0, i * H / stripes, W, H / stripes + 1); }
+    c.strokeStyle = "rgba(255,255,255,.92)"; c.lineWidth = 5;
+    c.strokeRect(24, 24, W - 48, H - 48); c.beginPath(); c.moveTo(24, H / 2); c.lineTo(W - 24, H / 2); c.stroke();
+    c.beginPath(); c.arc(W / 2, H / 2, 62, 0, 7); c.stroke();
+    c.strokeRect(W / 2 - 130, 24, 260, 110); c.strokeRect(W / 2 - 130, H - 134, 260, 110);
+    c.strokeRect(W / 2 - 55, 24, 110, 40); c.strokeRect(W / 2 - 55, H - 64, 110, 40);
+  });
+}
+function seatTex(a, b, cols = 64, rows = 18) {
+  const t = tex(512, 256, (c, W, H) => { c.fillStyle = a; c.fillRect(0, 0, W, H);
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+      c.fillStyle = (rnd() < .82) ? (rnd() < .5 ? a : b) : ["#e8c9a8", "#c58f6a", "#f4f4f4"][Math.floor(rnd() * 3)];
+      c.fillRect(k * W / cols + 1, r * H / rows + 2, W / cols - 2, H / rows - 4); } });
+  return t;
+}
+// a stand: sloped block of seats facing +z (before rotation), with a roof slab; returns the group
+function stand(scene, x, z, w, depth, h, rot, seat, roofCol, roof = true) {
+  const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = rot;
+  // profile: low edge at the front (local z = 0, facing +z), rising to h at the back (local z = -depth)
+  const shape = new T3.Shape(); shape.moveTo(0, 0); shape.lineTo(depth, 0); shape.lineTo(depth, h * .12); shape.lineTo(0, h); shape.closePath();
+  const geo = new T3.ExtrudeGeometry(shape, {depth: w, bevelEnabled: false}); geo.rotateY(-Math.PI / 2); geo.translate(w / 2, 0, -depth);
+  const side = mat(0x2a2d36), top = new T3.MeshStandardMaterial({map: seat, roughness: .8});
+  top.map.wrapS = top.map.wrapT = T3.RepeatWrapping; top.map.repeat.set(w / 40, 1);
+  const m = new T3.Mesh(geo, [side, top]); m.castShadow = m.receiveShadow = true;
+  // ExtrudeGeometry groups: 0 = caps (ends), 1 = sides (incl. the sloped seating face)
+  g.add(m);
+  if (roof) { const r = new T3.Mesh(new T3.BoxGeometry(w, .6, depth * .9), mat(roofCol)); r.position.set(0, h + 2.6, -depth * .5 + depth * .05);
+    r.rotation.x = .06; r.castShadow = true; g.add(r);
+    for (let k = -1; k <= 1; k++) { const p = new T3.Mesh(new T3.BoxGeometry(.5, h + 2.6, .5), mat(0x2a2d36)); p.position.set(k * w * .42, (h + 2.6) / 2, -depth + .6); g.add(p); } }
+  scene.add(g); return g;
+}
+function floodlight(scene, x, z, h, group) {
+  const g = new T3.Group(); g.position.set(x, 0, z);
+  const pole = new T3.Mesh(new T3.CylinderGeometry(.35, .6, h, 6), mat(0x4a4f5a)); pole.position.y = h / 2; g.add(pole);
+  const head = new T3.Mesh(new T3.BoxGeometry(4, 2.4, .6), new T3.MeshStandardMaterial({color: 0xffffff, emissive: 0xfff3d0, emissiveIntensity: 0}));
+  head.position.y = h + 1; g.add(head); g.userData.head = head;
+  const glow = new T3.Sprite(new T3.SpriteMaterial({map: GLOW, color: 0xfff1cc, transparent: true, opacity: 0, depthWrite: false, blending: T3.AdditiveBlending}));
+  glow.scale.set(26, 26, 1); glow.position.y = h + 1; g.add(glow); g.userData.glow = glow;
+  (group || scene).add(g); LIGHTS.push(g); return g;
+}
+const GLOW = tex(128, 128, (c, W, H) => { const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)");
+  gr.addColorStop(.25, "rgba(255,240,200,.55)"); gr.addColorStop(1, "rgba(255,240,200,0)"); c.fillStyle = gr; c.fillRect(0, 0, W, H); });
+const LIGHTS = [];
+function pitch(scene, x, z, w, l, rot) {
+  const p = new T3.Mesh(new T3.PlaneGeometry(w, l), new T3.MeshStandardMaterial({map: pitchTex(), roughness: .9}));
+  p.rotation.x = -Math.PI / 2; p.rotation.z = rot || 0; p.position.set(x, .06, z); p.receiveShadow = true; scene.add(p);
+  for (const s of [-1, 1]) { // goals
+    const gg = new T3.Group(); gg.position.set(x, 0, z + s * (l / 2 - 1.2)); gg.rotation.y = rot || 0;
+    for (const px of [-3.7, 3.7]) { const post = new T3.Mesh(new T3.BoxGeometry(.24, 2.44, .24), WHITE); post.position.set(px, 1.22, 0); gg.add(post); }
+    const bar = new T3.Mesh(new T3.BoxGeometry(7.6, .24, .24), WHITE); bar.position.y = 2.44; gg.add(bar);
+    const net = new T3.Mesh(new T3.PlaneGeometry(7.4, 2.4), new T3.MeshStandardMaterial({color: 0xffffff, transparent: true, opacity: .25, side: T3.DoubleSide}));
+    net.position.set(0, 1.2, s * 1.6); gg.add(net); scene.add(gg);
+  }
+  return p;
+}
+function signTex(lines, bg, fg, w = 512, h = 256, font = 92) {
+  return tex(w, h, (c, W, H) => { c.fillStyle = bg; c.fillRect(0, 0, W, H); c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle";
+    lines.forEach((ln, i) => { c.font = `900 ${i === 0 ? font : font * .6}px Montserrat, Arial`; c.fillText(ln, W / 2, H / 2 + (i - (lines.length - 1) / 2) * font * .95); }); });
+}
+function board(scene, x, y, z, w, h, t, rot, group) {
+  const m = new T3.Mesh(new T3.PlaneGeometry(w, h), new T3.MeshStandardMaterial({map: t, roughness: .7, side: T3.DoubleSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .25}));
+  m.position.set(x, y, z); m.rotation.y = rot || 0; m.castShadow = true; (group || scene).add(m); return m;
+}
+// people: instanced capsule-ish bodies + heads, matrices updated every frame by the caller
+function crowdMesh(scene, n, colours) {
+  const body = new T3.InstancedMesh(new T3.CylinderGeometry(.32, .4, 1.3, 6), mat(0xffffff), n);
+  const head = new T3.InstancedMesh(new T3.IcosahedronGeometry(.3, 1), mat(0xe2b48c), n);
+  for (let i = 0; i < n; i++) body.setColorAt(i, col(colours[i % colours.length]));
+  body.castShadow = head.castShadow = true; scene.add(body); scene.add(head);
+  return {n, body, head, set(i, x, y, z, s = 1) { _m.compose(_v.set(x, y + .65 * s, z), _q.identity(), _s.set(s, s, s)); body.setMatrixAt(i, _m);
+      _m.compose(_v.set(x, y + 1.6 * s, z), _q.identity(), _s.set(s, s, s)); head.setMatrixAt(i, _m); },
+    done() { body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true; if (body.instanceColor) body.instanceColor.needsUpdate = true; }};
+}
+"""
+
+
+def art_w3d_brighton(cx, b, P):
+    """Brighton: the club that sold its own ground (Goldstone 1902-1997), nearly left the Football League (Hereford 1-1),
+    played 70 miles away at Gillingham, then 12 years at Withdean's athletics track, then the £93m Amex (2011), and Europe.
+    b["shots"]: [dict(w, tag, p0, p1, l0, l1)]; b["ev"]: {name: word|time}; b["chips"]: [dict(w, until, html)]."""
+    shots = b["shots"]
+    st = _times(cx, b, shots)
+    ev = {k: float(v if isinstance(v, (int, float)) else T(cx, {"w": v}, "w", 0)) for k, v in b["ev"].items()}
+    SH = [dict(t=t, p0=s["p0"], p1=s["p1"], l0=s["l0"], l1=s.get("l1", s["l0"]), night=s.get("night", 0), bus=s.get("bus", 0), loc=s.get("loc", [0, 0, 0])) for t, s in zip(st, shots)]
+    cv = P("cv")
+    # ---------- HTML overlays
+    tags = "".join(f'<div id="{P(f"tg{i}")}" style="position:absolute;right:44px;top:150px;padding:6px 18px;border-radius:12px;background:{GOLD};font:900 38px Montserrat;'
+                   f'color:#1a1208;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0">{s["tag"]}</div>' for i, s in enumerate(shots) if s.get("tag"))
+    t1, t2 = b.get("title", ("THEY SOLD", "THEIR OWN STADIUM"))
+    title = (f'<div id="{P("ttl")}" style="position:absolute;left:0;right:0;top:170px;text-align:center;font:900 92px Montserrat;line-height:1.02;letter-spacing:-.01em;'
+             f'text-shadow:0 6px 0 rgba(0,0,0,.35),0 14px 40px rgba(0,0,0,.6)"><div style="color:#f6ecd6">{t1}</div><div style="color:#e2333f">{t2}</div></div>')
+    chips = ""
+    for i, c in enumerate(b.get("chips", [])):
+        chips += (f'<div id="{P(f"ch{i}")}" style="position:absolute;left:0;right:0;top:{c.get("top", 300)}px;text-align:center;opacity:0">'
+                  f'<span style="display:inline-block;padding:12px 30px;border-radius:22px;background:rgba(8,11,22,.82);border:4px solid {c.get("col", GOLD)};'
+                  f'font:900 {c.get("size", 64)}px Montserrat;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5)">{c["html"]}</span></div>')
+    shade = (f'<div style="position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0))"></div>'
+             f'<div style="position:absolute;left:0;right:0;bottom:0;height:700px;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0))"></div>'
+             f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))"></div>')
+    flash = f'<div id="{P("fl")}" style="position:absolute;inset:0;background:#fff;opacity:0"></div>'
+    html = (f'<canvas id="{cv}" width="1080" height="1920" style="position:absolute;inset:0;width:1080px;height:1920px"></canvas>'
+            + shade + title + tags + chips + flash)
+    # ---------- overlay timing
+    js = ""
+    tag_i = [i for i, s in enumerate(shots) if s.get("tag")]
+    for i in tag_i:
+        t0 = st[i]; t_end = next((st[j] for j in range(i + 1, len(shots)) if shots[j].get("tag")), cx.dur + 1)
+        js += (f'tl.set("#{P(f"tg{i}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"tg{i}")}", {{opacity: 0, scale: 1.5}}, {{opacity: 1, scale: 1, duration: .25, ease: "back.out(2)"}}, {t0 + .05:.2f});'
+               f'tl.set("#{P(f"tg{i}")}", {{opacity: 0}}, {t_end:.2f});')
+    tt_end = st[1] if len(st) > 1 else 3
+    js += (f'tl.fromTo("#{P("ttl")}", {{scale: 1.25, opacity: 0}}, {{scale: 1, opacity: 1, duration: .3, ease: "back.out(2)"}}, 0);'
+           f'tl.to("#{P("ttl")}", {{opacity: 0, y: -40, duration: .25}}, {tt_end - .2:.2f});')
+    for i, c in enumerate(b.get("chips", [])):
+        a = float(c["w"]) if isinstance(c["w"], (int, float)) else T(cx, {"w": c["w"]}, "w", 1)
+        z = c.get("until")
+        z = cx.dur + 1 if z is None else (float(z) if isinstance(z, (int, float)) else T(cx, {"w": z}, "w", a + 2))
+        js += (f'tl.set("#{P(f"ch{i}")}", {{opacity: 0}}, 0);tl.fromTo("#{P(f"ch{i}")}", {{opacity: 0, scale: 1.6}}, {{opacity: 1, scale: 1, duration: .28, ease: "back.out(2)"}}, {a:.2f});'
+               f'tl.to("#{P(f"ch{i}")}", {{opacity: 0, duration: .15}}, {z - .15:.2f});')
+    for t in st[1:]:
+        js += f'tl.fromTo("#{P("fl")}", {{opacity: .35}}, {{opacity: 0, duration: .25, ease: "power2.out", immediateRender: false}}, {t:.2f});'
+    # ---------- 3D
+    js += "(function () {\nif (!window.THREE) return;\n" + JS_KIT + f"""
+const SHOTS = {json.dumps(SH)}, EV = {json.dumps(ev)}, DUR = {cx.dur:.3f};
+const canvas = document.getElementById("{cv}");
+const r = new T3.WebGLRenderer({{canvas, antialias: true, preserveDrawingBuffer: true}});
+r.setPixelRatio(1); r.setSize(1080, 1920, false);
+r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
+r.toneMapping = T3.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = T3.SRGBColorSpace;
+const sc = new T3.Scene();
+const DAY = col(0x9cc4e8), DUSK = col(0x0b1330);
+sc.background = DAY.clone(); sc.fog = new T3.Fog(DAY.clone(), 140, 520);
+const cam = new T3.PerspectiveCamera(38, 1080 / 1920, .5, 1500);
+const hemi = new T3.HemisphereLight(0xd8e8ff, 0x4a5a3a, 1.1); sc.add(hemi);
+const sun = new T3.DirectionalLight(0xffe2b8, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+const SC = sun.shadow.camera; SC.left = -110; SC.right = 110; SC.top = 110; SC.bottom = -110; SC.near = 1; SC.far = 500; sun.shadow.bias = -.0004; sun.shadow.radius = 4;
+sc.add(sun); sc.add(sun.target);
+const ground = new T3.Mesh(new T3.PlaneGeometry(3000, 3000), mat(0x6f9a55, {{roughness: 1}})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sc.add(ground);
+// clouds
+for (let k = 0; k < 26; k++) {{ const c = new T3.Mesh(new T3.IcosahedronGeometry(1, 0), mat(0xffffff, {{transparent: true, opacity: .92}}));
+  c.scale.set(18 + rnd() * 26, 6 + rnd() * 5, 12 + rnd() * 14); c.position.set(-700 + rnd() * 1400, 120 + rnd() * 60, -700 + rnd() * 1400); sc.add(c); }}
+const G = {{}}; ["gold", "retail", "here", "gill", "with", "amex", "crane", "_"].forEach(k => {{ G[k] = new T3.Group(); sc.add(G[k]); }});
+const PAR = Object.assign({{}}, G); PAR._ = sc;
+// ===== GOLDSTONE (origin): old ground in tight terraced streets
+const BL = 0x0057b8;
+pitch(G.gold, 0, 0, 52, 80);
+const gs = [stand(G.gold, 0, -41, 64, 12, 9, 0, seatTex("#0057b8", "#ffffff"), 0x8d97a6),
+            stand(G.gold, 0, 41, 64, 10, 6, Math.PI, seatTex("#4a4f5a", "#6b717d"), 0x8d97a6, false),
+            stand(G.gold, -27, 0, 76, 9, 7, Math.PI / 2, seatTex("#0057b8", "#ffffff"), 0x6c7686),
+            stand(G.gold, 27, 0, 76, 9, 7, -Math.PI / 2, seatTex("#4a4f5a", "#6b717d"), 0x6c7686, false)];
+const gl = [floodlight(G.gold, -40, -52, 30), floodlight(G.gold, 40, -52, 30), floodlight(G.gold, -40, 52, 30), floodlight(G.gold, 40, 52, 30)];
+const sold = board(G.gold, 0, 17, -50, 22, 9, signTex(["SOLD", "TO DEVELOPERS"], "#ffffff", "#d0202c"), 0);
+for (let k = 0; k < 6; k++) {{ terrace(0, -70 - k * 18, 26, 0, "_"); terrace(0, 70 + k * 18, 26, 0, "_"); }}
+for (let k = 0; k < 4; k++) {{ terrace(-62 - k * 16, 0, 22, Math.PI / 2, "_"); terrace(62 + k * 16, 0, 22, Math.PI / 2, "_"); }}
+road(sc, 0, -61, 8, 260, Math.PI / 2); road(sc, 0, 61, 8, 260, Math.PI / 2); road(sc, -54, 0, 8, 126); road(sc, 54, 0, 8, 126);
+// ===== RETAIL PARK (same site, appears later): sheds + car park
+const rp = new T3.Group(); G.retail.add(rp);
+const park = new T3.Mesh(new T3.PlaneGeometry(110, 80), new T3.MeshStandardMaterial({{map: tex(512, 384, (c, W, H) => {{ c.fillStyle = "#4b4e55"; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "#e9e9e9"; c.lineWidth = 3; for (let r0 = 0; r0 < 4; r0++) for (let k = 0; k < 30; k++) {{ c.beginPath(); c.moveTo(k * W / 30, 120 + r0 * 66); c.lineTo(k * W / 30, 150 + r0 * 66); c.stroke(); }} }}), roughness: .95}}));
+park.rotation.x = -Math.PI / 2; park.position.set(0, .08, 14); park.receiveShadow = true; rp.add(park);
+const SHOPS = [["HOMESTORE", "#e2333f"], ["SPORTS", "#1f4fbf"], ["FOOD", "#2a9d4b"], ["BIG SALE", "#f2a516"]];
+SHOPS.forEach(([n, c], i) => {{ const x = -42 + i * 28;
+  const shed = new T3.Mesh(BOX, mat(0xe9e6df)); shed.scale.set(26, 11, 22); shed.position.set(x, 0, -34); shed.castShadow = shed.receiveShadow = true; rp.add(shed);
+  const band = new T3.Mesh(BOX, mat(c)); band.scale.set(26.2, 2.2, 22.2); band.position.set(x, 9, -34); rp.add(band);
+  board(rp, x, 6, -22.8, 18, 4.5, signTex([n], "#ffffff", c, 512, 128, 80), 0); }});
+for (let k = 0; k < 40; k++) {{ const car = new T3.Mesh(BOX, mat([0xd0202c, 0xf4f4f4, 0x2b2f38, 0x1f4fbf, 0x9aa3b2][k % 5], {{roughness: .5}}));
+  car.scale.set(2, 1.4, 4.2); car.position.set(-50 + (k % 20) * 5.2, .1, (k < 20 ? 0 : 26) + 2 * (k % 3 === 0)); car.castShadow = true; rp.add(car); }}
+// ===== HEREFORD (x 420): small away ground, a ball and a goal
+pitch(G.here, 420, 0, 50, 76);
+stand(G.here, 420, -39, 60, 9, 7, 0, seatTex("#ffffff", "#111111"), 0x6c7686);
+stand(G.here, 420, 39, 60, 9, 6, Math.PI, seatTex("#0057b8", "#ffffff"), 0x6c7686);
+stand(G.here, 394, 0, 72, 8, 5, Math.PI / 2, seatTex("#ffffff", "#111111"), 0x6c7686, false);
+stand(G.here, 446, 0, 72, 8, 5, -Math.PI / 2, seatTex("#ffffff", "#111111"), 0x6c7686, false);
+const ball = new T3.Mesh(new T3.IcosahedronGeometry(.36, 1), mat(0xffffff)); ball.castShadow = true; G.here.add(ball);
+const kicker = crowdMesh(G.here, 12, [BL, BL, BL, BL, BL, BL, 0xffffff, 0xffffff, 0xffffff, 0xffffff, 0xffffff, 0x2a2a2a]);
+// ===== ROAD TO GILLINGHAM (x 0, z 80..980) with a coach + sign
+const bus = new T3.Group(); const bb = new T3.Mesh(BOX, mat(0xffffff, {{roughness: .4}})); bb.scale.set(3.2, 3.6, 12); bus.add(bb);
+const bs = new T3.Mesh(BOX, mat(BL)); bs.scale.set(3.25, 1.0, 12.05); bs.position.y = .5; bus.add(bs);
+const bw = new T3.Mesh(BOX, mat(0x1b2430, {{roughness: .2, metalness: .3}})); bw.scale.set(3.3, 1.3, 10); bw.position.set(0, 2.0, -.6); bus.add(bw);
+bus.traverse(o => o.castShadow = true); sc.add(bus);
+road(sc, 0, 580, 9, 800);
+board(sc, -9, 7, 360, 12, 6, signTex(["GILLINGHAM", "70 MILES"], "#0b5a2e", "#ffffff"), Math.PI);
+for (let k = 0; k < 70; k++) tree((k % 2 ? -1 : 1) * (12 + rnd() * 40), 200 + k * 11, .9 + rnd() * .8, "_");
+pitch(G.gill, 0, 1010, 52, 80);
+stand(G.gill, 0, 969, 64, 10, 7, 0, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6); stand(G.gill, -27, 1010, 76, 8, 5, Math.PI / 2, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6, false);
+stand(G.gill, 27, 1010, 76, 8, 5, -Math.PI / 2, seatTex("#1f4fbf", "#ffffff"), 0x8d97a6, false);
+// ===== WITHDEAN (x -420): athletics track, one small stand, open temporary seats, trees
+const trk = new T3.Mesh(new T3.PlaneGeometry(86, 130), new T3.MeshStandardMaterial({{map: tex(512, 768, (c, W, H) => {{ c.fillStyle = "#6f9a55"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#b8483a"; c.beginPath(); c.roundRect(10, 10, W - 20, H - 20, 230); c.fill(); c.fillStyle = "#4a9c46"; c.beginPath(); c.roundRect(80, 80, W - 160, H - 160, 170); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = 2; for (let k = 1; k < 6; k++) {{ c.beginPath(); c.roundRect(10 + k * 12, 10 + k * 12, W - 20 - k * 24, H - 20 - k * 24, 230 - k * 12); c.stroke(); }}
+  c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 4; c.strokeRect(140, 150, W - 280, H - 300); }}), roughness: .9}}));
+trk.rotation.x = -Math.PI / 2; trk.position.set(-420, .07, 0); trk.receiveShadow = true; G.with.add(trk);
+stand(G.with, -420, -67, 50, 7, 5, 0, seatTex("#0057b8", "#ffffff"), 0x8d97a6);
+stand(G.with, -464, 0, 40, 5, 3, Math.PI / 2, seatTex("#5a6070", "#7a8090"), 0, false);
+for (let k = 0; k < 90; k++) {{ const a = rnd() * 6.28, rr = 80 + rnd() * 60; tree(-420 + Math.cos(a) * rr, Math.sin(a) * rr * 1.2, 1 + rnd(), "with"); }}
+// ===== AMEX (z -420): modern bowl with white arched roof, the Downs behind, cranes while building
+const amex = new T3.Group(); amex.position.set(0, 0, -420); G.amex.add(amex);
+pitch(amex, 0, 0, 54, 84);
+const bowl = [];
+const ST = seatTex("#0057b8", "#0a63c9");
+for (let k = 0; k < 4; k++) {{ const rot = k * Math.PI / 2, d = k % 2 ? 28 : 43, w = k % 2 ? 96 : 64, hh = k === 0 ? 22 : 15;
+  const g = stand(amex, Math.sin(rot) * -d, Math.cos(rot) * -d, w, k === 0 ? 20 : 15, hh, rot, ST, 0xf4f6f8, false); bowl.push(g); }}
+for (const s of [-1, 1]) {{ const arc = new T3.Mesh(new T3.TorusGeometry(46, .9, 6, 40, Math.PI), mat(0xffffff, {{roughness: .4}})); arc.position.set(0, 2, s * 52);
+  arc.scale.set(1, .52, 1); amex.add(arc); bowl.push(arc); }}
+const ah = []; for (const [x, z] of [[-48, -62], [48, -62], [-48, 62], [48, 62]]) ah.push(floodlight(amex, x, z, 34));
+for (let k = 0; k < 7; k++) {{ const hill = new T3.Mesh(new T3.IcosahedronGeometry(1, 1), mat(0x5f8f4c)); hill.scale.set(120 + rnd() * 80, 40 + rnd() * 30, 80);
+  hill.position.set(-360 + k * 120, -8, -620 - rnd() * 60); hill.receiveShadow = true; sc.add(hill); }}
+const cranes = []; for (const [x, z] of [[-60, -30], [64, 20]]) {{ const c = new T3.Group(); c.position.set(x, 0, z - 420);
+  const m1 = new T3.Mesh(BOX, mat(0xf2c94c)); m1.scale.set(1.6, 52, 1.6); c.add(m1); const m2 = new T3.Mesh(BOX, mat(0xf2c94c)); m2.scale.set(44, 1.4, 1.4); m2.position.set(12, 52, 0); c.add(m2);
+  sc.add(c); cranes.push(c); }}
+// fans for the pitch invasion (Goldstone) and the Amex crowd glow
+const inv = crowdMesh(sc, 160, [BL, 0xffffff, BL, 0x2b2f38, 0xd0202c]);
+const invA = [], invB = []; for (let i = 0; i < inv.n; i++) {{ const side = i % 2 ? 1 : -1;
+  invA.push([-30 + rnd() * 60, 3 + rnd() * 3, side * (43 + rnd() * 5)]); invB.push([-22 + rnd() * 44, 0, side * (4 + rnd() * 26)]); }}
+bake(PAR);
+const amexBase = bowl.map(g => g.scale.y);
+// ============ render(t)
+const pv = new T3.Vector3(), lv = new T3.Vector3();
+function shotAt(t) {{ let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].t) i++; return i; }}
+function render(t) {{
+  const i = shotAt(t), S = SHOTS[i], tEnd = i + 1 < SHOTS.length ? SHOTS[i + 1].t : DUR + .4, p = ss((t - S.t) / Math.max(.5, tEnd - S.t)) * .92 + .08 * (t - S.t) / Math.max(.5, tEnd - S.t);
+  pv.set(lerp(S.p0[0], S.p1[0], p), lerp(S.p0[1], S.p1[1], p), lerp(S.p0[2], S.p1[2], p));
+  lv.set(lerp(S.l0[0], S.l1[0], p), lerp(S.l0[1], S.l1[1], p), lerp(S.l0[2], S.l1[2], p));
+  // --- events
+  const hook = i === 0, sink = hook ? ramp(t, EV.h0, EV.h1) : ramp(t, EV.demolish + .2, EV.demolish + 1.2);
+  gs.forEach((g, k) => {{ g.scale.y = Math.max(.001, 1 - sink); g.visible = sink < .999; }});
+  gl.forEach(g => {{ g.visible = sink < .5; }});
+  sold.visible = !hook && t >= EV.sold && t < EV.demolish;
+  const rise = hook ? ramp(t, EV.h0 + .3, EV.h1 + .4) : ramp(t, EV.retail, EV.retail + .9);
+  G.retail.visible = rise > .001; rp.scale.set(1, Math.max(.001, rise), 1); G.gold.visible = rise < .6;
+  // pitch invasion
+  const ip = ramp(t, EV.invade, EV.invade + 2.2), showInv = !hook && t >= EV.invade - .2 && t < EV.last;
+  inv.body.visible = inv.head.visible = showInv;
+  if (showInv) {{ for (let k = 0; k < inv.n; k++) {{ const a = invA[k], bq = invB[k], pk = clamp(ip * 1.3 - (k % 7) * .05);
+      const hop = Math.abs(Math.sin((t * 9 + k) * 1.3)) * .35 * pk; inv.set(k, lerp(a[0], bq[0], pk), lerp(a[1], 0, pk) + hop, lerp(a[2], bq[2], pk), 1.5); }} inv.done(); }}
+  // Hereford: ball goes in at EV.goal
+  const gp = clamp((t - EV.goal + .6) / .6);
+  ball.position.set(420 + lerp(-6, 1.5, gp), .36 + Math.sin(gp * Math.PI) * 1.8, lerp(-20, -37.6, gp));
+  for (let k = 0; k < kicker.n; k++) {{ const ang = k / kicker.n * 6.28, cel = clamp((t - EV.goal) / .8);
+    kicker.set(k, 420 + (k < 6 ? -8 + k * 2.6 : -10 + (k - 6) * 3.4) + (k < 6 ? Math.sin(t * 6 + k) * .3 * cel : 0), (k < 6 ? Math.abs(Math.sin(t * 8 + k)) * .6 * cel : 0), k < 6 ? -22 - k % 3 : -30 - (k - 6) % 3); }}
+  kicker.done();
+  // the coach drives to Gillingham
+  bus.visible = !!S.bus; bus.position.set(2.2, .2, pv.z + 34 + 6 * Math.sin(t * .7));
+  // the Amex rises; cranes go once it is built
+  const ap = ramp(t, EV.amex, EV.amex + 2.6); bowl.forEach((g, k) => {{ g.scale.y = Math.max(.001, amexBase[k] * (k < 4 ? ap : ss((ap - .7) / .3))); }});
+  cranes.forEach(c => c.visible = ap < .98); ah.forEach(g => g.visible = ap > .9);
+  // night for Europe
+  const nt = ramp(t, EV.night, EV.night + .5) * (S.night ? 1 : 0);
+  sc.background.copy(DAY).lerp(DUSK, nt); sc.fog.color.copy(sc.background);
+  hemi.intensity = lerp(1.1, .35, nt); sun.intensity = lerp(2.4, .5, nt); r.toneMappingExposure = lerp(1.0, 1.25, nt);
+  LIGHTS.forEach(g => {{ g.userData.head.material.emissiveIntensity = nt * 2.5; g.userData.glow.material.opacity = nt * .95; }});
+  // shadows follow the shot
+  const loc = S.loc; sun.position.set(loc[0] + 90, 160, loc[2] + 70); sun.target.position.set(loc[0], 0, loc[2]); sun.target.updateMatrixWorld();
+  cam.position.copy(pv); cam.lookAt(lv); r.render(sc, cam);
+}}
+const o = {{t: 0}};
+tl.fromTo(o, {{t: 0}}, {{t: {cx.dur + .4:.3f}, duration: {cx.dur + .4:.3f}, ease: "none", onUpdate: () => render(o.t)}}, 0);
+render(0);
+}})();
+"""
+    cues = [(0.0, "boom")] + [(t, "whoosh") for t in st[1:]] + [(ev.get("goal", 0), "boom"), (ev.get("demolish", 0), "thud")]
+    return html, js, cues

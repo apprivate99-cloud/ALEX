@@ -579,3 +579,4 @@ from bold import art_bd_shirt, art_bd_tower, art_bd_rate, art_bd_end, art_bd_ran
 from ml import art_ml_hook, art_ml_rank  # noqa: E402,F401
 from paycheck9 import art_v_storm, art_v_atm, art_v_sky, art_v_pages, art_v_phone, art_v_pour, art_v_pie, art_v_spin, art_v_quarter, art_v_pintx, art_v_pintflow, art_v_pintdrain, art_v_race  # noqa: E402,F401
 from paycheck10 import art_v_goal, art_v_table, art_v_goal2, art_v_table2, art_v_board, art_v_versus, art_v_level, art_v_bracket, art_v_stack, art_v_fx  # noqa: E402,F401
+from world3d import art_w3d_brighton  # noqa: E402,F401
