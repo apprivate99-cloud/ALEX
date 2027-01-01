@@ -17,7 +17,7 @@ AER = dict(p0=[230, 185, 255], p1=[175, 150, 215], l0=[0, 6, 0])
 STORY = dict(
     series="FOOTBALL STORIES #40", title="The most expensive stadiums", three=True, brand_late=True, palette=PAL,
     bpm=96, music_amp=0.05, tail=0.8,
-    caption_map={"seven hundred and ninety eight million pounds": "£798 million", "twenty oh seven": "2007", "four hundred million": "£400 million",
+    caption_map={"seven hundred ninety eight million pounds": "£798 million", "two thousand seven": "2007", "four hundred million": "£400 million",
                  "one billion pounds": "£1 billion", "a billion pounds": "a billion pounds", "one point three five billion euros": "€1.35 billion",
                  "one point five billion euros": "€1.5 billion", "three billion": "€3 billion", "twenty nineteen": "2019",
                  "number four": "number 4", "number three": "number 3", "number two": "number 2", "number one": "number 1", "Bernabeu": "Bernabéu"},
@@ -46,7 +46,7 @@ STORY = dict(
                     dict(w="interest", until=("is", 1), html="WITH INTEREST: ~€{n}BN", count=(1.5, 3, 1.4, "1"), stamp=True, size=52),
                     dict(w=("is", 1), html="WORTH IT? 👇", size=60)],
              say="This stadium cost a billion pounds. But it isn't the most expensive. "
-                 "Number four. Wembley. Opened in twenty oh seven, for seven hundred and ninety eight million pounds. "
+                 "Number four. Wembley. Opened in two thousand seven, for seven hundred ninety eight million pounds. "
                  "Number three. Tottenham Hotspur Stadium. Planned at four hundred million. It ended up at around one billion pounds. "
                  "Number two. The Bernabeu. Not even new. Real Madrid's renovation cost about one point three five billion euros. "
                  "Number one. Barcelona's Camp Nou rebuild. Budgeted at one point five billion euros. "
