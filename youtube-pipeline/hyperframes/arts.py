@@ -581,3 +581,4 @@ from paycheck9 import art_v_storm, art_v_atm, art_v_sky, art_v_pages, art_v_phon
 from paycheck10 import art_v_goal, art_v_table, art_v_goal2, art_v_table2, art_v_board, art_v_versus, art_v_level, art_v_bracket, art_v_stack, art_v_fx  # noqa: E402,F401
 from world3d import art_w3d_brighton  # noqa: E402,F401
 from world3d_tour import art_w3d_tour  # noqa: E402,F401
+from world3d_evo import art_w3d_evo  # noqa: E402,F401
