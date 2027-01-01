@@ -9,8 +9,8 @@ PAL = dict(bg1="#141b33", bg2="#05070f", glow="rgba(255,122,60,.25)", ink="#fff6
 STORY = dict(
     series="FOOTBALL STORIES #44", title="Could you catch it?", three=True, brand_late=True, palette=PAL,
     bpm=100, music_amp=0.05, tail=0.8,
-    caption_map={"eight hundred and twenty eight metres": "828 metres", "four hundred and fifty": "450", "a hundred and twenty five": "125",
-                 "a hundred and seven": "107", "twenty six seconds": "26 seconds", "ten seconds": "10 seconds", "twenty twenty two": "2022", "nineteen ninety six": "1996", "a hundred and eighty three": "183"},
+    caption_map={"eight hundred twenty eight metres": "828 metres", "four hundred and fifty": "450", "one hundred and twenty five": "125",
+                 "a hundred and seven": "107", "twenty six seconds": "26 seconds", "ten seconds": "10 seconds", "twenty twenty two": "2022", "nineteen ninety six": "1996", "one hundred and eighty three": "183"},
     sfx_gain={"boom": 0.5, "thud": 0.7, "whoosh": 0.25},
     beats=[
         dict(scene="art", cut=None, art="w3d_drop", brand_t=99, no_pill=True, title_size=64,
@@ -39,11 +39,11 @@ STORY = dict(
                     dict(w="there", until="keepers", html="CAUGHT?", stamp=True),
                     dict(w=("could", 1), html="COULD YOU CATCH IT? 👇", size=52)],
              say="Could you catch a football dropped off the tallest building in the world? "
-                 "The Burj Khalifa. Eight hundred and twenty eight metres. "
-                 "With no air, it would hit the ground at over four hundred and fifty kilometres an hour. "
+                 "The Burj Khalifa. Eight hundred twenty eight metres. "
+                 "With no air, it would hit the ground over four hundred and fifty kilometres an hour. "
                  "But air pushes back. The faster it falls, the harder it pushes. "
-                 "After about ten seconds, it stops speeding up, at around a hundred and twenty five kilometres an hour. "
-                 "Still, that's slower than the fastest shot in English top flight history. David Hirst, nineteen ninety six. A hundred and eighty three kilometres an hour. "
+                 "After about ten seconds, it stops speeding up, at around one hundred and twenty five kilometres an hour. "
+                 "Still, that's slower than the fastest shot in English top flight history. David Hirst, nineteen ninety six. One hundred and eighty three kilometres an hour. "
                  "The whole fall takes about twenty six seconds. "
                  "From down here, you can barely see it. Then, suddenly, it's there. "
                  "Keepers stop shots like this every week. Could you? Comment below."),
