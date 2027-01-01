@@ -58,7 +58,7 @@ const PL = crowdMesh(sc, 22, [0xffffff]); const ball = new T3.Mesh(new T3.Icosah
 const KITS = [[0xf2f2f2, 0x1b2a4a], [0xf2f2f2, 0x1b2a4a], [0xb21f2c, 0xf2f2f2], [0xb21f2c, 0x1f3f8f], [0xb21f2c, 0x1f3f8f], [0xc8102e, 0x1f3f8f], [0xc8102e, 0x6cabdd], [0xc8102e, 0x6cabdd], [0xc8102e, 0x6cabdd], [0xc8102e, 0x6cabdd]];
 const HOME = []; for (let i = 0; i < 22; i++) { const side = i < 11 ? -1 : 1, k = i % 11; HOME.push([(k % 4 - 1.5) * 11 + (rnd() - .5) * 4, side * (6 + Math.floor(k / 4) * 11 + (rnd() * 4))]); }
 let kitEra = -1;
-function kits(e) { if (e === kitEra) return; kitEra = e; const K = KITS[e]; for (let i = 0; i < 22; i++) PL.body.setColorAt(i, col(K[i < 11 ? 0 : 1])); PL.body.instanceColor.needsUpdate = true; }
+function kits(e, K2) { const key = K2 ? K2.join() : e; if (key === kitEra) return; kitEra = key; const K = K2 || KITS[e]; for (let i = 0; i < 22; i++) PL.body.setColorAt(i, col(K[i < 11 ? 0 : 1])); PL.body.instanceColor.needsUpdate = true; }
 // 1863-1891: spectators standing round a rope
 const RING = crowdMesh(sc, 420, [0x2b2f38, 0x4a3b2e, 0x1b2430, 0x6b5a44, 0x3a3f4a]);
 const RP = []; for (let i = 0; i < RING.n; i++) { const u = rnd(), row = Math.floor(rnd() * 3); let x, z;
@@ -214,7 +214,7 @@ function render(t) {
   const bp = e >= 9 ? clamp(et / 3.2) : 0; setBuild(BOWL, bp, 1, 1, 0); BOWL.g.visible = e >= 9;
   G.old.visible = e < 6; G.new.visible = e >= 6;
   // players + ball
-  kits(Math.min(e, KITS.length - 1)); const show = e !== 9 || bp > .75;
+  kits(Math.min(e, KITS.length - 1), S.kit); const show = e !== 9 || bp > .75;
   PL.body.visible = PL.head.visible = ball.visible = show;
   for (let k = 0; k < 22; k++) { const [hx, hz] = HOME[k], a = t * (1.1 + (k % 5) * .13) + k;
     let px = hx + Math.sin(a) * 5 + Math.sin(t * .4) * 6, pz = hz + Math.cos(a * .8) * 4;
@@ -247,7 +247,7 @@ function render(t) {
   // the VAR verdict
   if (e === 8) scr.material.map = et > 2.2 ? VART2 : VART;
   // confetti when the Premier League starts
-  CONF.visible = e === 7; if (e === 7) { const ct = et; for (let k = 0; k < 500; k++) { const q = CF[k]; D3.position.set(q[0] + Math.sin(ct + k) * 1.5, q[1] - ct * q[4], q[2]); D3.rotation.set(ct * 3 + q[3], ct * 2 + k, 0); D3.scale.set(1, 1, 1);
+  CONF.visible = !!S.conf; if (S.conf) { const ct = et; for (let k = 0; k < 500; k++) { const q = CF[k]; D3.position.set(q[0] + Math.sin(ct + k) * 1.5, q[1] - ct * q[4], q[2]); D3.rotation.set(ct * 3 + q[3], ct * 2 + k, 0); D3.scale.set(1, 1, 1);
       if (D3.position.y < .1) D3.position.y = .1; D3.updateMatrix(); CONF.setMatrixAt(k, D3.matrix); } CONF.instanceMatrix.needsUpdate = true; }
   // indoors: the study and the tavern
   const IN = !!S.indoor; INL.forEach(([pl, v]) => pl.intensity = IN ? v : 0);
@@ -280,7 +280,7 @@ def art_w3d_evo(cx, b, P):
     shots = b["shots"]
     st = _times(cx, b, shots)
     SH = [dict(t=t, era=s["era"], first=s.get("first", 0), p0=s["p0"], p1=s.get("p1", s["p0"]), l0=s.get("l0", [0, 4, 0]),
-               l1=s.get("l1", s.get("l0", [0, 4, 0])), night=s.get("night", 0), grow=s.get("grow", 0), cash=s.get("cash"), act=s.get("act"), indoor=s.get("indoor", 0)) for t, s in zip(st, shots)]
+               l1=s.get("l1", s.get("l0", [0, 4, 0])), night=s.get("night", 0), grow=s.get("grow", 0), cash=s.get("cash"), act=s.get("act"), indoor=s.get("indoor", 0), kit=s.get("kit"), conf=s.get("conf", 0)) for t, s in zip(st, shots)]
     html, js = _overlays(cx, b, P, [dict(s, tag=None, rank=None, name=None) for s in shots], st)
     # serif year badge top-left that rolls from the previous year; place label under it
     yr = (f'<div id="{P("yr")}" style="position:absolute;left:50px;top:130px;font:700 104px Georgia,\'Times New Roman\',serif;color:#f2c14e;'

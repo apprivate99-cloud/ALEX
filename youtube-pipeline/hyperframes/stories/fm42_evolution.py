@@ -40,7 +40,7 @@ STORY = dict(
                       panel_title="THE FIRST 12", panel=["Accrington", "Aston Villa", "Blackburn Rovers", "Bolton Wanderers", "Burnley", "Derby County",
                                                           "Everton", "Notts County", "Preston North End", "Stoke", "West Brom", "Wolves"], stagger=.16),
                  dict(w=("eighteen", 4), era=4, year=1891, act="pen", p0=[7, 3.4, 17], p1=[5, 3.0, 20], l0=[0, 1.5, 38]),
-                 dict(w=("nineteen", 0), era=7, year=1992, roll=1.2, place="The Premier League", p0=[70, 44, -80], p1=[48, 32, -56], l0=[0, 3, 0]),
+                 dict(w=("nineteen", 0), era=7, conf=1, year=1992, roll=1.2, place="The Premier League", p0=[70, 44, -80], p1=[48, 32, -56], l0=[0, 3, 0]),
                  dict(w="twenty", era=8, year=2019, p0=[0, 10, -14], p1=[0, 11, -7], l0=[0, 20, 50]),
                  dict(w="today", era=9, year=2026, night=1, p0=[230, 180, 250], p1=[180, 150, 210], l0=[0, 6, 0]),
                  dict(w="would", era=9, night=1, p0=[0, 190, 220], p1=[0, 175, 190], l0=[0, 0, 0]),
