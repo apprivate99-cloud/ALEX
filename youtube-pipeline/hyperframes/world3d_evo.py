@@ -94,9 +94,20 @@ const BOWL = stadium({se: 5, a: 60, b: 74, h: 26, crescent: [6, 4], seat: ["#c81
 for (let k = 0; k < 4; k++) { terrace(0, -92 - k * 18, 30, 0, "old"); terrace(0, 92 + k * 18, 30, 0, "old"); terrace(-84 - k * 16, 0, 24, Math.PI / 2, "old"); terrace(84 + k * 16, 0, 24, Math.PI / 2, "old"); }
 for (let i = 0; i < 160; i++) { const a = rnd() * 6.28, rr = 1.45 + rnd() * 1.8, x = Math.cos(a) * 90 * rr, z = Math.sin(a) * 104 * rr;
   put("nb", BOX, WM, x, 0, z, 12 + rnd() * 12, 10 + rnd() * 40, 12 + rnd() * 12, Math.round(rnd() * 3) * .3, [0xd8d0c2, 0xc9bfae, 0x9aa0a8, 0xe4ded2, 0x7f8c99, 0xb7b0a6][i % 6], "new"); }
+// banknote bricks, stacked as a pyramid round the centre spot
+const NOTE = tex(128, 64, (c, W, H) => { c.fillStyle = "#4f8a5b"; c.fillRect(0, 0, W, H); c.strokeStyle = "#cfe6c8"; c.lineWidth = 4; c.strokeRect(5, 5, W - 10, H - 10);
+  c.fillStyle = "#e6f2df"; c.font = "900 34px Montserrat, Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("£", W / 2, H / 2 + 1); });
+const CASH = new T3.InstancedMesh(new T3.BoxGeometry(1.2, .4, .6), new T3.MeshStandardMaterial({map: NOTE, roughness: .8}), 1500); CASH.castShadow = true; CASH.receiveShadow = true; sc.add(CASH);
+CASH.n = 1500; const CP = [], D3 = new T3.Object3D();
+{ const P2 = []; for (let L = 0; L < 24; L++) for (let x = -7; x <= 7; x++) for (let z = -9; z <= 9; z++) {
+    const rx = Math.abs(x) + L * .3, rz = Math.abs(z) * .8 + L * .3; if (rx > 7.2 || rz > 7.6) continue; P2.push([x * 1.25, .2 + L * .41, z * .64, (L % 2) * .0 + (rnd() - .5) * .06, Math.max(rx, rz) + L * .12 + rnd() * .3]); }
+  P2.sort((p, q) => p[4] - q[4]); for (let k = 0; k < CASH.n && k < P2.length; k++) CP.push(P2[k]); CASH.n = CP.length; }
+const HASCASH = SHOTS.some(s => s.cash != null);
+function cashAt(t) { let v = 0; for (const s of SHOTS) { if (s.cash == null || t < s.t) continue; v = Math.max(v, lerp(v, s.cash, ss((t - s.t) / 1.1))); } return v; }
 bake(PAR);
 // ---------- render
 const pv = new T3.Vector3(), lv = new T3.Vector3();
+const ES = {}; SHOTS.forEach(s => { if (!(s.era in ES)) ES[s.era] = s.t; });
 function shotAt(t) { let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].t) i++; return i; }
 function rise(o, f, h) { o.position.y = -h * (1 - f); o.visible = f > 0; }
 function render(t) {
@@ -104,25 +115,28 @@ function render(t) {
   const p = ss((t - S.t) / span) * .9 + .1 * (t - S.t) / span, lt = t - S.t;
   pv.set(lerp(S.p0[0], S.p1[0], p), lerp(S.p0[1], S.p1[1], p), lerp(S.p0[2], S.p1[2], p));
   lv.set(lerp(S.l0[0], S.l1[0], p), lerp(S.l0[1], S.l1[1], p), lerp(S.l0[2], S.l1[2], p));
-  const newS = S.first ? ss(lt / 1.2) : 1;   // the thing this era adds arrives on screen
+    const et = t - ES[e];   // time since this era first appeared: builds never restart on a cut
   oldPitch.visible = e < 4; newPitch.visible = e >= 4 && e < 9;
-  posts.forEach(q => q.visible = e < 9); bars.forEach(q => { q.visible = e >= 2 && e < 9; q.position.y = e === 2 ? lerp(14, 2.44, ss(lt / .9)) : 2.44; });
-  nets.forEach(q => { q.visible = e >= 4 && e < 9; q.scale.set(1, e === 4 ? Math.max(.02, ss(lt / .8)) : 1, 1); });
+  posts.forEach(q => q.visible = e < 9); bars.forEach(q => { q.visible = e >= 2 && e < 9; q.position.y = e === 2 ? lerp(14, 2.44, ss(et / .9)) : 2.44; });
+  nets.forEach(q => { q.visible = e >= 4 && e < 9; q.scale.set(1, e === 4 ? Math.max(.02, ss(et / .8)) : 1, 1); });
   const ringOn = e < 5; RING.body.visible = RING.head.visible = ringOn; rope.forEach(q => q.visible = ringOn);
   if (ringOn) { for (let k = 0; k < RING.n; k++) { const [x, z] = RP[k]; if (e >= 3 && x < -29 && Math.abs(z) < 40) { RING.set(k, 0, -50, 0, .001); continue; }
       RING.set(k, x, Math.abs(Math.sin(t * 3 + k)) * .12, z, 1.2); } RING.done(); }
   G.e1.visible = e === 1; gant.forEach(g2 => g2.userData.pl.intensity = e === 1 ? 260 : 0);
-  G.wood.visible = e === 3 || e === 4; if (G.wood.visible) rise(G.wood, e === 3 ? ss(lt / 1.4) : 1, 10);
-  G.terr.visible = e === 5; if (e === 5) rise(G.terr, ss(lt / 1.6), 20);
-  G.seat.visible = e >= 6 && e < 9; if (e === 6) rise(G.seat, ss(lt / 1.6), 24); else G.seat.position.y = 0;
-  G.screen.visible = e === 8; if (e === 8) rise(G.screen, ss(lt / 1.0), 30);
-  const bp = e >= 9 ? clamp(lt / 3.2) : 0; setBuild(BOWL, bp, 1, 1, 0); BOWL.g.visible = e >= 9;
+  G.wood.visible = e === 3 || e === 4; if (G.wood.visible) rise(G.wood, e === 3 ? ss(et / 1.4) : 1, 10);
+  G.terr.visible = e === 5; if (e === 5) rise(G.terr, S.grow ? ss(et / 1.6) : 1, 20);
+  G.seat.visible = e >= 6 && e < 9; if (e === 6) rise(G.seat, S.grow ? ss(et / 1.6) : 1, 24); else G.seat.position.y = 0;
+  G.screen.visible = e === 8; if (e === 8) rise(G.screen, ss(et / 1.0), 30);
+  const bp = e >= 9 ? clamp(et / 3.2) : 0; setBuild(BOWL, bp, 1, 1, 0); BOWL.g.visible = e >= 9;
   G.old.visible = e < 6; G.new.visible = e >= 6;
   // players + ball
   kits(Math.min(e, KITS.length - 1)); const show = e !== 9 || bp > .75;
   PL.body.visible = PL.head.visible = ball.visible = show;
   for (let k = 0; k < 22; k++) { const [hx, hz] = HOME[k], a = t * (1.1 + (k % 5) * .13) + k;
-    PL.set(k, hx + Math.sin(a) * 5 + Math.sin(t * .4) * 6, Math.abs(Math.sin(a * 3)) * .08, hz + Math.cos(a * .8) * 4, 1.5); } PL.done();
+    let px = hx + Math.sin(a) * 5 + Math.sin(t * .4) * 6, pz = hz + Math.cos(a * .8) * 4;
+    if (HASCASH) { const d = Math.hypot(px, pz); if (d < 16) { const f = 16 / Math.max(d, .1); px *= f; pz *= f; } }
+    PL.set(k, px, Math.abs(Math.sin(a * 3)) * .08, pz, 1.5); } PL.done();
+  if (HASCASH) ball.position.set(Math.sin(t * .9) * 20 + 4, ball.position.y, Math.sign(Math.sin(t * .6) + .001) * (18 + Math.abs(Math.sin(t * .6)) * 14));
   ball.position.set(Math.sin(t * .9) * 14, .4 + Math.abs(Math.sin(t * 2.4)) * 1.4, Math.sin(t * .6) * 22);
   // light and sky per era
   const nt = S.night ? 1 : 0, aged = e < 5 ? 1 : 0;
@@ -130,6 +144,11 @@ function render(t) {
   hemi.intensity = lerp(1.1, e === 1 ? .35 : .8, nt); sun.intensity = lerp(2.4, e === 1 ? .15 : .9, nt); r.toneMappingExposure = lerp(aged ? .95 : 1.0, 1.3, nt);
   LIGHTS.forEach(g2 => { g2.userData.head.material.emissiveIntensity = nt * 2.5; g2.userData.glow.material.opacity = nt * .95; });
   LAMPS.forEach(m => { if (m) m.material.emissiveIntensity = nt * 1.2; });
+  // the cash pile in the centre circle: grows to each shot's "cash" (0-1) over a second, never shrinks back
+  const cw = cashAt(t); let shown = Math.round(cw * CASH.n);
+  for (let k = 0; k < CASH.n; k++) { const q = CP[k]; if (k < shown) { D3.position.set(q[0], q[1], q[2]); D3.rotation.set(0, q[3], 0); D3.scale.set(1, 1, 1); }
+    else { D3.position.set(0, -40, 0); D3.scale.set(.001, .001, .001); } D3.updateMatrix(); CASH.setMatrixAt(k, D3.matrix); }
+  CASH.instanceMatrix.needsUpdate = true; CASH.visible = shown > 0;
   cam.position.copy(pv); cam.lookAt(lv); r.render(sc, cam);
 }
 const o = {t: 0};
@@ -142,7 +161,7 @@ def art_w3d_evo(cx, b, P):
     shots = b["shots"]
     st = _times(cx, b, shots)
     SH = [dict(t=t, era=s["era"], first=s.get("first", 0), p0=s["p0"], p1=s.get("p1", s["p0"]), l0=s.get("l0", [0, 4, 0]),
-               l1=s.get("l1", s.get("l0", [0, 4, 0])), night=s.get("night", 0)) for t, s in zip(st, shots)]
+               l1=s.get("l1", s.get("l0", [0, 4, 0])), night=s.get("night", 0), grow=s.get("grow", 0), cash=s.get("cash")) for t, s in zip(st, shots)]
     html, js = _overlays(cx, b, P, [dict(s, tag=None, rank=None, name=None) for s in shots], st)
     # serif year badge top-left that rolls from the previous year; place label under it
     yr = (f'<div id="{P("yr")}" style="position:absolute;left:50px;top:130px;font:700 104px Georgia,\'Times New Roman\',serif;color:#f2c14e;'
