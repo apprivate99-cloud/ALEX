@@ -4,7 +4,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const fmt = (n, d = 0) => Number(n).toLocaleString(undefined, { maximumFractionDigits: d });
   const KEY = 'foodlog.v1', MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
-  const OFF = 'https://world.openfoodfacts.org';
+  const OFF = 'https://world.openfoodfacts.org', SEARCH = 'https://search.openfoodfacts.org';
   const FIELDS = 'code,product_name,product_name_en,generic_name,brands,quantity,product_quantity,serving_quantity,nutriments';
   const ACTIVITY = [[1.2, 'Desk job, little exercise'], [1.375, 'Desk job, 1 to 3 sessions a week'], [1.5, 'Desk job, 3 to 5 sessions a week'], [1.65, 'On your feet, 3 to 5 sessions a week'], [1.8, 'Physical job plus hard training']];
   const AVOID = [['m', 'Meat'], ['s', 'Fish and shellfish'], ['d', 'Dairy'], ['e', 'Eggs'], ['n', 'Nuts'], ['w', 'Gluten'], ['y', 'Soy']];
@@ -261,9 +261,10 @@
     const mine = token;
     $('#results').innerHTML = '<p class="soft" role="status">Searching Open Food Facts…</p>';
     try {
-      const j = await get(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=40&fields=${FIELDS}`);
+      const j = await get(`${SEARCH}/search?q=${encodeURIComponent(Plan.searchTerms(q))}&page_size=40&fields=${FIELDS}`);
       if (mine !== token) return;
-      const list = (j.products || []).map(p => Plan.fromOFF(p, Plan.normalise(String(p.code || '')))).filter(f => f.complete).slice(0, 25);
+      const list = (j.hits || []).map(p => Plan.fromOFF(p, Plan.normalise(String(p.code || '')))).filter(f => f.complete)
+        .sort((a, b) => a.suspect - b.suspect).slice(0, 25) // doubtful figures go last;
       found = [];
       $('#results').innerHTML = `<h3>Products</h3><ul class="list">${foodRows(list) || '<li class="item soft">No products found. Try fewer words, or scan the barcode.</li>'}</ul>`;
     } catch (e) { if (mine === token) $('#results').innerHTML = `<p class="err">${why(e)} Your own foods and basics still work.</p>`; }
@@ -384,7 +385,7 @@
       db.weights[d] = Math.round(kg * 10) / 10; dayList = null; save(); render(); toast('Weight saved');
     },
     typed() { const c = $('#codeIn').value.replace(/\D/g, ''), n = Plan.normalise(c); if (Plan.validCode(n)) lookup(n); else $('#scanErr').textContent = 'That number doesn’t look right. Check every digit under the bars.'; },
-    search() { const q = $('#q').value.trim(); if (q) onlineSearch(q); },
+    search() { const q = $('#q').value.trim(); if (Plan.searchTerms(q)) onlineSearch(q); },
     amount() {
       const q = num('qty'), m = $('#mealSel').value, { f, entry } = food;
       if (!(q > 0 && q <= 10000)) { $('#amtErr').textContent = 'Enter an amount above 0.'; return; }

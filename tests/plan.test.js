@@ -43,3 +43,8 @@ test('suggested days hit the targets', () => {
     assert.ok(Math.abs(best.per[0] - kcal) / kcal < 0.1);
   }
 });
+test('live data quirks', () => {
+  const f = P.fromOFF({ product_name: 'Beans', brands: ['xx:ben-jerry s'], product_quantity: 51, serving_quantity: 100, nutriments: { 'energy-kcal_100g': 338, proteins_100g: 4.7, carbohydrates_100g: 12.5, fat_100g: 0.2 } }, '1');
+  assert.equal(f.brand, 'Ben-Jerry S'); assert.deepEqual(f.portions, [['Whole pack', 51]]); assert.ok(f.suspect);
+  assert.equal(P.searchTerms("Ben & Jerry's: (NOT"), 'ben jerrys not');
+});

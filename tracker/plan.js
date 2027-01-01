@@ -81,12 +81,15 @@
     const p = num(n.proteins_100g), c = num(n.carbohydrates_100g), f = num(n.fat_100g);
     const brands = Array.isArray(prod.brands) ? prod.brands[0] : (prod.brands || '').split(',')[0].trim();
     const food = {
-      name: prod.product_name_en || prod.product_name || prod.generic_name || '', brand: brands || '',
+      name: prod.product_name_en || prod.product_name || prod.generic_name || '',
+      // The search service returns brands as tags, such as "xx:heinz".
+      brand: /^[a-z]{2}:/.test(brands || '') ? brands.slice(3).replace(/(^|[\s-])\p{L}/gu, m => m.toUpperCase()) : brands || '',
       code, unit: /\d\s*(ml|cl|l)\b/i.test(prod.quantity || '') ? 'ml' : 'g', base: 100,
       per: [k, p, c, f, num(n.fiber_100g) || 0], portions: [],
     };
     const serving = num(prod.serving_quantity), pack = num(prod.product_quantity);
-    if (serving > 0) food.portions.push(['1 serving', serving]);
+    // Some listings give 100 g as the serving of a 51 g bar.
+    if (serving > 0 && !(pack > 0 && serving > pack)) food.portions.push(['1 serving', serving]);
     if (pack > 0 && pack <= 1500 && pack !== serving) food.portions.push(['Whole pack', pack]);
     food.complete = !!food.name && [k, p, c, f].every(v => v !== null && v >= 0) && k <= 950;
     // Label energy should roughly match the macros; alcohol, polyols and typos break this.
@@ -94,6 +97,9 @@
     return food;
   }
 
-  const api = { targets, trend, advice, validCode, expandUpcE, normalise, fromOFF, round };
+  // The search service reads Lucene syntax, so punctuation and AND/OR/NOT would be errors.
+  const searchTerms = q => q.toLowerCase().replace(/['’‘]/g, '').replace(/[^\p{L}\p{N}%]+/gu, ' ').trim();
+
+  const api = { searchTerms, targets, trend, advice, validCode, expandUpcE, normalise, fromOFF, round };
   if (typeof module !== 'undefined') module.exports = api; else root.Plan = api;
 })(this);
