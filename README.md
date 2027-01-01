@@ -23,3 +23,20 @@ To publish, push to any static host — GitHub Pages, Netlify, Vercel, Cloudflar
 - Place search: Nominatim. Map tiles: OpenStreetMap.
 
 These public services are free but rate-limited. For heavy traffic, or to show real star ratings and reviews, swap the data layer in `js/app.js` (`fetchOverpass` / `normalise`) for the Google Places API or Yelp Fusion API (both need an API key and a small server-side proxy to keep the key private).
+
+---
+
+# Food log (`tracker/`)
+
+An installable calorie and macro tracker, separate from Nearby. No build step, account or API key.
+
+- **Scan** a barcode with the camera, from a photo, or by typing the number. Nutrition comes from [Open Food Facts](https://world.openfoodfacts.org). Products it lacks can be entered from the label once, then scan from then on.
+- **Targets** for calories, protein, carbs, fat and water, worked out from your details, and adjusted from your measured weight trend.
+- **Meals**: full days built to fit your targets, plus single meal ideas filtered by what you have left or don't eat.
+- **Plan and weight**: supplement checklist, weigh-ins, trend chart, backup and restore.
+
+All personal data stays in the browser's storage on that device. The camera needs HTTPS or `localhost`.
+
+Open `/tracker/` on the served site. Tests: `node --test tests/*.test.js`.
+
+Code: `plan.js` (calculations), `data.js` (foods and recipes), `scanner.js`, `app.js` (screens), `sw.js` (offline). Bundled libraries and licences are in `vendor/`.
