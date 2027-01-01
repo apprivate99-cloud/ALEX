@@ -88,6 +88,13 @@
       per: [k, p, c, f, num(n.fiber_100g) || 0], portions: [],
     };
     const serving = num(prod.serving_quantity), pack = num(prod.product_quantity);
+    // "Unknown" stays null: a missing ingredients list must never read as palm-oil free.
+    const tags = prod.ingredients_analysis_tags || [], has = t => tags.includes('en:' + t);
+    food.label = {
+      sat: num(n['saturated-fat_100g']), sugar: num(n.sugars_100g), salt: num(n.salt_100g),
+      palm: has('palm-oil') ? 'yes' : has('may-contain-palm-oil') ? 'maybe' : has('palm-oil-free') ? 'no' : null,
+      ultra: +prod.nova_group === 4,
+    };
     // Some listings give 100 g as the serving of a 51 g bar.
     if (serving > 0 && !(pack > 0 && serving > pack)) food.portions.push(['1 serving', serving]);
     if (pack > 0 && pack <= 1500 && pack !== serving) food.portions.push(['Whole pack', pack]);
@@ -100,6 +107,15 @@
   // The search service reads Lucene syntax, so punctuation and AND/OR/NOT would be errors.
   const searchTerms = q => q.toLowerCase().replace(/['’‘]/g, '').replace(/[^\p{L}\p{N}%]+/gu, ' ').trim();
 
-  const api = { searchTerms, targets, trend, advice, validCode, expandUpcE, normalise, fromOFF, round };
+  // UK front-of-pack traffic lights, per 100 g, or the stricter per 100 ml limits for drinks.
+  const LIGHTS = { sat: [1.5, 5], sugar: [5, 22.5], salt: [0.3, 1.5] };
+  const LIGHTS_ML = { sat: [0.75, 2.5], sugar: [2.5, 11.25], salt: [0.3, 0.75] };
+  function light(key, v, unit) {
+    if (v === null || v === undefined) return null;
+    const [lo, hi] = (unit === 'ml' ? LIGHTS_ML : LIGHTS)[key];
+    return v <= lo ? 'low' : v > hi ? 'high' : 'medium';
+  }
+
+  const api = { light, searchTerms, targets, trend, advice, validCode, expandUpcE, normalise, fromOFF, round };
   if (typeof module !== 'undefined') module.exports = api; else root.Plan = api;
 })(this);

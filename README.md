@@ -31,6 +31,7 @@ These public services are free but rate-limited. For heavy traffic, or to show r
 An installable calorie and macro tracker, separate from Nearby. No build step, account or API key.
 
 - **Scan** a barcode with the camera, from a photo, or by typing the number. Nutrition comes from [Open Food Facts](https://world.openfoodfacts.org). Products it lacks can be entered from the label once, then scan from then on.
+- **Label check** on scanned products: saturated fat, sugar and salt with UK traffic lights, palm oil and ultra-processed flags.
 - **Targets** for calories, protein, carbs, fat and water, worked out from your details, and adjusted from your measured weight trend.
 - **Meals**: full days built to fit your targets, plus single meal ideas filtered by what you have left or don't eat.
 - **Plan and weight**: supplement checklist, weigh-ins, trend chart, backup and restore.

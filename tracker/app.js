@@ -5,7 +5,7 @@
   const fmt = (n, d = 0) => Number(n).toLocaleString(undefined, { maximumFractionDigits: d });
   const KEY = 'foodlog.v1', MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
   const OFF = 'https://world.openfoodfacts.org', SEARCH = 'https://search.openfoodfacts.org';
-  const FIELDS = 'code,product_name,product_name_en,generic_name,brands,quantity,product_quantity,serving_quantity,nutriments';
+  const FIELDS = 'code,product_name,product_name_en,generic_name,brands,quantity,product_quantity,serving_quantity,nutriments,ingredients_analysis_tags,nova_group';
   const ACTIVITY = [[1.2, 'Desk job, little exercise'], [1.375, 'Desk job, 1 to 3 sessions a week'], [1.5, 'Desk job, 3 to 5 sessions a week'], [1.65, 'On your feet, 3 to 5 sessions a week'], [1.8, 'Physical job plus hard training']];
   const AVOID = [['m', 'Meat'], ['s', 'Fish and shellfish'], ['d', 'Dairy'], ['e', 'Eggs'], ['n', 'Nuts'], ['w', 'Gluten'], ['y', 'Soy']];
 
@@ -40,6 +40,17 @@
   const pct = (a, b) => Math.min(100, Math.max(0, a / b * 100));
   const options = (list, sel) => list.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(l)}</option>`).join('');
   const qty = e => e.unit === 'serving' ? `${fmt(e.q, 2)} serving${e.q === 1 ? '' : 's'}` : `${fmt(e.q)} ${esc(e.unit)}`;
+  const PALM = { yes: 'Contains palm oil', maybe: 'May contain palm oil', no: 'No palm oil' };
+  const palmFlag = l => l?.palm === 'yes' || l?.palm === 'maybe' ? `<span class="palm">${PALM[l.palm]}</span>` : '';
+  // Saturates, sugar, salt and palm oil for a scanned product, at the chosen amount.
+  function labelBox(f, q) {
+    const l = f.label; if (!l) return '';
+    const rows = [['sat', 'Saturated fat', db.profile.sex === 'm' ? 30 : 20], ['sugar', 'Sugar'], ['salt', 'Salt']].map(([k, n, max]) => {
+      const lv = Plan.light(k, l[k], f.unit);
+      return `<li class="row between"><span>${n}${max && lv ? `<br><span class="small soft num">${fmt(l[k] * q / f.base / max * 100)}% of a ${max} g daily limit</span>` : ''}</span>${lv ? `<span class="row num"><b>${fmt(l[k] * q / f.base, 1)} g</b><span class="lv ${lv}">${lv[0].toUpperCase() + lv.slice(1)}</span></span>` : '<span class="soft">Not listed</span>'}</li>`;
+    }).join('');
+    return `<ul class="list label">${rows}<li class="row between"><span>Palm oil</span>${l.palm ? `<b class="${l.palm === 'no' ? '' : 'palm'}">${{ yes: 'Yes', maybe: 'Possibly', no: 'None listed' }[l.palm]}</b>` : '<span class="soft">Unknown, check the pack</span>'}</li>${l.ultra ? '<li class="row between"><span>Processing</span><b>Ultra-processed</b></li>' : ''}</ul>`;
+  }
   const TICK = '<span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
 
   // ---------- views ----------
@@ -79,7 +90,7 @@
         <div class="glasses" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${d.water >= (i + 1) * glass ? 'on' : ''}"></i>`).join('')}</div>
         <div class="row"><button class="btn grow" data-act="water" data-n="250">+ 250 ml</button><button class="btn grow" data-act="water" data-n="500">+ 500 ml</button><button class="btn" data-act="water" data-n="-250" aria-label="Remove 250 ml" ${d.water ? '' : 'disabled'}>−</button></div></section>
       ${MEALS.map(m => { const it = d.items.filter(e => e.meal === m); return `<section><div class="mealhead"><h2>${m === 'Snack' ? 'Snacks' : m}</h2><div class="row"><span class="num soft">${it.length ? fmt(total(it)[0]) + ' kcal' : ''}</span><button class="add" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button></div></div>
-        <ul class="list">${it.map(e => `<li><button class="item" data-act="edit" data-id="${esc(e.id)}"><span class="grow"><strong>${esc(e.name)}</strong><span class="small soft num">${qty(e)}, ${fmt(total([e])[1])} g protein</span></span><span class="kc num">${fmt(total([e])[0])}</span></button></li>`).join('')}</ul></section>`; }).join('')}`;
+        <ul class="list">${it.map(e => `<li><button class="item" data-act="edit" data-id="${esc(e.id)}"><span class="grow"><strong>${esc(e.name)}</strong><span class="small soft num">${qty(e)}, ${fmt(total([e])[1])} g protein</span>${palmFlag(e.label)}</span><span class="kc num">${fmt(total([e])[0])}</span></button></li>`).join('')}</ul></section>`; }).join('')}`;
     },
 
     ideas() {
@@ -235,7 +246,7 @@
       if (mine !== token) return;
       const f = j.product && j.status !== 0 ? Plan.fromOFF(j.product, code) : null;
       if (f?.complete) { db.foods[code] = f; save(); return foodSheet(f); }
-      customSheet({ code, name: f?.name, brand: f?.brand, per: f?.per }, f ? 'This product is listed without full nutrition. Copy the missing values from the label and it will scan next time.' : 'This product isn’t in the database yet. Copy the values from the label and it will scan next time.');
+      customSheet({ code, name: f?.name, brand: f?.brand, per: f?.per, unit: f?.unit, label: f?.label }, f ? 'This product is listed without full nutrition. Copy the missing values from the label and it will scan next time.' : 'This product isn’t in the database yet. Copy the values from the label and it will scan next time.');
     } catch (e) {
       if (mine !== token) return;
       open('Couldn’t look that up', `<p>${why(e)}</p><div class="row"><button class="btn go grow" data-act="retry" data-code="${esc(code)}">Try again</button><button class="btn grow" data-act="custom" data-code="${esc(code)}">Enter it myself</button></div>`);
@@ -243,7 +254,7 @@
   }
 
   let found = []; // foods behind the rows currently listed
-  const foodRows = list => list.map(f => `<li><button class="item" data-act="pick" data-i="${found.push(f) - 1}"><span class="grow"><strong>${esc(f.name)}</strong><span class="small soft num">${f.brand ? esc(f.brand) + ', ' : ''}${f.unit === 'serving' ? 'per serving' : `per 100 ${esc(f.unit)}`}, ${fmt(f.per[1], 1)} g protein</span></span><span class="kc num">${fmt(f.per[0])}</span></button></li>`).join('');
+  const foodRows = list => list.map(f => `<li><button class="item" data-act="pick" data-i="${found.push(f) - 1}"><span class="grow"><strong>${esc(f.name)}</strong><span class="small soft num">${f.brand ? esc(f.brand) + ', ' : ''}${f.unit === 'serving' ? 'per serving' : `per 100 ${esc(f.unit)}`}, ${fmt(f.per[1], 1)} g protein${f.label?.sat != null ? `, ${fmt(f.label.sat, 1)} g saturates` : ''}</span>${palmFlag(f.label)}</span><span class="kc num">${fmt(f.per[0])}</span></button></li>`).join('');
   const own = () => Object.values(db.foods);
   function addSheet(q = '') {
     open(`Add to ${(meal || mealByClock()).toLowerCase()}`, `<div class="row"><button class="btn go grow" data-act="scan">Scan barcode</button><button class="btn grow" data-act="custom">Enter my own</button></div>
@@ -287,7 +298,7 @@
   const num = id => { const v = String($('#' + id)?.value ?? '').trim().replace(',', '.'); return v === '' ? NaN : Number(v); };
   function sum() {
     const q = num('qty'), f = food.f, per = f.per.map(v => v * (q > 0 ? q : 0) / f.base);
-    $('#sum').innerHTML = `<p class="num"><b style="font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.1">${fmt(per[0])}</b> kcal</p>${macline(per, 1)}`;
+    $('#sum').innerHTML = `<p class="num"><b style="font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.1">${fmt(per[0])}</b> kcal</p>${macline(per, 1)}${labelBox(f, q > 0 ? q : 0)}`;
   }
   function customSheet(pre = {}, msg = '') {
     food = { f: pre };
@@ -307,10 +318,10 @@
 
   // ---------- logging ----------
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const entryOf = (f, q, m) => ({ id: uid(), name: f.name, brand: f.brand, code: f.code, unit: f.unit, base: f.base, per: f.per, q, meal: m });
+  const entryOf = (f, q, m) => ({ id: uid(), name: f.name, brand: f.brand, code: f.code, unit: f.unit, base: f.base, per: f.per, label: f.label, q, meal: m });
   function remember(f, q) {
     const k = x => x.code || x.name + x.brand;
-    db.recent = [{ name: f.name, brand: f.brand || '', code: f.code, unit: f.unit, base: f.base, per: f.per, portions: f.portions || [], last: q }, ...db.recent.filter(x => k(x) !== k(f))].slice(0, 30);
+    db.recent = [{ name: f.name, brand: f.brand || '', code: f.code, unit: f.unit, base: f.base, per: f.per, label: f.label, portions: f.portions || [], last: q }, ...db.recent.filter(x => k(x) !== k(f))].slice(0, 30);
   }
 
   // ---------- events ----------
@@ -397,7 +408,7 @@
       const err = !name ? 'Give it a name.' : per.some(v => !(v >= 0)) ? 'Fill in calories, protein, carbs and fat. Use 0 if there is none.'
         : unit !== 'serving' && (per[0] > 950 || per[1] + per[2] + per[3] > 105) ? 'Those values are too high for 100 g. Did you enter a whole serving?' : '';
       $('#customErr').textContent = err; if (err) return;
-      const f = { name, brand: pre.brand || '', code: pre.code, unit, base: unit === 'serving' ? 1 : 100, per, portions: unit === pre.unit ? pre.portions || [] : [], complete: true };
+      const f = { name, brand: pre.brand || '', code: pre.code, label: unit === pre.unit ? pre.label : undefined, unit, base: unit === 'serving' ? 1 : 100, per, portions: unit === pre.unit ? pre.portions || [] : [], complete: true };
       db.foods[pre.code || 'own:' + name.toLowerCase()] = f; db.recent = db.recent.filter(x => !pre.code || x.code !== pre.code); save(); foodSheet(f);
     },
   };
