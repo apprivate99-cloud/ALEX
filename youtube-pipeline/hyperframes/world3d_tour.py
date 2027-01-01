@@ -26,7 +26,7 @@ def _overlays(cx, b, P, shots, st):
                     f'<div style="font:800 34px Montserrat;color:#e9dcc2;margin-top:6px">{s.get("sub", "")}</div></div>'
                     for i, s in enumerate(shots) if s.get("name"))
     t1, t2 = b["title"]
-    title = (f'<div id="{P("ttl")}" style="position:absolute;left:40px;right:40px;top:170px;text-align:center;font:900 76px Montserrat;line-height:1.05;letter-spacing:-.01em;'
+    title = (f'<div id="{P("ttl")}" style="position:absolute;left:40px;right:40px;top:170px;text-align:center;font:900 {b.get("title_size", 76)}px Montserrat;line-height:1.05;letter-spacing:-.01em;'
              f'text-shadow:0 6px 0 rgba(0,0,0,.35),0 14px 40px rgba(0,0,0,.6)"><div style="color:#f6ecd6">{t1}</div><div style="color:{b.get("title_col", "#e2333f")}">{t2}</div></div>')
     chips = ""
     for i, c in enumerate(b.get("chips", [])):

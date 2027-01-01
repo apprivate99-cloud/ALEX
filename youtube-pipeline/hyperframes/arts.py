@@ -582,3 +582,4 @@ from paycheck10 import art_v_goal, art_v_table, art_v_goal2, art_v_table2, art_v
 from world3d import art_w3d_brighton  # noqa: E402,F401
 from world3d_tour import art_w3d_tour  # noqa: E402,F401
 from world3d_evo import art_w3d_evo  # noqa: E402,F401
+from world3d_drop import art_w3d_drop  # noqa: E402,F401
