@@ -15,14 +15,14 @@ STORY = dict(
     beats=[
         dict(scene="art", cut=None, art="w3d_drop", brand_t=99, no_pill=True, title_size=64,
              title=("CATCH A FOOTBALL", "FROM 828 METRES?"), title_col="#ff7a3c",
-             ev=dict(drop="let", land="there"),
+             ev=dict(drop=0.0, land="there"),
              shots=[
                  # hook: at the very top, looking straight down the tower to the plaza
-                 dict(w=0.0, mode="abs", p0=[70.8, 850, 1.2], p1=[70.6, 846, 1.0], l0=[69.5, 0, -.6], fov=50, big=1.2),
+                 dict(w=0.0, mode="follow", o0=[3.0, 7.0, 3.0], o1=[2.5, 6.2, 2.5], lo=[-.8, -2.5, -.5], fov=55),
                  # the tower from across the city
                  dict(w=("the", 1), mode="abs", p0=[900, 260, 1250], p1=[720, 330, 980], l0=[0, 420, 0]),
                  # let it go: falling with the ball, facade rushing past
-                 dict(w="let", mode="follow", o0=[12, 4, 6], o1=[10, 3, 5], lo=[-8, -4, 0], hud=1),
+                 dict(w="with", mode="follow", o0=[12, 4, 6], o1=[10, 3, 5], lo=[-8, -4, 0], hud=1),
                  dict(w="but", mode="follow", o0=[16, .5, 5], o1=[14, 0, 4], lo=[-3, 0, 0], hud=1, arrows=1),
                  dict(w="after", mode="follow", o0=[9, -5, 5], o1=[8, -4, 4], lo=[-6, 3, 0], hud=1),
                  dict(w="that's", mode="follow", o0=[22, 7, 14], o1=[20, 6, 13], lo=[-10, -12, 0]),
@@ -39,7 +39,7 @@ STORY = dict(
                     dict(w="there", until="keepers", html="CAUGHT?", stamp=True),
                     dict(w=("could", 1), html="COULD YOU CATCH IT? 👇", size=52)],
              say="Could you catch a football dropped off the tallest building in the world? "
-                 "The Burj Khalifa. Eight hundred and twenty eight metres. Let it go. "
+                 "The Burj Khalifa. Eight hundred and twenty eight metres. "
                  "With no air, it would hit the ground at over four hundred and fifty kilometres an hour. "
                  "But air pushes back. The faster it falls, the harder it pushes. "
                  "After about ten seconds, it stops speeding up, at around a hundred and twenty five kilometres an hour. "
