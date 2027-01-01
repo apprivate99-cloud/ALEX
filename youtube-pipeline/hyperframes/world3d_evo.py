@@ -219,8 +219,8 @@ function render(t) {
   for (let k = 0; k < 22; k++) { const [hx, hz] = HOME[k], a = t * (1.1 + (k % 5) * .13) + k;
     let px = hx + Math.sin(a) * 5 + Math.sin(t * .4) * 6, pz = hz + Math.cos(a * .8) * 4;
     if (HASCASH) { const d = Math.hypot(px, pz); if (d < 16) { const f = 16 / Math.max(d, .1); px *= f; pz *= f; } }
-    { const dx = px - pv.x, dz = pz - pv.z, d = Math.hypot(dx, dz); if (d < 16) { px = pv.x + dx / Math.max(d, .1) * 16; pz = pv.z + dz / Math.max(d, .1) * 16; } }
-    PL.set(k, px, Math.abs(Math.sin(a * 3)) * .08, pz, 1.5); } PL.done();
+    { const dx = px - pv.x, dz = pz - pv.z, d = Math.hypot(dx, dz); }
+    PL.set(k, px, Math.abs(Math.sin(a * 3)) * .08 - (Math.hypot(px - pv.x, pz - pv.z) < 17 ? 60 : 0), pz, 1.5); } PL.done();
   if (HASCASH) ball.position.set(Math.sin(t * .9) * 20 + 4, ball.position.y, Math.sign(Math.sin(t * .6) + .001) * (18 + Math.abs(Math.sin(t * .6)) * 14));
   ball.position.set(Math.sin(t * .9) * 14, .4 + Math.abs(Math.sin(t * 2.4)) * 1.4, Math.sin(t * .6) * 22);
 
