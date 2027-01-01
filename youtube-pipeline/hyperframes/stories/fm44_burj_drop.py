@@ -22,15 +22,15 @@ STORY = dict(
                  # the tower from across the city
                  dict(w=("the", 1), mode="abs", p0=[900, 260, 1250], p1=[720, 330, 980], l0=[0, 420, 0]),
                  # let it go: falling with the ball, facade rushing past
-                 dict(w="let", mode="follow", o0=[9, 3, 7], o1=[8, 2, 6], lo=[-6, -6, 0], hud=1),
-                 dict(w="but", mode="follow", o0=[0, 1.5, 15], o1=[0, 1, 13], lo=[0, 0, 0], hud=1, arrows=1),
-                 dict(w="after", mode="follow", o0=[12, -4, 6], o1=[10, -3, 5], lo=[-4, 2, 0], hud=1),
-                 dict(w="that's", mode="follow", o0=[-18, 3, 16], o1=[-16, 3, 15], lo=[2, -12, 0]),
+                 dict(w="let", mode="follow", o0=[12, 4, 6], o1=[10, 3, 5], lo=[-8, -4, 0], hud=1),
+                 dict(w="but", mode="follow", o0=[16, .5, 5], o1=[14, 0, 4], lo=[-3, 0, 0], hud=1, arrows=1),
+                 dict(w="after", mode="follow", o0=[9, -5, 5], o1=[8, -4, 4], lo=[-6, 3, 0], hud=1),
+                 dict(w="that's", mode="follow", o0=[22, 7, 14], o1=[20, 6, 13], lo=[-10, -12, 0]),
                  dict(w=("the", 6), mode="abs", p0=[420, 120, 520], p1=[360, 160, 450], l0=[70, 330, 0], hud=1),
                  # from down here
                  dict(w="from", mode="pov", ring=1, hud=1),
-                 dict(w="then", mode="behind", o0=[2.8, 1.0, 5.5], o1=[2.0, 1.1, 4.0], fov=62, ly=7, shake=.5),
-                 dict(w="keepers", mode="abs", p0=[76, 2.2, 7], p1=[74.5, 2.4, 5], l0=[70, 2.2, .9]),
+                 dict(w="then", mode="behind", o0=[.9, 1.4, -3.0], o1=[.6, 1.5, -2.3], fov=62, ly=9, shake=.5),
+                 dict(w="keepers", mode="abs", p0=[72.6, 1.6, 3.8], p1=[71.8, 1.75, 3.0], l0=[70, 1.75, .9]),
              ],
              bars=[dict(w="that's", until=("the", 6), top=560, rows=[("This ball", 125, "#ff7a3c"), ("Fastest PL goal 22/23", 107.2, "#8fb6d9")])],
              chips=[dict(w="no", until="but", html="NO AIR: {n} km/h", count=(0, 459, 1.2), size=50),
