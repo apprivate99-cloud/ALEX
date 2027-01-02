@@ -233,7 +233,7 @@ def art_pc_bars2(cx, b, P):
     if b.get("stamp"):
         txt, w = b["stamp"]
         tsx = T(cx, {"w": w}, "w", cx.dur * .8)
-        out += (f'<div id="{P("st")}" style="position:absolute;left:60px;width:460px;top:700px;text-align:center"><span style="display:inline-block;padding:12px 26px;'
+        out += (f'<div id="{P("st")}" style="position:absolute;left:60px;width:460px;top:{b.get("stamp_top", 700)}px;text-align:center"><span style="display:inline-block;padding:12px 26px;'
                 f'border-radius:18px;background:#e8343a;color:#fff;font:900 64px Montserrat;line-height:1.05;transform:rotate(-6deg);box-shadow:0 14px 40px rgba(0,0,0,.6)">{txt}</span></div>')
         js += (f'tl.set("#{P("st")}", {{opacity: 0}}, 0);tl.fromTo("#{P("st")}", {{opacity: 0, scale: 1.8}}, {{opacity: 1, scale: 1, duration: .26, ease: "back.out(2)"}}, {tsx:.2f});'
                + shake(cx, tsx + .08, 12))

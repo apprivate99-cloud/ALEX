@@ -220,14 +220,14 @@ def art_pc_paypacket(cx, b, P):
     env = ('<svg width="230" height="170" viewBox="0 0 230 170"><rect x="6" y="20" width="218" height="144" rx="10" fill="#b98a52" stroke="#6b4a26" stroke-width="5"/>'
            '<path d="M6 30 L115 100 L224 30" fill="none" stroke="#6b4a26" stroke-width="5"/>'
            '<text x="115" y="150" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="34" fill="#3a2414">Wages</text></svg>')
-    old = (f'<div id="{P("old")}" style="position:absolute;left:70px;right:70px;top:480px;height:320px;border-radius:28px;background:#d9ccb2;'
+    old = (f'<div id="{P("old")}" style="position:absolute;left:70px;right:70px;top:{480 + b.get("dy", 0)}px;height:320px;border-radius:28px;background:#d9ccb2;'
            f'box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;align-items:center;gap:34px;padding:0 44px;box-sizing:border-box">{env}'
            f'<div><div style="display:inline-block;padding:6px 20px;border-radius:12px;background:#6b4a26;font:900 34px Montserrat;letter-spacing:.06em;color:#f2e6c8;white-space:nowrap">{otag}</div>'
            f'<div style="font:900 150px Georgia,serif;line-height:1.05;color:#3a2414;white-space:nowrap">{oamt}</div>'
            f'<div style="font:900 36px Montserrat;letter-spacing:.12em;color:#6b4a26">A WEEK</div></div></div>')
-    vs = (f'<div id="{P("vs")}" style="position:absolute;left:490px;top:822px;width:100px;height:100px;border-radius:50%;background:#fff;'
+    vs = (f'<div id="{P("vs")}" style="position:absolute;left:490px;top:{822 + b.get("dy", 0)}px;width:100px;height:100px;border-radius:50%;background:#fff;'
           f'display:flex;align-items:center;justify-content:center;font:900 46px Montserrat;color:#0b0d12;box-shadow:0 10px 30px rgba(0,0,0,.5)">VS</div>')
-    new = (f'<div id="{P("new")}" style="position:absolute;left:70px;right:70px;top:944px;height:300px;border-radius:28px;background:linear-gradient(160deg,#1d2b55,#0b0f1e);'
+    new = (f'<div id="{P("new")}" style="position:absolute;left:70px;right:70px;top:{944 + b.get("dy", 0)}px;height:300px;border-radius:28px;background:linear-gradient(160deg,#1d2b55,#0b0f1e);'
            f'border:4px solid rgba(255,255,255,.15);box-shadow:0 24px 60px rgba(0,0,0,.55);padding:30px 40px;box-sizing:border-box">'
            f'<div style="display:inline-block;padding:6px 20px;border-radius:12px;background:{_K[0]["tag"]};font:900 34px Montserrat;letter-spacing:.06em;color:{_K[0].get("tag_fg", "#fff")};white-space:nowrap">{ntag}</div>'
            f'<div style="margin-top:18px;padding:16px 24px;border-radius:20px;background:rgba(255,255,255,.95)">'
