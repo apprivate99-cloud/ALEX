@@ -17,7 +17,7 @@ _K = [dict(shirt=RED9, shorts="#f4f4f4", socks=RED9, num="9", num_col="#fff", ha
 
 def striker(P, x, y, scale=1.0, arms_up=False, sid="ks"):
     k = _K[0]
-    return person(P, x, y, scale, shirt=k["shirt"], shorts=k["shorts"], socks=k["socks"], num=k["num"], num_col=k["num_col"], arms_up=arms_up, sid=sid, hair=k.get("hair"))
+    return person(P, x, y, scale, shirt=k["shirt"], shorts=k["shorts"], socks=k["socks"], num=k["num"], num_col=k["num_col"], arms_up=arms_up, sid=sid, hair=k.get("hair"), skin=k.get("skin"), stache=k.get("stache"))
 
 
 def victorian(P, x, y, scale=1.0, sid="vic"):
@@ -63,7 +63,7 @@ def art_pc_era(cx, b, P):
     seam = '<div style="position:absolute;left:532px;top:520px;width:16px;height:1400px;background:#fff;box-shadow:0 0 40px rgba(255,255,255,.7)"></div>'
     tags = "".join(f'<div style="position:absolute;left:{x}px;width:540px;top:{b.get("tag_y", 500)}px;text-align:center"><span style="display:inline-block;padding:6px 26px;'
                    f'border-radius:14px;background:{bg};font:900 64px Montserrat;letter-spacing:.04em;color:{fg}">{yr}</span></div>'
-                   for x, yr, bg, fg in ((0, "2026", _K[0]["tag"], _K[0].get("tag_fg", "#fff")), (540, "1888", "#c9a46a", "#2a1c0c")))
+                   for x, yr, bg, fg in ((0, b.get("now_tag", "2026"), _K[0]["tag"], _K[0].get("tag_fg", "#fff")), (540, "1888", "#c9a46a", "#2a1c0c")))
     out, js, cues = [], [], []
     for side, x, key, wkey in (("l", 0, "l_amt", "w_l"), ("r", 540, "r_amt", "w_r")):
         if b.get(key):
@@ -255,7 +255,7 @@ def art_pc_fall(cx, b, P):
     modern = (f'<div id="{P("mod")}" style="position:absolute;inset:0">{world(P, "night")}{crowd(P, 1420, raised=(2, 6, 9))}{crack}{hole}</div>')
     lines = "".join(f'<div id="{P(f"ln{k}")}" style="position:absolute;left:{(k * 97) % 1040}px;top:0;width:8px;height:{220 + (k * 53) % 200}px;border-radius:4px;background:rgba(255,230,190,.35)"></div>' for k in range(14))
     tunnel = (f'<div id="{P("tun")}" style="position:absolute;inset:-60px;background:radial-gradient(circle at 50% 50%,#3a2a14,#07060a 70%)">{lines}'
-              f'<div id="{P("yr")}" style="position:absolute;left:0;right:0;top:900px;text-align:center;font:900 220px Montserrat;color:#f2c46b;text-shadow:0 10px 40px rgba(0,0,0,.8)">2026</div></div>')
+              f'<div id="{P("yr")}" style="position:absolute;left:0;right:0;top:900px;text-align:center;font:900 220px Montserrat;color:#f2c46b;text-shadow:0 10px 40px rgba(0,0,0,.8)">{b.get("from_year", 2026)}</div></div>')
     splats = "".join(f'<div id="{P(f"sp{k}")}" style="position:absolute;left:{530 + dx}px;top:{1240 + dy}px;width:{w}px;height:{w * .7:.0f}px;border-radius:50%;background:#4a3a24"></div>'
                      for k, (dx, dy, w) in enumerate([(-200, -30, 70), (-140, -80, 46), (140, -60, 60), (200, -20, 40), (-40, -110, 36), (60, -100, 50)]))
     old = (f'<div id="{P("old")}" style="position:absolute;inset:0;{SEPIA}">{mud(P)}{victorian(P, 60, 780, .78, sid="v1")}{victorian(P, 790, 780, .78, sid="v2")}{splats}</div>')
@@ -279,7 +279,7 @@ def art_pc_fall(cx, b, P):
           f'tl.to("#{P("q")}", {{opacity: 0, duration: .1}}, {max(t1 + .25, 0):.2f});tl.to("#{P("q")}", {{opacity: 1, duration: .15}}, {t2 + .1:.2f});tl.fromTo("#{P("q")}", {{scale: 1.3}}, {{scale: 1, duration: .3, ease: "back.out(2)", immediateRender: false}}, {t2 + .1:.2f});'
           f'tl.to("#{P("h")}", {{y: 0, rotation: 360, duration: {t2 - t1 - .33:.2f}, ease: "power1.in"}}, {t1 + .33:.2f});'
           + "".join(f'tl.fromTo("#{P(f"ln{k}")}", {{y: 2100}}, {{y: -400, duration: .35, ease: "none", repeat: {max(1, int((t2 - t1) / .35) + 1)}}}, {t1 + .33 + (k % 5) * .06:.2f});' for k in range(14))
-          + f'(function(){{ const o = {{v: 2026}}, el = document.querySelector("#{P("yr")}"); tl.to(o, {{v: 1888, duration: {t2 - t1 - .45:.2f}, ease: "power2.out", '
+          + f'(function(){{ const o = {{v: {b.get('from_year', 2026)}}}, el = document.querySelector("#{P("yr")}"); tl.to(o, {{v: 1888, duration: {t2 - t1 - .45:.2f}, ease: "power2.out", '
           f'onUpdate: () => {{ el.textContent = Math.round(o.v); }} }}, {t1 + .35:.2f}); }})();'
           f'tl.set("#{P("old")}", {{opacity: 0}}, 0);tl.set("#{P("old")}", {{opacity: 1}}, {t2:.2f});tl.set("#{P("tun")}", {{opacity: 0}}, {t2:.2f});'
           f'tl.to("#{P("h")}", {{scaleY: .78, scaleX: 1.12, duration: .1}}, {t2:.2f});tl.to("#{P("h")}", {{scaleY: 1, scaleX: 1, duration: .35, ease: "elastic.out(1,.5)"}}, {t2 + .1:.2f});'
